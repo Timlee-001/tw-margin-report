@@ -1,0 +1,48 @@
+name: 融資增減日報
+
+on:
+  schedule:
+    - cron: "10 14 * * 1-5"   # 台北 22:10（週一到週五）
+    - cron: "40 15 * * 1-5"   # 台北 23:40 補跑（資料晚公布或第一次失敗時）
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "日期 YYYYMMDD（空白＝最新一個交易日）"
+        required: false
+  push:
+    branches: [main]
+    paths: ["report.py", ".github/workflows/report.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: report
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝中文字型與套件
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q requests pillow
+      - name: 產生報表
+        run: python report.py ${{ github.event.inputs.date }}
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "margin-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet && exit 0
+          git commit -m "融資增減日報 $(date -u +%F)"
+          git pull --rebase -q
+          git push
