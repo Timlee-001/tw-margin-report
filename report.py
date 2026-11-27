@@ -23,6 +23,7 @@ from PIL import Image, ImageChops
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 TOPN, TH, K = 100, 1.0, 20
+PRICE_MAX = 500  # 收盤價需小於此值
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "reports"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -173,7 +174,7 @@ def surge(today, prev5):
         if avg <= 0 or base <= 0:
             continue
         pct = r["diff"] / base * 100
-        if pct > SURGE_PCT and r["vol"] > SURGE_VOL and r["vol"] >= SURGE_RATIO * avg:
+        if pct > SURGE_PCT and r["vol"] > SURGE_VOL and r["vol"] >= SURGE_RATIO * avg and r["close"] < PRICE_MAX:
             out.append(dict(r, code=c, pct=pct, avg=avg, ratio=r["vol"] / avg))
     return sorted(out, key=lambda x: -x["ratio"])
 
@@ -188,7 +189,7 @@ def rank(rows, key):
             r["mpct"] = r["t"] / r["lots"] * 100
             r["bal"] = r["d"] / r["p"] * 100
             out.append(r)
-    pool = [r for r in out if r["mpct"] > TH]
+    pool = [r for r in out if r["mpct"] > TH and num(r["close"]) < PRICE_MAX]
     inc = sorted([r for r in pool if r["d"] > 0], key=lambda r: -r["bal"])[:K]
     dec = sorted([r for r in pool if r["d"] < 0], key=lambda r: r["bal"])[:K]
     return pool, inc, dec
@@ -231,8 +232,8 @@ def render(path, title, date_s, lst, kind, inc, pool_n):
             if trs else '<p class=empty>今天沒有符合條件的股票</p>')
     bg = "#a8322d" if inc else "#1e6e44"
     page = (f'<!doctype html><meta charset=utf-8><style>{CSS}</style>'
-            f'<header style="background:{bg}"><h1>{title}</h1><p>{date_s}　上市＋上櫃｜融資佔股本 &gt; {TH:g}%</p></header>'
-            f'<section>{body}<p class=note>篩選：融資佔股本（今日融資餘額 ÷ 發行張數）&gt; {TH:g}%，前{TOPN}名中符合 {pool_n} 檔，'
+            f'<header style="background:{bg}"><h1>{title}</h1><p>{date_s}　上市＋上櫃｜融資佔股本 &gt; {TH:g}%｜收盤 &lt; {PRICE_MAX} 元</p></header>'
+            f'<section>{body}<p class=note>篩選：融資佔股本（今日融資餘額 ÷ 發行張數）&gt; {TH:g}%、收盤價 &lt; {PRICE_MAX} 元，前{TOPN}名中符合 {pool_n} 檔，'
             f'本表列 {len(lst)} 檔。<br>排序：融資增減幅 = 融資增減 ÷ 前日融資餘額。市＝上市、櫃＝上櫃，融資單位：張。</p></section>'
             f'<footer>資料：臺灣證券交易所、證券櫃檯買賣中心｜僅供參考，非投資建議</footer>')
     shot(path, page)
@@ -285,7 +286,7 @@ def render_surge(path, date_s, lst):
             if trs else '<p class=empty>今天沒有符合條件的股票</p>')
     page = (f'<!doctype html><meta charset=utf-8><style>{CSS}{TAGCSS}</style>'
             f'<header style="background:#8a3ffc"><h1>爆量上漲股（{len(lst)} 檔）</h1>'
-            f'<p>{date_s}　上市＋上櫃｜漲幅 &gt; {SURGE_PCT:g}%、成交 &gt; {SURGE_VOL:,} 張、量 ≥ 5日均量 {SURGE_RATIO:g} 倍</p></header>'
+            f'<p>{date_s}　上市＋上櫃｜漲幅 &gt; {SURGE_PCT:g}%、成交 &gt; {SURGE_VOL:,} 張、量 ≥ 5日均量 {SURGE_RATIO:g} 倍、收盤 &lt; {PRICE_MAX} 元</p></header>'
             f'<section>{body}<p class=note>量比 = 今日張數 ÷ 前 5 個交易日平均張數。融資欄為當日融資餘額變化。'
             f'<br>標記：連2日＝昨天也爆量上漲；融資增幅榜／減幅榜＝出現在今天融資報表（成交值或成交量前100）；'
             f'融資大增＝融資增幅 ≥ 5%；漲但融資減＝股價大漲但融資餘額減少。</p></section>'
