@@ -24,6 +24,7 @@ from PIL import Image, ImageChops
 TZ = dt.timezone(dt.timedelta(hours=8))
 TOPN, TH, K = 100, 1.0, 20
 PRICE_MAX = 500  # 收盤價需小於此值
+MIN_VOL = 5000  # 當日成交張數需大於此值
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "reports"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -189,7 +190,7 @@ def rank(rows, key):
             r["mpct"] = r["t"] / r["lots"] * 100
             r["bal"] = r["d"] / r["p"] * 100
             out.append(r)
-    pool = [r for r in out if r["mpct"] > TH and num(r["close"]) < PRICE_MAX]
+    pool = [r for r in out if r["mpct"] > TH and num(r["close"]) < PRICE_MAX and r["vol"] > MIN_VOL]
     inc = sorted([r for r in pool if r["d"] > 0], key=lambda r: -r["bal"])[:K]
     dec = sorted([r for r in pool if r["d"] < 0], key=lambda r: r["bal"])[:K]
     return pool, inc, dec
@@ -232,8 +233,8 @@ def render(path, title, date_s, lst, kind, inc, pool_n):
             if trs else '<p class=empty>今天沒有符合條件的股票</p>')
     bg = "#a8322d" if inc else "#1e6e44"
     page = (f'<!doctype html><meta charset=utf-8><style>{CSS}</style>'
-            f'<header style="background:{bg}"><h1>{title}</h1><p>{date_s}　上市＋上櫃｜融資佔股本 &gt; {TH:g}%｜收盤 &lt; {PRICE_MAX} 元</p></header>'
-            f'<section>{body}<p class=note>篩選：融資佔股本（今日融資餘額 ÷ 發行張數）&gt; {TH:g}%、收盤價 &lt; {PRICE_MAX} 元，前{TOPN}名中符合 {pool_n} 檔，'
+            f'<header style="background:{bg}"><h1>{title}</h1><p>{date_s}　上市＋上櫃｜融資佔股本 &gt; {TH:g}%｜收盤 &lt; {PRICE_MAX} 元｜成交 &gt; {MIN_VOL:,} 張</p></header>'
+            f'<section>{body}<p class=note>篩選：融資佔股本（今日融資餘額 ÷ 發行張數）&gt; {TH:g}%、收盤價 &lt; {PRICE_MAX} 元、當日成交 &gt; {MIN_VOL:,} 張，前{TOPN}名中符合 {pool_n} 檔，'
             f'本表列 {len(lst)} 檔。<br>排序：融資增減幅 = 融資增減 ÷ 前日融資餘額。市＝上市、櫃＝上櫃，融資單位：張。</p></section>'
             f'<footer>資料：臺灣證券交易所、證券櫃檯買賣中心｜僅供參考，非投資建議</footer>')
     shot(path, page)
