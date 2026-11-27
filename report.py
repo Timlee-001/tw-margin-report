@@ -429,34 +429,50 @@ def build(d, rows):
 
 
 def main():
+    """last_run.txt 格式：第 1 行執行時間；第 2 行「狀態 日期 說明」，狀態為
+    OK / HOLIDAY（休市）/ NOT_READY（有開盤但融資資料未公布）/ SKIP / NONE / ERROR。"""
     args = [a for a in sys.argv[1:] if a]
     force = "--force" in args
-    args = [a for a in args if a != "--force"]
+    today_mode = "--today" in args
+    args = [a for a in args if not a.startswith("--")]
     OUT.mkdir(exist_ok=True)
     status = OUT / "last_run.txt"
     now = dt.datetime.now(TZ)
+    msg = "NONE - 找不到已公布的資料"
     try:
-        if args:
-            cands = [dt.datetime.strptime(args[0], "%Y%m%d").date()]
+        if today_mode:
+            d = now.date()
+            if d.weekday() >= 5 or not fetch_quotes(d):
+                msg = f"HOLIDAY {d:%Y%m%d} 今天沒有開盤"
+            elif (OUT / f"{d:%Y%m%d}" / "summary.md").exists() and not force:
+                msg = f"OK {d:%Y%m%d} 已經產生過"
+            else:
+                rows = fetch(d)
+                if rows:
+                    files = build(d, rows)
+                    msg = f"OK {d:%Y%m%d} 共 {len(rows)} 檔個股，產生 {len(files)} 張圖"
+                else:
+                    msg = f"NOT_READY {d:%Y%m%d} 有開盤，但融資資料尚未公布"
         else:
-            start = now.date() if now.hour >= 21 else now.date() - dt.timedelta(days=1)
-            cands = [start - dt.timedelta(days=i) for i in range(8)]
-        for d in cands:
-            if d.weekday() >= 5:
-                continue
-            if (OUT / d.strftime("%Y%m%d") / "summary.md").exists() and not force:
-                msg = f"{d:%Y%m%d} 已經產生過，略過"
-                break
-            rows = fetch(d)
-            if rows:
-                files = build(d, rows)
-                msg = f"OK {d:%Y%m%d}，共 {len(rows)} 檔個股，產生 {len(files)} 張圖"
-                break
-        else:
-            msg = "找不到已公布的資料"
+            if args:
+                cands = [dt.datetime.strptime(args[0], "%Y%m%d").date()]
+            else:
+                start = now.date() if now.hour >= 21 else now.date() - dt.timedelta(days=1)
+                cands = [start - dt.timedelta(days=i) for i in range(8)]
+            for d in cands:
+                if d.weekday() >= 5:
+                    continue
+                if (OUT / d.strftime("%Y%m%d") / "summary.md").exists() and not force:
+                    msg = f"SKIP {d:%Y%m%d} 已經產生過，略過"
+                    break
+                rows = fetch(d)
+                if rows:
+                    files = build(d, rows)
+                    msg = f"OK {d:%Y%m%d} 共 {len(rows)} 檔個股，產生 {len(files)} 張圖"
+                    break
     except Exception:  # noqa: BLE001
-        msg = "ERROR\n" + traceback.format_exc()
-    status.write_text(f"{now:%Y-%m-%d %H:%M} 台北時間\n{msg}\n", encoding="utf-8")
+        msg = f"ERROR {now:%Y%m%d}\n" + traceback.format_exc()
+    status.write_text(f"{now:%Y-%m-%d %H:%M:%S} 台北時間\n{msg}\n", encoding="utf-8")
     print(msg)
     if msg.startswith("ERROR"):
         sys.exit(1)

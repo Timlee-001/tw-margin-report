@@ -1,17 +1,18 @@
 name: 融資增減日報
 
+# 主要由 Claude 排程在每個交易日 21:35 寫入 trigger/run.txt 觸發（準時、不受 GitHub 排程延遲影響）。
+# 23:40 的定時執行只是備援：當天資料晚公布時補算。
 on:
+  push:
+    branches: [main]
+    paths: ["trigger/**", "report.py", ".github/workflows/report.yml"]
   schedule:
-    - cron: "10 14 * * 1-5"   # 台北 22:10（週一到週五）
-    - cron: "40 15 * * 1-5"   # 台北 23:40 補跑（資料晚公布或第一次失敗時）
+    - cron: "40 15 * * 1-5"   # 台北 23:40 備援
   workflow_dispatch:
     inputs:
       date:
         description: "日期 YYYYMMDD（空白＝最新一個交易日）"
         required: false
-  push:
-    branches: [main]
-    paths: ["report.py", ".github/workflows/report.yml"]
 
 permissions:
   contents: write
@@ -35,7 +36,12 @@ jobs:
           sudo apt-get install -y -qq fonts-noto-cjk
           pip install -q requests pillow
       - name: 產生報表
-        run: python report.py ${{ github.event.inputs.date }} ${{ github.event_name == 'push' && '--force' || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python report.py --today --force
+          else
+            python report.py ${{ github.event.inputs.date }}
+          fi
       - name: 存回 repository
         if: always()
         run: |
@@ -43,6 +49,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add reports
           git diff --cached --quiet && exit 0
-          git commit -m "融資增減日報 $(date -u +%F)"
-          git pull --rebase -q
-          git push
+          git commit -m "融資增減日報 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
