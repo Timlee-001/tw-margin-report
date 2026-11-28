@@ -11,3 +11,14 @@
 手動補跑：Actions →「融資增減日報」→ Run workflow（可填日期 YYYYMMDD）。
 
 資料來源：臺灣證券交易所、證券櫃檯買賣中心。僅供參考，非投資建議。
+
+# 集保大戶週報
+
+每週六中午由 Claude 排程寫入 `weekly_trigger/run.txt` 觸發 GitHub Actions 執行 `weekly.py`（週六 14:10 定時備援）：
+
+- 範圍：上市市值前 200、上櫃市值前 200（個股，不含 ETF／DR），扣除最近 5 個交易日日均量 < 3,000 張
+- 大戶：集保 400 張以上；主排序「張數÷股本」（大戶增減股數 ÷ 集保總股數），增加、減少各前 20；參考欄「張數÷日均量」
+- 另外：同一批前 20／後 20 改依本週融資增減幅排序（大戶增加＋融資減少＝偏多觀察；大戶減少＋融資增加＝偏空觀察）
+- 輸出：`reports/weekly/YYYYMMDD/` 4 張圖＋`summary.md`＋`analysis.json`；最新一期見 `reports/weekly/latest.json`；執行狀態見 `reports/weekly/last_run.txt`
+
+手動補跑：Actions →「集保大戶週報」→ Run workflow（可填集保資料日期 YYYYMMDD）。
