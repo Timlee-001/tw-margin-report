@@ -1,0 +1,12 @@
+{
+  "date": "20261127",
+  "prev_date": "20261120",
+  "files": [
+    "reports/weekly/20261127/1_大戶增加前20_20261127.png",
+    "reports/weekly/20261127/2_大戶減少前20_20261127.png",
+    "reports/weekly/20261127/3_大戶增加_依融資減幅_20261127.png",
+    "reports/weekly/20261127/4_大戶減少_依融資增幅_20261127.png"
+  ],
+  "summary": "reports/weekly/20261127/summary.md",
+  "analysis": "reports/weekly/20261127/analysis.json"
+}
