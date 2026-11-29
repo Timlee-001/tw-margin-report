@@ -1,0 +1,92 @@
+[
+ {
+  "symbol": "^DJI",
+  "name": "道瓊工業",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^GSPC",
+  "name": "S&P 500",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^IXIC",
+  "name": "那斯達克",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^SOX",
+  "name": "費城半導體",
+  "error": "無回應"
+ },
+ {
+  "symbol": "TSM",
+  "name": "台積電 ADR",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^VIX",
+  "name": "VIX 恐慌指數",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^STOXX50E",
+  "name": "歐洲 STOXX 50",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^GDAXI",
+  "name": "德國 DAX",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^FTSE",
+  "name": "英國 FTSE 100",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^FCHI",
+  "name": "法國 CAC 40",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^TWII",
+  "name": "台股加權指數",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^N225",
+  "name": "日經 225",
+  "error": "無回應"
+ },
+ {
+  "symbol": "^TNX",
+  "name": "美 10 年期公債殖利率",
+  "error": "無回應"
+ },
+ {
+  "symbol": "DX-Y.NYB",
+  "name": "美元指數",
+  "error": "無回應"
+ },
+ {
+  "symbol": "TWD=X",
+  "name": "美元/新台幣",
+  "error": "無回應"
+ },
+ {
+  "symbol": "CL=F",
+  "name": "WTI 原油",
+  "error": "無回應"
+ },
+ {
+  "symbol": "GC=F",
+  "name": "黃金",
+  "error": "無回應"
+ },
+ {
+  "symbol": "BTC-USD",
+  "name": "比特幣",
+  "error": "無回應"
+ }
+]
