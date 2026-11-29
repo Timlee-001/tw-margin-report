@@ -34,8 +34,9 @@ SIGNALS = [
 # 2026/11/29 回測（11/05～11/26，16 天）的結論
 DEFAULT_BASE = {"date": "2026-11-29", "period": "11/05～11/26（16 天）", "sig": {
     "w1": [4.70, 0.88, "6天*"], "w2": [3.94, 0.89, "6/8"], "w3": [3.55, 0.91, "7/10"], "w4": [2.78, 0.79, "12/15"],
-    "w5": [2.73, 0.64, "5/9"], "w6": [1.89, 0.71, "13/16"], "l1": [-3.56, 0.17, "3/12"], "l2": [-3.51, 0.22, "—"],
-    "l3": [-3.44, 0.12, "4/12"], "l4": [-3.19, 0.20, "—"], "l5": [-0.79, 0.40, "5/15"], "l6": [-0.66, 0.38, "6/14"]}}
+    "w5": [2.73, 0.64, "5/9"], "w6": [1.89, 0.71, "13/16"], "l1": [-3.56, 0.83, "9/12"], "l2": [-3.51, 0.78, "8/10"],
+    "l3": [-3.44, 0.88, "8/12"], "l4": [-3.19, 0.80, "6/9"], "l5": [-0.79, 0.60, "10/15"], "l6": [-0.66, 0.62, "8/14"]}}
+# 跑贏組 [平均, 個股贏大盤比例, 贏大盤天數]；跑輸組 [平均, 個股輸大盤比例, 輸大盤天數]（做空角度）
 
 
 def f(x):
@@ -113,7 +114,8 @@ def stats(ev):
         byday.setdefault(i, []).append(e)
     dm = [st.mean(v) for v in byday.values()]
     return dict(n=len(ex), mean=st.mean(ex), win=sum(e > 0 for e in ex) / len(ex),
-                days=len(dm), dwin=sum(m > 0 for m in dm))
+                lose=sum(e < 0 for e in ex) / len(ex),
+                days=len(dm), dwin=sum(m > 0 for m in dm), dlose=sum(m < 0 for m in dm))
 
 
 def judge(direction, base_mean, cum, rec):
@@ -187,7 +189,12 @@ def run(d, out, shot, css):
         summary.append("- 12 個訊號都和先前判斷一致")
     for r in rows:
         c, t = r["cum"], r["today"]
-        cs = f"累積 {c['mean']:+.2f}%（{c['n']} 筆，{c['dwin']}/{c['days']} 天贏大盤）" if c else "累積無資料"
+        if c and r["dir"] > 0:
+            cs = f"累積 {c['mean']:+.2f}%（{c['n']} 筆，個股贏大盤 {c['win']:.0%}，{c['dwin']}/{c['days']} 天贏大盤）"
+        elif c:
+            cs = f"累積 {c['mean']:+.2f}%（{c['n']} 筆，做空看：個股輸大盤 {c['lose']:.0%}，{c['dlose']}/{c['days']} 天輸大盤）"
+        else:
+            cs = "累積無資料"
         ts = f"；昨日訊號今天 {t['mean']:+.2f}%（{t['n']} 檔）" if t else ""
         summary.append(f"- {'★' if r['star'] else ''}{r['name']}：基準 {r['base'][0]:+.2f}%，{cs}{ts}〔{r['status']}〕")
     summary += ["", "## 今天出現訊號的股票（明天觀察）"]
@@ -218,7 +225,7 @@ def colr(v):
 
 def render_track(path, d, days, base, rows, shot, css):
     trs = []
-    for sec, want in (("隔天跑贏大盤的訊號（預期：贏）", 1), ("隔天跑輸大盤的訊號（預期：輸）", -1)):
+    for sec, want in (("隔天跑贏大盤的訊號（預期：贏）", 1), ("隔天跑輸大盤的訊號（做空觀察：看輸大盤的天數與比例）", -1)):
         trs.append(f'<tr><td colspan=7 style="text-align:left;background:#f7f7f7;font-weight:700;color:{UP if want > 0 else DN}">{sec}</td></tr>')
         for r in [x for x in rows if x["dir"] == want]:
             c, rc, t = r["cum"], r["rec"], r["today"]
@@ -227,7 +234,7 @@ def render_track(path, d, days, base, rows, shot, css):
             trs.append(
                 f'<tr{hl}><td class=nm>{"★" if r["star"] else ""}{html.escape(r["name"])}</td>'
                 f'<td style="color:{colr(r["base"][0])}">{pct(r["base"][0])}</td>'
-                f'<td style="color:{colr(c["mean"] if c else None)}"><b>{pct(c["mean"] if c else None)}</b><br><small>{c["dwin"]}/{c["days"]}天贏</small></td>' if c else
+                f'<td style="color:{colr(c["mean"] if c else None)}"><b>{pct(c["mean"] if c else None)}</b><br><small>{(c["dwin"] if r["dir"] > 0 else c["dlose"])}/{c["days"]}天{"贏" if r["dir"] > 0 else "輸"}・{(c["win"] if r["dir"] > 0 else c["lose"]):.0%}</small></td>' if c else
                 f'<tr{hl}><td class=nm>{"★" if r["star"] else ""}{html.escape(r["name"])}</td><td>{pct(r["base"][0])}</td><td>—</td>')
             trs[-1] += (f'<td style="color:{colr(rc["mean"] if rc else None)}">{pct(rc["mean"] if rc else None)}<br><small>{rc["n"] if rc else 0} 筆</small></td>'
                         f'<td style="color:{colr(t["mean"] if t else None)}">{pct(t["mean"] if t else None)}<br><small>{t["n"] if t else 0} 檔</small></td>'
@@ -244,14 +251,14 @@ def render_track(path, d, days, base, rows, shot, css):
             f'<p>{d:%Y/%m/%d}　累積 {days[5][4:6]}/{days[5][6:]}～{days[-2][4:6]}/{days[-2][6:]} 的訊號｜數字＝隔天平均贏(+)／輸(−)大盤</p></header>'
             f'<section>{alert}<table><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr>{"".join(trs)}</table>'
             f'<p class=note>隔天贏大盤＝個股今收→明收漲跌幅 − 全部個股等權平均。樣本：成交 &gt; {MIN_VOL:,} 張。'
-            f'<br>狀態：一致＝方向同基準；轉弱＝近{RECENT}日效果不到基準 1/3；近期轉向＝近{RECENT}日方向相反；翻轉＝累積結果已相反。★＝原本最穩定。</p></section>'
+            f'<br>累積至今小字：跑贏組＝贏大盤天數・個股贏大盤比例；跑輸組（做空）＝輸大盤天數・個股輸大盤比例。<br>狀態：一致＝方向同基準；轉弱＝近{RECENT}日效果不到基準 1/3；近期轉向＝近{RECENT}日方向相反；翻轉＝累積結果已相反。★＝原本最穩定。</p></section>'
             f'<footer>資料：臺灣證券交易所、證券櫃檯買賣中心｜僅供參考，非投資建議</footer>')
     shot(path, page)
 
 
 def render_hits(path, d, rows, shot, css):
     blocks = []
-    for want, title in ((1, "偏多訊號（過去隔天常跑贏大盤）"), (-1, "偏空訊號（過去隔天常跑輸大盤）")):
+    for want, title in ((1, "偏多訊號（過去隔天常跑贏大盤）"), (-1, "偏空訊號（做空觀察：過去隔天常跑輸大盤）")):
         items = []
         for r in [x for x in rows if x["dir"] == want]:
             hs = r["hits"][:8]
