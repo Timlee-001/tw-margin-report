@@ -83,7 +83,7 @@
   "symbol": ".TWII",
   "name": "台股加權指數",
   "price": 39308.08,
-  "chg_pct": 0.4,
+  "chg_pct": null,
   "as_of": "11/27（當地）",
   "source": "CNBC"
  },
@@ -91,24 +91,24 @@
   "symbol": ".N225",
   "name": "日經 225",
   "price": 58711.11,
-  "chg_pct": 2.11,
+  "chg_pct": null,
   "as_of": "11/27（當地）",
   "source": "CNBC"
  },
  {
   "symbol": "US10Y",
   "name": "美 10 年期公債殖利率",
-  "price": 4.936,
-  "chg_pct": 1.8152,
-  "as_of": "11/27（當地）",
+  "price": 4.94,
+  "chg_pct": 0.1216,
+  "as_of": "11/29（當地）",
   "source": "CNBC"
  },
  {
   "symbol": ".DXY",
   "name": "美元指數",
-  "price": 104.035,
-  "chg_pct": 0.36,
-  "as_of": "11/27（當地）",
+  "price": 104.056,
+  "chg_pct": 0.04,
+  "as_of": "11/29（當地）",
   "source": "CNBC"
  },
  {
@@ -122,25 +122,25 @@
  {
   "symbol": "@CL.1",
   "name": "WTI 原油",
-  "price": 83.33,
-  "chg_pct": -0.42,
-  "as_of": "11/28（當地）",
+  "price": 83.18,
+  "chg_pct": 0.12,
+  "as_of": "11/29（當地）",
   "source": "CNBC"
  },
  {
   "symbol": "@GC.1",
   "name": "黃金",
-  "price": 3650.0,
-  "chg_pct": 3.23,
-  "as_of": "11/28（當地）",
+  "price": 3678.9,
+  "chg_pct": 1.08,
+  "as_of": "11/29（當地）",
   "source": "CNBC"
  },
  {
   "symbol": "BTC.CM=",
   "name": "比特幣",
-  "price": 59278.01,
-  "chg_pct": -0.75,
-  "as_of": "11/28（當地）",
+  "price": 59961.9,
+  "chg_pct": 1.21,
+  "as_of": "11/29（當地）",
   "source": "CNBC"
  }
 ]
