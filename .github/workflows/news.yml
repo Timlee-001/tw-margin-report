@@ -1,0 +1,51 @@
+name: 盤前新聞整理
+
+# 主要由 Claude 排程在每個交易日 07:56 寫入 news_trigger/run.txt 觸發。
+# 08:20 的定時執行只是備援（若當天已有結果就略過）。
+# run.txt 若有一行「DATE=YYYYMMDD」，就改抓那一天（測試用）。
+on:
+  push:
+    branches: [main]
+    paths: ["news_trigger/**", "news.py", ".github/workflows/news.yml"]
+  schedule:
+    - cron: "20 0 * * 1-5"   # 台北 08:20 備援
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "日期 YYYYMMDD（空白＝今天）"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: 蒐集新聞
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            D=$(grep -oP '^DATE=\K\d{8}' news_trigger/run.txt 2>/dev/null || true)
+            python news.py $D --force
+          else
+            python news.py ${{ github.event.inputs.date }}
+          fi
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/news
+          git diff --cached --quiet && exit 0
+          git commit -m "盤前新聞 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
