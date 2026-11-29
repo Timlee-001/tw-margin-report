@@ -265,10 +265,8 @@ def cnbc_quotes():
         if last is None:
             continue
         t = x.get("last_time") or x.get("last_timedate") or ""
-        try:
-            t = dt.datetime.fromisoformat(t).astimezone(TZ).strftime("%m/%d %H:%M")
-        except ValueError:
-            pass
+        m = re.match(r"\d{4}-(\d{2})-(\d{2})", t)
+        t = f"{m.group(1)}/{m.group(2)}（當地）" if m else t
         out[x.get("symbol")] = {"price": last, "chg_pct": pct, "as_of": t}
     return out
 
