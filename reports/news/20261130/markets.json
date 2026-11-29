@@ -1,92 +1,146 @@
 [
  {
-  "symbol": "^DJI",
+  "symbol": ".DJI",
   "name": "道瓊工業",
-  "error": "無回應"
+  "price": 50774.94,
+  "chg_pct": 1.18,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^GSPC",
+  "symbol": ".SPX",
   "name": "S&P 500",
-  "error": "無回應"
+  "price": 7297.49,
+  "chg_pct": 1.6,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^IXIC",
+  "symbol": ".IXIC",
   "name": "那斯達克",
-  "error": "無回應"
+  "price": 24129.5,
+  "chg_pct": 2.31,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^SOX",
+  "symbol": ".SOX",
   "name": "費城半導體",
-  "error": "無回應"
+  "price": 9186.706,
+  "chg_pct": 4.69,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
   "symbol": "TSM",
   "name": "台積電 ADR",
-  "error": "無回應"
+  "price": 353.34,
+  "chg_pct": 3.21,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^VIX",
+  "symbol": ".VIX",
   "name": "VIX 恐慌指數",
-  "error": "無回應"
+  "price": 23.81,
+  "chg_pct": -11.16,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^STOXX50E",
+  "symbol": ".STOXX50E",
   "name": "歐洲 STOXX 50",
-  "error": "無回應"
+  "price": 6089.2,
+  "chg_pct": 1.24,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^GDAXI",
+  "symbol": ".GDAXI",
   "name": "德國 DAX",
-  "error": "無回應"
+  "price": 25441.24,
+  "chg_pct": 0.9,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^FTSE",
+  "symbol": ".FTSE",
   "name": "英國 FTSE 100",
-  "error": "無回應"
+  "price": 10698.81,
+  "chg_pct": 0.84,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^FCHI",
+  "symbol": ".FCHI",
   "name": "法國 CAC 40",
-  "error": "無回應"
+  "price": 8156.09,
+  "chg_pct": 0.58,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^TWII",
+  "symbol": ".TWII",
   "name": "台股加權指數",
-  "error": "無回應"
+  "price": 39308.08,
+  "chg_pct": 0.4,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^N225",
+  "symbol": ".N225",
   "name": "日經 225",
-  "error": "無回應"
+  "price": 58711.11,
+  "chg_pct": 2.11,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "^TNX",
+  "symbol": "US10Y",
   "name": "美 10 年期公債殖利率",
-  "error": "無回應"
+  "price": 4.936,
+  "chg_pct": 1.8152,
+  "as_of": "11/28 03:30",
+  "source": "CNBC"
  },
  {
-  "symbol": "DX-Y.NYB",
+  "symbol": ".DXY",
   "name": "美元指數",
-  "error": "無回應"
+  "price": 104.035,
+  "chg_pct": 0.36,
+  "as_of": "11/27 08:00",
+  "source": "CNBC"
  },
  {
-  "symbol": "TWD=X",
+  "symbol": "TWD=",
   "name": "美元/新台幣",
-  "error": "無回應"
+  "price": 32.984,
+  "chg_pct": 0.13,
+  "as_of": "11/28 05:59",
+  "source": "CNBC"
  },
  {
-  "symbol": "CL=F",
+  "symbol": "@CL.1",
   "name": "WTI 原油",
-  "error": "無回應"
+  "price": 83.33,
+  "chg_pct": -0.42,
+  "as_of": "11/29 07:38",
+  "source": "CNBC"
  },
  {
-  "symbol": "GC=F",
+  "symbol": "@GC.1",
   "name": "黃金",
-  "error": "無回應"
+  "price": 3650.0,
+  "chg_pct": 3.23,
+  "as_of": "11/29 07:38",
+  "source": "CNBC"
  },
  {
-  "symbol": "BTC-USD",
+  "symbol": "BTC.CM=",
   "name": "比特幣",
-  "error": "無回應"
+  "price": 59275.14,
+  "chg_pct": -0.76,
+  "as_of": "11/29 11:27",
+  "source": "CNBC"
  }
 ]
