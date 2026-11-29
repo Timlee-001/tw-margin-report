@@ -421,6 +421,17 @@ def build(d, rows):
     else:
         summary += ["", "## 爆量上漲股", "- 前幾日行情資料不足，今天未產生"]
 
+    # ---- 訊號回測追蹤 ----
+    try:
+        import signals
+        sfiles, slines, sana = signals.run(d, out, shot, CSS)
+        files += sfiles
+        summary += slines
+        if sana:
+            analysis["signals"] = sana
+    except Exception:  # noqa: BLE001
+        summary += ["", "## 訊號回測追蹤", "- 產生失敗：" + traceback.format_exc().strip().splitlines()[-1]]
+
     analysis["margin"] = {k: {"inc": [{"code": r["code"], "name": r["name"], "bal": r["bal"], "d": r["d"], "mpct": r["mpct"]} for r in v[0]],
                               "dec": [{"code": r["code"], "name": r["name"], "bal": r["bal"], "d": r["d"], "mpct": r["mpct"]} for r in v[1]]}
                           for k, v in margin_lists.items()}

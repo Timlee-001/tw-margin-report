@@ -5,7 +5,7 @@ name: 融資增減日報
 on:
   push:
     branches: [main]
-    paths: ["trigger/**", "report.py", ".github/workflows/report.yml"]
+    paths: ["trigger/**", "report.py", "signals.py", ".github/workflows/report.yml"]
   schedule:
     - cron: "40 15 * * 1-5"   # 台北 23:40 備援
   workflow_dispatch:
