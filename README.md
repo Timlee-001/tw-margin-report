@@ -8,6 +8,9 @@
 - 另外：爆量上漲股（漲幅 > 5%、成交 > 5,000 張、量 ≥ 前5日均量 1.5 倍），附融資交叉比對，以及昨日爆量股的今日表現
 - 輸出：`reports/YYYYMMDD/` 6 張圖＋`summary.md`＋`analysis.json`；最新一期見 `reports/latest.json`；執行狀態見 `reports/last_run.txt`
 
+- 原始資料：每天另存上市＋上櫃全部個股的行情與融資到 `data/margin/YYYYMMDD.csv`（Excel 可直接開），供日後分析
+- 補存過去資料：修改 `backfill_trigger/range.txt`（起日 迄日），或 Actions →「補存融資原始資料」
+
 手動補跑：Actions →「融資增減日報」→ Run workflow（可填日期 YYYYMMDD）。
 
 資料來源：臺灣證券交易所、證券櫃檯買賣中心。僅供參考，非投資建議。

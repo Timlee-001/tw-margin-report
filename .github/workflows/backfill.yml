@@ -1,0 +1,50 @@
+name: 補存融資原始資料
+
+# 修改 backfill_trigger/range.txt（內容：起日 迄日，例如 20261029 20261127）就會執行；
+# 也可在 Actions 手動執行。只存 data/margin/*.csv，不產生圖、不影響日報狀態。
+on:
+  push:
+    branches: [main]
+    paths: ["backfill_trigger/**"]
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "起日 YYYYMMDD"
+        required: true
+      end:
+        description: "迄日 YYYYMMDD"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: report
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow
+      - name: 補存
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python report.py --backfill $(cat backfill_trigger/range.txt)
+          else
+            python report.py --backfill ${{ github.event.inputs.start }} ${{ github.event.inputs.end }}
+          fi
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "margin-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "補存融資原始資料 $(cat backfill_trigger/range.txt 2>/dev/null)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

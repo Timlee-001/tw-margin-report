@@ -6,7 +6,10 @@
   - 排序：融資增減幅（融資增減 ÷ 前日融資餘額），增幅前 20、減幅前 20
 輸出：reports/YYYYMMDD/ 4 張 PNG + summary.md，並更新 reports/latest.json
 
+每天另存全市場原始資料：data/margin/YYYYMMDD.csv
+
 用法：python report.py [YYYYMMDD] [--force]
+      python report.py --backfill 起日 迄日   （只補存 CSV）
 """
 import datetime as dt
 import html
@@ -429,6 +432,53 @@ def build(d, rows):
     return files
 
 
+# ---------- 全市場原始資料存檔 ----------
+DATA = ROOT / "data" / "margin"
+CSV_HEAD = ["日期", "市場", "代號", "名稱", "開盤", "最高", "最低", "收盤", "漲跌", "成交張數", "成交值(億)",
+            "發行張數", "前日融資餘額", "融資餘額", "融資增減", "融資增減幅%", "融資佔股本%"]
+
+
+def archive(d, rows, quotes=None):
+    """把當天上市＋上櫃全部個股的行情與融資存成 data/margin/YYYYMMDD.csv（Excel 可直接開）。"""
+    import csv
+    DATA.mkdir(parents=True, exist_ok=True)
+    if quotes is None:
+        try:
+            quotes = fetch_quotes(d) or {}
+        except Exception:  # noqa: BLE001
+            quotes = {}
+    fn = DATA / f"{d:%Y%m%d}.csv"
+    with fn.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(CSV_HEAD)
+        for r in sorted(rows, key=lambda x: x["code"]):
+            q = quotes.get(r["code"], {})
+            p, t, lots = r["p"], r["t"], r["lots"]
+            dd = int(t - p) if p is not None and t is not None else ""
+            bal = round(dd / p * 100, 2) if dd != "" and p else ""
+            mp = round(t / lots * 100, 3) if t is not None and lots else ""
+            fmt = lambda v: "" if v is None or v != v else v  # noqa: E731
+            w.writerow([f"{d:%Y-%m-%d}", r["mkt"], r["code"], r["name"],
+                        fmt(q.get("open")), fmt(q.get("high")), fmt(q.get("low")), fmt(num(r["close"])),
+                        r["chg"], r["vol"], round(r["amt"], 4), round(lots), fmt(p), fmt(t), dd, bal, mp])
+    return fn
+
+
+def backfill(start, end):
+    """補存 start～end（含）之間每個交易日的全市場資料，只存 CSV，不產生圖。"""
+    d, done, skip = start, [], []
+    while d <= end:
+        if d.weekday() < 5 and not (DATA / f"{d:%Y%m%d}.csv").exists():
+            rows = fetch(d)
+            if rows:
+                archive(d, rows)
+                done.append(f"{d:%m%d}")
+            else:
+                skip.append(f"{d:%m%d}")
+        d += dt.timedelta(days=1)
+    return f"OK 補存 {len(done)} 天：{'、'.join(done) or '無'}；休市或無資料：{'、'.join(skip) or '無'}"
+
+
 def main():
     """last_run.txt 格式：第 1 行執行時間；第 2 行「狀態 日期 說明」，狀態為
     OK / HOLIDAY（休市）/ NOT_READY（有開盤但融資資料未公布）/ SKIP / NONE / ERROR。"""
@@ -441,6 +491,11 @@ def main():
     now = dt.datetime.now(TZ)
     msg = "NONE - 找不到已公布的資料"
     try:
+        if "--backfill" in sys.argv:
+            a, b = (dt.datetime.strptime(x, "%Y%m%d").date() for x in args[:2])
+            msg = backfill(a, b)
+            print(msg)
+            return
         if today_mode:
             d = now.date()
             if d.weekday() >= 5 or not fetch_quotes(d):
@@ -450,6 +505,7 @@ def main():
             else:
                 rows = fetch(d)
                 if rows:
+                    archive(d, rows)
                     files = build(d, rows)
                     msg = f"OK {d:%Y%m%d} 共 {len(rows)} 檔個股，產生 {len(files)} 張圖"
                 else:
@@ -468,6 +524,7 @@ def main():
                     break
                 rows = fetch(d)
                 if rows:
+                    archive(d, rows)
                     files = build(d, rows)
                     msg = f"OK {d:%Y%m%d} 共 {len(rows)} 檔個股，產生 {len(files)} 張圖"
                     break
