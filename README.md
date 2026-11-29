@@ -31,5 +31,5 @@
 每個交易日 07:56 由 Claude 排程寫入 `news_trigger/run.txt` 觸發 GitHub Actions 執行 `news.py`（08:20 定時備援）：
 
 - 時間範圍：上一個台股交易日 13:30 收盤 ～ 當天 08:00（週一＝上週五收盤起；連假後從最後交易日收盤起）；台股休市日不整理
-- 來源：鉅亨網、Yahoo 奇摩股市、Google 新聞、CNBC、MarketWatch、Yahoo Finance、Investing.com；另附主要指數／匯率／商品行情
+- 來源：鉅亨網、Yahoo 奇摩股市、Google 新聞、CNBC、MarketWatch、Investing.com；另附主要指數／匯率／商品行情
 - 輸出：`reports/news/YYYYMMDD/headlines.md`（原始清單）、`markets.json`；Claude 分類整理後寫回 `digest.md` 並傳到手機

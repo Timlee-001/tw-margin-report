@@ -2,8 +2,8 @@
 
 時間範圍：上一個台股交易日 13:30（收盤）～ 當天 08:00（台北時間）
   例：週一 → 上週五 13:30～週一 08:00；遇連假就從最後一個交易日收盤開始算
-來源：鉅亨網、Yahoo 奇摩股市、Google 新聞（中英文搜尋）、CNBC、MarketWatch、Yahoo Finance、Investing.com
-另附：主要指數／匯率／商品的最新收盤（Yahoo Finance）
+來源：鉅亨網、Yahoo 奇摩股市、Google 新聞（中英文搜尋）、CNBC、MarketWatch、Investing.com
+另附：主要指數／匯率／商品的最新行情（CNBC 報價，失敗再試 Yahoo Finance）
 輸出：reports/news/YYYYMMDD/headlines.json、headlines.md、markets.json；
       reports/news/latest.json；reports/news/last_run.txt
 分類與摘要由 Claude 排程讀取 headlines.md 後完成（寫回 digest.md）。
@@ -46,7 +46,6 @@ RSS = [
     ("Yahoo股市-台股盤勢", "台股", "https://tw.stock.yahoo.com/rss?category=tw-market"),
     ("Yahoo股市-國際財經", "國際", "https://tw.stock.yahoo.com/rss?category=intl-markets"),
     ("Yahoo股市-產業", "台股", "https://tw.stock.yahoo.com/rss?category=news"),
-    ("Yahoo股市-個股", "台股", "https://tw.stock.yahoo.com/rss?category=column"),
     ("Google新聞-台股", "台股", gnews("台股")),
     ("Google新聞-加權指數", "台股", gnews("加權指數 OR 外資 OR 台指期")),
     ("Google新聞-台積電", "台股", gnews("台積電")),
@@ -60,7 +59,6 @@ RSS = [
     ("CNBC-Europe", "歐股", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19794221"),
     ("MarketWatch-Top", "美股", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
     ("MarketWatch-Pulse", "美股", "https://feeds.content.dowjones.io/public/rss/mw_marketpulse"),
-    ("Yahoo Finance", "美股", "https://finance.yahoo.com/news/rssindex"),
     ("Investing-Stock Market", "國際", "https://www.investing.com/rss/news_25.rss"),
     ("Investing-Economy", "總經", "https://www.investing.com/rss/news_14.rss"),
     ("Google News-US stocks", "美股", gnews("stock market Wall Street", "en")),
@@ -79,27 +77,29 @@ CNYES = [
     ("鉅亨網-國際總經", "總經", "wd_macro"),
 ]
 
-# 行情快照（Yahoo Finance 代碼, 名稱）
+# 行情快照（CNBC 代碼, Yahoo 代碼, 名稱）
 MARKETS = [
-    ("^DJI", "道瓊工業"), ("^GSPC", "S&P 500"), ("^IXIC", "那斯達克"), ("^SOX", "費城半導體"),
-    ("TSM", "台積電 ADR"), ("^VIX", "VIX 恐慌指數"),
-    ("^STOXX50E", "歐洲 STOXX 50"), ("^GDAXI", "德國 DAX"), ("^FTSE", "英國 FTSE 100"), ("^FCHI", "法國 CAC 40"),
-    ("^TWII", "台股加權指數"), ("^N225", "日經 225"),
-    ("^TNX", "美 10 年期公債殖利率"), ("DX-Y.NYB", "美元指數"), ("TWD=X", "美元/新台幣"),
-    ("CL=F", "WTI 原油"), ("GC=F", "黃金"), ("BTC-USD", "比特幣"),
+    (".DJI", "^DJI", "道瓊工業"), (".SPX", "^GSPC", "S&P 500"), (".IXIC", "^IXIC", "那斯達克"),
+    (".SOX", "^SOX", "費城半導體"), ("TSM", "TSM", "台積電 ADR"), (".VIX", "^VIX", "VIX 恐慌指數"),
+    (".STOXX50E", "^STOXX50E", "歐洲 STOXX 50"), (".GDAXI", "^GDAXI", "德國 DAX"),
+    (".FTSE", "^FTSE", "英國 FTSE 100"), (".FCHI", "^FCHI", "法國 CAC 40"),
+    (".TWII", "^TWII", "台股加權指數"), (".N225", "^N225", "日經 225"),
+    ("US10Y", "^TNX", "美 10 年期公債殖利率"), (".DXY", "DX-Y.NYB", "美元指數"), ("TWD=", "TWD=X", "美元/新台幣"),
+    ("@CL.1", "CL=F", "WTI 原油"), ("@GC.1", "GC=F", "黃金"), ("BTC.CM=", "BTC-USD", "比特幣"),
 ]
 
 
-def get(url, **kw):
+def get(url, tries=3, **kw):
     last = None
-    for i in range(3):
+    for i in range(tries):
         try:
             r = requests.get(url, headers=UA, timeout=30, **kw)
             r.raise_for_status()
             return r
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(3 * (i + 1))
+            if i < tries - 1:
+                time.sleep(3 * (i + 1))
     raise RuntimeError(f"{last}")
 
 
@@ -245,36 +245,66 @@ def dedupe(items):
 
 
 # ---------- 行情 ----------
-def markets():
-    out = []
-    for sym, label in MARKETS:
+def pnum(x):
+    try:
+        return float(str(x).replace(",", "").replace("%", "").strip())
+    except ValueError:
+        return None
+
+
+def cnbc_quotes():
+    syms = "|".join(m[0] for m in MARKETS)
+    url = ("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
+           + urllib.parse.quote(syms) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json")
+    js = get(url, tries=2).json()
+    q = js.get("FormattedQuoteResult", {}).get("FormattedQuote", [])
+    q = q if isinstance(q, list) else [q]
+    out = {}
+    for x in q:
+        last, pct = pnum(x.get("last")), pnum(x.get("change_pct"))
+        if last is None:
+            continue
+        t = x.get("last_time") or x.get("last_timedate") or ""
         try:
-            r = None
-            for host in ("query1", "query2"):
-                try:
-                    r = get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}"
-                            f"?range=10d&interval=1d")
-                    break
-                except Exception:  # noqa: BLE001
-                    continue
-            if r is None:
-                raise RuntimeError("無回應")
-            res = r.json()["chart"]["result"][0]
-            ts = res.get("timestamp") or []
-            cl = res["indicators"]["quote"][0]["close"]
-            pts = [(t, c) for t, c in zip(ts, cl) if c is not None]
-            meta = res.get("meta", {})
-            last_t, last = pts[-1]
-            price = meta.get("regularMarketPrice") or last
-            prev = pts[-2][1] if len(pts) >= 2 else meta.get("chartPreviousClose")
-            mt = meta.get("regularMarketTime") or last_t
-            out.append({"symbol": sym, "name": label, "price": round(price, 4),
-                        "prev": round(prev, 4) if prev else None,
-                        "chg_pct": round((price / prev - 1) * 100, 2) if prev else None,
-                        "as_of": dt.datetime.fromtimestamp(mt, TZ).strftime("%m/%d %H:%M")})
-        except Exception as e:  # noqa: BLE001
-            out.append({"symbol": sym, "name": label, "error": str(e)[:120]})
-        time.sleep(0.5)
+            t = dt.datetime.fromisoformat(t).astimezone(TZ).strftime("%m/%d %H:%M")
+        except ValueError:
+            pass
+        out[x.get("symbol")] = {"price": last, "chg_pct": pct, "as_of": t}
+    return out
+
+
+def yahoo_quote(sym):
+    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10d&interval=1d",
+            tries=1)
+    res = r.json()["chart"]["result"][0]
+    meta = res.get("meta", {})
+    pts = [c for c in res["indicators"]["quote"][0]["close"] if c is not None]
+    price = meta.get("regularMarketPrice") or pts[-1]
+    prev = pts[-2] if len(pts) >= 2 else meta.get("chartPreviousClose")
+    return {"price": round(price, 4), "chg_pct": round((price / prev - 1) * 100, 2) if prev else None,
+            "as_of": dt.datetime.fromtimestamp(meta.get("regularMarketTime", 0), TZ).strftime("%m/%d %H:%M")}
+
+
+def markets():
+    try:
+        cq = cnbc_quotes()
+    except Exception:  # noqa: BLE001
+        cq = {}
+    yahoo_ok = True
+    out = []
+    for c, y, label in MARKETS:
+        row = {"symbol": c, "name": label}
+        if c in cq:
+            row.update(cq[c], source="CNBC")
+        elif yahoo_ok:
+            try:
+                row.update(yahoo_quote(y), source="Yahoo")
+            except Exception as e:  # noqa: BLE001
+                row["error"] = str(e)[:120]
+                yahoo_ok = False  # Yahoo 擋住就不再逐一嘗試，避免拖慢
+        else:
+            row["error"] = "取得失敗"
+        out.append(row)
     return out
 
 
@@ -316,7 +346,7 @@ def build(d, start, end):
         if "error" in m:
             lines.append(f"| {m['name']} | 取得失敗 | | |")
         else:
-            c = "" if m["chg_pct"] is None else f"{m['chg_pct']:+.2f}%"
+            c = "" if m.get("chg_pct") is None else f"{m['chg_pct']:+.2f}%"
             lines.append(f"| {m['name']} | {m['price']:,} | {c} | {m['as_of']} |")
     lines += ["", "## 來源統計（抓到 / 範圍內 / 錯誤）", ""]
     lines += [f"- {n}：{a} / {b}{'　錯誤：' + e if e else ''}" for n, a, b, e in stats]
