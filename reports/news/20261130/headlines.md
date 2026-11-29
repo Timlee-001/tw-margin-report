@@ -1,42 +1,42 @@
 # 盤前新聞原始清單 2026/11/30
 
-時間範圍（台北）：11/27(Fri) 13:30 ～ 11/29(Sun) 11:26
-共 811 則（已去除重複標題）
+時間範圍（台北）：11/27(Fri) 13:30 ～ 11/29(Sun) 11:27
+共 803 則（已去除重複標題）
 
 ## 行情快照
 
 | 項目 | 最新 | 漲跌% | 資料時間 |
 |---|---:|---:|---|
-| 道瓊工業 | 50,774.94 | +1.18% | 11/27 08:00 |
-| S&P 500 | 7,297.49 | +1.60% | 11/27 08:00 |
-| 那斯達克 | 24,129.5 | +2.31% | 11/27 08:00 |
-| 費城半導體 | 9,186.706 | +4.69% | 11/27 08:00 |
-| 台積電 ADR | 353.34 | +3.21% | 11/27 08:00 |
-| VIX 恐慌指數 | 23.81 | -11.16% | 11/27 08:00 |
-| 歐洲 STOXX 50 | 6,089.2 | +1.24% | 11/27 08:00 |
-| 德國 DAX | 25,441.24 | +0.90% | 11/27 08:00 |
-| 英國 FTSE 100 | 10,698.81 | +0.84% | 11/27 08:00 |
-| 法國 CAC 40 | 8,156.09 | +0.58% | 11/27 08:00 |
-| 台股加權指數 | 39,308.08 | +0.40% | 11/27 08:00 |
-| 日經 225 | 58,711.11 | +2.11% | 11/27 08:00 |
-| 美 10 年期公債殖利率 | 4.936 | +1.82% | 11/28 03:30 |
-| 美元指數 | 104.035 | +0.36% | 11/27 08:00 |
-| 美元/新台幣 | 32.984 | +0.13% | 11/28 05:59 |
-| WTI 原油 | 83.33 | -0.42% | 11/29 07:38 |
-| 黃金 | 3,650.0 | +3.23% | 11/29 07:38 |
-| 比特幣 | 59,275.14 | -0.76% | 11/29 11:27 |
+| 道瓊工業 | 50,774.94 | +1.18% | 11/27（當地） |
+| S&P 500 | 7,297.49 | +1.60% | 11/27（當地） |
+| 那斯達克 | 24,129.5 | +2.31% | 11/27（當地） |
+| 費城半導體 | 9,186.706 | +4.69% | 11/27（當地） |
+| 台積電 ADR | 353.34 | +3.21% | 11/27（當地） |
+| VIX 恐慌指數 | 23.81 | -11.16% | 11/27（當地） |
+| 歐洲 STOXX 50 | 6,089.2 | +1.24% | 11/27（當地） |
+| 德國 DAX | 25,441.24 | +0.90% | 11/27（當地） |
+| 英國 FTSE 100 | 10,698.81 | +0.84% | 11/27（當地） |
+| 法國 CAC 40 | 8,156.09 | +0.58% | 11/27（當地） |
+| 台股加權指數 | 39,308.08 | +0.40% | 11/27（當地） |
+| 日經 225 | 58,711.11 | +2.11% | 11/27（當地） |
+| 美 10 年期公債殖利率 | 4.936 | +1.82% | 11/27（當地） |
+| 美元指數 | 104.035 | +0.36% | 11/27（當地） |
+| 美元/新台幣 | 32.984 | +0.13% | 11/27（當地） |
+| WTI 原油 | 83.33 | -0.42% | 11/28（當地） |
+| 黃金 | 3,650.0 | +3.23% | 11/28（當地） |
+| 比特幣 | 59,278.01 | -0.75% | 11/28（當地） |
 
 ## 來源統計（抓到 / 範圍內 / 錯誤）
 
 - Yahoo股市-台股盤勢：50 / 50
 - Yahoo股市-國際財經：50 / 50
 - Yahoo股市-產業：50 / 50
-- Google新聞-台股：100 / 81
+- Google新聞-台股：100 / 77
 - Google新聞-加權指數：98 / 94
-- Google新聞-台積電：99 / 85
-- Google新聞-美股：99 / 89
+- Google新聞-台積電：98 / 83
+- Google新聞-美股：100 / 83
 - Google新聞-歐股：47 / 10
-- Google新聞-聯準會：100 / 44
+- Google新聞-聯準會：100 / 55
 - CNBC-Top News：30 / 28
 - CNBC-Markets：30 / 5
 - CNBC-Finance：30 / 2
@@ -47,8 +47,8 @@
 - Investing-Stock Market：10 / 10
 - Investing-Economy：10 / 10
 - Google News-US stocks：97 / 84
-- Google News-Europe stocks：31 / 22
-- Google News-Fed：33 / 26
+- Google News-Europe stocks：23 / 14
+- Google News-Fed：34 / 27
 - Google News-Taiwan stocks：40 / 22
 - 鉅亨網-頭條：126 / 96
 - 鉅亨網-台股：92 / 70
@@ -57,28 +57,34 @@
 - 鉅亨網-台灣總經：4 / 4
 - 鉅亨網-國際總經：37 / 27
 
-## 來源分區：台股（317 則）
+## 來源分區：台股（316 則）
 
+- [11-27 13:42] 〈台股盤後〉尾盤強拉197點由黑翻紅 收漲156點守3萬9 PCB、光通訊股走弱｜Google新聞-台股／鉅亨網（另見：鉅亨網-台股、鉅亨網-頭條）
 - [11-27 13:47] 台股驚驚漲！台積電擺尾 指數收漲156點｜Google新聞-台積電／自由財經
 - [11-27 13:53] 台積電拉尾盤 台股選前量縮收漲156點｜Google新聞-台積電／中央社 CNA
 - [11-27 13:55] 不是外資！台積電尾盤爆破萬張買單急拉20元 分析師揭真相｜Google新聞-加權指數／Yahoo股市（另見：Google新聞-台積電）
 - [11-27 14:15] 快新聞／投票日前一天！台股上漲156點 守住3萬9大關｜Google新聞-台股／Yahoo股市
 - [11-27 14:16] Taiwan Semiconductor Stocks Slip 1.96% as Taiwan's Market Sinks 4.8% in Chip Rout｜Google News-Taiwan stocks／GuruFocus
-- [11-27 14:34] 台積電尾盤爆「11300張大單」 台股狂拉翻紅收漲156點｜Google新聞-台積電／Yahoo股市
+- [11-27 14:18] 台股震盪千億資金卻狂湧ETF！0050一周吸金650億 外資反手狂掃「這檔」逾41萬張｜Google新聞-台股／Yahoo股市
+- [11-27 14:34] 台積電尾盤爆「11300張大單」 台股狂拉翻紅收漲156點｜Google新聞-台股／Yahoo股市（另見：Google新聞-台積電）
 - [11-27 14:59] 台股選前量縮 外資續砍296億、三大法人賣超213.04億元｜Google新聞-加權指數／鉅亨網（另見：鉅亨網-台股、鉅亨網-頭條）
 - [11-27 15:01] 國家隊只拉尾盤！選舉前夕…台股成交量好冷「1天縮近1,800億元」｜Google新聞-台股／Yahoo股市
 - [11-27 15:01] 【Follow法人】外資再砍296億...連10刀已提款5004億元 空單連3日寫歷史高｜Google新聞-加權指數／Yahoo股市
-- [11-27 15:20] 台積電硬撐台股翻紅！三大法人仍賣超213億元 本周提款2,916億元｜Google新聞-台股／udn（另見：Google新聞-台積電）
+- [11-27 15:01] 2026年10月台股基金排行｜台股10月重挫2728點，投資人越跌越買！0050、正 2 吸金破千億，行情進入修正怎麼佈局？｜Google新聞-台股／永豐金證券
 - [11-27 15:39] 〈消費趨勢〉新北耶誕城外的隱藏版造景 在這二大購物商場｜鉅亨網-台股 — 裕隆城即日起至2027年1月3日推「相裕耶誕│光影散策in新店」，以粉金色耶誕樹與光影造景營造節慶氛圍。 Global Mall環球購物中心即日起至12月27日推「耶誕嘉年華」，全台8店聯手品牌辦逾350場活動。
 - [11-27 15:46] 健策（3653）做什麼？法說會後飆漲停、股價一度重返 5,000 元！2027 擴產藍圖與外資目標價一次看｜股市話題｜Google新聞-加權指數／永豐金證券
 - [11-27 15:50] 台積電炸819億成交額逆勢收高價！欣興、台達電站穩紅盤 「這ASIC大廠」卻慘淪刀下魂｜Google新聞-台積電／Yahoo股市
+- [11-27 16:00] SpaceX 百萬衛星獲放行！台股低軌衛星掀漲停潮「決勝點」是什麼？｜Google新聞-台股／經濟日報
 - [11-27 16:00] 外資還在賣！鎖定權值、傳產龍頭、金融股提款 台玻遭狂賣8.1萬張最多｜Google新聞-加權指數／經濟日報
+- [11-27 16:00] 台積電硬撐台股翻紅！三大法人仍賣超213億元 本周提款2,916億元｜Google新聞-台積電／經濟日報
 - [11-27 16:00] 台股收盤／上漲156.27點收39,308.08點 台積電收2,180元漲1.63% | AI 人機協作 | 證券｜Google新聞-台積電／經濟日報
 - [11-27 16:00] 外資提款近300億不手軟！台積電穩軍心漲1.63% 三大法人籌碼動向曝光｜Google新聞-台積電／三立新聞
 - [11-27 16:03] TSMC's Record Foreign Outflow Masks a 75% Profit Surge and a Deepening US Footprint - ad-hoc-news.de｜Google News-Taiwan stocks／ad-hoc-news.de
 - [11-27 16:28] 【Follow法人】外資提款台積電189億元 永豐金等3金釵、中華電也同步遭甩賣｜Google新聞-加權指數／Yahoo股市（另見：Google新聞-台積電）
 - [11-27 16:38] Taiwan shares end slightly higher on late buying of TSMC｜Google News-Taiwan stocks／Focus Taiwan
 - [11-27 16:38] 台積電德國廠主體結構完工 拚2027年底投產 逾20家台廠搶進德勒斯登｜Google新聞-台積電／鉅亨網
+- [11-27 16:50] 台股一度差153點即達年線！「生技大廠」驚天逆轉同列35檔漲停股GOGOLOOK持有1張大賺1.5萬元｜Google新聞-台股／Yahoo股市
+- [11-27 16:51] 外資本週大逃殺！狠砍台股2818億 唯獨狂買「這檔」逾7萬張｜Google新聞-台股／自由財經
 - [11-27 16:52] 三大法人買賣超 – 外資買超(2603)長榮、(2882)國泰金，投信買超(8299)群聯、(2412)中華電，法人合計賣超213.04億元｜Google新聞-加權指數／永豐金證券
 - [11-27 16:55] 台積電亞利桑那新廠將動土！川普想帶黃仁勳同行｜Google新聞-台積電／自由財經
 - [11-27 16:56] 〈消費趨勢〉王品加入外送半年 達百萬筆訂單 火鍋銷售占比過半｜鉅亨網-台股 — 王品5月加入Uber Eats以來，半年達百萬筆外送訂單。 火鍋占外送全品類達60%。
@@ -94,12 +100,11 @@
 - [11-27 18:25] Foreign Investors Pull More Than NT$500 Billion From Taiwan Stocks Over 10 Straight Sessions; TSMC Cut by 8,711 Lots as Futures Shorts Hit Record High｜Google News-Taiwan stocks／BigGo Finance
 - [11-27 18:38] 台股今年漲幅全球第一！ 櫃買卻翻黑 網揭殘酷真相｜Google新聞-台股／Yahoo股市
 - [11-27 19:00] 台股多空拉鋸！投信砸37億鎖定「4檔金融股」 再趁甜甜價加碼聯電、3天挹注43億｜Google新聞-台股／Yahoo股市
-- [11-27 19:47] Taiwan Semiconductor Manufacturing Company Ltd. $TSM Holdings Raised by MidFirst Bank｜Google News-Taiwan stocks／MarketBeat
+- [11-27 19:47] Taiwan Semiconductor Manufacturing Company Ltd. $TSM Holdings Raised by MidFirst Bank｜Google News-Taiwan stocks／MarketBeat（另見：Google News-Taiwan stocks）
 - [11-27 19:54] Velio expands its asset range with AI-related equities not available on Hyperliquid.｜Google News-Taiwan stocks／KuCoin
 - [11-27 20:00] How Trump Is Swinging an Election on the Other Side of the World｜Google News-Taiwan stocks／Newsweek
 - [11-27 20:11] Taiwan Weighted Closes 0.40% Higher as TSMC Supports Market - ad-hoc-news.de｜Google News-Taiwan stocks／ad-hoc-news.de
 - [11-27 21:01] What Is Going on With Taiwan Semiconductor Stock on Friday?｜Google News-Taiwan stocks／Benzinga
-- [11-27 21:31] 傳德國首座晶圓廠已完成主體結構工程台積電：建廠進度如期且進展順利| 財經焦點｜Google新聞-台積電／太報 TaiSounds
 - [11-27 21:50] 台積電淪外資提款機！連12天追著砍 聯電、友達齊入出貨名單｜Google新聞-台積電／Yahoo股市
 - [11-27 22:13] 台股年線保衛戰 國安基金護盤 從官股行庫看端倪｜Google新聞-台股／Yahoo股市
 - [11-27 22:38] 美股開盤／4大指數齊揚！SanDisk飆逾6%、台積電ADR漲近3% 輝達卻翻黑了｜Google新聞-台積電／Yahoo股市（另見：Google新聞-美股）
@@ -107,21 +112,19 @@
 - [11-27 23:48] Trump Is Heading to Arizona to Break Ground on TSMC’s Newest Chip Plant｜Google News-Taiwan stocks／24/7 Wall St.
 - [11-28 01:14] TSMC Stock Rises as Trump Plans Arizona Groundbreaking｜Google News-Taiwan stocks／JournalArta
 - [11-28 02:47] Stanley Druckenmiller, David Tepper and 5 Other Famous Investors Own Taiwan Semiconductor. Here’s Who Sold Recently｜Google News-Taiwan stocks／TIKR.com
-- [11-28 03:00] 台積電還是最愛！國安基金護盤買超前十大出爐聯發科、台達電也上榜- 日報｜Google新聞-台積電／工商時報
-- [11-28 03:00] 投信4日買超945億元！台積電、聯電等16檔績優股出列年底作帳兩大布局策略曝光- 日報｜Google新聞-台積電／工商時報
 - [11-28 03:05] Trump’s New Tariffs Hit Taiwan but Spare Its Chips. That’s Good News for TSMC and Apple｜Google News-Taiwan stocks／TIKR.com
 - [11-28 03:20] TSMC: Starting To Look Like A Buy Again (Rating Upgrade) (NYSE:TSM)｜Google News-Taiwan stocks／Seeking Alpha
 - [11-28 04:23] TSMC Stocks Climb 1.84% as U.S. Tariff Proposal Leaves Chips Off the List｜Google News-Taiwan stocks／GuruFocus
 - [11-28 04:41] TSMC Stock Price Jumps 3.21% to $353.34 as Tariff Plan Spares Chips｜Google News-Taiwan stocks／JournalArta
 - [11-28 06:38] 黃樂事件後》美國出口管制升級 台積電暫停部分中國先進製程訂單｜Google新聞-台積電／信傳媒
 - [11-28 07:06] TSM Stock Quote Price and Forecast｜Google News-Taiwan stocks／CNN
-- [11-28 07:54] 台股盤前／美AI股大反攻！台積電期貨盤後漲1元 台股周一拼續紅｜Google新聞-台積電／Yahoo新聞
 - [11-28 08:10] 鉅亨速報 - Factset 最新調查：第一金(2892-TW)目標價調升至40元，幅度約8.11%｜鉅亨網-台股
 - [11-28 08:10] 鉅亨速報 - Factset 最新調查：元大金(2885-TW)目標價調降至70元，幅度約5.41%｜鉅亨網-台股
 - [11-28 08:11] 鉅亨速報 - Factset 最新調查：國泰金(2882-TW)EPS預估下修至8.9元，預估目標價為127.1元｜鉅亨網-台股
 - [11-28 08:22] 台積電美股反彈逾 3% 全球晶圓代工市占衝上 75%｜Google新聞-台積電／Yahoo股市（另見：Google新聞-美股）
 - [11-28 08:35] 台股現在是「甜甜價」？多頭總司令張錫開示：台積電2年後拚5,000元、聯發科估值曝光- 證券｜Google新聞-台股／工商時報（另見：Google新聞-台積電）
 - [11-28 08:47] 外資連12日撤離！國家隊反向加碼台積電289億 聯電、台達電、廣達也全包下｜Google新聞-加權指數／Yahoo股市（另見：Google新聞-台積電）
+- [11-28 09:09] 美AI股絕地大反攻！費半飆4.69％、台積電ADR漲3.21％ 大摩揭資金回流契機- 國際｜Google新聞-台積電／旺得富理財網
 - [11-28 09:13] 2330 台積電 - 【美股AI大反攻，台指期夜盤卻收跌？下週一開盤劇本一次看！】 - 股市爆料同學會｜Google新聞-台積電／CMoney（另見：Google新聞-美股）
 - [11-28 09:31] 台股本週飆升3,274點！多方帶「他」漲21.76%｜Yahoo股市-台股盤勢 — 台股本週強勢反彈，大漲3,274點收在39,308點，總市值大增10.7兆元。產業類別全面收紅，其中電子零組件類指數飆漲21.76%表現最強。市場成交金額熱絡，資金高度集中半導體與電子零組件族群，累計
 - [11-28 10:05] 蘋果投入矽光子研發 進補台股14檔｜Yahoo股市-台股盤勢 — 蘋果積極布局矽光子與光學封裝技術，大舉招募資深人才並推進CPO量產製程，預計2027年應用於自研AI伺服器處理器。此舉凸顯高速光互連成為AI基礎設施主流，台股包括智邦、光聖等14家相關供應鏈業者迎來龐
@@ -137,15 +140,14 @@
 - [11-28 11:26] 台積電Q3分紅開獎！傳年領8季「碩畢年薪破400萬」副工程師上看300萬｜Yahoo股市-台股盤勢（另見：Google新聞-台積電） — 護國神山台積電（2330）第3季分紅近日開獎，引發科技圈熱烈討論。科技Podcast節目《科技工作講Tech Job N Talk》臉書粉專昨天（11/27）指出，台積電單季分紅金額再度拉高，加上明年
 - [11-28 11:30] 台積電德州廠2031年才商轉？2奈米與台灣差6年 魏哲家談赴美擴產｜Yahoo股市-台股盤勢 — 台積電美國德州設廠計畫曝光更多細節。根據美國科技媒體《Tom's Hardware》報導，台積電正評估投資226億美元，在德州興建先進製程晶圓廠園區，規劃2027年動工、2031年商轉，與台灣2奈米量
 - [11-28 11:39] 台積電Q3分紅開獎 碩畢工程師「免頂尖考績」年薪400萬｜Google新聞-台積電／ETtoday新聞雲
-- [11-28 11:40] 台積電宣布 A14 製程生態系就緒，0.9 版 PDK 登場並攜手兩大 EDA 廠完成驗證｜Google新聞-台積電／CMoney（另見：Google新聞-台積電）
 - [11-28 11:45] 台股上揚檔不住國家隊大刀！「小台積電」遭放血捲走2.2億元 轉身猛砍正2教「這檔」1.5萬張｜Yahoo股市-台股盤勢（另見：Google新聞-台積電、Google新聞-台股） — [FTNN新聞網]記者張書翰／綜合報導台股加權指數昨（27）日多次陷入震盪，尾盤更突然翻黑，不過最後一刻又大幅回彈，最終以39308.08點作收，一舉上漲156.27點...
-- [11-28 11:49] 川普力挺黃仁勳重掌輝達 盼同行台積電亞利桑那擴廠典禮｜Yahoo股市-台股盤勢（另見：Google新聞-台積電、Yahoo股市-國際財經） — 美國總統川普再度公開力挺輝達（NVIDIA）執行長黃仁勳，並透露願意帶他一同出席台積電（TSMC）亞利桑那州晶圓廠擴建工程動土典禮。川普27日在佛羅里達州海湖莊園受訪時表示，自己已取得足夠資訊，認為黃
+- [11-28 11:49] 川普力挺黃仁勳重掌輝達 盼同行台積電亞利桑那擴廠典禮｜Yahoo股市-台股盤勢（另見：Yahoo股市-國際財經） — 美國總統川普再度公開力挺輝達（NVIDIA）執行長黃仁勳，並透露願意帶他一同出席台積電（TSMC）亞利桑那州晶圓廠擴建工程動土典禮。川普27日在佛羅里達州海湖莊園受訪時表示，自己已取得足夠資訊，認為黃
 - [11-28 11:51] 解析 CoreWeave、Nebius 與 Oracle 的資本支出分化，對台系伺服器 ODM（鴻海、廣達、緯穎）與散熱／電源供應商的訂單能見度與應收帳款風險？｜Yahoo股市-台股盤勢 — 解析 CoreWeave、Nebius 與 Oracle 的資本支出分化，對台系伺服器 ODM（ […]
 - [11-28 12:25] A-Lin尾牙唱酬傳2年翻倍！鴻海4度邀約 45分鐘開價600萬｜Yahoo股市-台股盤勢 — 金曲歌后A-Lin（黃麗玲）今年憑藉幽默、豪爽的個性再掀人氣高峰，演藝事業遍地開花，隨著年終尾牙季到來，如今更傳出科技大廠向她提出邀約，天后級唱酬也隨之曝光。
 - [11-28 12:45] 九合一選舉／韓國瑜投票大讚「台灣軟硬實力」！民主制度、台積電並列｜Yahoo股市-台股盤勢 — 立法院長韓國瑜返回雲林西螺投票，呼籲民眾珍惜台灣民主制度，並以硬體台積電與軟體民主生活比喻台灣的全球競爭力。韓國瑜神情輕鬆現身投開票所，強調選舉是公民最重要的權利時刻，呼籲全民共同維護得來不易的民主成
 - [11-28 12:50] 外資2個月狂賣台股逾2兆！謝金河：台灣金融市場歷經嚴厲壓力測試｜Google新聞-台股／自由財經（另見：Google新聞-加權指數）
 - [11-28 13:32] 台積電為什麼去了德州，卻還不把話說死？｜Google新聞-台積電／鉅亨號
-- [11-28 13:56] 外資狂賣3.5兆逃離台股中？近9成鎖定這兩檔 阮慕驊3點示警：台積電不能失守2000元｜Yahoo股市-台股盤勢（另見：Google新聞-加權指數、Google新聞-台積電、Google新聞-台股） — 2026年選前最後一個交易日，台股周五（27日）開高震盪逾600點，尾盤在權值股拉抬下翻紅，終場上漲156.27點，收在39308.08點。回顧本周走勢，台股經歷劇烈震盪，場中追價與獲利了結賣壓交錯，
+- [11-28 13:56] 外資狂賣3.5兆逃離台股中？近9成鎖定這兩檔 阮慕驊3點示警：台積電不能失守2000元｜Yahoo股市-台股盤勢（另見：Google新聞-加權指數、Google新聞-台積電） — 2026年選前最後一個交易日，台股周五（27日）開高震盪逾600點，尾盤在權值股拉抬下翻紅，終場上漲156.27點，收在39308.08點。回顧本周走勢，台股經歷劇烈震盪，場中追價與獲利了結賣壓交錯，
 - [11-28 14:09] 2330 台積電 - 台積電 3 奈米與CoWoS 雙重吃緊，AI 產能爭奪戰白熱化- 股市爆料同學會｜Google新聞-台積電／CMoney
 - [11-28 14:11] 不是台積電！美國專家點名2027年最想買的AI股是「它」｜Google新聞-台積電／自由時報
 - [11-28 14:13] 台積電Q3分紅開獎！菜鳥工程師年薪破400萬、經理級上看1500萬｜Google新聞-台積電／中時新聞網（另見：Yahoo股市-台股盤勢）
@@ -164,6 +166,7 @@
 - [11-28 15:18] 2330 台積電 - 震盪築底靜待外資回心轉意美股前天因感恩節休市，台股在選... - 股市爆料同學會｜Google新聞-加權指數／CMoney（另見：Google新聞-台積電、Google新聞-美股）
 - [11-28 15:40] 外資狂賣3.49兆、國安基金砸千億護盤！謝金河斷言台股選後走向 曝「這大咖」喊買進｜Yahoo股市-台股盤勢（另見：Google新聞-加權指數、Google新聞-台股） — [FTNN新聞網]財經中心／綜合報導台股昨（27）日在台積電（2330）尾盤急拉20元助攻下，最終由黑翻紅大漲156.27點、以39308.08點作收，成功守住年線。對此，財...
 - [11-28 15:55] 台積電5000元還不是最狂！多頭總司令揭聯發科EPS暴衝300元 2028年目標價曝光｜Google新聞-台積電／FTNN新聞
+- [11-28 16:03] 台積電獨攬近86%高階AI封裝！TPU放量與輝達爭搶CoWoS產能｜Google新聞-台積電／壹蘋新聞網
 - [11-28 16:05] AI重押先進封裝 台股4強出列｜Yahoo股市-台股盤勢 — 隨著AI應用邁向代理式與實體AI，全球運算架構迎來結構性轉變。為突破記憶體牆與功耗瓶頸，小晶片、高頻寬記憶體與共封裝光學等先進封裝技術成為關鍵。面對產能吃緊，台積電積極擴產並深化與世界先進、格羅方德、
 - [11-28 16:07] 數據分析！外資今年賣超3.49兆 台積佔70%🤑｜Google新聞-台積電／CMoney
 - [11-28 16:10] 台灣正處「惡意做空」最前線！資深分析師批索羅斯複製1998年股匯雙殺：台灣守住了、世界才能穩｜Google新聞-台股／Yahoo股市
@@ -186,7 +189,6 @@
 - [11-28 17:40] 台股收紅也擋不住！台指期夜盤突殺逾800點 分析師點名「這些AI股」準備接棒｜Yahoo股市-台股盤勢（另見：Google新聞-加權指數、Google新聞-台股） — [FTNN新聞網]記者陳雅婷／綜合報導台股昨（27）日終場收在39,308.08點，上漲156.27點，漲幅0.40%，成交金額約6,673.11億元，盤中最高衝上39,495.41點，最低下...
 - [11-28 17:44] 2330 台積電 - 台積電第3季大手筆發出419億元員工分紅年輕工程師年薪上看400萬元- 股市爆料同學會｜Google新聞-台積電／CMoney
 - [11-28 17:54] 外資占比逼近四成 日本商用不動產轉向租金成長動能｜Google新聞-加權指數／商傳媒
-- [11-28 17:59] 台股周漲逾9% 0050、00878等24檔台股ETF受益人數續飆新高｜Google新聞-台股／UDN（另見：Yahoo股市-台股盤勢）
 - [11-28 18:10] 瑞銀稱美國出口管制衝擊有限！看好AI晶片供應鏈：台積電、鴻海等6檔獲買進評級｜Yahoo股市-台股盤勢（另見：Google新聞-台積電、鉅亨網-台股、鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條） — 瑞銀稱美國收緊AI晶片出口管制，對全球AI GPU供應鏈直接衝擊有限。 東南亞資料中心僅占AI GPU運算量5%至10%，非美產能約3至4GW影響可控。 維持台積電、日月光投控、聯發科、台達電、鴻海、
 - [11-28 18:13] TWA00 加權指數- 2027年投資方向參考- 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-28 18:20] 台股才反彈又震盪！施昇輝突喊「別期待5萬點」 點名2檔ETF：買夠多就無感｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — [FTNN新聞網]記者陳雅婷／綜合報導台股近期震盪劇烈，24日才迎來強勢反彈，25日隨即遭遇重挫，市場走勢讓不少投資人措手不及。財經作家「樂活大叔」施昇輝昨...
@@ -201,12 +203,13 @@
 - [11-28 19:31] 【產業報告】台積電跌破 200 日線，這次比較像哪一年？-阮慕驊｜Google新聞-台積電／CMoney投資網誌
 - [11-28 19:31] 【產業報告】台積電跌破 200 日線，這次比較像哪一年？｜Google新聞-台積電／CMoney
 - [11-28 19:31] TWA00 加權指數- 金融海嘯前夕，大敗‼️下週黑手大舉撤資- 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [11-28 19:46] 台積電宣布 A14 製程生態系就緒，0.9 版 PDK 登場並攜手兩大 EDA 廠完成驗證｜Google新聞-台積電／TechNews 科技新報
 - [11-28 19:52] 台積電除息倒數 聯準會12月9日決議升息｜Yahoo股市-台股盤勢 — 本周【投資早知道】聚焦在台積電除息倒數， 12月9日截止買進；聯準會12月9日決議升息，市場押99%機率再升一碼 ；AI供應鏈雙法說！台達電和廣達12月9日同日出招 ；以及油價連11周凍漲！11月30
 - [11-28 19:55] 台積電 3 奈米與 CoWoS 雙重吃緊，AI 產能爭奪戰白熱化｜Google新聞-台積電／TechNews 科技新報
 - [11-28 19:57] TWA00 加權指數- 考量台股今年底跌成這樣，明年上半年有60%以上漲幅也合理- 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-28 20:00] 晶圓代工都中刀！外資減碼「這2檔」8萬張 連殺台積電9週捲走7182億元｜Yahoo股市-台股盤勢（另見：Google新聞-加權指數、Google新聞-台積電） — [FTNN新聞網]記者陳献朋／綜合報導台股加權指數本週（11/23~11/27）落在39308.08點，週漲3274.79點、漲幅9.09%。根據證交所資料，外資週賣超2818.01億元，觀...
 - [11-28 20:00] 選舉不確定因素消失 台股臉色受2大資金流向影響｜Google新聞-台股／ETtoday財經雲
-- [11-28 20:00] 現在只能買台積電？杜金龍低檔首選「它」：股性更活、空間更大！欣興、台達電暴跌腰斬，現在能撿嗎？｜Google新聞-台積電／鉅亨網（另見：鉅亨網-台股）
+- [11-28 20:00] 現在只能買台積電？杜金龍低檔首選「它」：股性更活、空間更大！欣興、台達電暴跌腰斬，現在能撿嗎？｜Google新聞-台股／鉅亨網（另見：Google新聞-台積電、鉅亨網-台股）
 - [11-28 20:12] TWA00 加權指數- 凡走過必留下痕跡：台北選民的「雪亮眼睛」，是總統級規格也跨不... - 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-28 20:15] TWA00 加權指數- 台積電提款機？ - 股市爆料同學會｜Google新聞-加權指數／CMoney（另見：Google新聞-台積電）
 - [11-28 20:27] 2330 台積電 - 融資減少歷史前五大- 股市爆料同學會｜Google新聞-台積電／CMoney
@@ -217,7 +220,6 @@
 - [11-28 20:57] 2330 台積電 - 不是輸給李四川，是輸給侯友宜- 股市爆料同學會｜Google新聞-台積電／CMoney
 - [11-28 21:00] 夜 盤收平盤39492點 感恩節美股休市台積電期貨漲9元 - 墨新聞-MORE News｜Google新聞-台積電／墨新聞-MORE News（另見：Google新聞-美股）
 - [11-28 21:10] 【宏觀週報】台股能跟著美股反彈嗎？加權看什麼位置，櫃買呢？-阮慕驊｜Google新聞-台股／CMoney投資網誌
-- [11-28 21:10] 【宏觀週報】台股能跟著美股反彈嗎？加權看什麼位置，櫃買呢？｜Google新聞-台股／CMoney
 - [11-28 21:15] 台股重返3.9萬點還沒到頂！分析師預告明年首季再創新高 8檔潛力股一次曝光｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — [FTNN新聞網]記者陳雅婷／綜合報導台股昨（27）日延續反彈走勢，開盤報39,168.57點，盤中最高來到39,495.41點、最低下探38,890.53點，終場收在39,308.08點，...
 - [11-28 21:16] TWA00 加權指數- 廢除非核家園公投通過大幅領先不同意票- 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-28 21:17] TWA00 加權指數- 區間、趨勢、位階 - 股市爆料同學會｜Google新聞-加權指數／CMoney
@@ -229,23 +231,24 @@
 - [11-28 21:45] 台股年底行情還沒完！郭哲榮點名TPU、矽晶圓 這幾檔成下一波觀察焦點｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — [FTNN新聞網]記者陳雅婷／綜合報導台股昨（27）日延續反彈走勢，開盤報39,168.57點，盤中最高來到39,495.41點，最低下探38,890.53點，終場收在39,308.08點，...
 - [11-28 22:15] 台股新增1檔處置股！「這檔傳產」近6日跌幅達3成遭「抓去關」｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — [FTNN新聞網]記者王凱暄／綜合報導櫃買中心於昨（27）日公布新一波處置名單，僅有1檔個股位列名單上，為線材廠強新（5013），處置期間從30日（下周一）起至12...
 - [11-28 23:00] TWA00 加權指數- 別在三萬九千點亂換股！看別人漲就心癢，往往是左右挨巴掌的開始- 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [11-28 23:15] 台股周漲逾9% 0050、00878等24檔台股 ETF 受益人數續飆新高｜Yahoo股市-台股盤勢 — 美股反彈、黃仁勳回鍋輝達（NVIDIA）執行長暫時化解市場對AI科技產業的疑慮、國安基金護盤效應下，台股單周反彈3,274點或9.09%，改寫史上單周第二大漲點，由黑翻紅。
 - [11-28 23:23] 美股陷修正科技股摔入熊市 輝達重挫38%成震央｜Google新聞-台股／Yahoo股市（另見：Google新聞-美股）
 - [11-28 23:30] Google第10代TPU傳採客製HBM5聯發科被點名為底層晶片設計候選｜鉅亨網-台股
-- [11-28 23:52] 美股感恩節休市，台股震盪收漲156點！外資連10賣，投本比鎖定【中砂】、【金像電】、【中華電】｜豐雲學堂2026 年 11 月｜Google新聞-加權指數／永豐金證券（另見：Google新聞-美股）
-- [11-28 23:55] UPAMC Taiwan Stock Upgrade 50 Active ETF (00403A.TW) Stock Price, News, Quote & History｜Google News-Taiwan stocks／Yahoo! Finance Canada
+- [11-28 23:52] 美股感恩節休市，台股震盪收漲156點！外資連10賣，投本比鎖定【中砂】、【金像電】、【中華電】｜豐雲學堂2026 年 11 月｜Google新聞-台股／永豐金證券（另見：Google新聞-加權指數、Google新聞-美股）
 - [11-28 23:57] TWA00 加權指數- 三萬九千點震盪盤別慌！阿姨用學費換來的十條生存心法- 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-29 00:12] 2330 台積電 - 股市2絕歷年印驗：股價創低卻爆量就啟漲/股價創高後爆量就回跌- 股市爆料同學會｜Google新聞-台積電／CMoney
 - [11-29 01:03] 台股 ETF 正向槓桿表現帶勁 群益臺灣加權正2周漲20.2%｜Google新聞-台股／經濟日報
 - [11-29 01:05] 台積電最新製程藍圖曝光，多數客戶2奈米一路用到2028年後直跳A14｜Google新聞-台積電／BigGo 財經
 - [11-29 01:12] 台股擂台／挑戰者「股市御錢術」楊育華 本周挑新復興、碩禾｜Google新聞-台股／經濟日報
+- [11-29 01:13] 台股擂台／挑戰者「統一e起發」陳立委 本周選事欣科、兆赫｜Google新聞-台股／經濟日報
 - [11-29 01:17] 台股擂台／周冠軍「股市軒昂」張嘉軒 本周卡位營邦、國巨* | 台股擂台 | 證券｜Google新聞-台股／經濟日報
 - [11-29 01:35] 台股科技ETF績效榜出爐！7檔狂賺逾5成：第一名含息報酬率逼近60%｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — 台股近期震盪劇烈，但科技ETF績效依然亮眼！理財專家Dr.Selena分享最新統計，截至2026年11月26日，台股科技ETF共有7檔今年含息報酬率突破50%，由00891以59.9%奪冠，00913
 - [11-29 01:50] TWA00 加權指數 - 📣下周選後行情啟動🤔 守住雙北卻沒贏 藍營看得見 202... - 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-29 02:05] 選後台股行情來了？專家點名「2大補漲族群」：週一到週三找低點｜Yahoo股市-台股盤勢 — 2026九合一大選落幕，六都藍綠三比三平手！資深分析師周代運指出，選舉變數消除後，千億避險資金將回流台股，點名「半導體晶片」與「地方建設、民生傳產」兩大族群將迎年底補漲行情，並看好台積電（2330）、
 - [11-29 02:10] 台積電Q3分紅逾419億元 網友曝未滿30歲工程師年薪挑戰400萬｜Google新聞-台積電／經濟日報（另見：Google新聞-台積電）
 - [11-29 02:15] 美光目標價腰斬！法系外資曝：記憶體明年恐跌價｜Google新聞-加權指數／Yahoo新聞
-- [11-29 03:00] 2026九合一選舉》台股選後勝率逾6成先戰年線- 日報｜Google新聞-台股／工商時報
 - [11-29 03:00] 葉良超︱台股震盪築底不急於追價- 日報｜Google新聞-台股／工商時報
+- [11-29 03:00] 2026九合一選舉》台股選後勝率逾6成先戰年線- 日報｜Google新聞-台股／工商時報
 - [11-29 03:00] 選後台股拚經濟AI新十大建設點火台積等15檔投信搶買、為50K先鋪路- 日報｜Google新聞-台股／工商時報
 - [11-29 03:00] 關注外資動向新台幣守33元防線- 日報｜Google新聞-加權指數／工商時報
 - [11-29 03:07] 選後拚台股 五大名師看好回歸基本面 短多主導明日盤勢｜Google新聞-台股／經濟日報（另見：Yahoo股市-台股盤勢）
@@ -253,7 +256,6 @@
 - [11-29 03:23] 2330 台積電 - 👍預計未來一週低點38000～高點41000，可以參考不一- 股市爆料同學會｜Google新聞-台積電／CMoney
 - [11-29 03:27] 2330 台積電 - 六都新局動起來衝經濟拚科技/ 「台南」陳亭妃聚焦大南方新矽谷- 股市爆料同學會｜Google新聞-台積電／CMoney
 - [11-29 03:51] 逾半數企業無法追蹤AI代理行為 資安專家示警治理漏洞｜Yahoo股市-產業 — 圖／示意圖商傳媒｜何映辰／台北報導企業導入人工智慧（AI）代理的步伐加速，但內部的合規與控管機制顯然未能跟上。網路安全與存取控管業者 Pathlock 的專家 Chris Radkowski 近日指出
-- [11-29 04:10] 2026九合一選舉》台股選後勝率逾6成先戰年線- 產業特刊- 工商時報｜Google新聞-台股／中時新聞網
 - [11-29 04:10] 大成 外資連買4日｜Google新聞-加權指數／中時新聞網
 - [11-29 04:10] 關注外資動向新台幣守33元防線- 產業特刊- 工商時報｜Google新聞-加權指數／中時新聞網
 - [11-29 04:13] 穿戴裝置告別年年換新潮 耐用與維修設計成減廢新顯學｜Yahoo股市-產業 — 圖／示意圖商傳媒｜何映辰／台北報導隨著智慧穿戴市場邁入成熟期，科技產業的競爭焦點正悄悄轉向。過去各大品牌仰賴頻繁推出新品刺激消費，如今為了因應日益嚴重的電子垃圾問題，同時開拓新的營運模式，延長裝置使用
@@ -295,15 +297,13 @@
 - [11-29 08:00] 美國洛杉磯規模5.0地震 機場玻璃碎裂｜Yahoo股市-產業 — [NOWNEWS今日新聞]美國南加州洛杉磯地區當地時間28日上午發生規模5.0地震，震央位於曼哈頓海灘（ManhattanBeach）外海，洛杉磯多地均能感受到搖晃，隨後更接連發生多起餘震，其中最大餘
 - [11-29 08:05] 別只看大世科、東捷！這檔「最純」資安股沒人注意 股價要發動了｜Yahoo股市-產業 — 國內外資安事件頻傳，加上國際資安大廠CrowdStrike宣布以439億美元收購Zscaler創下產業最大併購案，AI時代資安攻防商機備受關注，資安族群吸引資金進駐。投資達人「股人阿勳」近期持續關注安
 - [11-29 08:07] 美國黑色星期五網購年增11% 實體店來客數減2.2%｜Yahoo股市-產業 — （中央社華盛頓2026年11月28日綜合外電報導）奧多比分析公司數據顯示，美國黑色星期五網購支出成長11%，達131億美元，超越原先預測。儘管通膨壓縮年終假期購物預算，消費者仍搶購熱門玩具及搭載人工智
-- [11-29 08:07] 2330 台積電 - 數據分析！外資今年賣超3.49兆台積佔70%🤑 - 股市爆料同學會｜Google新聞-台股／CMoney
 - [11-29 08:20] 澳洲執政黨關鍵州慘敗 維多利亞州長換人當｜Yahoo股市-產業 — 根據今天(29日)公布的選舉結果顯示，澳洲總理艾班尼斯(Anthony Albanese)領導的工黨(Labor)，在澳洲人口第二大的維多利亞州(Victoria)慘敗，保守黨將在睽違12年後首次執政
 - [11-29 08:30] SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠｜Yahoo股市-產業（另見：Google新聞-台股、鉅亨網-台股、鉅亨網-頭條） — FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心，帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈，友訊成地面接收站獨家交換器供應商，低軌衛星業務可望受惠 耀登推Ku頻段
 - [11-29 08:35] 台股上週飆3274點光復39K大關！國家隊砸35億狂掃0050與009816 反手補貨「瑤池金母」+00406A逾26萬張｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — [FTNN新聞網]記者張書翰／綜合報導台股加權指數上週（11/23-11/28）以39308.08點作收，週漲3274.79點、漲幅9.09%，再度光復39K大關。根據「玩股網」統計八大...
 - [11-29 08:36] 沈伯洋落敗讓北京鬆口氣？專家揭2大隱憂｜Yahoo股市-產業 — [NOWNEWS今日新聞]台灣2026年九合一大選落幕，備受外界關注的台北市長選舉，由國民黨籍市長蔣萬安以近54%的得票率順利連任，擊敗民進黨候選人沈伯洋。《紐約時報》分析，長期批評中國的沈伯洋落敗，
 - [11-29 08:39] 九合一大選開票歷時逾8小時、凌晨0時10分收工 中選會曝雲林延誤原因｜Yahoo股市-產業 — 2026年九合一大選開票歷時逾8小時，29日凌晨0時10分完成。中選會主委游盈隆表示，整體開票作業大致順利，28日晚間10時左右已完成約99％，雲林縣斗六市一個開票所因登錄數據有出入，需再核對，作業時
 - [11-29 08:40] 選後如何修復關係？專家教5招助應對分歧｜Yahoo股市-產業 — [NOWNEWS今日新聞]2026年九合一大選落幕，但選舉帶來的政治分歧，可能仍持續影響家人、朋友，甚至鄰居之間的關係。有些人因支持不同政黨或候選人而發生爭執，有些人則因親友在社群媒體上的政治發文感到
-- [11-29 08:46] 公投給了答案，市場會問什麼？｜Google新聞-台股／鉅亨號
-- [11-29 08:50] 外資今年賣超台股近3.5兆元 台股待AI重整進攻節奏｜Google新聞-台股／UDN（另見：Google新聞-加權指數）
+- [11-29 08:50] 外資今年賣超台股近3.5兆元 台股待 AI 重整進攻節奏｜Google新聞-台股／UDN（另見：Google新聞-加權指數）
 - [11-29 09:00] 房價沒變、頭期款卻縮水 台股下跌打亂買房計畫｜Yahoo股市-台股盤勢（另見：Google新聞-台股、Yahoo股市-產業） — 台股震盪，也牽動購屋計畫。中央大學台經中心執行長吳大任指出，這波股市下跌讓打算賣股買房的民眾頭期款可能縮水。台灣房屋趨勢中心資深經理陳定中也觀察，中古屋市場已有部分屋主願意小幅讓價。 市場對AI前景的
 - [11-29 09:00] 暖冬須嚴防登革熱 醫籲勿輕忽症狀｜Yahoo股市-產業 — 受到降雨及暖冬影響，國內登革熱警報尚未解除，尤其南部白天氣溫仍適合病媒蚊生長及活動，高雄鼓山區近日接連新增多起個案。中國醫藥大學附設醫院感染管制中心副院長黃高彬表示，感染登革熱的臨床表現多樣化，許多非
 - [11-29 09:07] 光模塊Q4放量點火！「PCB大廠」目標價上看286元 連拉2根漲停炸4.8萬張登量價王｜Google新聞-台股／Yahoo股市
@@ -316,10 +316,8 @@
 - [11-29 09:16] 台股震盪「處置股」喊鬆綁！專家：別把研議當解禁 資金卡住時誰來救你？｜Google新聞-台股／PChome Online新聞
 - [11-29 09:25] 外資今年抽腿台股近3.5兆元 法人：評價面收斂非基本面轉弱｜Google新聞-台股／BigGo 財經（另見：Google新聞-加權指數）
 - [11-29 09:25] TWA00 加權指數- 選後變數落地、費半強彈近5%，下週台股重返四萬點的三大觀察- 股市爆料同學會｜Google新聞-台股／CMoney（另見：Google新聞-加權指數、Google新聞-美股）
-- [11-29 09:43] 台股震盪牽動購屋資金！11月股票投資信心跌3點房市回溫仍受房貸限制- 生活新聞｜Google新聞-台股／PChome Online新聞
 - [11-29 09:48] 台股選後動向 投顧：聚焦黃仁勳聽證會、美利率決策｜Yahoo股市-產業（另見：Google新聞-台股、Yahoo股市-台股盤勢） — （中央社記者江明晏台北2026年11月29日電）台股上週強勢反彈3274點，在選前觀望氣氛下指數未收復4萬關卡。感恩節後美股由AI科技股領漲，市場期待選後台股不確定因素消除，有助帶動資金回流。投顧分析
 - [11-29 09:50] 單周暴漲3,274點！新台幣貶破33元、外資連賣「選後衝4萬還是逃命波？」專家急喊：下周還有4大鬼門關- 基金｜Google新聞-台股／旺得富理財網（另見：Google新聞-加權指數）
-- [11-29 09:54] 743萬票輾壓非核家園！達人示警綠能股 喊成立「雲豹核能」｜Google新聞-台股／ETtoday財經雲
 - [11-29 09:58] 川普、黃仁勳、魏哲家3巨頭有望同台！台積電12/4亞利桑那擴廠典禮受矚目｜Google新聞-台積電／知新聞
 - [11-29 10:00] 這檔HVDC電源櫃Q4出貨 目標價上看2300元｜Google新聞-加權指數／鏡週刊Mirror Media
 - [11-29 10:03] 越跌越買贏麻了！00685L噴逾20％「高股息漲輸大盤該換車嗎？」大盤暴漲9％ 4檔ETF反賠近10％ - 上市櫃｜Google新聞-台股／旺得富理財網
@@ -327,8 +325,9 @@
 - [11-29 10:06] 銀行搶進VASP市場 看好保管、交換、移轉3大商機｜Yahoo股市-產業 — （中央社記者蘇思云、呂晏慈台北2026年11月29日電）金管會目前預告虛擬資產服務法相關子法，初期規劃僅開放銀行兼營交換商、移轉商、保管商及承銷商4類業務。銀行業者觀察，業界多數對交換、移轉與保管業務
 - [11-29 10:09] TWA00 加權指數- 大跌時大家都知道要怕，真正考驗紀律的，是明天如果突然「大漲」 - 股市爆料同學會｜Google新聞-加權指數／CMoney
 - [11-29 10:13] 2330 台積電 - New Taipei city is the largest... - 股市爆料同學會｜Google新聞-台積電／CMoney
+- [11-29 10:15] 全球半導體市值榜出爐 台積電居第2 輝達一打二｜Google新聞-台積電／壹蘋新聞網
 - [11-29 10:19] 川普家族支持加密貨幣暴跌約5成 政治掛鉤數位資產風險受關注｜Yahoo股市-產業 — （中央社紐約2026年11月28日綜合外電報導）由川普家族支持的世界自由金融公司（World LibertyFinancial）發行的加密貨幣，一夜之間價格暴跌約50%，凸顯與政治人物關係密切的加密資
-- [11-29 10:20] 台股震盪慘遭套牢！股民自嘲：持有虧損的台股比打猛健樂還有效｜Google新聞-台股／自由時報（另見：Google新聞-台股）
+- [11-29 10:20] 台股震盪慘遭套牢！股民自嘲：持有虧損的台股比打猛健樂還有效｜Google新聞-台股／自由時報
 - [11-29 10:23] 《一週外資賣超43-26》台 航(540)、彰 源(535)、動能50(529)｜Google新聞-加權指數／富聯網
 - [11-29 10:23] 《一週外資賣超43-40》鑽 全(151)、兆聯(151)、台 產(150)｜Google新聞-加權指數／富聯網
 - [11-29 10:23] 《一週外資賣超43-42》敦 吉(135)、新光鋼(132)、台 南(131)｜Google新聞-加權指數／富聯網
@@ -372,29 +371,27 @@
 - [11-29 11:00] 九合一選舉後台股穩了？ 財經專家揭未來2週關鍵：大考只考完第1科而已｜Yahoo股市-台股盤勢 — 股海老牛在臉書粉專發文表示，現在選票已經開完了，台股週一開盤少了1個變數，但考卷還沒寫完，台股加權指數10月6日盤中衝到49,968點，上週五（11月27日）收在39,308點，1個多月跌掉大約10,
 - [11-29 11:00] 蔣萬安為何能成功連任？日媒分析3勝選關鍵｜Yahoo股市-產業 — [NOWNEWS今日新聞]2026年九合一大選落幕，儘管民進黨台北市長候選人沈伯洋在選戰期間掀起「洋流」現象，最終仍不敵尋求連任的國民黨籍市長蔣萬安，民進黨布局長達一年的新北市長選戰也以落敗告終。日媒
 - [11-29 11:09] 施羅德投信在台發行亞洲首檔主動式ETF正式掛牌證交所｜Google新聞-台股／Yahoo股市
-- [11-29 11:10] 外匯存底連28年正成長恐今年終結｜Google新聞-台股／自由時報（另見：Google新聞-加權指數）
-- [11-29 11:14] 0056年底換股倒數 法人估5進5出！記憶體CCL成新兵 這天公告、生效｜Google新聞-台股／三立新聞
+- [11-29 11:10] 外匯存底連28年正成長恐今年終結｜Google新聞-加權指數／自由時報
+- [11-29 11:12] 0056換股！法人估5進5出 名單曝｜Google新聞-台股／鏡週刊Mirror Media
 - [11-29 11:15] 選後改拚台股行情 分析師曝「2大族群」補漲來了｜Yahoo股市-台股盤勢（另見：Google新聞-台股） — 富邦投顧董事長陳奕光表示，選前行情備受壓抑，選後市場對12月作帳行情高度期待，可望帶動新一波回流。資深分析師周代運直接點名「半導體晶片」與「地方建設及民生傳產」兩大族群，將成為年底補漲行情的核心主軸。
-- [11-29 11:20] 2027台股新戰場：ASIC出貨看增、電源散熱迎升級｜Google新聞-台股／自由時報（另見：Google新聞-台股）
+- [11-29 11:20] 2027台股新戰場：ASIC出貨看增、電源散熱迎升級｜Google新聞-台股／自由時報
 
-## 來源分區：美股（200 則）
+## 來源分區：美股（193 則）
 
 - [11-27 14:09] China’s factories are growing profits again, but the AI boom is picking the winners｜CNBC-Markets — China's economy has been running at two speeds, with AI-related manufacturing and exports powering growth while consumption, real estate investment lag.
-- [11-27 14:31] 美股夜盤AI鏈全線狂飆！三倍做多半導體ETF暴升超17%，閃迪升超10%，美光、邁威爾升超7%｜Google新聞-美股／TradingView
 - [11-27 14:40] 美股止穩了嗎？分析師警告：恐怕還沒跌完，注意一指標｜Google新聞-美股／天下雜誌
 - [11-27 14:50] Spain’s Pablo Hernández de Cos set to lead European Central Bank｜CNBC-Markets（另見：CNBC-Europe） — De Cos will lead the ECB into a period of political uncertainty and choppy growth, after winning the backing needed to succeed Christine Lagarde next year.
 - [11-27 15:07] 美股休市一日，台股回到兩大變數：301關稅科技過關撐起反彈，外資連九賣決定續航力｜豐雲學堂2026 年 11 月｜Google新聞-美股／永豐金證券
+- [11-27 15:08] 【美股盤前1125】費半重挫？新一輪關稅措施再來？｜豐雲學堂 2026 年 11 月｜Google新聞-美股／永豐金證券
 - [11-27 15:34] Wall Street ends higher as battered AI stocks gain in volatile week｜Google News-US stocks／Reuters（另見：Google News-US stocks）
 - [11-27 15:36] 市場不缺錢，為何爆發流動性危機？離金融危機有多遠？美元收緊下的台美股震盪｜豐雲學堂2026 年 11 月｜Google新聞-美股／永豐金證券
 - [11-27 16:00] 2.40pm Markets Update｜Google News-US stocks／RTE.ie
 - [11-27 16:12] 【美股盤前1127】關稅擔憂過度？那斯達克一度重挫後收斂跌幅！｜豐雲學堂 2026 年 11 月｜Google新聞-美股／永豐金證券
-- [11-27 16:46] 風險偏好迴歸！感恩節後美股期指集體走高，反彈或由技術性因素驅｜Google新聞-美股／群益期貨
 - [11-27 16:47] ‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast｜CNBC-Markets — The UAE is optimistic about achieving 7%-8% economic growth next year, banking on a "different" economic model.
 - [11-27 16:47] 美股還會跌多久！那斯達克指數歷史一次看！反彈還是破底？費半指數還有機會嗎？｜美股即時通 2026.11.27｜Google新聞-美股／永豐金證券
 - [11-27 16:58] Global shares mostly rise ahead of Wall Street’s reopening after Thanksgiving｜Google News-US stocks／WTOP News（另見：Google News-US stocks）
 - [11-27 17:24] 標普500 從高點回落一成，資金躲去哪了？一次看懂這一個月的類股強弱地圖｜美股評析｜豐雲學堂2026 年 11 月｜Google新聞-美股／永豐金證券
 - [11-27 17:30] 特斯拉人形機器人布局有新動作？擬收購德國工具機廠EMAG｜鉅亨網-美股（另見：鉅亨網-國際股）
-- [11-27 17:36] 美股崩跌是美聯儲的錯？前高盛策略師敦促其儘快釋放鴿派信號｜Google新聞-美股／群益期貨
 - [11-27 17:44] Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next.｜Google News-US stocks／The Motley Fool
 - [11-27 18:11] Is the Stock Market Open on Black Friday? Wall Street Closes Early Nov. 27｜Google News-US stocks／Around Prague
 - [11-27 18:13] Chinese chip stocks notch biggest ever one-day gains as Beijing signals broader market support｜CNBC-Top News（另見：CNBC-Technology） — Chinese stocks rebounded sharply after a rare intraday state media readout cheered investors as top policymakers pledged market liquidity support.
@@ -405,6 +402,7 @@
 - [11-27 19:02] Wall St Week Ahead Volatile stock market confronts jobs data, rate view as next tests｜Google News-US stocks／Reuters
 - [11-27 19:11] Where Are U.S. Stocks Headed After a Strong Rebound? Wall Street Assesses the Outlook from Multiple Dimensions｜Google News-US stocks／富途牛牛
 - [11-27 19:14] Wall Street’s week ahead: Sliding stock market confronts jobs data, rate view as next tests｜Google News-US stocks／The Globe and Mail
+- [11-27 19:45] 美股創高背後藏代價 智庫示警企業靠壓低薪資灌水獲利｜Google新聞-美股／Yahoo股市
 - [11-27 19:52] 特朗普救不了美股，但削減AI支出或許可以｜Google新聞-美股／群益期貨
 - [11-27 19:55] Tech rally lifts stock futures to wrap up a volatile week of trading｜CNBC-Technology — President Trump demands a probe into the GDP revision data.
 - [11-27 20:00] The Tech Download: Will Jensen Huang’s return be the spark the shaky AI market needs?｜CNBC-Technology — AI stocks have fallen in recent times as investors question the sustainability of the AI boom.
@@ -430,7 +428,7 @@
 - [11-27 23:03] Stock Market Today: Markets Off to a Strong Black Friday Start｜Google News-US stocks／24/7 Wall St.
 - [11-27 23:30] Private-Equity Firms Have a Surprising New Source for Debt: the Nordic Bond Market｜Google News-US stocks／WSJ
 - [11-27 23:30] 美股早盤走高 那指漲逾1.5%｜Google新聞-美股／經濟日報
-- [11-27 23:32] 〈美股早盤〉AI買盤回流主要指數走揚 標普500拚4月以來最佳單周表現｜Google新聞-美股／鉅亨網（另見：Google新聞-美股、鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條）
+- [11-27 23:32] 〈美股早盤〉AI買盤回流主要指數走揚 標普500拚4月以來最佳單周表現｜Google新聞-美股／Yahoo股市（另見：鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條）
 - [11-27 23:45] Anthropic Just Hit an $81 Billion Run Rate—Why Wall Street’s Post-IPO Jitters Are a Gift｜Google News-US stocks／Yahoo Finance
 - [11-27 23:52] Trump demands probe into 'record setting error' after third-quarter GDP data gets massive revision higher｜CNBC-Top News — President Donald Trump on Thursday deemed the latest gross domestic product revision a mistake, claiming that it should be "immediately investigated."
 - [11-28 00:00] 科技股帶頭衝！美股早盤反彈輝達獨走跌 台積電ADR漲逾2％｜Google新聞-美股／自由財經
@@ -439,21 +437,22 @@
 - [11-28 00:43] AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth｜CNBC-Top News（另見：CNBC-Technology） — AI shopping agents from OpenAI, Meta, Google and Instinct promise to help users shop, but they're hitting roadblocks at Amazon and other retailers.
 - [11-28 01:22] 美股漲聲響起！AI股齊齊上揚「僅輝達小幅下跌」｜Google新聞-美股／ETtoday財經雲
 - [11-28 01:45] Adobe’s 33% 2026 Slide is Worth Buying Says Wall Street Analyst Predicting 60% Gains After Recent Re-Rating｜Google News-US stocks／Yahoo Finance
-- [11-28 02:01] 美股收盘光模块/高速互联、半导体与存储普涨，闪迪涨超15%｜Google新聞-美股／TradingView
+- [11-28 02:00] 科技巨頭震盪引發避險潮 美股等權重ETF報酬翻轉超車｜Google新聞-美股／Yahoo股市
 - [11-28 02:11] Dow rallies nearly 600 points to close out best week since 2022: Live updates｜CNBC-Top News — U.S. equities rose on Friday as investors wrapped up a turbulent, holiday-shortened trading week.
 - [11-28 02:20] Budget airline Norse Atlantic files for bankruptcy in Europe after failing to secure funding｜CNBC-Top News — Budget carrier Norse Atlantic filed for bankruptcy Friday, saying it failed to secure funding after soaring fuel costs strained the company's operations.
 - [11-28 02:24] SpaceX shares jump over 4% amid tech rally and after Musk says he will expand on Trump Account share donations｜CNBC-Technology — SpaceX shares jumped in trading Friday after Elon Musk said on X that he would donate shares to American children every year.
 - [11-28 02:32] Stocks snap from a $6 trillion washout to a $3.5 trillion surge as Nvidia, Micron, and SpaceX bounce back｜Google News-US stocks／Yahoo Finance
 - [11-28 02:43] Trump’s AI Gambit Fuels Wild Thanksgiving Week on Wall Street｜Google News-US stocks／Bloomberg.com
 - [11-28 02:46] Jensen Huang's return did little to ease AI jitters. We used the weakness to buy｜CNBC-Top News（另見：CNBC-Technology） — Jensen Huang's return sparked a fleeting AI rally, but persistent market volatility gave us another opportunity to put cash to work.
-- [11-28 02:59] Stocks jump to end an erratic week that was Wall Street's best in over a year｜Google News-US stocks／Spectrum News
 - [11-28 02:59] Bitcoin Bounces as Optimism Returns to Markets After Holiday｜Google News-US stocks／Bloomberg.com
-- [11-28 03:30] 美股收盤／晶片股領漲，那斯達克升2.31%標普創去年4月來最大單週漲幅｜鉅亨網-美股（另見：鉅亨網-國際股）
-- [11-28 03:55] 美股盤中三大指數齊揚，費城半導體指數漲逾2.5%，金銀同步走強｜Google新聞-美股／BigGo 財經
+- [11-28 03:30] 美股收盤／晶片股領漲，那斯達克升2.31%標普創去年4月來最大單週漲幅｜鉅亨網-美股（另見：Google新聞-美股、鉅亨網-國際股）
 - [11-28 03:59] Stocks jump to close out an erratic week that was also Wall Street’s best in more than a year｜Google News-US stocks／AP News（另見：Google News-US stocks）
 - [11-28 04:02] AI股帶領科技股跌深勁彈美股收紅| 證券｜Google新聞-美股／中央社 CNA
 - [11-28 04:03] Hackers breach U.S. Air Force flagship Cloud One computing platform｜CNBC-Top News — The intrusion was discovered within the past month or so during work to upgrade the system, people familiar with the matter told Reuters.
 - [11-28 04:15] U.S. stocks jump to close out an erratic week that was also Wall Street’s best in more than a year｜Google News-US stocks／BNN Bloomberg
+- [11-28 04:16] 《跌勢美股特報》MORN,WHR,MOH,BMRN等5檔｜Google新聞-美股／台視全球資訊網
+- [11-28 05:01] 美股回神四指數全紅！AI股帶領科技股勁彈 道瓊飆591點、費半升4.69%｜Google新聞-美股／三立新聞（另見：Yahoo股市-國際財經）
+- [11-28 05:20] 《跌勢美股特報》GDDY,EBAY等2檔｜Google新聞-美股／台視全球資訊網
 - [11-28 05:33] AI股反攻！美股收高近600點 台指期夜盤反跌｜Google新聞-美股／ETtoday財經雲
 - [11-28 05:45] Netflix (NFLX) Beats Stock Market Upswing: What Investors Need to Know｜Google News-US stocks／Yahoo Finance
 - [11-28 05:45] Even the price of toys is on the rise. How Americans are scaling back holiday plans｜CNBC-Markets — U.S. consumers face higher food, travel and gift costs in 2026 as inflation and Iran-war energy shocks pressure holiday budgets.
@@ -462,13 +461,12 @@
 - [11-28 06:00] Inflation has shoppers hunting for value. That bodes well for Black Friday｜CNBC-Top News — Even as consumers face macroeconomic headwinds, retailers are expecting robust holiday spending through Black Friday and beyond.
 - [11-28 06:13] Crypto Market Today, Nov. 27: Bitcoin Falls Below $60,000 as Crypto Markets Struggle Despite Wall Street's Biggest Rally in Over a Year｜Google News-US stocks／The Motley Fool
 - [11-28 06:42] Wall Street’s Great Escape: 3 Rescue Squads Fuel a Thanksgiving Rally｜Google News-US stocks／Investing.com South Africa
-- [11-28 07:00] 美股異動｜再鼎醫藥盤前升3%，機構看好創新藥出海與管線催化劑｜Google新聞-美股／TradingView
 - [11-28 07:01] Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck｜Google News-US stocks／Kitco
 - [11-28 07:03] 美股黑色星期五急拉！S&P 週線飆升5.6%、11大類股全數回補失土｜Google新聞-美股／CMoney投資網誌
 - [11-28 07:07] OpenAI countersues Apple for stealing trade secrets｜CNBC-Top News — Apple in July sued OpenAI and two former employees, alleging misappropriation of its trade secrets to benefit the ChatGPT owner's foray into consumer hardware.
-- [11-28 08:19] 美股三大指數感恩節後上揚 創一年最佳表現｜Google新聞-美股／大紀元
-- [11-28 08:35] 戴爾AI伺服器積壓訂單衝上1323億美元 美股期指齊揚｜Google新聞-美股／商傳媒
+- [11-28 08:31] 美股黑五半日市強勢反彈 科技股領軍納指終場收漲2.3%｜Google新聞-美股／Yahoo股市
 - [11-28 08:41] A 60-Year-Old Who Bought 1,000 Micron Shares at $192 Just Watched Jim Cramer's Investing Club Call It 'Comically Cheap.' Here's What's Left of His $1 Million Gain｜Google News-US stocks／24/7 Wall St.
+- [11-28 08:43] 戴爾AI伺服器積壓訂單衝上1323億美元 美股期指齊揚｜Google新聞-美股／Yahoo股市
 - [11-28 09:55] Here's Why Anthropic Stock Rallied on Friday -- and Why Wall Street Analysts Say It's Still a Buy Right Now｜Google News-US stocks／The Motley Fool（另見：Google News-US stocks）
 - [11-28 10:00] Americans Are More Exposed to the Stock Market Than Ever Before｜Google News-US stocks／WSJ
 - [11-28 10:00] Wall Street stages major comeback during Thanksgiving-shortened trading week｜Google News-US stocks／Yahoo Finance
@@ -490,7 +488,6 @@
 - [11-28 14:32] Meridian (NASDAQ:MRBK) Stock Rating Cut to "Sell" at Wall Street Zen｜Google News-US stocks／MarketBeat
 - [11-28 15:10] 高盛示警美股風險未除！AI擁擠交易退潮後市場「脆弱平衡」、信貸風險決定後市走向｜Google新聞-美股／鉅亨網（另見：鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條）
 - [11-28 16:07] 2486 一詮- 關注下週美股三大重點榜單：宏觀數據、AI財報與產業催化- 股市爆料同學會｜Google新聞-美股／CMoney
-- [11-28 16:48] TWA00 加權指數- 昨晚美股一開出來，版上應該不少人在看記憶體了。閃迪一夜飆近1... - 股市爆料同學會｜Google新聞-美股／CMoney
 - [11-28 17:00] Corporate profits hit roughly 13.5% of GDP. Why Wall Street’s bet on even more is risky｜Google News-US stocks／Fortune
 - [11-28 17:06] New Inflation Data Brings Worrisome News to President Donald Trump's Economy and the AI-Fueled Stock Market｜Google News-US stocks／The Motley Fool
 - [11-28 17:18] 標普500企業獲利暴增32% 分析師看好美股迎反彈行情｜Google新聞-美股／Yahoo股市
@@ -511,7 +508,6 @@
 - [11-28 20:42] 【美股特別報導】過度緊縮不是風險，是已經發生的狀態｜Google新聞-美股／CMoney
 - [11-28 21:00] The doctor, the patient and the smartwatch: What physicians think of the third voice at your appointment｜CNBC-Top News — Many Americans use a smartwatch or fitness tracker to collect their health data, and doctors say the devices are increasingly becoming part of annual checkups.
 - [11-28 21:25] 【美股週報】美股會反彈嗎？大盤還能彈一段，費半空間已用完-阮慕驊｜Google新聞-美股／CMoney投資網誌
-- [11-28 21:25] NVDA 輝達- 【美股週報】美股會反彈嗎？大盤還能彈一段，費半空間已用完- 股市爆料同學會｜Google新聞-美股／CMoney
 - [11-28 21:30] I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite?｜MarketWatch-Top — Doing nothing and maintaining an even temperament is often the work of gods.
 - [11-28 21:34] Wall Street's Most Feared Investor Lost $23 Billion. The Mistake Is One Retail Investors Make Too｜Google News-US stocks／NDTV Profit
 - [11-28 21:43] 就業報告＋黃仁勳作證牽動下周美股走勢- 國際｜Google新聞-美股／工商時報
@@ -533,7 +529,7 @@
 - [11-28 23:00] I’m in my 70s and buying a new BMW X1. Should I put my only son on the title?｜MarketWatch-Top — “Given my age, I never make a major new purchase without thinking about the future.”
 - [11-28 23:05] Wall Street faces risk bubble burst amid AI hyp...｜Google News-US stocks／Pluang
 - [11-28 23:08] ServiceNow’s Market Cap Just Fell Below $100 Billion｜Google News-US stocks／24/7 Wall St.
-- [11-28 23:17] 美股金融股輪動：簽約AI中心催生漲勢，Visa、Mastercard領軍；位元幣回調拖累加密礦商｜Google新聞-美股／CMoney投資網誌（另見：Google新聞-美股）
+- [11-28 23:17] 美股金融股輪動：簽約AI中心催生漲勢，Visa、Mastercard領軍；位元幣回調拖累加密礦商｜Google新聞-美股／CMoney投資網誌
 - [11-28 23:30] I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate?｜MarketWatch-Top — “My wife stopped working outside the home in 1970.”
 - [11-28 23:43] 美股反彈之際 必治妥施貴寶面臨產品轉型與獲利考驗｜Google新聞-美股／商傳媒
 - [11-28 23:50] 美股強彈帶動美鋁漲逾3% 市場緊盯能源與冶煉成本｜Google新聞-美股／商傳媒
@@ -543,7 +539,6 @@
 - [11-29 00:25] Supreme Court will decide whether assault weapons bans violate the Second Amendment｜CNBC-Top News — The Supreme Court will hear arguments Wednesday over whether state and local assault weapons bans violate the Second Amendment's right "to keep and bear arms."
 - [11-29 00:47] 美股回溫推升天然氣基建股 Williams股價走揚觸及67美元｜Google新聞-美股／商傳媒
 - [11-29 00:59] Everyone Loves Robots, but Wall Street Is Still Throwing Darts at the Valuation Board｜Google News-US stocks／The Dark Side Of The Boom
-- [11-29 01:00] 政策不確定性升高 美股波動加劇 | 基金天地 | 理財｜Google新聞-美股／經濟日報
 - [11-29 01:33] Tesla Stock Price Prediction: Is a 30% Rally Possible in 2027?｜Google News-US stocks／24/7 Wall St.
 - [11-29 02:03] A 66-year-old nurse is facing down retirement with just $500 saved. Who’s to blame?｜MarketWatch-Top — “Retirement is a financial status, not an age.”
 - [11-29 02:15] My husband spent $80,000 on a boat, yet says my plans for a $100,000 pottery studio are irresponsible. Who’s right?｜MarketWatch-Top — “We have $2.9 million in retirement accounts. That includes some money that we inherited about 10 years ago.”
@@ -551,7 +546,6 @@
 - [11-29 03:12] Trump Just Proposed Another Round of Tariffs. Why the Timing Couldn't Be Worse for Wall Street.｜Google News-US stocks／The Motley Fool
 - [11-29 03:48] 美股迎反彈行情 霍尼韋爾盤中漲1.5%聚焦航太與自動化訂單｜Google新聞-美股／商傳媒
 - [11-29 04:10] AI股領軍美股強勢反攻- 產業特刊- 工商時報｜Google新聞-美股／中時新聞網
-- [11-29 04:30] 美股半日市三大指數做好 納指升2%最佳 - 20261129 - 經濟｜Google新聞-美股／明報新聞網
 - [11-29 04:31] 分析師看美股後市- 投資理財｜Google新聞-美股／香港文匯報
 - [11-29 04:46] Aave Could Let Investors Borrow Against AMD, Netflix and Palantir Shares｜Google News-US stocks／Coinpaper
 - [11-29 05:25] Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%｜CNBC-Top News — A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day.
@@ -563,14 +557,12 @@
 - [11-29 06:28] United Fidelity Bank seized in biggest U.S. bank failure since 2024｜CNBC-Top News — The Federal Deposit Insurance Corp. said First Citizens Bank would take over all deposits and assets of Evansville, Indiana-based United Fidelity.
 - [11-29 06:30] ‘I’ve been a stay-at-home mom’: I’m 50 and have a chronic illness. My husband lost his job. Should he raid his 401(k)?｜MarketWatch-Top — “Our financial and healthcare situation has become increasingly concerning.”
 - [11-29 06:40] Zelenskyy urges U.S. to pressure Putin, questions Trump calling Russian the president a 'friend'｜CNBC-Top News — "He can't be a friend," Zelenskyy told the British broadcaster in Kyiv, likening Trump's statement to someone calling Adolf Hitler a friend during World War II.
-- [11-29 06:48] Aspen Neuroscience (ASPE)營收盈餘歷史走勢 | 基本分析 - CMoney 美股股市｜Google新聞-美股／CMoney
 - [11-29 07:00] 美股週漲5.6% 下週非農與ISM登場｜Google新聞-美股／Yahoo新聞
-- [11-29 07:24] Aspen Neuroscience (ASPE)公司簡介 | 基本分析 - CMoney 美股股市｜Google新聞-美股／CMoney
 - [11-29 07:25] Iran used Elon Musk's Starlink in attacks on U.S. forces, Washington Post reports｜CNBC-Top News — Elon Musk became enraged upon learning of two unauthorized uses of Starlink that his team concluded were related to the Iran war, the report said.
 - [11-29 07:33] The Stock Market Just Flashed a Warning for Only the 6th Time in 156 Years, and History Is Clear About What Comes Next for Stocks｜Google News-US stocks／The Motley Fool
-- [11-29 07:43] 全球大救市，獨缺聯準會｜Google新聞-美股／鉅亨號（另見：Google新聞-美股、Google新聞-聯準會）
+- [11-29 07:44] 全球大救市，獨缺聯準會｜Google新聞-美股／鉅亨號（另見：Google新聞-聯準會）
 - [11-29 07:49] 川普為何力挺黃仁勳回歸？從美股賣壓到美中AI競爭看白宮盤算- 國際｜Google新聞-美股／工商時報
-- [11-29 08:26] 暴漲前，她賣飛輝達｜Google新聞-美股／鉅亨號（另見：Google新聞-美股）
+- [11-29 08:26] 暴漲前，她賣飛輝達｜Google新聞-美股／鉅亨號
 - [11-29 08:26] Apple 正在招聘工程師以建構其自己的 AI agent｜Google新聞-美股／鉅亨號
 - [11-29 08:27] 黃仁勳的外甥女，一年賺了456億｜Google新聞-美股／鉅亨號
 - [11-29 08:27] 馬斯克：Google意向租用SpaceX更多算力｜Google新聞-美股／鉅亨號
@@ -580,15 +572,13 @@
 - [11-29 10:18] She Plans to Retire in Early 2028 With a $1.2 Million 401(k), 80% in Stocks. If Wall Street's Record-Profit Bet Snaps Back and Stocks Fall 10%, She Loses $96,000 Just as Withdrawals Begin｜Google News-US stocks／24/7 Wall St.
 - [11-29 10:18] ASX to climb after Wall Street investors pile back into the AI trade｜Google News-US stocks／AFR
 
-## 來源分區：歐股（32 則）
+## 來源分區：歐股（24 則）
 
 - [11-27 14:30] 美股感恩節休市，關稅憂慮緩解歐股大漲，中東風險推升布油，金價回落｜Google新聞-歐股／鉅亨號
 - [11-27 15:20] Stabilizing Forces Make Europe an AI-Storm Shelter: Taking Stock｜Google News-Europe stocks／Bloomberg.com
 - [11-27 16:05] Private markets are more accessible than ever for investors. Getting out is another matter｜CNBC-Europe — Retail access to private markets is growing, but PwC says education lags as redemption limits put liquidity risks in focus.
 - [11-27 16:36] European Stocks Rose As Tech And Miners Led｜Google News-Europe stocks／Finimize
-- [11-27 16:37] European shares extend rally, but bruising November leaves AI scars｜Google News-Europe stocks／Yahoo Finance
 - [11-27 16:41] European stocks extend recovery as tech and miners lift STOXX 600｜Google News-Europe stocks／Traders Union（另見：Google News-Europe stocks）
-- [11-27 16:54] European stocks edge higher on chipmaker bounce (EUR:USD:)｜Google News-Europe stocks／Seeking Alpha
 - [11-27 17:10] 《國際金融》科技股領歐股開高 美指期大漲助攻｜Google新聞-歐股／富聯網
 - [11-27 17:14] European shares gain as tech stocks, miners lead gains, STOXX 600 rise up to 1%｜Google News-Europe stocks／The Economic Times
 - [11-27 17:16] 歐股早段靠穩 道期漲逾500點｜Google新聞-歐股／信報網站
@@ -596,62 +586,68 @@
 - [11-27 17:23] European Stocks Extend Gains on Tech, Mining Rally｜Google News-Europe stocks／Wisevoter
 - [11-27 17:32] 德國11月失業率停滯 6.40% 歐股因AI憂慮緩和回升、關稅陰影仍在｜Google新聞-歐股／CMoney投資網誌
 - [11-27 18:31] European shares rise on tech, miners strength; head for weekly gains｜Google News-Europe stocks／Yahoo Finance（另見：Google News-Europe stocks）
-- [11-27 19:02] iShares STOXX Europe Select Dividend 30 UCITS ETF (DE) LSE:OMLC: What Investors Can Watch Next as Markets Reprice Rates and Income｜Google News-Europe stocks／kalkine.co.uk
-- [11-27 20:09] Euro Stoxx 50 Gains 1.18% as AI Jitters Ease at Midday - ad-hoc-news.de｜Google News-Europe stocks／ad-hoc-news.de
 - [11-27 21:00] Spain’s election could pull Madrid closer to Trump’s Washington｜CNBC-Europe — Spanish voters head to the polls on Sunday for a snap election that could bring socialist Prime Minister Pedro Sánchez's eight years in power to an end.
 - [11-27 21:08] Rheinmetall reins in growth ambitions as Europe's rearmament boom hits hurdles｜CNBC-Europe — The German arms maker vows a "more prudent approch" to forecast sales of tanks and ammunition.
-- [11-27 21:18] Global stocks rally on AI rebound after bruising month, while Treasuries dip｜Google News-Europe stocks／Kitco
 - [11-27 22:12] EU leaders fail to break $1.7 trillion budget deadlock as political pressure mounts｜CNBC-Europe — EU leaders failed to break a deadlock over the bloc’s budget, with talks set to resume in December as a key deadline looms.
 - [11-28 00:54] Euro Stoxx 50 Breaks Above 6,100 With 1.5% 24-Hour Gain｜Google News-Europe stocks／www.tokenpost.com
-- [11-28 01:23] European shares log strong weekly gains; markets await Spanish election｜Google News-Europe stocks／Reuters
 - [11-28 01:45] 科技股續漲帶動 歐股收紅結束震盪一週｜Google新聞-歐股／自由財經（另見：Google新聞-歐股）
 - [11-28 01:45] European stocks rise at weekly close as tech shares rebound on both sides of Atlantic｜Google News-Europe stocks／Anadolu Ajansı
-- [11-28 02:10] European stocks regain momentum with broad gains for indices at the end of the week｜Google News-Europe stocks／المتداول العربي
 - [11-28 02:59] 科技礦業銀行領軍 歐股延續升勢｜Google新聞-歐股／信報網站
-- [11-28 03:26] US stocks end volatile week higher as tech shares rebound｜Google News-Europe stocks／Anadolu Ajansı
 - [11-28 05:50] Euro Stoxx 50 Closes 1.24% Higher as Tech, Miners Rally - ad-hoc-news.de｜Google News-Europe stocks／ad-hoc-news.de
 - [11-28 08:28] Europe: Shares log strong weekly gains; markets await Spanish election｜Google News-Europe stocks／The Business Times
 - [11-28 13:05] European stocks close up 1.1% as chipmakers and miners extend rebound｜Google News-Europe stocks／MLQ.ai
 - [11-29 00:10] European Stocks 2027 Outlook: STOXX 600 Targets and ECB｜Google News-Europe stocks／Intellectia AI
 - [11-29 08:09] 討論牆 | 美關稅疑慮降溫+科技股回神，歐股彈升1.75%，德義西跳漲逾2%｜Google新聞-歐股／LINE TODAY
 
-## 來源分區：總經（74 則）
+## 來源分區：總經（85 則）
 
 - [11-27 13:55] Fed升息預期擺盪，黃金反彈站回每盎司3,569美元上方｜Google新聞-聯準會／BigGo 財經
 - [11-27 14:00] 美元狂飆、AI股動盪撼動全球匯市：Fed再升息在即，風險貨幣進入高壓鍋時代｜Google新聞-聯準會／CMoney
 - [11-27 15:05] 黃金反彈1.9%至3,633美元，交易員押注聯準會12月升息｜Google新聞-聯準會／BigGo 財經
 - [11-27 15:13] Silver Climbs 2% as Treasury Yields Ease, With a Sixth Straight Supply Deficit Looming - ad-hoc-news.de｜Google News-Fed／ad-hoc-news.de
-- [11-27 15:41] 高盛策略師：AI拋售尚未見底，抄底為時過早，聯準會轉鴿是關鍵｜Google新聞-聯準會／鉅亨號
-- [11-27 15:42] 機構：金價頑強守住3500美元關口託底，市場開始計價衰退預期｜Google新聞-聯準會／鉅亨號
+- [11-27 15:40] 亞股反彈壓抑避險需求 美國公債殖利率隨之攀升｜Google新聞-聯準會／TradingView（另見：鉅亨網-頭條）
 - [11-27 16:00] Trending mortgage rates｜Google News-Fed／firsttuesday Journal
 - [11-27 16:00] Pasadena Rate Watch: 30-Year Mortgage Rate Dips to 7.21% and 10-Year Treasury Yield Falls to 4.85% as Small Business Loan Cap Holds at 11.50%｜Google News-Fed／Pasadena Now
 - [11-27 16:56] 日圓匯率159後半走勢堅挺，日股大漲與美債殖利率攀升提供支撐｜Google新聞-聯準會／BigGo 財經
 - [11-27 17:02] 避險買盤抵銷美債殖利率壓力 美元指數本週走勢平穩｜Google新聞-聯準會／民視財經網
-- [11-27 17:12] 聯準會升息預期推升強勢美元 加密貨幣NEAR承壓下挫｜Google新聞-聯準會／ENN台灣電報
 - [11-27 17:14] 【第一金法說】估聯準會12月升1碼、央行利率不動 持續看好ＡＩ、明年台灣經濟成長率6%｜Google新聞-聯準會／太報 TaiSounds
 - [11-27 17:41] 第一金法說2》估聯準會12月、明年3月各升息1碼 台灣央行按兵不動...「這情況」才跟進｜Google新聞-聯準會／Yahoo股市
 - [11-27 18:05] First Trust 認為市場高估 2027 年聯準會升息幅度，PCE 通膨率仍達 3.8%｜Google新聞-聯準會／BigGo 財經
 - [11-27 18:05] 第一金法說會：估Fed年底再升1碼、央行按兵不動，明年台灣GDP上看6%｜Google新聞-聯準會／BigGo 財經
 - [11-27 18:22] Treasury yields are higher as investors look ahead to payroll data｜Google News-Fed／CNBC
 - [11-27 18:30] 川普關稅重槌、Fed 12月升息機率逾9成！升息不等於科技股牛市終點 Ft.瑞銀投信固定收益基金經理人 鍾君長｜Google新聞-聯準會／工商時報
-- [11-27 19:12] 美股劇烈震盪迎新考驗 非農就業數據與升息走向成焦點｜Google新聞-聯準會／民視財經網
-- [11-27 19:44] 〈第一金法說〉央行年底升息？一銀估台灣按兵不動 惟Fed明年Q1前有望升息2次｜Google新聞-聯準會／鉅亨網（另見：鉅亨網-台股、鉅亨網-頭條）
+- [11-27 19:44] 〈第一金法說〉央行年底升息？一銀估台灣按兵不動 惟Fed明年Q1前有望升息2次｜Google新聞-聯準會／鉅亨網（另見：Google新聞-聯準會、鉅亨網-台股、鉅亨網-頭條）
+- [11-27 19:48] Ons Altın 15 ayın en düşük seviyesinden toparlanıyor ancak Fed riskleri sürüyor｜Google新聞-聯準會／TradingView
 - [11-27 19:55] 華爾街震盪未歇：就業報告與聯準會立場將至，AI股持續擺盪｜Google新聞-聯準會／BigGo 財經
 - [11-27 20:00] US Treasury yields decline despite rising PCE inflation and strong GDP growth｜Google News-Fed／Equiti Global
 - [11-27 20:01] 金價自15個月低點反彈，但聯準會相關風險猶存｜Google新聞-聯準會／www.tmgm.com
+- [11-27 20:25] Arthur Hayes警告：聯準會若不轉鴿，週末加密貨幣恐現賣壓｜Google新聞-聯準會／BigGo 財經
+- [11-27 20:35] Đô la Mỹ: Fed sẽ tăng lãi suất hai lần khi thị trường lao động vẫn vững mạnh – Commerzbank｜Google新聞-聯準會／TradingView
+- [11-27 20:35] ABD Doları: İş gücü piyasası dayanıklılığını korurken Fed'in iki kez faiz artırması bekleniyor - Commerzbank｜Google新聞-聯準會／TradingView
 - [11-27 20:41] 美元：勞動市場維持韌性，預期聯準會將升息兩次 – 德國商業銀行｜Google新聞-聯準會／www.tmgm.com
 - [11-27 20:47] 避險買盤與美債殖利率支撐 美元盤整逼近22個月高點｜Google新聞-聯準會／民視財經網
+- [11-27 20:48] ABD Dolar Endeksi sıkılaşmacı Fed beklentilerinin aşağı yönlü hareketi sınırlamasıyla 104,00 seviyesinin altında duraksıyor｜Google新聞-聯準會／TradingView
 - [11-27 20:49] 美元指數在104.00下方止步，市場押注聯準會立場偏鷹派限制下行空間｜Google新聞-聯準會／FXStreet
+- [11-27 20:55] 美元指數受阻於104.00下方，聯準會鷹派政策預期限制跌勢｜Google新聞-聯準會／www.tmgm.com
+- [11-27 21:25] Đô la Mỹ: Kỳ vọng Fed thắt chặt chính sách tiền tệ hạn chế đà giảm khi cổ phiếu phục hồi - ING｜Google新聞-聯準會／TradingView
+- [11-27 21:25] Dolar AS: Taruhan Pengetatan The Fed Membatasi Penurunan saat Saham Pulih – ING｜Google新聞-聯準會／TradingView
+- [11-27 22:18] Will the dollar continue its rise in December? Markets raise bets on federal tightening｜Google News-Fed／المتداول العربي
 - [11-27 22:19] 美元：聯準會緊縮政策押注限制跌勢，股市同步反彈 - ING｜Google新聞-聯準會／www.tmgm.com
+- [11-27 22:45] TABLE-Dallas Fed October trimmed mean PCE price index +2.8%｜Google新聞-聯準會／TradingView
+- [11-27 22:46] Gold erholt sich von 15-Monats-Tief, aber Fed-Risiken bleiben bestehen｜Google新聞-聯準會／TradingView
+- [11-27 23:39] 英鎊走高，英國央行鷹派立場抵銷聯準會升息預期的影響｜Google新聞-聯準會／www.tmgm.com
 - [11-27 23:43] Japanese Yen slips as calmer equity markets lifts US Treasury yields | FXStreet｜Google News-Fed／شبكة تواصل الإخبارية
 - [11-28 00:09] Why is the Japanese Yen weakening as calmer equity markets push US Treasury yields higher?｜Google News-Fed／www.tmgm.com
 - [11-28 00:36] US dollar rises above 104 points as Treasury yields rebound｜Google News-Fed／Economies.com
+- [11-28 00:46] Erholung des australischen Dollars verliert an Dynamik, da hawkishe Fed-Erwartungen den US-Dollar stützen｜Google新聞-聯準會／TradingView
+- [11-28 00:46] Sıkılaşmacı Fed beklentileri ABD Dolarını desteklerken Avustralya Dolarındaki toparlanma ivme kaybediyor｜Google新聞-聯準會／TradingView
+- [11-28 00:46] Pemulihan Dolar Australia Kehilangan Momentum karena Ekspektasi The Fed yang Hawkish Mendukung Dolar AS｜Google新聞-聯準會／TradingView
 - [11-28 00:58] Gold struggles amid mixed inflation data and st...｜Google News-Fed／Pluang
-- [11-28 01:44] 現貨白銀狂飆7%上穿44美元：什麼原因導致的銀價上漲？｜Google新聞-聯準會／TradingKey
+- [11-28 01:02] Gold’s Biggest Challenge Is No Longer The Fed, Says Economist Robin Brooks – ‘We Are Back To Oil As The Principal Risk Factor For Gold’｜Google新聞-聯準會／TradingView
+- [11-28 01:31] Bitcoin Would Benefit 'Massively' if the Fed Does This Unexpected Move｜Google新聞-聯準會／TradingView
 - [11-28 02:14] Gold prices rise in India and China after hitting 15-month low as physical demand improves despite global rate concerns｜Google News-Fed／Livemint
-- [11-28 02:18] 達拉斯聯儲：10月修剪平均PCE回升至2.4％，核心與總體通膨走高，增添Fed決策壓力｜Google新聞-聯準會／CMoney投資網誌
 - [11-28 02:19] Gold defies surging US Dollar and Treasury yields as bulls target $3,700｜Google News-Fed／FXStreet
-- [11-28 02:39] Gold pares gains as Fed-hike risks linger, eyes first weekly rise in three weeks｜Google News-Fed／The Economic Times（另見：Google News-Fed）
+- [11-28 02:39] Gold pares gains as Fed-hike risks linger, eyes first weekly rise in three weeks｜Google News-Fed／The Economic Times（另見：Google News-Fed、Google新聞-聯準會）
 - [11-28 03:08] 標題 : AI股震盪引爆市場恐慌！就業資料與Fed鷹派言論成下週生死線｜Google新聞-聯準會／美股放大鏡
 - [11-28 03:41] Gold bulls eye $3,700 despite surging US Dollar and Treasury yields｜Google News-Fed／www.tmgm.com
 - [11-28 04:16] $3,700 target: Gold bulls withstand surging US Dollar and Treasury yields｜Google News-Fed／www.tmgm.com
@@ -660,27 +656,26 @@
 - [11-28 07:45] Gold price prediction: Gold rate to touch USD 4,500 to USD 5,000 again? What we know so far｜Google News-Fed／The Economic Times
 - [11-28 07:52] The Weekly Spread: What Shaped US Treasury Yields And The Dollar This Week｜Google News-Fed／TradingView
 - [11-28 08:29] Gold prices surge Rs11,500 per tola｜Google News-Fed／The Express Tribune
-- [11-28 08:35] 儘管12月美聯儲加息幾乎已成定局，黃金和白銀仍上揚｜Google新聞-聯準會／FXStreet
 - [11-28 09:29] Japanese Yen weakens as steadier equities push US Treasury yields higher｜Google News-Fed／www.tmgm.com
-- [11-28 09:42] 黃金重返5000美元不是夢？低點大反攻後 專家曝下一步目標價｜Google新聞-聯準會／自由財經
 - [11-28 09:43] Japanese Yen weakens as US Treasury yields rise amid calmer equity markets｜Google News-Fed／www.tmgm.com
 - [11-28 10:10] 前高盛策略師警告：風險資產將全面崩跌 逼得Fed 12月放棄升息｜Google新聞-聯準會／鉅亨網（另見：鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條）
-- [11-28 10:26] 美示警新關稅導致通膨續飆- 國際｜Google新聞-聯準會／旺得富理財網
 - [11-28 10:28] 股市漲成這樣，聯準會為什麼還要升息？｜Google新聞-聯準會／鉅亨號
 - [11-28 10:35] 前高盛策略師示警：Fed硬撐鷹派 風險資產恐先崩再逼12月不升息｜Google新聞-聯準會／BigGo 財經
-- [11-28 10:52] 比特幣 ETF 單月流出 53.9 億美元，問世以來最慘｜Google新聞-聯準會／動區動趨
 - [11-28 12:59] PCE 是什麼？聯準會最看重的通膨指標，和 CPI 差在哪｜Google新聞-聯準會／鏈新聞 ABMedia
-- [11-28 14:25] 美股年底能否強勁復甦？兩大12月關鍵考驗將定調- 財經新聞｜Google新聞-聯準會／PChome Online 新聞
-- [11-28 14:53] 黃金跌深反彈後卻卡關！12月升息機率破99% 多頭難越3700關卡｜Google新聞-聯準會／TVBS新聞
+- [11-28 13:52] 討論牆 | Fed 6月聲明全文+最新經濟預測｜Google新聞-聯準會／LINE TODAY
+- [11-28 14:21] 討論牆 | Fed鷹派凍息政策不明 專家警告美股美債恐迎劇烈波動｜Google新聞-聯準會／LINE TODAY
 - [11-28 15:05] Gold, silver surge up to 1 pc despite Fed rate hike fears｜Google News-Fed／Social News XYZ
 - [11-28 15:22] Gold rally puzzles investors: Prices rise despite stronger dollar and higher yields; expert sees ₹1.50 lakh in one year｜Google News-Fed／Livemint
 - [11-28 15:30] Gold price prediction 2027: Should investors buy yellow metal after the recent correction? Experts' views｜Google News-Fed／Livemint
 - [11-28 16:05] 黃金2027年反彈寄望聯準會轉向，MCX期金回升突破12.5萬盧比｜Google新聞-聯準會／BigGo 財經
 - [11-28 16:40] 前高盛策略師警告：股市、黃金恐遭拋售 Fed 12月升息添變數｜Google新聞-聯準會／Yahoo股市
+- [11-28 16:46] 討論牆 | 言簡意賅！華許首秀聯準會聲明132字 「2訊息」遭刪｜Google新聞-聯準會／LINE TODAY
 - [11-28 17:01] U.S. military repelled drones at UK airbase, Iran suspected of involvement - FT｜Investing-Economy
 - [11-28 19:55] 野村示警：Fed轉鴿恐需一場「小型金融危機」引爆，新雲公司倒閉成關鍵觸媒｜Google新聞-聯準會／BigGo 財經
 - [11-28 21:00] 華爾街「黃金訊號」對決鷹派聯準會：Zweig 指標再臨、牛市還撐得住嗎？｜Google新聞-聯準會／美股放大鏡
 - [11-28 22:02] Here is BofA’s 2027 outlook for the U.S. economy｜Investing-Economy
+- [11-28 22:48] 討論牆 | 微軟與通膨數據助攻股市反彈 美債殖利率逼近19年新高｜Google新聞-聯準會／LINE TODAY
+- [11-28 23:36] 討論牆 | 〈貴金屬盤後〉Fed升息預期減弱 金價連四日收紅｜Google新聞-聯準會／LINE TODAY
 - [11-29 00:04] EU set to delay plug-in hybrid emissions rating update until 2030｜Investing-Economy
 - [11-29 00:48] Trump-backed World Liberty crypto token falls around 50% overnight｜Investing-Economy
 - [11-29 00:53] Ukraine says it hit Russian refinery, Transneft pipeline units in fresh strikes｜Investing-Economy
@@ -692,10 +687,9 @@
 - [11-29 10:21] Iran war threatens Saudi energy infrastructure as Houthi attacks intensify｜Investing-Economy
 - [11-29 11:13] China renews Taiwan reunification push following local election results｜Investing-Economy
 
-## 來源分區：國際（188 則）
+## 來源分區：國際（185 則）
 
 - [11-27 13:40] Neuralink腦機介面獲FDA放行關鍵性臨床試驗 衝刺漸凍症患者上市前驗證｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Neuralink獲FDA批准啟動首個植入式腦機介面關鍵性臨床試驗LINK，開放ALS嚴重癱瘓成年患者報名。 試驗聚焦首款產品Telepathy，評估能否用意念操控電腦等設備，並驗證N1植入體與R1手術機器人的安全可靠。 Neuralink稱此為上市申報前關鍵階段。
-- [11-27 13:42] 〈台股盤後〉尾盤強拉197點由黑翻紅 收漲156點守3萬9 PCB、光通訊股走弱｜鉅亨網-頭條（另見：鉅亨網-台股） — 台股27日終場由黑翻紅，收39,308.08點，上漲156.27點、漲幅0.40%，守住39,000點。 台積電漲1.63%收2,180元、鴻海漲1.15%收219元支撐大盤；聯發科、廣達收黑。 ASIC、PCB與光通訊股走弱，創意跌5.57%、金像電跌6.63%、聯亞跌9.71%。
 - [11-27 13:47] AI股爆漲爆跌應加碼或停扣？ 鉅亨買基金攜手元大投信、基金教母拆解兩難｜鉅亨網-頭條
 - [11-27 13:51] 一張21萬變3萬！006208啟動股票分割案三大優勢與市值型ETF布局攻略！｜鉅亨網-頭條（另見：鉅亨網-台股） — 006208啟動分割議案，若通過，交易單價可望由約240元降至30元左右。 分割只改變每股淨值與持股數，投資人總資產、配息權益不變。 006208與0050同追蹤台灣50指數，未來競爭將回到費用率與追蹤品質。
 - [11-27 13:59] 台股修正期ETF怎麼選？看懂「這指標」檢視配息底氣，五檔12月除息ETF實測｜鉅亨網-頭條（另見：鉅亨網-台股） — 台股自10月高點49,968點回落至11月下旬35,442點，波段跌幅近3成，市場憂心高股息ETF 12月配息縮水。 文中指出配息關鍵不在單日漲跌，而在股利所得與資本利得；可看投信官網「基金淨值組成項目」評估。
@@ -710,7 +704,6 @@
 - [11-27 15:30] 泰雷茲擬取得雷射廠Lumibird過半股權光子事業估值4.4億歐元｜鉅亨網-國際股（另見：鉅亨網-國際總經）
 - [11-27 15:30] 日股收盤／日經漲2.11%、本週回升4%半導體股領漲｜鉅亨網-國際股（另見：鉅亨網-國際總經）
 - [11-27 15:32] 台股振盪劇烈不利市場籌資 穎漢現增案繼德宏、榮惠後今按暫停鍵｜鉅亨網-頭條（另見：鉅亨網-台股） — 穎漢科技原擬發行約1.3萬張現增新股籌資約3.1億元，現增價23元、用途為償還銀行借款。 公司今喊暫停現增案，稱因國際經濟環境變化致國內證券市場波動劇烈，為維護股東權益與確保募資完成。 穎漢股價收21.2元低於現增價；台股震盪下，德宏、榮惠-KY也已暫停現增籌資案。
-- [11-27 15:40] 亞股反彈壓抑避險需求 美國公債殖利率隨之攀升｜鉅亨網-頭條（另見：Google新聞-聯準會） — 亞洲股市反彈、風險偏好回升，美國公債價格走低、殖利率全線上揚，10年期升5個基點至4.91%。 紐約市場因感恩節後提前2點收盤，交易清淡；TD Securities稱正向風險情緒與科技股回溫推升殖利率。 OIS顯示市場已完全反映Fed至2027年9月升息兩次，第三次機率70%，兩周前則預估升息三次。
 - [11-27 15:57] 〈房產〉機捷通車10周年 沿線9站周邊宅漲逾5成 以青埔翻倍漲幅最亮眼｜鉅亨網-頭條（另見：鉅亨網-台股）
 - [11-27 16:00] 從「石油美元」到「晶片美元」 全球晶片出口額首度超越油氣｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 德銀稱全球半導體出口額今年首度超越石油與天然氣，2026年Q1達1.61兆美元。 Jim Reid指「晶片美元」或取代「石油美元」，亞洲半導體順差可能回流美國科技股、新創與資料中心。 AI與算力需求推升晶片需求，但晶片股遭拋售；若資金持續流向科技投資，恐加劇資產波動並推升殖利率。
 - [11-27 16:00] 歐股盤前／科技股反彈延續歐洲兩大股指期貨上漲，市場等法國通膨｜鉅亨網-國際股（另見：鉅亨網-國際總經）
@@ -799,19 +792,18 @@
 - [11-28 04:10] 川普新關稅威脅大減 全球早繞道｜Yahoo股市-國際財經 — BBC經濟編輯伊斯蘭（Faisal Islam）撰文分析，美國總統川普本周宣布最新的301關稅措施，不見去年4月在白宮玫瑰園高調揭幕，高喊「解放日」的誇張排場。相反地，這波關稅舉措顯得相當試探性，甚至
 - [11-28 04:15] 鉅亨速報 - Factset 最新調查：Madrigal Pharmaceuticals Inc(MDGL-US)EPS預估下修至-2.05元，預估目標價為665.00元｜鉅亨網-國際股
 - [11-28 04:20] 〈美股盤後〉AI強勢回血！標普創2025年4月來最佳單周 Sandisk飆16% Anthropic重返IPO價｜Yahoo股市-國際財經（另見：Google新聞-美股、鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條） — AI股反彈帶動美股周五全面收高，費半漲4.69%，道瓊、標普、那指本周分別上漲5.46%、5.6%、6.68%。 美光、邁威爾、Sandisk、Lumentum等晶片與AI受惠股大漲，Hypersca
-- [11-28 05:03] 美股回神四指數全紅！AI股帶領科技股勁彈 道瓊飆591點、費半升4.69%｜Yahoo股市-國際財經 — 美股在感恩節假期後重啟交易，適逢黑色星期五購物季登場且美東時間下午1時提前收盤，先前歷經劇烈修正的人工智慧（AI）與半導體族群吸引逢低買盤回流，帶動四大指數週五（27日）全面收紅。
 - [11-28 05:32] 共和黨慘敗後...朝小野大成定局 關稅變川普最強經濟工具｜Yahoo股市-國際財經 — 路透廿五日分析，川普政府廿五日宣布，擬對中國大陸及歐盟等十四個主要貿易夥伴輸美商品加徵關稅。除反映出美國總統川普幾十年來對「關稅」的執念，也凸顯白宮在三日美國期中選舉後面臨的新政治現實，即民主黨即將在
 - [11-28 05:32] 黃仁勳回鍋台灣股民喊一人救全村！BBC揭亞洲過度依賴輝達風險｜Yahoo股市-國際財經 — 黃仁勳強勢回鍋出任輝達執行長，不僅引發輝達在紐約的股價震盪，也在全球人工智慧（AI）產業掀起波瀾，亞洲受到的衝擊尤其明顯。BBC指出，從晶片製造、資料中心到外國投資，AI已成為南韓、台灣、新加坡和馬來
 - [11-28 05:32] 黃仁勳回鍋輝達！華郵指馬斯克鋪路 專家：執行長像羅馬皇帝為所欲為｜Yahoo股市-國際財經 — 輝達執行長黃仁勳使公司陷入危機，外界一度質疑他能否回鍋。華盛頓郵報指出，世界首富馬斯克數年前也曾面臨失去旗下商業帝國掌控權的危機，但兩人最終都掌握公司大權。企業治理專家表示，科技業似乎已摒棄過去曾讓U
 - [11-28 06:00] 談到15%關稅 對台灣未來貿易是正向發展｜Yahoo股市-國際財經 — 上回美國最高法院判決IEEPA關稅不合法以後，個人就已經說明美國還是會找到合適的法規來進行關稅的行動，現在證明個人判斷完全正確。 對於台灣的關稅，維持在上限15%，含蓋
-- [11-28 06:00] 美301關稅定調最低級別！台積電、鴻海穩了？「法人點名AI、鋼鋁這幾檔撿到槍」越南概念股恐臨35％重稅風暴｜Yahoo股市-國際財經 — 美國貿易代表署（USTR）於11月25日正式公布「製造業結構性產能過剩」301條款調查結果，對台灣提出最高15％不疊加的擬議關稅。由於台灣成功列入最低稅率級別，且半導體、資通訊等核心輸美產品多數獲得豁
+- [11-28 06:00] 美301關稅定調最低級別！台積電、鴻海穩了？「法人點名AI、鋼鋁這幾檔撿到槍」越南概念股恐臨35％重稅風暴｜Yahoo股市-國際財經（另見：Google新聞-台積電） — 美國貿易代表署（USTR）於11月25日正式公布「製造業結構性產能過剩」301條款調查結果，對台灣提出最高15％不疊加的擬議關稅。由於台灣成功列入最低稅率級別，且半導體、資通訊等核心輸美產品多數獲得豁
 - [11-28 06:08] AI股領軍強彈！費半勁揚4.69％ 道瓊大漲591點寫近四年最佳單週表現｜Yahoo股市-國際財經 — 即時中心／綜合報導週四因感恩節休市一日，美股週五（27日）也提早收盤，不過在人工智慧（AI）股帶領反彈下，四大指數全面收高。終場道瓊工業指數上漲591.99點、1.18％，收在50,774.94點，同
 - [11-28 06:12] 感恩節後強勁反彈！道瓊飆591點、台積電ADR漲3.21％｜Yahoo股市-國際財經 — 感恩節後強勁反彈！AI股票帶領科技股大漲，美光（Micron）、超微（AMD）和晟碟（SanDisk）股價勁揚，道瓊飆591點。台積電ADR（TSM）漲11.00美元或3.21％、收353.34美元。
 - [11-28 06:38] 感恩節後科技股領軍反彈！美股3大指數收高｜Yahoo股市-國際財經 — [NOWNEWS今日新聞]美股27日在科技股領軍下全面走高，為因感恩節假期縮短交易時間、走勢劇烈震盪的一週畫下句點。道瓊工業指數大漲近600點，標普500指數上漲1.6%，那斯達克指數漲逾2%，其中亞
 - [11-28 07:00] AI股大反攻！費半狂飆4.69％、道瓊大漲591點 日月光ADR暴衝逾6％｜Yahoo股市-國際財經 — [FTNN新聞網]記者莊蕙如／綜合報導美股黑色星期五喜迎強勁反彈行情！儘管感恩節假期使本周交易時間縮短，但在人工智慧（AI）及半導體類股領軍衝鋒下，美股27...
-- [11-28 07:03] 科技股回神結束震盪一週! 美股主指全漲道瓊漲591點、台積電ADR漲3.21%｜Yahoo股市-國際財經 — [Newtalk新聞] 受到人工智慧（AI）巨擘鉅額支出前景不明朗影響，本週股市走勢震盪，在科技股漲勢延續下，為動盪的一週劃下句點，美國股市主要指數27日全部上漲，道瓊工業指數上漲591.99點、1.
+- [11-28 07:03] 科技股回神結束震盪一週! 美股主指全漲道瓊漲591點、台積電ADR漲3.21%｜Yahoo股市-國際財經（另見：Google新聞-美股） — [Newtalk新聞] 受到人工智慧（AI）巨擘鉅額支出前景不明朗影響，本週股市走勢震盪，在科技股漲勢延續下，為動盪的一週劃下句點，美國股市主要指數27日全部上漲，道瓊工業指數上漲591.99點、1.
 - [11-28 07:15] 老黃回歸 玩家遭殃？輝達傳大砍3成遊戲GPU供貨｜Yahoo股市-國際財經 — 輝達執行長黃仁勳復職後傳出震撼彈，供應鏈消息指出第四季遊戲及消費級GPU供應量將大砍20%至30%。由於輝達產能持續優先分配給高獲利的AI資料中心晶片，遊戲顯卡恐再度面臨缺貨與價格飆漲危機。玩家若想升
-- [11-28 07:21] 感恩節假期過後半日交易 AI買盤反彈、美股收漲｜Yahoo股市-國際財經 — 美國股市週五（11/27）進行感恩節假期後的半日交易。在AI買盤回彈下，3大指數紛紛收高。
+- [11-28 07:21] 感恩節假期過後半日交易 AI買盤反彈、美股收漲｜Yahoo股市-國際財經（另見：Google新聞-美股） — 美國股市週五（11/27）進行感恩節假期後的半日交易。在AI買盤回彈下，3大指數紛紛收高。
 - [11-28 07:30] 〈熱門股〉華通LEO題材夯獲外資回補 股價周漲20%站上月線｜鉅亨網-頭條（另見：Google新聞-加權指數、鉅亨網-台股）
 - [11-28 08:03] 美股回神！科技股帶動4大指數反彈 道瓊寫4年最大單週漲幅｜Yahoo股市-國際財經（另見：Google新聞-美股） — 美股因感恩節休市1天，週五（27日）恢復交易後迎來強勁反彈，由科技股帶頭領漲。儘管近期市場擔憂AI估值過高而歷經劇烈震盪，但本週標普與那指仍雙雙創下數月以來的最佳單週表現，道瓊更寫下4年來最大單週漲幅
 - [11-28 08:42] 黃仁勳曾稱太大難走私 輝達Blackwell機櫃驚現上海、黃樂丈夫任資料中心總裁｜Yahoo股市-國際財經 — 輝達（Nvidia）執行長黃仁勳先前承認與中國女子黃樂有染，美媒最新報導指出，由黃樂丈夫康偉擔任總裁的上海「瓏睿長三角」資料中心，已安裝輝達的Blackwell高階晶片。這是外界首次發現Blackwe
@@ -859,7 +851,7 @@
 - [11-28 19:30] 銅價上漲仍難抵減損智利銅礦商Codelco前三季產量減9%｜鉅亨網-國際股（另見：鉅亨網-國際總經）
 - [11-28 19:52] 台積電除息倒數 聯準會12月9日決議升息 市場押99%機率再升一碼 AI供應鏈雙法說！台達電和廣達12月9日同日出招 中油油價連11周凍漲｜投資早知道｜Yahoo股市-國際財經（另見：Google新聞-台積電、Google新聞-台股、Google新聞-聯準會） — 本周【投資早知道】聚焦在台積電除息倒數， 12月9日截止買進；聯準會12月9日決議升息，市場押99%機率再升一碼 ；AI供應鏈雙法說！台達電和廣達12月9日同日出招 ；以及油價連11周凍漲！11月30
 - [11-28 20:10] 黃仁勳深陷調查風暴恐缺席輝達GTC！大會首次落地華盛頓、算力商機與美國戰略成焦點｜Yahoo股市-國際財經（另見：鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條） — 輝達GTC 11月30日至12月3日移師華府，黃仁勳主題演講改由副總裁巴克代打。 黃仁勳12月1日、3日分別接受眾院閉門問詢與參院聽證，國安及出口管制壓力升高。 AI投資降溫下，輝達須證明Vera R
-- [11-28 21:10] 輝達股價面臨劇烈波動！黃仁勳將出席國會聽證、Dan Ives：全世界都在關注｜Yahoo股市-國際財經（另見：鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條） — 黃仁勳下周赴美國國會，周二閉門、周四公開聽證會，市場密切關注。 Wedbush艾夫斯稱聽證會將左右輝達與科技股短線股價，輝達目標價250美元。 他看好黃仁勳重返執行長後前景，但仍提資料中心、中國銷售限
+- [11-28 21:10] 輝達股價面臨劇烈波動！黃仁勳將出席國會聽證、Dan Ives：全世界都在關注｜Yahoo股市-國際財經（另見：Google新聞-美股、鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條） — 黃仁勳下周赴美國國會，周二閉門、周四公開聽證會，市場密切關注。 Wedbush艾夫斯稱聽證會將左右輝達與科技股短線股價，輝達目標價250美元。 他看好黃仁勳重返執行長後前景，但仍提資料中心、中國銷售限
 - [11-28 21:13] 泰山及福壽轉投資中聯油脂處大幅虧損、生產線仍停工 決撤銷公發｜鉅亨網-頭條（另見：鉅亨網-台股） — 中聯油脂因沙拉油含致癌苯駢芘超標、違反食安法，遭裁罰1.66億元，約1300公噸問題油流入市面。 公司自7月起停工，11月雖3度申請復工仍待審，今董事會通過申請停止股票公開發行。 中聯油脂2026年上半年淨損5.91億元、每股虧損9.85元；事件也拖累福懋油、福壽、泰山回收認列損失。
 - [11-28 23:00] 美國商用不動產交易轉弱辦公室續貸承壓、資料中心在建容量八成已預租｜鉅亨網-國際股（另見：鉅亨網-國際總經）
 - [11-28 23:00] 美國黑五網購達131億美元、年增11.1%遊戲與電子產品買氣突出｜鉅亨網-國際股（另見：鉅亨網-國際總經）
