@@ -174,10 +174,10 @@ def run(d, out, shot, css):
         if status in ("翻轉", "近期轉向", "轉弱"):
             changed.append(row)
     files = []
-    fn = out / f"7_訊號回測追蹤_{ds}.png"
+    fn = out / f"5_訊號回測追蹤_{ds}.png"
     render_track(fn, d, days, base, rows, shot, css)
     files.append(fn)
-    fn = out / f"8_今日訊號股_{ds}.png"
+    fn = out / f"6_今日訊號股_{ds}.png"
     render_hits(fn, d, rows, shot, css)
     files.append(fn)
 

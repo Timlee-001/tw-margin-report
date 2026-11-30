@@ -1,10 +1,10 @@
 """台股融資增減日報（上市＋上櫃）
 
 條件：
-  - 成交值前 100、成交量前 100（個股，排除 ETF）
+  - 成交量前 100（個股，排除 ETF）
   - 篩選：融資佔股本（今日融資餘額 ÷ 發行張數）> 1%
   - 排序：融資增減幅（融資增減 ÷ 前日融資餘額），增幅前 20、減幅前 20
-輸出：reports/YYYYMMDD/ 4 張 PNG + summary.md，並更新 reports/latest.json
+輸出：reports/YYYYMMDD/ 2 張融資 PNG + summary.md，並更新 reports/latest.json
 
 每天另存全市場原始資料：data/margin/YYYYMMDD.csv
 
@@ -292,7 +292,7 @@ def render_surge(path, date_s, lst):
             f'<header style="background:#8a3ffc"><h1>爆量上漲股（{len(lst)} 檔）</h1>'
             f'<p>{date_s}　上市＋上櫃｜漲幅 &gt; {SURGE_PCT:g}%、成交 &gt; {SURGE_VOL:,} 張、量 ≥ 5日均量 {SURGE_RATIO:g} 倍、收盤 &lt; {PRICE_MAX} 元</p></header>'
             f'<section>{body}<p class=note>量比 = 今日張數 ÷ 前 5 個交易日平均張數。融資欄為當日融資餘額變化。'
-            f'<br>標記：連2日＝昨天也爆量上漲；融資增幅榜／減幅榜＝出現在今天融資報表（成交值或成交量前100）；'
+            f'<br>標記：連2日＝昨天也爆量上漲；融資增幅榜／減幅榜＝出現在今天融資報表（成交量前100）；'
             f'融資大增＝融資增幅 ≥ 5%；漲但融資減＝股價大漲但融資餘額減少。</p></section>'
             f'<footer>資料：臺灣證券交易所、證券櫃檯買賣中心｜僅供參考，非投資建議</footer>')
     shot(path, page)
@@ -340,7 +340,7 @@ def build(d, rows):
     out.mkdir(parents=True, exist_ok=True)
     files, summary = [], [f"# 融資增減日報 {date_s}", ""]
     margin_lists = {}
-    for n, (key, label) in enumerate([("amt", "成交值"), ("vol", "成交量")]):
+    for n, (key, label) in enumerate([("vol", "成交量")]):
         pool, inc, dec = rank(rows, key)
         margin_lists[key] = (inc, dec)
         for m, (lst, is_inc, word) in enumerate([(inc, True, "增幅"), (dec, False, "減幅")]):
@@ -392,10 +392,10 @@ def build(d, rows):
             fol.append(f)
         fol.sort(key=lambda x: -x["c"])
         prev_s = prev[0][0].strftime("%Y/%m/%d")
-        fn = out / f"5_爆量上漲股_{ds}.png"
+        fn = out / f"3_爆量上漲股_{ds}.png"
         render_surge(fn, date_s, s_today)
         files.append(str(fn.relative_to(ROOT)))
-        fn = out / f"6_昨日爆量股今日表現_{ds}.png"
+        fn = out / f"4_昨日爆量股今日表現_{ds}.png"
         render_follow(fn, date_s, prev_s, fol)
         files.append(str(fn.relative_to(ROOT)))
 

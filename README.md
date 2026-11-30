@@ -2,13 +2,13 @@
 
 每個交易日 21:35 由 Claude 排程寫入 `trigger/run.txt` 觸發 GitHub Actions 執行 `report.py --today`（23:40 定時備援）：
 
-- 範圍：上市＋上櫃個股（不含 ETF），成交值前 100、成交量前 100
+- 範圍：上市＋上櫃個股（不含 ETF），成交量前 100（2026/11/30 起取消成交值前 100 的兩張圖）
 - 篩選：融資佔股本 > 1%、收盤價 < 500 元、當日成交 > 5,000 張（爆量股同樣限收盤 < 500 元、成交 > 5,000 張）
 - 排序：融資增減幅（融資增減 ÷ 前日融資餘額），增幅、減幅各前 20
 - 另外：爆量上漲股（漲幅 > 5%、成交 > 5,000 張、量 ≥ 前5日均量 1.5 倍），附融資交叉比對，以及昨日爆量股的今日表現
-- 輸出：`reports/YYYYMMDD/` 6 張圖＋`summary.md`＋`analysis.json`；最新一期見 `reports/latest.json`；執行狀態見 `reports/last_run.txt`
+- 輸出：`reports/YYYYMMDD/` 圖片＋`summary.md`＋`analysis.json`；最新一期見 `reports/latest.json`；執行狀態見 `reports/last_run.txt`
 
-- 訊號回測追蹤（`signals.py`）：每天用累積資料重算 12 個「隔天跑贏／跑輸大盤」訊號，和 `data/signals_baseline.json`（2026/11/29 的結論）比較，標出「轉弱／近期轉向／翻轉」的訊號；另列今天出現這些訊號的股票（第 7、8 張圖）
+- 訊號回測追蹤（`signals.py`）：每天用累積資料重算 12 個「隔天跑贏／跑輸大盤」訊號，和 `data/signals_baseline.json`（2026/11/29 的結論）比較，標出「轉弱／近期轉向／翻轉」的訊號；另列今天出現這些訊號的股票（第 5、6 張圖）
 - 原始資料：每天另存上市＋上櫃全部個股的行情與融資到 `data/margin/YYYYMMDD.csv`（Excel 可直接開），供日後分析
 - 補存過去資料：修改 `backfill_trigger/range.txt`（起日 迄日），或 Actions →「補存融資原始資料」
 
