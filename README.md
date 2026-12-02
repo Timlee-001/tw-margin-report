@@ -34,3 +34,12 @@
 - 時間範圍：上一個台股交易日 13:30 收盤 ～ 當天 08:00（週一＝上週五收盤起；連假後從最後交易日收盤起）；台股休市日不整理
 - 來源：鉅亨網、Yahoo 奇摩股市、Google 新聞、CNBC、MarketWatch、Investing.com；另附主要指數／匯率／商品行情
 - 輸出：`reports/news/YYYYMMDD/headlines.md`（原始清單）、`markets.json`；Claude 分類整理後寫回 `digest.md` 並傳到手機
+
+# 開盤漲跌分布
+
+每個交易日 08:50 由 Claude 排程寫入 `opening_trigger/run.txt` 觸發 GitHub Actions 執行 `opening.py`：
+
+- 08:55 前選好：前一交易日上市＋上櫃個股（不含 ETF）成交張數前 30 名（來源 `data/margin/前一交易日.csv`）
+- 09:00 開盤後每 2 秒向證交所即時行情抓開盤價，30 檔到齊就出圖（最晚 09:01:00；未成交的另外列出，漲跌停鎖住以漲跌停價計）
+- 分組（開盤價 vs 昨收）：≥+4%｜+2～+4%｜+0.5～+2%｜−0.5～+0.5%｜−2～−0.5%｜−4～−2%｜≤−4%
+- 輸出：`reports/opening/YYYYMMDD/` 圖＋`result.json`；最新一期 `reports/opening/latest.json`；狀態 `reports/opening/last_run.txt`
