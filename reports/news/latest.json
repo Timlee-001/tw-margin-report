@@ -1,14 +1,14 @@
 {
- "date": "20261202",
- "start": "2026-12-01T13:30:00+08:00",
- "end": "2026-12-02T07:57:13.878148+08:00",
- "count": 804,
+ "date": "20261203",
+ "start": "2026-12-02T13:30:00+08:00",
+ "end": "2026-12-03T07:56:59.298986+08:00",
+ "count": 760,
  "sources_ok": 28,
  "sources_total": 28,
  "files": {
-  "headlines_md": "reports/news/20261202/headlines.md",
-  "headlines_json": "reports/news/20261202/headlines.json",
-  "markets": "reports/news/20261202/markets.json",
-  "digest": "reports/news/20261202/digest.md"
+  "headlines_md": "reports/news/20261203/headlines.md",
+  "headlines_json": "reports/news/20261203/headlines.json",
+  "markets": "reports/news/20261203/markets.json",
+  "digest": "reports/news/20261203/digest.md"
  }
 }
