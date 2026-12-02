@@ -1,0 +1,42 @@
+name: 開盤漲跌分布
+
+# 由 Claude 排程在每個交易日約 08:50 寫入 opening_trigger/run.txt 觸發。
+# 程式會先選好前一交易日成交量前 30 名，等 09:00 開盤抓到開盤價後立刻出圖並存回。
+on:
+  push:
+    branches: [main]
+    paths: ["opening_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opening
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝中文字型與套件
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q requests pillow
+      - name: 等開盤並出圖
+        run: python opening.py --force
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "opening-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/opening
+          git diff --cached --quiet && exit 0
+          git commit -m "開盤漲跌分布 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 2; done
