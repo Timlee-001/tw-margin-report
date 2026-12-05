@@ -153,6 +153,10 @@ details.info summary::-webkit-details-marker{display:none}
 details.info[open] summary{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
 details.info .ibox{flex-basis:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
 details.info .ibox p{margin:4px 0}
+.ptab.pair .sb{display:none}.ptab.pair.flip .sa{display:none}.ptab.pair.flip .sb{display:inline}
+.ptab .sw{font-style:normal;margin-left:6px;font-size:13px;color:var(--mute);opacity:.55}
+.ptab.pair[aria-selected=true] .sw{opacity:1;color:var(--accent-ink,#8a6400);background:var(--hi);border-radius:6px;padding:1px 5px}
+.bigcard .ptab .u em{color:var(--up)}.bigcard .ptab .d em{color:var(--dn)}
 </style>
 
 <h2 class="lower fold" id="foldNews"><button type="button" aria-expanded="true" aria-controls="newscard">新聞</button></h2>
@@ -185,15 +189,11 @@ details.info .ibox p{margin:4px 0}
 <h2 class="lower">每日榜單與資料</h2>
 <div class="bigcard" id="maincard">
 <nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
-  <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
-  <button class="ptab d" data-p="fall">爆量下跌股<em id="c_fall"></em></button>
-  <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
-  <button class="ptab d" data-p="dec">融資減幅<em id="c_dec"></em></button>
-  <button class="ptab u" data-p="bpos">正乖離<em id="c_bpos"></em></button>
-  <button class="ptab d" data-p="bneg">負乖離<em id="c_bneg"></em></button>
+  <button class="ptab pair" data-p="surge" data-a="surge" data-b="fall" title="再點一下切換上漲／下跌"><span class="sa u">爆量上漲股<em id="c_surge"></em></span><span class="sb d">爆量下跌股<em id="c_fall"></em></span><i class="sw" aria-hidden="true">⇄</i></button>
+  <button class="ptab pair" data-p="inc" data-a="inc" data-b="dec" title="再點一下切換增幅／減幅"><span class="sa u">融資增幅<em id="c_inc"></em></span><span class="sb d">融資減幅<em id="c_dec"></em></span><i class="sw" aria-hidden="true">⇄</i></button>
+  <button class="ptab pair" data-p="bpos" data-a="bpos" data-b="bneg" title="再點一下切換正／負乖離"><span class="sa u">正乖離<em id="c_bpos"></em></span><span class="sb d">負乖離<em id="c_bneg"></em></span><i class="sw" aria-hidden="true">⇄</i></button>
+  <button class="ptab pair" data-p="wtop" data-a="wtop" data-b="wbot" title="再點一下切換增加／減少"><span class="sa u">集保大戶增加<em id="c_wtop"></em></span><span class="sb d">集保大戶減少<em id="c_wbot"></em></span><i class="sw" aria-hidden="true">⇄</i></button>
   <button class="ptab" data-p="warr">權證籌碼</button>
-  <button class="ptab u" data-p="wtop">集保大戶增加<em id="c_wtop"></em></button>
-  <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
 </nav>
 <section class="panel" data-p="surge"><h2>爆量上漲股</h2>
   <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="surgeT"></div></section>
@@ -613,10 +613,12 @@ function showP(p){
   const tgt=document.querySelector(`.panel[data-p="${p}"]`); if(!tgt)return;
   const g=tgt.dataset.g||'main';
   document.querySelectorAll('.panel').forEach(x=>{if((x.dataset.g||'main')===g)x.classList.toggle('on',x===tgt)});
+  document.querySelectorAll('#ptabs .ptab.pair').forEach(x=>{if(x.dataset.a===p||x.dataset.b===p){x.dataset.p=p;x.classList.toggle('flip',x.dataset.b===p)}});
   document.querySelectorAll(g==='top'?'#ptabsTop .ptab':'#ptabs .ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
   try{localStorage.setItem(g==='top'?'dash_pt':'dash_p',p)}catch(e){}
 }
-$('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
+  if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
 document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
 [['foldTop','topcard','dash_fold_top'],['foldNews','newscard','dash_fold_news']].forEach(([h,id,k])=>{const b=$(h).querySelector('button'), c=$(id);
   const set=open=>{b.setAttribute('aria-expanded',open);c.classList.toggle('folded',!open);try{localStorage.setItem(k,open?'1':'0')}catch(e){}};
