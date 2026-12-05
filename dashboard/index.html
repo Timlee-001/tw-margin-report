@@ -68,17 +68,7 @@ button,input{font:inherit;color:inherit}
 @media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main class="wrap">
-<section class="lead" id="lead"><div><h2 id="headline">　</h2><p class="mu" id="sub" style="margin:8px 0 0"></p>
-  <div class="zones" id="zones"></div>
-  <details class="rules"><summary>判斷規則（依當天上榜組合自動分類，僅供觀察，非投資建議）</summary><ul>
-  <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
-  <li>爆量上漲 +1；爆量下跌 −1。</li>
-  <li>爆量上漲＋融資減少 +1（上漲較可能來自現股買盤）；爆量上漲＋融資大增（≥5%）−1（散戶借錢追價，留意隔日賣壓）。</li>
-  <li>爆量下跌＋融資增加 −1（有人借錢接刀）；爆量下跌＋融資減少 +1（融資退場、籌碼較乾淨）。</li>
-  <li id="calibLi"></li>
-  <li>當週集保大戶增加 +2、減少 −2；同時是週報的偏多／偏空觀察再 ±1。</li>
-  <li>新聞不計分（只在個股 5 日紀錄裡註明「新聞摘要有提到」）。</li>
-  <li>合計 ≥ +2 列「偏多」、≤ −2 列「偏空」，其餘「持平」。</li></ul></details></div>
+<section class="lead" id="lead"><div><h2 id="headline">　</h2></div>
   <div class="meters" id="meters" style="display:none"></div></section>
 
 <style>
@@ -129,6 +119,7 @@ details.info .ibox p{margin:4px 0}
 </style>
 <nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
   <button class="ptab" data-p="watch">⭐ 自選股<em id="c_watch"></em></button>
+  <button class="ptab" data-p="zone">多空分區<em id="c_zone"></em></button>
   <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
   <button class="ptab d" data-p="fall">爆量下跌股<em id="c_fall"></em></button>
   <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
@@ -145,6 +136,18 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
   <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，例如 2330 或 台積電" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
   <div class="scroll" id="watchT"></div></section>
+<section class="panel" data-p="zone"><h2>偏多・持平・偏空</h2>
+  <div class="hint">依當天上榜組合自動分類，僅供觀察，非投資建議。<ul>
+  <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
+  <li>爆量上漲 +1；爆量下跌 −1。</li>
+  <li>爆量上漲＋融資減少 +1（上漲較可能來自現股買盤）；爆量上漲＋融資大增（≥5%）−1（散戶借錢追價，留意隔日賣壓）。</li>
+  <li>爆量下跌＋融資增加 −1（有人借錢接刀）；爆量下跌＋融資減少 +1（融資退場、籌碼較乾淨）。</li>
+  <li id="calibLi"></li>
+  <li>當週集保大戶增加 +2、減少 −2；同時是週報的偏多／偏空觀察再 ±1。</li>
+  <li>新聞不計分（只在個股 5 日紀錄裡註明「新聞摘要有提到」）。</li>
+  <li>合計 ≥ +2 列「偏多」、≤ −2 列「偏空」，其餘「持平」。</li></ul></div>
+  <p class="mu" id="sub" style="margin:0 0 4px;font-size:14px"></p>
+  <div class="zones" id="zones"></div></section>
 <section class="panel" data-p="surge"><h2>爆量上漲股</h2>
   <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="surgeT"></div></section>
 <section class="panel" data-p="fall"><h2 class="dn">爆量下跌股</h2>
@@ -339,8 +342,9 @@ function render(D){
   const hot=(day.surge||[]).filter(r=>r.mbal>=5).length;
   $('headline').textContent = day.surge==null ? `${f.md} ${f.wd}：盤前新聞已到，收盤報表晚上更新`
     : `${f.md} ${f.wd}：${ns} 檔爆量上漲` + (hot?`（${hot} 檔融資同步大增）`:'') + (day.fall?`、${day.fall.length} 檔爆量下跌`:'') + (dups.length?`；${dups.length} 檔重複上榜`:'');
-  $('sub').textContent = dups.length?'重複上榜的股票依上榜組合分成三區（表格中以黃底標示），點股票可看 5 日紀錄：':'';
+  $('sub').textContent = dups.length?'當天出現在兩張以上榜單的股票，依上榜組合分成三區（各表格中以黃底標示），點股票看 K 線與 5 日紀錄：':'';
   const Z=[['bull','偏多','up'],['flat','持平',''],['bear','偏空','dn']];
+  $('c_zone').innerHTML=dups.length?`<span class="up">${dups.filter(x=>x.zone==='bull').length}</span>／${dups.filter(x=>x.zone==='flat').length}／<span class="dn">${dups.filter(x=>x.zone==='bear').length}</span>`:'';
   $('zones').innerHTML = dups.length ? Z.map(([z,t,c])=>{const xs=dups.filter(x=>x.zone===z); if(z==='bear')xs.reverse();
     return `<div class="zone ${z}"><h3 class="${c}">${t}<small>${xs.length} 檔</small></h3><div class="zlist">${xs.map((x,i)=>`<button class="pick" data-code="${esc(x.code)}"><span class="nm">${esc(x.name)}</span> <span class="mu">${esc(x.code)}</span><span class="sc ${x.score>0?'up':x.score<0?'dn':'mu'}">${x.score>0?'+':''}${x.score}</span><span class="rs" title="${esc(x.tags.join('＋')+'：'+x.why.join('、'))}">${x.why.map(esc).join('、')}</span></button>`).join('')||'<p class="mu" style="margin:4px 0">無</p>'}</div>${xs.length>3?`<div class="zhint">↓ 還有 ${xs.length-3} 檔，在框內滾動查看</div>`:''}</div>`}).join('') : '';
   const mx=Math.max(ns||0,ni||0,nd||0,1);
