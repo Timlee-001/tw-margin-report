@@ -553,7 +553,7 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
   { // 成交量縱軸：最高量、近 5 日均量
     const vb=ph+16+vh, fmtV=v=>v>=10000?(v/10000).toFixed(1)+'萬':Math.round(v).toLocaleString(), a5=K.slice(-5).reduce((t,r)=>t+r[5],0)/Math.min(5,n), ya=vb-a5/vmax*vh;
     g+=`<line x1="0" x2="${pw}" y1="${ph+16}" y2="${ph+16}" stroke="var(--line)"/><text x="${pw+4}" y="${ph+16+9}" font-size="10.5" fill="var(--mute)">${fmtV(vmax)}</text>`;
-    g+=`<line x1="0" x2="${pw}" y1="${ya}" y2="${ya}" stroke="#D9A21B" stroke-dasharray="4 3" stroke-width="1.2"/><text x="${pw+4}" y="${Math.min(vb-2,Math.max(ph+30,ya+4))}" font-size="10.5" fill="#B07F00">5日均 ${fmtV(a5)}</text>`;
+    g+=`<line x1="0" x2="${pw}" y1="${ya}" y2="${ya}" stroke="#D9A21B" stroke-dasharray="4 3" stroke-width="1.2"/><text x="${pw+4}" y="${Math.min(vb-14,Math.max(ph+30,ya-2))}" font-size="10.5" fill="#B07F00"><tspan>5日均</tspan><tspan x="${pw+4}" dy="12">${fmtV(a5)}</tspan></text>`;
   }
   g+=`<line id="kx" x1="0" x2="0" y1="0" y2="${ph+16+vh}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
   fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近 20 日 K 線">${g}<rect x="0" y="0" width="${pw}" height="${H}" fill="transparent" id="khit"/></svg>`;
