@@ -163,7 +163,7 @@ def bias_rank(D, all_d):
         base = close - (diff or 0)
         rows.append(dict(code=c, name=r["名稱"], mkt=r.get("市場", ""), close=close,
                          pct=round((diff or 0) / base * 100, 2) if base else None,
-                         vol5=round(sum(vs) / 5), b20=b, p20=position(c, D, 20, all_d),
+                         vol5=round(sum(vs) / 5), b20=b, b60=bias(c, D, 60, all_d),
                          mbal=r1(fnum(r.get("融資增減幅%")), 1), mpct=r1(fnum(r.get("融資佔股本%")))))
     pos_ = sorted([x for x in rows if x["b20"] > 0], key=lambda x: -x["b20"])[:BIAS_TOP]
     neg_ = sorted([x for x in rows if x["b20"] < 0], key=lambda x: x["b20"])[:BIAS_TOP]
@@ -297,11 +297,11 @@ def main():
     days = [day(D) for D in reversed(dates)]
     # 連續爆量下跌：前一個交易日也在榜上
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
-    # 短期（20 日）位階、月線乖離率
+    # 月線（20 日）、季線（60 日）乖離率
     for d in days:
         for k in ("surge", "fall", "inc", "dec"):
             for x in d.get(k) or []:
-                x["p20"] = position(x["code"], d["date"], 20, all_d)
+                x["b60"] = bias(x["code"], d["date"], 60, all_d)
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
         d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
     for d in days:
