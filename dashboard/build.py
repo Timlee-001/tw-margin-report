@@ -4,7 +4,8 @@
 以及最近 5 週的「集保大戶週報」整理成一個 data.json，
 給 Claude 網頁（每日盤勢彙整）讀取。只讀 repository 裡已經存好的檔案，不連網。
 
-用法：python dashboard/build.py [輸出路徑，預設 dashboard/data.json]
+用法：python dashboard/build.py [輸出路徑，預設 dashboard/data.json] [--watch 2330,3529,...]
+      --watch：使用者的自選股代號，保證收錄它們的 K 線資料
 """
 import csv
 import datetime as dt
@@ -286,7 +287,14 @@ def week(path):
 
 
 def main():
-    dest = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dashboard" / "data.json"
+    args = sys.argv[1:]
+    watch = set()
+    if "--watch" in args:
+        i = args.index("--watch")
+        if i + 1 < len(args):
+            watch = {c.strip().upper() for c in args[i + 1].split(",") if c.strip()}
+        args = args[:i] + args[i + 2:]
+    dest = pathlib.Path(args[0]) if args else ROOT / "dashboard" / "data.json"
     dates = set()
     for p in REP.glob("2*/analysis.json"):
         dates.add(p.parent.name)
@@ -319,7 +327,7 @@ def main():
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:
         codes |= {x["code"] for x in w["top"] + w["bottom"]}
-    kd = kline(codes, all_d)
+    kd = kline(codes | watch, all_d)
     cp = ROOT / "data" / "bias_calib.json"
     calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
     if calib:

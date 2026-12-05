@@ -112,6 +112,11 @@ tr.hl td{background:var(--hi)}
 .ptab.u em{color:var(--up)}.ptab.d em{color:var(--dn)}
 .ptab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ptab[aria-selected=true] em{color:inherit}
 .ptab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.wadd{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.wdel{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:15px}.wdel:hover{color:var(--up)}
+.wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
+.wstar.on{background:#fff3c4;border-color:#f0b429}
 .panel{display:none;padding:16px 0 6px}.panel.on{display:block}
 .panel h2{font-size:24px;margin:0}
 .ttl{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px}
@@ -123,6 +128,7 @@ details.info .ibox{flex-basis:100%;background:var(--pane);border:1px solid var(-
 details.info .ibox p{margin:4px 0}
 </style>
 <nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
+  <button class="ptab" data-p="watch">⭐ 自選股<em id="c_watch"></em></button>
   <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
   <button class="ptab d" data-p="fall">爆量下跌股<em id="c_fall"></em></button>
   <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
@@ -134,6 +140,11 @@ details.info .ibox p{margin:4px 0}
   <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
   <button class="ptab" data-p="news">盤前新聞</button>
 </nav>
+<section class="panel" data-p="watch"><h2>⭐ 自選股</h2>
+  <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
+  <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
+  <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，例如 2330 或 台積電" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
+  <div class="scroll" id="watchT"></div></section>
 <section class="panel" data-p="surge"><h2>爆量上漲股</h2>
   <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="surgeT"></div></section>
 <section class="panel" data-p="fall"><h2 class="dn">爆量下跌股</h2>
@@ -338,7 +349,7 @@ function render(D){
   $('c_surge').textContent=ns??''; $('c_fall').textContent=day.fall?.length??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
   $('c_bpos').textContent=day.bpos?.length??''; $('c_bneg').textContent=day.bneg?.length??'';
   $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
-  $('warrT').innerHTML=warrT(day.warrant);
+  $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
   $('nrange').textContent=day.news?.range||''; $('newsB').innerHTML=newsB(day.news);
@@ -372,12 +383,62 @@ function openStock(q){
     const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
     else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
-  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span></h3>
+  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><button class="wstar" data-c="${esc(code)}"></button></h3>
   <div class="sgrid"><div><p class="mu" style="margin:0 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
   ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}</div>
   <div class="kc" id="kc"></div></div>`;
-  $('dlg').classList.add('on'); $('x').focus(); kOpen(code);
+  $('dlg').classList.add('on'); $('x').focus(); kOpen(code); renderWatch();
 }
+// ---- 自選股（存在 artifact 資料庫 watch/list；無法使用時改存本機） ----
+let WATCH=[], wdoc=null, wLocal=false;
+function wSave(){ if(wdoc) return wdoc.set({codes:WATCH, updated:new Date().toISOString()}).catch(e=>{$('wmsg').textContent='儲存失敗：'+(e?.code||'')});
+  try{localStorage.setItem('dash_watch',JSON.stringify(WATCH))}catch(e){} }
+function nameOf(c){return DATA?.kline?.[c]?.n || ''}
+function findCode(q){q=q.trim().toUpperCase(); if(!q)return null;
+  if(/^[0-9][0-9A-Z]{3,5}$/.test(q))return q;
+  const k=Object.entries(DATA?.kline||{}).find(([,v])=>v.n===q)||Object.entries(DATA?.kline||{}).find(([,v])=>v.n.includes(q)); return k?k[0]:null}
+function wAdd(code){ if(!code||WATCH.includes(code))return; WATCH=[...WATCH,code]; wSave(); renderWatch(); }
+function wDel(code){ WATCH=WATCH.filter(c=>c!==code); wSave(); renderWatch(); }
+function wRow(code){
+  const K=DATA?.kline?.[code]; const md=cur?cur.slice(4):null;
+  const name=nameOf(code)||'（尚無資料）';
+  if(!K) return {code,name,none:true};
+  let i=K.k.findIndex(r=>r[0]===md); if(i<0)i=K.k.length-1;
+  const r=K.k[i], p=K.k[i-1], prev5=K.k.slice(Math.max(0,i-5),i), a5=prev5.length?prev5.reduce((t,x)=>t+x[5],0)/prev5.length:null;
+  const day=DATA.days.find(d=>d.date===cur), tags=[];
+  if(day){for(const [k,L] of [['爆量漲',day.surge],['爆量跌',day.fall],['融資增',day.inc],['融資減',day.dec],['正乖離',day.bpos],['負乖離',day.bneg]])if((L||[]).some(x=>x.code===code))tags.push(k);
+    const w=day.warrant; if(w){if((w.bull||[]).some(x=>x.code===code))tags.push('權證偏多'); if((w.bear||[]).some(x=>x.code===code))tags.push('權證偏空')}}
+  const z=dupsOf(day||{}).find(x=>x.code===code);
+  const bias=(m)=>m?Math.round((r[4]-m)/m*1000)/10:null;
+  return {code,name,date:r[0],close:r[4],pct:p?Math.round((r[4]-p[4])/p[4]*10000)/100:null,vol:r[5],vr:a5?Math.round(r[5]/a5*10)/10:null,
+    b20:bias(r[7]),b60:bias(r[8]),ma:[[10,r[6]],[20,r[7]],[60,r[8]],[120,r[9]]],tags,zone:z?.zone,score:z?.score};
+}
+function renderWatch(){
+  $('c_watch').textContent=WATCH.length||'';
+  document.querySelectorAll('.wstar').forEach(b=>{const on=WATCH.includes(b.dataset.c);b.classList.toggle('on',on);b.textContent=on?'★ 已在自選':'☆ 加入自選'});
+  if(!DATA)return;
+  if(!WATCH.length){$('watchT').innerHTML='<p class="empty">還沒有自選股。在上面輸入代號或名稱加入。</p>';return}
+  const rows=WATCH.map(wRow), zl={bull:'偏多',bear:'偏空',flat:'持平'};
+  $('watchT').innerHTML=`<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>成交張</th><th>量÷5日均</th><th>月線<br>乖離%</th><th>季線<br>乖離%</th><th>站上均線</th><th class="l">當天上榜／分區</th><th></th></tr></thead><tbody>${
+  rows.map(r=>r.none?`<tr><td class="l">${esc(r.code)} <span class="mu">${esc(r.name)}</span></td><td colspan="8" class="mu" style="text-align:left">下次排程更新後出現資料</td><td><button class="wdel" data-del="${esc(r.code)}" aria-label="移除">✕</button></td></tr>`:
+  `<tr><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol,0)}</td><td>${r.vr==null?'—':num(r.vr,1)+' 倍'}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td>
+  <td>${r.ma.map(([n,m])=>m==null?'':`<span class="tg ${r.close>=m?'r':'g'}" title="MA${n} ${m}">${n}</span>`).join('')}</td>
+  <td class="l">${r.zone?`<span class="tg ${r.zone==='bull'?'wl':r.zone==='bear'?'ws':''}">${zl[r.zone]} ${r.score>0?'+':''}${r.score}</span>`:''}${r.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join('')||(r.zone?'':'<span class="mu">—</span>')}</td>
+  <td><button class="wdel" data-del="${esc(r.code)}" aria-label="移除 ${esc(r.name)}">✕</button></td></tr>`).join('')}</tbody></table>`;
+}
+$('wform').addEventListener('submit',e=>{e.preventDefault();const c=findCode($('wq').value);
+  if(!c){$('wmsg').textContent='找不到這檔股票，請改用代號';return}
+  $('wmsg').textContent=WATCH.includes(c)?'已經在自選裡了':`已加入 ${nameOf(c)||c}`; wAdd(c); $('wq').value='';});
+document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();wDel(d.dataset.del)}
+  const s=e.target.closest('.wstar');if(s){const c=s.dataset.c;WATCH.includes(c)?wDel(c):wAdd(c)}},true);
+(async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(db){wdoc=db.doc('watch/list');
+    const t=setTimeout(()=>{$('wmsg').textContent='自選清單暫時讀不到，稍後再試'},10000);
+    wdoc.onSnapshot(sn=>{clearTimeout(t);const c=sn.exists?sn.data()?.codes:null;WATCH=Array.isArray(c)?c.filter(x=>typeof x==='string').slice(0,200):[];renderWatch()},
+      ()=>{clearTimeout(t);$('wmsg').textContent='自選清單讀取失敗'});
+  } else {wLocal=true;try{WATCH=JSON.parse(localStorage.getItem('dash_watch')||'[]')}catch(e){WATCH=[]}
+    $('wmsg').textContent='（目前只存在這台裝置）';renderWatch()}})();
+
 // ---- 近 20 日 K 線 ----
 let kMode='ma', kCode=null;
 const KC={ma:[['MA10',6,'#f08c00'],['MA20',7,'#d6336c'],['MA60',8,'#1c7ed6'],['MA120',9,'#7048e8']],
