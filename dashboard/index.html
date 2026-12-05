@@ -34,7 +34,7 @@ button,input{font:inherit;color:inherit}
 .tab:focus-visible,.chip:focus-visible,.q:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .find{display:flex;gap:8px;align-items:center}
 .q{width:min(240px,60vw);height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
-.top .q{background:#2F4A4D;border-color:#2F4A4D;color:#fff}.top .q::placeholder{color:#A9BDB9}
+.top .q{background:#2F4A4D;border-color:#2F4A4D;color:#fff;width:min(180px,46vw);height:34px;font-size:14px;border-radius:8px;padding:0 10px}.top .q::placeholder{color:#A9BDB9}
 </style>
 <header class="top"><div class="wrap">
   <div class="row"><div><h1 id="title">每日盤勢彙整</h1><p id="upd">讀取資料中…</p></div>
@@ -115,7 +115,8 @@ tr.hl td{background:var(--hi)}
 .ptab[aria-selected=true] em .up,.ptab.u[aria-selected=true] em{color:#FFC2BB}.ptab[aria-selected=true] em .dn,.ptab.d[aria-selected=true] em{color:#B5E6C8}.ptab[aria-selected=true] em{color:inherit}
 .ptab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
-.wadd{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.wform .q{width:min(220px,60vw);height:34px;font-size:14px;border-radius:8px;padding:0 10px}
+.wadd{min-height:34px;padding:0 14px;font-size:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
 .wdel{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:15px}.wdel:hover{color:var(--up)}
 .wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
 .wstar.on{background:var(--hi);border-color:var(--accent)}
@@ -157,7 +158,7 @@ details.info .ibox p{margin:4px 0}
 <section class="panel" data-p="watch" data-g="top"><h2>自選股</h2>
   <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
-  <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，例如 2330 或 台積電" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
+  <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，如 2330" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
   <div class="scroll" id="watchT"></div></section>
 <section class="panel" data-p="zone" data-g="top"><h2>偏多・持平・偏空</h2>
   <div class="hint">依當天上榜組合自動分類，僅供觀察，非投資建議。<ul>
