@@ -41,7 +41,7 @@ button,input{font:inherit;color:inherit}
 </div></header>
 
 <style>
-.lead{padding:22px 0 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 34px;align-items:start}
+.lead{padding:18px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px 34px;align-items:start}
 .lead h2{font-size:clamp(24px,3.2vw,32px)}
 .meters{display:grid;gap:10px}
 .mt{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:15px}
@@ -55,11 +55,11 @@ button,input{font:inherit;color:inherit}
 <main class="wrap">
 <section class="lead" id="lead"><div><h2 id="headline">　</h2><p class="mu" id="sub" style="margin:8px 0 0"></p>
   <div class="dup" id="dup"></div></div>
-  <div class="meters" id="meters"></div></section>
+  <div class="meters" id="meters" style="display:none"></div></section>
 
 <style>
 .sec{padding:22px 0 6px;border-top:1px solid var(--line);margin-top:14px}
-.sec h2{font-size:24px;margin-bottom:4px}.sec .hint{color:var(--mute);font-size:13px;margin:0 0 10px}
+.sec h2{font-size:24px;margin-bottom:4px}.hint{color:var(--mute);font-size:13px;margin:0 0 10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .scroll{overflow-x:auto}
@@ -76,12 +76,30 @@ tr.hl td{background:var(--hi)}
 .tg.r{color:var(--up);border-color:currentColor}.tg.g{color:var(--dn);border-color:currentColor}
 .empty{color:var(--mute);padding:14px 0}
 </style>
-<section class="sec" id="surge"><h2>爆量上漲股</h2>
-  <p class="hint">點欄位名稱可排序（大→小、小→大、原順序）・漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元</p><div class="scroll" id="surgeT"></div></section>
-<section class="sec" id="margin"><h2>融資增減排行</h2>
-  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）</p>
-  <div class="two"><div><h3 class="up" style="font-size:18px;margin:4px 0 6px">融資增幅前 20</h3><div class="scroll" id="incT"></div></div>
-  <div><h3 class="dn" style="font-size:18px;margin:4px 0 6px">融資減幅前 20</h3><div class="scroll" id="decT"></div></div></div></section>
+<style>
+.ptabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:2px solid var(--ink)}
+.ptab{flex:none;border:1px solid var(--line);background:var(--pane);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;font-weight:500}
+.ptab em{font-style:normal;font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+.ptab.u em{color:var(--up)}.ptab.d em{color:var(--dn)}
+.ptab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ptab[aria-selected=true] em{color:inherit}
+.ptab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel{display:none;padding:16px 0 6px}.panel.on{display:block}
+.panel h2{font-size:24px;margin-bottom:4px}
+</style>
+<nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
+  <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
+  <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
+  <button class="ptab d" data-p="dec">融資減幅<em id="c_dec"></em></button>
+  <button class="ptab u" data-p="wtop">集保大戶增加<em id="c_wtop"></em></button>
+  <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
+  <button class="ptab" data-p="news">盤前新聞</button>
+</nav>
+<section class="panel" data-p="surge"><h2>爆量上漲股</h2>
+  <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><div class="scroll" id="surgeT"></div></section>
+<section class="panel" data-p="inc"><h2 class="up">融資增幅前 20</h2>
+  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><div class="scroll" id="incT"></div></section>
+<section class="panel" data-p="dec"><h2 class="dn">融資減幅前 20</h2>
+  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><div class="scroll" id="decT"></div></section>
 
 <style>
 .wtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
@@ -90,12 +108,12 @@ tr.hl td{background:var(--hi)}
 .wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
 </style>
-<section class="sec" id="holders"><h2>集保大戶週報</h2>
-  <p class="hint" id="whint">每週六更新・保留最近 5 週・大戶＝集保 400 張以上；依「大戶增減張數 ÷ 集保總股數」排序</p>
-  <nav class="wtabs" id="wtabs" role="tablist" aria-label="週別"></nav>
-  <div class="two"><div><h3 class="up" style="font-size:18px;margin:4px 0 6px">大戶增加前 20</h3><div class="scroll" id="wtopT"></div></div>
-  <div><h3 class="dn" style="font-size:18px;margin:4px 0 6px">大戶減少前 20</h3><div class="scroll" id="wbotT"></div></div></div>
-  <p class="hint" style="margin-top:10px">表格欄位名稱都可以點：第一次由大到小、再點由小到大、第三次恢復原本順序。「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。</p></section>
+<section class="panel" data-p="wtop"><h2 class="up">集保大戶增加前 20</h2>
+  <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wtopT"></div>
+  <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
+<section class="panel" data-p="wbot"><h2 class="dn">集保大戶減少前 20</h2>
+  <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wbotT"></div>
+  <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
 
 <style>
 .news h3{font-size:18px;margin:0}
@@ -107,7 +125,7 @@ tr.hl td{background:var(--hi)}
 .news ul,.news ol{margin:0 0 8px;padding-left:1.3em;max-width:72ch}.news li{margin:5px 0}
 .key ol{font-size:17px}.key li{margin:8px 0}
 </style>
-<section class="sec news" id="news"><h2>盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section>
+<section class="panel news" data-p="news"><h2>盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section>
 
 <style>
 .dlg{position:fixed;inset:0;background:rgba(10,12,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:10px}
@@ -167,11 +185,14 @@ function weekT(rows){
   <td>${sg(r.dl,0)}</td><td><b>${sg(r.ds)}</b></td><td>${sg(r.dv)}</td><td>${num(r.n1,0)} <span class="mu">(${r.dn>0?'+':''}${num(r.dn,0)})</span></td><td>${sg(r.wp,1)}</td><td>${num(r.cap,2)}</td><td>${num(r.close,2)}</td></tr>`).join('')}</tbody></table>`;
 }
 function renderW(D){
-  const W=DATA.weeks||[]; if(!W.length){$('wtopT').innerHTML='<p class="empty">還沒有週報資料。</p>';return}
+  const W=DATA.weeks||[]; if(!W.length){$('wtopT').innerHTML=$('wbotT').innerHTML='<p class="empty">還沒有週報資料。</p>';return}
   const w=W.find(x=>x.date===D)||W[0]; curW=w.date;
-  $('wtabs').innerHTML=W.map((x,i)=>{const f=fmt(x.date);return `<button class="wtab" role="tab" data-w="${x.date}" aria-selected="${x.date===curW}">${f.md} 週${i===0?'・最新':''}</button>`}).join('');
+  const wt=W.map((x,i)=>{const f=fmt(x.date);return `<button class="wtab" role="tab" data-w="${x.date}" aria-selected="${x.date===curW}">${f.md} 週${i===0?'・最新':''}</button>`}).join('');
+  document.querySelectorAll('.wtabs').forEach(n=>n.innerHTML=wt);
   const a=fmt(w.prev||w.date),b=fmt(w.date);
-  $('whint').textContent=`比較 ${a.md} → ${b.md}・${w.universe?`共 ${w.universe} 檔（上市、上櫃市值各前 200，扣除日均量 < 3,000 張）・`:''}每週六更新・保留最近 5 週・大戶＝集保 400 張以上`;
+  const wh=`比較 ${a.md} → ${b.md}・${w.universe?`共 ${w.universe} 檔（上市、上櫃市值各前 200，扣除日均量 < 3,000 張）・`:''}每週六更新・保留最近 5 週・大戶＝集保 400 張以上`;
+  document.querySelectorAll('.whint').forEach(n=>n.textContent=wh);
+  $('c_wtop').textContent=w.top?.length??''; $('c_wbot').textContent=w.bottom?.length??'';
   $('wtopT').innerHTML=weekT(w.top); $('wbotT').innerHTML=weekT(w.bottom);
 }
 function render(D){
@@ -187,6 +208,7 @@ function render(D){
   const mx=Math.max(ns||0,ni||0,nd||0,1);
   $('meters').innerHTML=[['爆量上漲股',ns,'var(--up)'],['融資增幅榜',ni,'var(--up)'],['融資減幅榜',nd,'var(--dn)'],['重複上榜',day.surge==null?null:dups.length,'var(--blue)']]
     .map(([l,n,c])=>`<div class="mt"><span>${l}</span><span class="b"><i style="width:${n==null?0:Math.max(2,n/mx*100)}%;background:${c}"></i></span><span class="n">${n==null?'—':n}</span></div>`).join('');
+  $('c_surge').textContent=ns??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
   $('surgeT').innerHTML=surgeT(day.surge); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
   $('nrange').textContent=day.news?.range||''; $('newsB').innerHTML=newsB(day.news);
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
@@ -251,6 +273,15 @@ document.body.addEventListener('click',e=>{
     return next==='asc'?vx-vy:vy-vx;
   }).forEach(r=>body.appendChild(r));
 });
+function showP(p){
+  if(!document.querySelector(`.panel[data-p="${p}"]`))p='surge';
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  document.querySelectorAll('.ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
+  try{localStorage.setItem('dash_p',p)}catch(e){}
+}
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+let p0='surge';try{p0=localStorage.getItem('dash_p')||'surge'}catch(e){}
+showP(p0);
 const route=()=>{const h=location.hash.replace('#d','');render(h)};
 window.addEventListener('hashchange',route);
 
