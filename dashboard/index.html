@@ -114,7 +114,14 @@ tr.hl td{background:var(--hi)}
 .ptab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ptab[aria-selected=true] em{color:inherit}
 .ptab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .panel{display:none;padding:16px 0 6px}.panel.on{display:block}
-.panel h2{font-size:24px;margin-bottom:4px}
+.panel h2{font-size:24px;margin:0}
+.ttl{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px}
+details.info{display:contents}
+details.info summary{list-style:none;cursor:pointer;font-size:13px;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:2px 10px;min-height:28px;display:inline-flex;align-items:center;gap:4px;user-select:none}
+details.info summary::-webkit-details-marker{display:none}
+details.info[open] summary{background:var(--blue);color:#fff}
+details.info .ibox{flex-basis:100%;background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
+details.info .ibox p{margin:4px 0}
 </style>
 <nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
   <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
@@ -394,6 +401,16 @@ function showP(p){
 }
 $('zones').addEventListener('scroll',e=>{const l=e.target;if(!l.classList?.contains('zlist'))return;
   const h=l.parentNode.querySelector('.zhint'); if(h)h.style.visibility=l.scrollTop+l.clientHeight>=l.scrollHeight-4?'hidden':'visible'},true);
+// 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
+document.querySelectorAll('.panel').forEach(pn=>{
+  const h=pn.querySelector('h2'); if(!h)return;
+  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange');
+  if(!tips.length)return;
+  const row=document.createElement('div'); row.className='ttl'; h.before(row); row.appendChild(h);
+  const d=document.createElement('details'); d.className='info';
+  d.innerHTML='<summary>ⓘ 說明</summary><div class="ibox"></div>'; row.appendChild(d);
+  tips.forEach(t=>d.querySelector('.ibox').appendChild(t));
+});
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 let p0='surge';try{p0=localStorage.getItem('dash_p')||'surge'}catch(e){}
 showP(p0);
