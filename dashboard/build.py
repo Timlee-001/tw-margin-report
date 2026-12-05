@@ -205,12 +205,11 @@ def main():
     days = [day(D) for D in reversed(dates)]
     # 連續爆量下跌：前一個交易日也在榜上
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
-    # 短期（20 日）、中期（60 日）位階
+    # 短期（20 日）位階
     for d in days:
         for k in ("surge", "fall", "inc", "dec"):
             for x in d.get(k) or []:
                 x["p20"] = position(x["code"], d["date"], 20, all_d)
-                x["p60"] = position(x["code"], d["date"], 60, all_d)
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
