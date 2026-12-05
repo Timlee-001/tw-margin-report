@@ -62,3 +62,9 @@
 `dashboard/build.py` 把最近 5 個交易日的爆量上漲股、融資增幅／減幅排行、盤前新聞整理，以及最近 5 週的集保大戶週報，彙整成 `dashboard/data.json`
 （只讀 repo 內的 reports/ 與 data/margin/，不連網）。Claude 排程每個交易日 08:2x 與 22:0x 執行它，
 並把 data.json 發布到 Claude 網頁「每日盤勢彙整」（頁面程式：`dashboard/index.html`）。
+
+# 月線乖離率校正（每週）
+
+每週六 10:00 GitHub Actions 執行 `dashboard/bias_calib.py`：用 `data/margin/` 全部歷史資料回測月線（20 日）乖離率
+（股票池：5 日均量 > 3,000 張、收盤 < 500 元），依各乖離區間之後 5 日的超額報酬給分，存到 `data/bias_calib.json`
+（含最近 26 週的給分紀錄）。「每日盤勢彙整」頁面的偏多／偏空評分直接使用這份給分。手動執行：Actions →「月線乖離率校正」。

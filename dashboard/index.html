@@ -71,11 +71,12 @@ button,input{font:inherit;color:inherit}
 <section class="lead" id="lead"><div><h2 id="headline">　</h2><p class="mu" id="sub" style="margin:8px 0 0"></p>
   <div class="zones" id="zones"></div>
   <details class="rules"><summary>判斷規則（依當天上榜組合自動分類，僅供觀察，非投資建議）</summary><ul>
-  <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。</li>
+  <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
   <li>爆量上漲 +1；爆量下跌 −1。</li>
   <li>爆量上漲＋融資減少 +1（上漲較可能來自現股買盤）；爆量上漲＋融資大增（≥5%）−1（散戶借錢追價，留意隔日賣壓）。</li>
   <li>爆量下跌＋融資增加 −1（有人借錢接刀）；爆量下跌＋融資減少 +1（融資退場、籌碼較乾淨）。</li>
-  <li>正乖離榜 −2（離月線太遠、追高風險）；負乖離榜 +2（跌深）。短期位階 ≥95% 再 −1、≤5% 再 +1。</li>
+  <li id="calibLi"></li>
+  <li>短期位階 ≥95% −1、≤5% +1。</li>
   <li>當週集保大戶增加 +2、減少 −2；同時是週報的偏多／偏空觀察再 ±1。</li>
   <li>新聞不計分（只在個股 5 日紀錄裡註明「新聞摘要有提到」）。</li>
   <li>合計 ≥ +2 列「偏多」、≤ −2 列「偏空」，其餘「持平」。</li></ul></details></div>
@@ -189,6 +190,14 @@ const fmt=D=>{const d=new Date(+D.slice(0,4),+D.slice(4,6)-1,+D.slice(6));return
 let DATA=null,cur=null,dupSet=new Set();
 
 function lists(day){return [['爆量漲',day.surge],['爆量跌',day.fall],['融資增',day.inc],['融資減',day.dec]]}
+function calibScore(b){const C=DATA.calib; if(!C)return 0;
+  const x=C.buckets.find(k=>(k.lo==null||b>=k.lo)&&(k.hi==null||b<k.hi)); return x?x.score:0}
+function calibHTML(){const C=DATA.calib; if(!C)return '<li>月線乖離尚未校正。</li>';
+  const lab=k=>k.lo==null?`≤ ${k.hi}%`:k.hi==null?`≥ +${k.lo}%`:`${k.lo>0?'+':''}${k.lo}～${k.hi>0?'+':''}${k.hi}%`;
+  return `<li>月線乖離依每週回測校正給分（最近校正 ${esc(C.updated)}，資料 ${esc(C.from)}～${esc(C.to)}、${C.samples.toLocaleString()} 筆，股票池＝5 日均量 &gt; 3,000 張、收盤 &lt; 500 元）：
+  <table style="margin-top:6px;font-size:12.5px;width:auto"><thead><tr><th class="l">月線乖離</th><th>樣本</th><th>5日平均</th><th>5日超額</th><th>5日下跌機率</th><th>給分</th></tr></thead><tbody>${
+  C.buckets.map(k=>`<tr><td class="l">${lab(k)}</td><td>${k.n5}</td><td>${sg(k.r5)}%</td><td>${sg(k.ex5)}%</td><td>${k.down5??'—'}%</td><td><b class="${k.score>0?'up':k.score<0?'dn':''}">${k.score>0?'+':''}${k.score}</b></td></tr>`).join('')}</tbody></table>
+  <span>給分方式：5 日超額 ≥ +1% 且下跌機率 ≤ 40% → +2；≥ +1% → +1；≤ −1% → −1；≤ −2% → −2；樣本不足 100 筆 → 0。超額＝扣掉同日股票池平均漲跌。</span></li>`}
 function weekOf(D){return (DATA.weeks||[]).find(w=>w.date<=D)}
 function dupsOf(day){
   const w=weekOf(day.date), m={};
@@ -207,8 +216,9 @@ function dupsOf(day){
     if(t.has('爆量跌')){add(-1,'爆量下跌');
       if(t.has('融資增')||(mbal!=null&&mbal>0))add(-1,'跌但融資增');
       else if(t.has('融資減')||(mbal!=null&&mbal<0))add(1,'跌且融資減');}
-    if(t.has('正乖離'))add(-2,`正乖離 ${R['正乖離'].b20}%`);
-    if(t.has('負乖離'))add(2,`負乖離 ${R['負乖離'].b20}%`);
+    const b20=[...Object.values(R)].map(r=>r.b20).find(v=>v!=null);
+    if(b20!=null){const k=calibScore(b20); if(k)add(k,`月線乖離 ${b20>0?'+':''}${b20}%（回測${k>0?'偏多':'偏弱'}）`);
+      else if(b20>=20)why.push(`月線乖離 +${b20}%（過熱，回測未見回檔，不計分）`);}
     if(p20!=null&&p20>=95)add(-1,`位階 ${p20}%`); else if(p20!=null&&p20<=5)add(1,`位階 ${p20}%`);
     if(t.has('大戶增')){add(2,'大戶增加');if(R['大戶增'].watch==='偏多')add(1,'週報偏多觀察')}
     if(t.has('大戶減')){add(-2,'大戶減少');if(R['大戶減'].watch==='偏空')add(-1,'週報偏空觀察')}
@@ -376,7 +386,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':''}</small></button>`}).join('');
-  route(); renderW();
+  route(); renderW(); $('calibLi').outerHTML=calibHTML();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>

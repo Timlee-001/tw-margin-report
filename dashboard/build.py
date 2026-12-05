@@ -259,7 +259,11 @@ def main():
                 if x["code"] in pf:
                     x["flags"].insert(0, "連2日")
     wk = [week(p) for p in sorted((REP / "weekly").glob("2*/analysis.json"), key=lambda p: p.parent.name)[-KEEP:][::-1]]
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk}
+    cp = ROOT / "data" / "bias_calib.json"
+    calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
+    if calib:
+        calib.pop("history", None)
+    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(

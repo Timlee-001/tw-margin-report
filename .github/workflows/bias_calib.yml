@@ -1,0 +1,34 @@
+name: 月線乖離率校正
+
+# 每週六 10:00（台北）用 data/margin 的歷史資料重新回測月線乖離率，
+# 結果存到 data/bias_calib.json，供「每日盤勢彙整」頁面的評分使用（11:51 集保週報排程會順便更新頁面）。
+on:
+  schedule:
+    - cron: "0 2 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bias-calib
+  cancel-in-progress: false
+
+jobs:
+  calib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python dashboard/bias_calib.py
+      - name: 存回 repository
+        run: |
+          git config user.name "calib-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/bias_calib.json
+          git diff --cached --quiet && exit 0
+          git commit -m "月線乖離率校正 $(TZ=Asia/Taipei date +'%F')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
