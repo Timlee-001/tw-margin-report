@@ -120,7 +120,13 @@ tr.hl td{background:var(--hi)}
 .wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
 .wstar.on{background:var(--hi);border-color:var(--accent)}
 .ptabs.ptop{position:static;border-bottom:2px solid var(--blue)}
-h2.lower{font-size:17px;font-weight:600;color:var(--mute);margin:26px 0 8px}
+h2.lower{font-size:18px;font-weight:700;color:var(--ink);margin:28px 0 8px}
+h2.fold{margin-top:18px}
+h2.fold button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding-right:8px;color:var(--ink);font-size:18px;font-weight:700}
+h2.fold button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+h2.fold .chev{font-size:14px;color:var(--teal);transition:transform .15s}
+h2.fold button[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.bigcard.folded{display:none}
 .bigcard{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);margin-top:16px;padding:0 16px 14px}
 .bigcard .ptabs{background:var(--card);margin:0 -16px 0;padding:8px 16px 0;gap:0;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
 .bigcard .ptab{border:0;border-radius:0;background:transparent;padding:10px 14px;border-bottom:3px solid transparent;color:var(--mute);font-weight:500}
@@ -142,12 +148,13 @@ details.info .ibox{flex-basis:100%;background:var(--card);border:1px solid var(-
 details.info .ibox p{margin:4px 0}
 </style>
 
+<h2 class="lower fold" id="foldTop"><button type="button" aria-expanded="true" aria-controls="topcard">選股<span class="chev" aria-hidden="true">▾</span></button></h2>
 <div class="bigcard" id="topcard">
 <nav class="ptabs ptop" id="ptabsTop" role="tablist" aria-label="自選與多空分區">
-  <button class="ptab" data-p="watch" data-g="top">⭐ 自選股<em id="c_watch"></em></button>
+  <button class="ptab" data-p="watch" data-g="top">自選股<em id="c_watch"></em></button>
   <button class="ptab" data-p="zone" data-g="top">多空分區<em id="c_zone"></em></button>
 </nav>
-<section class="panel" data-p="watch" data-g="top"><h2>⭐ 自選股</h2>
+<section class="panel" data-p="watch" data-g="top"><h2>自選股</h2>
   <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
   <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，例如 2330 或 台積電" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
@@ -570,6 +577,10 @@ function showP(p){
 }
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
+(()=>{const b=$('foldTop').querySelector('button'), c=$('topcard');
+  const set=open=>{b.setAttribute('aria-expanded',open);c.classList.toggle('folded',!open);try{localStorage.setItem('dash_fold_top',open?'1':'0')}catch(e){}};
+  let o=true;try{o=localStorage.getItem('dash_fold_top')!=='0'}catch(e){} set(o);
+  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));})();
 $('ptabsTop').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 let p0='surge',p1='zone';try{p0=localStorage.getItem('dash_p')||'surge';p1=localStorage.getItem('dash_pt')||'zone'}catch(e){}
 if(p0==='watch'||p0==='zone')p0='surge';
