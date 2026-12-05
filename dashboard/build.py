@@ -142,6 +142,34 @@ def bias(code, D, n, all_d):
     return round((hl(D)[code][2] - ma) / ma * 100, 1) if ma else None
 
 
+BIAS_VOL, BIAS_PRICE, BIAS_TOP = 3000, 500, 20
+
+
+def bias_rank(D, all_d):
+    """月線乖離排行：最近 5 日（含當天）平均成交 > 3,000 張、收盤 < 500 元的個股，正乖離、負乖離各前 20"""
+    if D not in all_d or all_d.index(D) < 19:
+        return None, None
+    i = all_d.index(D)
+    last5 = [csv_rows(x) for x in all_d[i - 4:i + 1]]
+    rows = []
+    for c, r in csv_rows(D).items():
+        close, diff = fnum(r.get("收盤")), fnum(r.get("漲跌"))
+        vs = [fnum(x[c]["成交張數"]) for x in last5 if c in x]
+        if not close or close >= BIAS_PRICE or len(vs) < 5 or None in vs or sum(vs) / 5 <= BIAS_VOL:
+            continue
+        b = bias(c, D, 20, all_d)
+        if b is None:
+            continue
+        base = close - (diff or 0)
+        rows.append(dict(code=c, name=r["名稱"], mkt=r.get("市場", ""), close=close,
+                         pct=round((diff or 0) / base * 100, 2) if base else None,
+                         vol5=round(sum(vs) / 5), b20=b, p20=position(c, D, 20, all_d),
+                         mbal=r1(fnum(r.get("融資增減幅%")), 1), mpct=r1(fnum(r.get("融資佔股本%")))))
+    pos_ = sorted([x for x in rows if x["b20"] > 0], key=lambda x: -x["b20"])[:BIAS_TOP]
+    neg_ = sorted([x for x in rows if x["b20"] < 0], key=lambda x: x["b20"])[:BIAS_TOP]
+    return pos_, neg_
+
+
 def parse_digest(text):
     """digest.md → {range, sections:[{title, groups:[{title, items:[str]}]}]}"""
     rng, secs = "", []
@@ -223,6 +251,7 @@ def main():
             for x in d.get(k) or []:
                 x["p20"] = position(x["code"], d["date"], 20, all_d)
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
+        d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}

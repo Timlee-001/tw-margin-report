@@ -96,6 +96,8 @@ tr.hl td{background:var(--hi)}
   <button class="ptab d" data-p="fall">爆量下跌股<em id="c_fall"></em></button>
   <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
   <button class="ptab d" data-p="dec">融資減幅<em id="c_dec"></em></button>
+  <button class="ptab u" data-p="bpos">正乖離<em id="c_bpos"></em></button>
+  <button class="ptab d" data-p="bneg">負乖離<em id="c_bneg"></em></button>
   <button class="ptab u" data-p="wtop">集保大戶增加<em id="c_wtop"></em></button>
   <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
   <button class="ptab" data-p="news">盤前新聞</button>
@@ -116,6 +118,10 @@ tr.hl td{background:var(--hi)}
 .wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
 </style>
+<section class="panel" data-p="bpos"><h2 class="up">正乖離前 20（股價高於月線最多）</h2>
+  <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真</p><div class="scroll" id="bposT"></div></section>
+<section class="panel" data-p="bneg"><h2 class="dn">負乖離前 20（股價低於月線最多）</h2>
+  <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真</p><div class="scroll" id="bnegT"></div></section>
 <section class="panel" data-p="wtop"><h2 class="up">集保大戶增加前 20</h2>
   <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wtopT"></div>
   <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
@@ -173,6 +179,12 @@ function bias(v){
   const big=Math.abs(v)>=10;
   return `<span class="${v>0?'up':v<0?'dn':''}" style="${big?'font-weight:700':''}">${v>0?'+':''}${v.toFixed(1)}</span>`;
 }
+function biasT(rows){
+  if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足 20 天。</p>';
+  if(!rows.length)return '<p class="empty">沒有符合條件的股票。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>月線<br>乖離%</th><th>短期位階<br>20日</th><th>收盤</th><th>漲跌%</th><th>5日均量(張)</th><th>融資增減幅%</th><th>融資佔股本%</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${bias(r.b20)}</td><td>${pos(r.p20)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol5,0)}</td><td>${sg(r.mbal,1)}</td><td>${num(r.mpct,2)}</td></tr>`).join('')}</tbody></table>`;
+}
 function nameBtn(r){return `<button data-code="${esc(r.code)}">${esc(r.name)}</button><small>${esc(r.code)}</small>`}
 
 function surgeT(rows,fall){
@@ -227,6 +239,8 @@ function render(D){
   $('meters').innerHTML=[['爆量上漲股',ns,'var(--up)'],['融資增幅榜',ni,'var(--up)'],['融資減幅榜',nd,'var(--dn)'],['重複上榜',day.surge==null?null:dups.length,'var(--blue)']]
     .map(([l,n,c])=>`<div class="mt"><span>${l}</span><span class="b"><i style="width:${n==null?0:Math.max(2,n/mx*100)}%;background:${c}"></i></span><span class="n">${n==null?'—':n}</span></div>`).join('');
   $('c_surge').textContent=ns??''; $('c_fall').textContent=day.fall?.length??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
+  $('c_bpos').textContent=day.bpos?.length??''; $('c_bneg').textContent=day.bneg?.length??'';
+  $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
   $('nrange').textContent=day.news?.range||''; $('newsB').innerHTML=newsB(day.news);
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
@@ -237,6 +251,7 @@ function history(code){
     const f=fmt(d.date), hits=[];
     for(const [k,L] of lists(d)){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;
       hits.push(k==='爆量漲'?`爆量上漲 ${sg(r.pct)}%，量 ${num(r.ratio,1)} 倍`:k==='爆量跌'?`爆量下跌 ${sg(r.pct)}%，量 ${num(r.ratio,1)} 倍`:`${k==='融資增'?'融資增幅榜':'融資減幅榜'} ${sg(r.mbal,1)}%（${sg(r.md,0)} 張）`)}}
+    for(const [k,L] of [['正乖離',d.bpos],['負乖離',d.bneg]]){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;hits.push(`${k}榜 ${sg(r.b20,1)}%`)}}
     const inNews=(d.news?.sections||[]).some(s=>s.groups.some(g=>g.items.some(t=>t.includes(code)||(name!==code&&t.includes(name)))));
     if(inNews)hits.push('新聞摘要有提到');
     out.push(`<li><b>${f.md} ${f.wd}</b>　${hits.length?hits.join('；'):'<span class="mu">未上榜</span>'}</li>`);
