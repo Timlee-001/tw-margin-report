@@ -43,3 +43,16 @@
 - 09:00 開盤後每 2 秒向證交所即時行情抓開盤價，30 檔到齊就出圖（最晚 09:01:00；未成交的另外列出，漲跌停鎖住以漲跌停價計）
 - 分組（開盤價 vs 昨收）：≥+4%｜+2～+4%｜+0.5～+2%｜−0.5～+0.5%｜−2～−0.5%｜−4～−2%｜≤−4%
 - 輸出：`reports/opening/YYYYMMDD/` 圖＋`result.json`；最新一期 `reports/opening/latest.json`；狀態 `reports/opening/last_run.txt`
+
+# 權證籌碼日報
+
+每個交易日 16:31 由 Claude 排程寫入 `warrant_trigger/run.txt` 觸發 GitHub Actions 執行 `warrant.py`（18:40 定時備援）：
+
+- 想回答：今天市場透過權證「大買／大賣」了哪些股票（上市＋上櫃個股）
+- 偏多／偏空：自營商（避險）買賣超金額（張數×收盤價）排名前 20，只列當天權證總成交 ≥ 100 萬元的股票；附認購／認售權證成交金額
+  （投資人買認購、賣認售 → 券商買股票避險；反之賣股票。股價大漲大跌時避險也會調整，數字會被放大，漲跌 ≥3% 會標註）
+- 成交熱度：每檔股票所有認購（含牛證）、認售（含熊證）權證成交金額加總，各前 20
+- 輸出：`reports/warrant/YYYYMMDD/` 2 張圖＋`summary.md`＋`analysis.json`；最新一期 `reports/warrant/latest.json`；狀態 `reports/warrant/last_run.txt`（OK / HOLIDAY / NOT_READY / ERROR）
+- 原始資料：`data/warrant/YYYYMMDD.csv`
+
+手動補跑：Actions →「權證籌碼日報」→ Run workflow（可填日期 YYYYMMDD）。
