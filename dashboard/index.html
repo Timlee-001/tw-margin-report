@@ -3,18 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日盤勢彙整</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Chiron+Hei+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE 收盤後的交易員日報：冷靜、資料密、一眼找到重點
    IDEA 一份對折的晨報／夕報：頭版日期切換，內頁三張榜單與新聞
    PICTURE 頭版「今日量能條」：爆量、融資大增、大減、重複上榜的檔數
    COLOUR 霧面配色 B：淺灰白底、深灰藍主色、鼠尾草輔助、芥末黃重點；台股慣例磚紅漲、墨綠跌
-   TYPE Noto Serif TC 標題 + Noto Sans TC 內文；LAYOUT 單欄，榜單兩欄並排，窄螢幕堆疊 */
+   TYPE 昭源黑體（Chiron Hei HK）中文 + IBM Plex Sans 英數字（等寬數字）；LAYOUT 單欄，榜單兩欄並排，窄螢幕堆疊 */
 :root{color-scheme:light;--bg:#F3F4F1;--ink:#25302F;--mute:#6A7573;--line:#DCE2DD;--pane:#E8EEE9;--blue:#3F5F63;--sage:#A9C2AE;--teal:#6B8F8C;--accent:#E9B949;--accent-ink:#4A3500;--up:#C8453C;--dn:#2F7D57;--hi:#F7EBC2;--card:#FFFFFF}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;line-height:1.15;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","Chiron Hei HK","PingFang TC",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans","Chiron Hei HK","PingFang TC",sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.15;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
 .up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mute)}
 button,input{font:inherit;color:inherit}
@@ -52,7 +52,7 @@ button,input{font:inherit;color:inherit}
 @media(max-width:520px){.zones{grid-template-columns:minmax(0,1fr)}}
 .zone{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
 .zone h3{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
-.zone h3 small{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute);font-weight:400}
+.zone h3 small{font-family:inherit;font-size:13px;color:var(--mute);font-weight:400}
 .zone.bull{border-top:4px solid var(--up)}.zone.bear{border-top:4px solid var(--dn)}.zone.flat{border-top:4px solid var(--teal)}
 .pick{all:unset;display:block;cursor:pointer;padding:5px 0;font-size:14.5px;border-top:1px solid var(--line);width:100%}
 .pick:first-of-type{border-top:0}.pick:focus-visible{outline:3px solid var(--blue)}
