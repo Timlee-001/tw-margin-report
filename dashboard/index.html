@@ -8,9 +8,9 @@
 /* VOICE 收盤後的交易員日報：冷靜、資料密、一眼找到重點
    IDEA 一份對折的晨報／夕報：頭版日期切換，內頁三張榜單與新聞
    PICTURE 頭版「今日量能條」：爆量、融資大增、大減、重複上榜的檔數
-   COLOUR 白底墨字、群青色主色；台股慣例紅漲綠跌
+   COLOUR 霧面配色 B：淺灰白底、深灰藍主色、鼠尾草輔助、芥末黃重點；台股慣例磚紅漲、墨綠跌
    TYPE Noto Serif TC 標題 + Noto Sans TC 內文；LAYOUT 單欄，榜單兩欄並排，窄螢幕堆疊 */
-:root{color-scheme:light;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#6b6f7a,#9a9db0);--line:light-dark(#e6e7ec,#262838);--pane:light-dark(#f5f6fa,#151726);--blue:light-dark(#1d2bd8,#8d97ff);--up:light-dark(#d0021b,#ff6b6b);--dn:light-dark(#0f8a3b,#4fd17f);--hi:light-dark(#fff3c4,#3a3410)}
+:root{color-scheme:light;--bg:#F3F4F1;--ink:#25302F;--mute:#6A7573;--line:#DCE2DD;--pane:#E8EEE9;--blue:#3F5F63;--sage:#A9C2AE;--teal:#6B8F8C;--accent:#E9B949;--accent-ink:#4A3500;--up:#C8453C;--dn:#2F7D57;--hi:#F7EBC2;--card:#FFFFFF}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
@@ -22,14 +22,14 @@ button,input{font:inherit;color:inherit}
 </style></head><body>
 
 <style>
-.top{border-bottom:3px solid var(--ink);padding:22px 0 14px}
+.top{border-bottom:3px solid var(--blue);padding:22px 0 14px}
 .top .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px;justify-content:space-between}
 .top h1{font-size:clamp(30px,4.6vw,46px)}
 .top p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 2px;scroll-snap-type:x mandatory}
 .tab{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--pane);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:left;line-height:1.25}
 .tab b{display:block;font-size:17px}.tab small{color:var(--mute);font-size:13px}
-.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tab[aria-selected=true] small{color:#dfe2ff}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tab[aria-selected=true] small{color:#D5E1DE}
 .tab:focus-visible,.chip:focus-visible,.q:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .find{display:flex;gap:8px;align-items:center}
 .q{width:min(240px,60vw);height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
@@ -50,17 +50,17 @@ button,input{font:inherit;color:inherit}
 .dup{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;align-items:start}
 @media(max-width:520px){.zones{grid-template-columns:minmax(0,1fr)}}
-.zone{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--pane)}
+.zone{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
 .zone h3{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
 .zone h3 small{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute);font-weight:400}
-.zone.bull{border-top:4px solid var(--up)}.zone.bear{border-top:4px solid var(--dn)}.zone.flat{border-top:4px solid var(--mute)}
+.zone.bull{border-top:4px solid var(--up)}.zone.bear{border-top:4px solid var(--dn)}.zone.flat{border-top:4px solid var(--teal)}
 .pick{all:unset;display:block;cursor:pointer;padding:5px 0;font-size:14.5px;border-top:1px solid var(--line);width:100%}
 .pick:first-of-type{border-top:0}.pick:focus-visible{outline:3px solid var(--blue)}
 .pick .nm{font-weight:700}.pick .sc{float:right;font-weight:700;font-variant-numeric:tabular-nums}
 .pick .rs{display:block;font-size:12px;color:var(--mute);line-height:1.4;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zlist{max-height:150px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .zlist .pick{height:50px;box-sizing:border-box}
-.zhint{font-size:12.5px;color:var(--blue);padding-top:4px;text-align:center}
+.zhint{font-size:12.5px;color:var(--teal);padding-top:4px;text-align:center}
 .rules{font-size:13px;color:var(--mute);margin-top:8px}.rules summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .rules li{margin:3px 0}
 .chip{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
@@ -77,8 +77,8 @@ button,input{font:inherit;color:inherit}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
-th{font-weight:500;color:var(--mute);font-size:13px;text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:right;padding:6px 8px;border-bottom:2px solid var(--blue);white-space:nowrap}
 td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th.l,td.l{text-align:left}
 th{cursor:pointer;user-select:none}th:hover{color:var(--ink)}th[data-dir]{color:var(--blue)}
@@ -92,7 +92,7 @@ tr.hl td{background:var(--hi)}
 .pos{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
 .pos b{display:inline-block;width:46px;height:8px;border-radius:4px;background:var(--pane);border:1px solid var(--line);position:relative;overflow:hidden}
 .pos b i{position:absolute;left:0;top:0;bottom:0;background:var(--mute)}
-.pos.hi b i{background:#e8590c}.pos.lo b i{background:#1c7ed6}.pos.hi span{color:#e8590c;font-weight:700}.pos.lo span{color:#1c7ed6;font-weight:700}
+.pos.hi b i{background:#C8453C}.pos.lo b i{background:#3F5F63}.pos.hi span{color:#C8453C;font-weight:700}.pos.lo span{color:#3F5F63;font-weight:700}
 .legend{font-size:13px;color:var(--mute);margin:0 0 10px}
 </style>
 <style>
@@ -100,23 +100,24 @@ tr.hl td{background:var(--hi)}
 .ptab{flex:none;border:1px solid var(--line);background:var(--pane);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;font-weight:500}
 .ptab em{font-style:normal;font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
 .ptab.u em{color:var(--up)}.ptab.d em{color:var(--dn)}
-.ptab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ptab[aria-selected=true] em{color:inherit}
+.ptab[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ptab[aria-selected=true] em .up,.ptab.u[aria-selected=true] em{color:#FFC2BB}.ptab[aria-selected=true] em .dn,.ptab.d[aria-selected=true] em{color:#B5E6C8}.ptab[aria-selected=true] em{color:inherit}
 .ptab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
-.wadd{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.wadd{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
 .wdel{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:15px}.wdel:hover{color:var(--up)}
 .wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
-.wstar.on{background:#fff3c4;border-color:#f0b429}
-.ptabs.ptop{position:static;border-bottom:2px solid var(--ink)}
+.wstar.on{background:var(--hi);border-color:var(--accent)}
+.ptabs.ptop{position:static;border-bottom:2px solid var(--blue)}
 h2.lower{font-size:22px;margin:34px 0 0;padding-top:18px;border-top:6px double var(--line)}
 .panel{display:none;padding:16px 0 6px}.panel.on{display:block}
 .panel h2{font-size:24px;margin:0}
 .ttl{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px}
 details.info{display:contents}
-details.info summary{list-style:none;cursor:pointer;font-size:13px;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:2px 10px;min-height:28px;display:inline-flex;align-items:center;gap:4px;user-select:none}
+details.info summary{list-style:none;cursor:pointer;font-size:13px;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;min-height:28px;display:inline-flex;align-items:center;gap:4px;user-select:none}
 details.info summary::-webkit-details-marker{display:none}
-details.info[open] summary{background:var(--blue);color:#fff}
-details.info .ibox{flex-basis:100%;background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
+details.info[open] summary{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+details.info .ibox{flex-basis:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
 details.info .ibox p{margin:4px 0}
 </style>
 
@@ -166,7 +167,7 @@ details.info .ibox p{margin:4px 0}
 <style>
 .wtabs,.wsub{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
 .wtab{flex:none;border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
-.wtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wtab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
 .wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
 </style>
@@ -209,7 +210,7 @@ details.info .ibox p{margin:4px 0}
 <style>
 .dlg{position:fixed;inset:0;background:rgba(10,12,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:10px}
 .dlg.on{display:flex}
-.card{background:var(--bg);color:var(--ink);border-radius:14px;max-width:1000px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.card{background:var(--card);color:var(--ink);border-radius:14px;max-width:1000px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .card h3{font-size:22px}.card .x{float:right;min-width:44px;min-height:44px;border:0;background:var(--pane);border-radius:10px;cursor:pointer;font-size:18px}
 .card li{margin:6px 0}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:start;margin-top:8px}
@@ -217,7 +218,7 @@ details.info .ibox p{margin:4px 0}
 .sgrid ul{padding-left:1.1em;margin:4px 0}
 .kc .kbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .kc .kbtn{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px}
-.kc .kbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kc .kbtn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .kc .kinfo{font-size:12.5px;color:var(--mute);min-height:2.6em;line-height:1.45;font-variant-numeric:tabular-nums}
 .kc .kinfo b{color:var(--ink)}
 .kc .kfig{position:relative;height:320px}.kc .kfig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -451,8 +452,8 @@ document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]'
 
 // ---- 近 20 日 K 線 ----
 let kMode='ma', kCode=null;
-const KC={ma:[['MA10',6,'#f08c00'],['MA20',7,'#d6336c'],['MA60',8,'#1c7ed6'],['MA120',9,'#7048e8']],
-  bb:[['布林上',10,'#1c7ed6'],['MA20（中軌）',7,'#d6336c'],['布林下',11,'#1c7ed6']]};
+const KC={ma:[['MA10',6,'#D9A21B'],['MA20',7,'#3F5F63'],['MA60',8,'#8E6AA8'],['MA120',9,'#9A7B5B']],
+  bb:[['布林上',10,'#6B8F8C'],['MA20（中軌）',7,'#3F5F63'],['布林下',11,'#6B8F8C']]};
 function kOpen(code){kCode=code; const el=$('kc'), K=DATA.kline?.[code];
   if(!K){el.innerHTML='<p class="mu" style="font-size:13.5px">沒有這檔的 K 線資料（只收錄上榜股票，以及最近 5 日均量 &gt; 1,000 張的個股）。</p>';return}
   el.innerHTML=`<div class="kbar"><b style="font-size:14px">近 20 日 K 線</b>
@@ -470,7 +471,7 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
   let g='';
   for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4, yy=y(v); g+=`<line x1="0" x2="${pw}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pw+4}" y="${yy+4}" font-size="11" fill="var(--mute)">${v>=100?v.toFixed(0):v.toFixed(2)}</text>`}
   if(kMode==='bb'){const pts=K.map((r,i)=>r[10]!=null?[cx(i),y(r[10])]:null).filter(Boolean), pb=K.map((r,i)=>r[11]!=null?[cx(i),y(r[11])]:null).filter(Boolean);
-    if(pts.length>1)g+=`<path d="M${pts.map(p=>p.join(',')).join('L')}L${pb.reverse().map(p=>p.join(',')).join('L')}Z" fill="#1c7ed6" opacity=".08"/>`}
+    if(pts.length>1)g+=`<path d="M${pts.map(p=>p.join(',')).join('L')}L${pb.reverse().map(p=>p.join(',')).join('L')}Z" fill="#6B8F8C" opacity=".12"/>`}
   K.forEach((r,i)=>{const up=r[4]>=r[1], c=up?'var(--up)':'var(--dn)', x=cx(i);
     g+=`<line x1="${x}" x2="${x}" y1="${y(r[2])}" y2="${y(r[3])}" stroke="${c}" stroke-width="1.2"/>`;
     const t=y(Math.max(r[1],r[4])), b=y(Math.min(r[1],r[4]));
@@ -482,7 +483,7 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
   { // 成交量縱軸：最高量、近 5 日均量
     const vb=ph+16+vh, fmtV=v=>v>=10000?(v/10000).toFixed(1)+'萬':Math.round(v).toLocaleString(), a5=K.slice(-5).reduce((t,r)=>t+r[5],0)/Math.min(5,n), ya=vb-a5/vmax*vh;
     g+=`<line x1="0" x2="${pw}" y1="${ph+16}" y2="${ph+16}" stroke="var(--line)"/><text x="${pw+4}" y="${ph+16+9}" font-size="10.5" fill="var(--mute)">${fmtV(vmax)}</text>`;
-    g+=`<line x1="0" x2="${pw}" y1="${ya}" y2="${ya}" stroke="#f08c00" stroke-dasharray="4 3" stroke-width="1.2"/><text x="${pw+4}" y="${Math.min(vb-2,Math.max(ph+30,ya+4))}" font-size="10.5" fill="#f08c00">5日均 ${fmtV(a5)}</text>`;
+    g+=`<line x1="0" x2="${pw}" y1="${ya}" y2="${ya}" stroke="#D9A21B" stroke-dasharray="4 3" stroke-width="1.2"/><text x="${pw+4}" y="${Math.min(vb-2,Math.max(ph+30,ya+4))}" font-size="10.5" fill="#B07F00">5日均 ${fmtV(a5)}</text>`;
   }
   g+=`<line id="kx" x1="0" x2="0" y1="0" y2="${ph+16+vh}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
   fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近 20 日 K 線">${g}<rect x="0" y="0" width="${pw}" height="${H}" fill="transparent" id="khit"/></svg>`;
@@ -492,7 +493,7 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
   hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});
   hit.addEventListener('mouseleave',()=>{kx.setAttribute('visibility','hidden');kInfo(K[n-1])});
   kInfo(K[n-1]);
-  $('klg').innerHTML=lines.map(([nm,,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join('')+'<span class="mu">紅＝收漲、綠＝收跌；下方為成交量（張），右側標最高量，橘色虛線＝近 5 日均量</span>'+(K[n-1][9]==null&&kMode==='ma'?'<span class="mu">（MA120 歷史資料補齊中）</span>':'');}
+  $('klg').innerHTML=lines.map(([nm,,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join('')+'<span class="mu">紅＝收漲、綠＝收跌；下方為成交量（張），右側標最高量，黃色虛線＝近 5 日均量</span>'+(K[n-1][9]==null&&kMode==='ma'?'<span class="mu">（MA120 歷史資料補齊中）</span>':'');}
 $('card').addEventListener('click',e=>{const b=e.target.closest('.kbtn');if(!b)return;kMode=b.dataset.m;
   document.querySelectorAll('.kbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));kDraw()});
 const kro=new ResizeObserver(()=>{if($('dlg').classList.contains('on'))kDraw()}); kro.observe($('card'));
