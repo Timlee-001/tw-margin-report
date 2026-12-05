@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1"><title>
+	權證資訊揭露平台
+</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        th a
+        {
+            text-decoration: none;
+        }
+        .warning-page
+        {
+            min-height: calc(100vh - 100px);
+            background: url('images/default-bg.png') center top / cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+        .warning-page:before
+        {
+            content: none;
+        }
+        .default-header
+        {
+            width: 100%;
+            height: 100px;
+            border-collapse: collapse;
+            overflow: hidden;
+            background: url('images/default-top.png') left top / cover no-repeat;
+            box-shadow: inset 0 16px 0 rgba(0, 143, 184, 0.92);
+        }
+        .default-header-logo img
+        {
+            display: none;
+        }
+        .default-header-bg
+        {
+            background: transparent !important;
+        }
+        .warning-modal
+        {
+            position: relative;
+            z-index: 1;
+            width: 879px;
+            min-height: 468px;
+            margin: 150px auto 80px;
+            border-radius: 75px;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 0 21px rgba(0,0,0,0.16);
+            padding: 42px 90px 38px;
+            box-sizing: border-box;
+        }
+        .warning-title
+        {
+            margin: 0;
+            text-align: center;
+            color: rgb(216,0,0);
+            font-family: "Segoe UI", "Microsoft JhengHei", "微軟正黑體", Arial, sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 32px;
+        }
+        .warning-content
+        {
+            margin-top: 42px;
+            color: rgb(112,112,112);
+            font-family: "Segoe UI", "Microsoft JhengHei", "微軟正黑體", Arial, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 24px;
+            text-align: left;
+        }
+        .warning-content p
+        {
+            margin: 0 0 24px 0;
+        }
+        .agree-wrap
+        {
+            margin-top: 22px;
+            text-align: center;
+        }
+        .agree-line
+        {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgb(216,0,0);
+            font-family: "Segoe UI", "Microsoft JhengHei", "微軟正黑體", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 24px;
+        }
+        .agree-line input[type=checkbox]
+        {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            flex: 0 0 auto;
+            accent-color: #0070c9;
+        }
+        .btn-wrap
+        {
+            margin-top: 12px;
+            text-align: center;
+        }
+        .btn-continue
+        {
+            width: 45px;
+            height: 25px;
+            border-radius: 3px;
+            border: 1px solid #0070c9;
+            background: #0070c9;
+            color: #ffffff;
+            font-family: "Segoe UI", "Microsoft JhengHei", "微軟正黑體", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 20px;
+            padding: 0;
+            cursor: pointer;
+        }
+        .btn-continue:disabled
+        {
+            border-color: rgb(199,199,199);
+            background: rgb(238,238,238);
+            color: rgb(133,133,133);
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        @media screen and (max-width: 1199px) {
+            body,
+            #form1 {
+                min-width: 0;
+                width: 100%;
+                overflow-x: hidden;
+            }
+
+            .default-header {
+                min-width: 0;
+                width: 100% !important;
+            }
+
+            .warning-page {
+                min-height: calc(100vh - 100px);
+                padding: 70px 24px 56px;
+                box-sizing: border-box;
+                overflow: auto;
+            }
+
+            .warning-modal {
+                width: min(879px, 100%);
+                min-height: 0;
+                margin: 0 auto;
+                padding: 38px 54px 34px;
+                border-radius: 48px;
+            }
+
+            .warning-content {
+                margin-top: 32px;
+                font-size: 17px;
+                line-height: 28px;
+            }
+
+            .warning-content p {
+                margin-bottom: 18px;
+            }
+
+            #Pad_div .agree-line {
+                font-size: 20px !important;
+                line-height: 28px !important;
+            }
+
+            #Pad_div .agree-line input[type=checkbox] {
+                width: 22px !important;
+                height: 22px !important;
+            }
+
+            #Pad_div .btn-continue {
+                width: 70px !important;
+                height: 32px !important;
+                font-size: 16px !important;
+            }
+        }
+
+        @media screen and (max-width: 767px) {
+            .default-header {
+                display: block;
+                height: 100px;
+                min-height: 100px;
+                background-size: auto 100px;
+                background-position: left top;
+                box-shadow: inset 0 16px 0 rgba(0, 143, 184, 0.92);
+            }
+
+            .default-header tbody,
+            .default-header tr,
+            .default-header td {
+                display: block;
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .warning-page {
+                min-height: calc(100vh - 100px);
+                padding: 28px 14px 36px;
+                background-position: center top;
+            }
+
+            .warning-modal {
+                width: 100%;
+                padding: 26px 20px 24px;
+                border-radius: 22px;
+                background: rgba(255,255,255,0.88);
+            }
+
+            .warning-title {
+                font-size: 21px;
+                line-height: 28px;
+            }
+
+            .warning-content {
+                margin-top: 22px;
+                font-size: 15px;
+                line-height: 25px;
+            }
+
+            .warning-content p {
+                margin-bottom: 16px;
+            }
+
+            .agree-wrap {
+                margin-top: 18px;
+            }
+
+            .agree-line,
+            #Pad_div .agree-line {
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                gap: 8px;
+                font-size: 15px !important;
+                line-height: 22px !important;
+                text-align: left;
+            }
+
+            .agree-line input[type=checkbox],
+            #Pad_div .agree-line input[type=checkbox] {
+                width: 20px !important;
+                height: 20px !important;
+                margin-top: 1px;
+            }
+
+            .btn-wrap {
+                margin-top: 16px;
+            }
+
+            .btn-continue,
+            #Pad_div .btn-continue {
+                width: 72px !important;
+                height: 34px !important;
+                font-size: 16px !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var BrowserMode = { "ipad": 0, "mobile": 1, "pc": 2 };
+        var Browser;
+
+        function setDisplay(id, displayValue) {
+            var elem = document.getElementById(id);
+            if (elem) {
+                elem.style.display = displayValue;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            if (/ipad/i.test(navigator.userAgent.toLowerCase()))
+                Browser = BrowserMode.ipad;   // 目前是用ipad瀏覽
+            else if (/iphone|ipod|android|blackberry|mini|windows\sce|palm/i.test(navigator.userAgent.toLowerCase()))
+                Browser = BrowserMode.mobile;  // 目前是用手機瀏覽
+            else
+                Browser = BrowserMode.pc;      // 目前是用電腦瀏覽
+
+            if (Browser < 2) {
+                setDisplay("PC_div", "none");
+            }
+            else
+                setDisplay("Pad_div", "none");
+        });
+
+        function agreeClick(checkBoxElem, buttonId) {
+            var buttonElem = document.getElementById(buttonId);
+            if (!buttonElem || !checkBoxElem) {
+                return;
+            }
+            buttonElem.disabled = !checkBoxElem.checked;
+        }
+    </script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+    <center><!--Banner↓-->
+        <table class="default-header" width="100%" height="100" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td class="default-header-logo" width="378">
+                    <img src="images/banner-logo.jpg" width="378" height="100" alt="">
+                </td>
+                <td class="default-header-bg" background="images/banner-bg.jpg" height="100" align="right" valign="bottom">
+                    <table width="470" border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td height="100">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <!--Banner↑-->
+        <form method="post" action="./" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="7nVKUkcp/6Jl2A+bTK7wqGa+zHJ2HAVhw0TS5VQTweEqh177HeNbD5C3MePBKfH5FprwMBsXxon5P27lbYmWF4DvCPJQHtQ8maeyJv11Vyk=" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="bvTID7/sgVyWjY6emMwOoqBP0cv0uZyI/9dqTq01vur6bOafxDPk0WkjaeVdwagKZmBqOEFvdkuV0QG3WzfLKa/jpVB+t7jstAg590BaJMlJm0s5E0UETItZETo/hX9cCPeHWL3JjkqoK+Xj5epwjw==" />
+</div>
+        <div class="warning-page">
+            <div class="warning-modal">
+                <h2 class="warning-title">投資警告標語</h2>
+                <div class="warning-content">
+                    <p>(一)本平台資料係於每日收盤後採隨機取樣方式擷取流動量提供者報價資訊計算得之，或有可能發生與流動量提供者實際報價狀況不盡相符之情形，且流動量提供者過去表現亦不代表未來之報價品質。</p>
+                    <p>(二)本平台旨在提供多面向且具整合功能之權證流動量提供者報價資訊，可作為投資人進行權證相關投資研究之參考，但不作任何權證買賣之推薦與建議。若有因使用本平台資料所衍生之損害或損失，本平台相關單位(包括臺灣證券交易所、財團法人中華民國證券櫃檯買賣中心及中華民國證券商業同業公會)均不負任何法律責任。</p>
+                </div>
+                <div id="PC_div" class="agree-wrap">
+                    <label class="agree-line">
+                        <input type="checkbox" id="agree" onclick="agreeClick(this,'BTNConfirm')" />
+                        <span>已經閱讀並了解及接受上述資訊</span>
+                    </label>
+                    <div class="btn-wrap">
+                        <input type="submit" name="BTNConfirm" value="繼續" id="BTNConfirm" disabled="disabled" class="aspNetDisabled btn-continue" Name="BTNConfirm" />
+                    </div>
+                </div>
+                <div id="Pad_div" class="agree-wrap">
+                    <label class="agree-line" style="font-size:30px; line-height:38px;">
+                        <input type="checkbox" id="Checkbox1" onclick="agreeClick(this,'BTNConfirm1')"
+                            style="width: 30px; height: 30px" />
+                        <span>已經閱讀並了解及接受上述資訊</span>
+                    </label>
+                    <div class="btn-wrap">
+                        <input type="submit" name="BTNConfirm1" value="繼續" id="BTNConfirm1" disabled="disabled" class="aspNetDisabled btn-continue" Name="BTNConfirm1" style="font-size:Large;width: 100px; height: 40px" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        </form>
+    </center>
+</body>
+</html>
