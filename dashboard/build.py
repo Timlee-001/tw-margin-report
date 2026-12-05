@@ -1,6 +1,6 @@
 """每日盤勢彙整頁的資料檔
 
-把最近 5 個交易日的「爆量上漲股」「融資增幅／減幅排行」「盤前新聞整理」，
+把最近 5 個交易日的「爆量上漲股」「爆量下跌股」「融資增幅／減幅排行」「盤前新聞整理」，
 以及最近 5 週的「集保大戶週報」整理成一個 data.json，
 給 Claude 網頁（每日盤勢彙整）讀取。只讀 repository 裡已經存好的檔案，不連網。
 
@@ -44,6 +44,65 @@ def quotes(D):
     return out
 
 
+SURGE_PCT, SURGE_VOL, SURGE_RATIO, PRICE_MAX = 5.0, 5000, 1.5, 500  # 與 report.py 爆量上漲股相同條件
+STOCK = re.compile(r"^[1-9]\d{3}$")
+
+
+def csv_rows(D):
+    p = ROOT / "data" / "margin" / f"{D}.csv"
+    out = {}
+    if not p.exists():
+        return out
+    with open(p, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if STOCK.match(r.get("代號", "")):
+                out[r["代號"]] = r
+    return out
+
+
+def fnum(x):
+    try:
+        v = float(str(x).replace(",", "").replace("+", ""))
+        return v if v == v else None
+    except (TypeError, ValueError):
+        return None
+
+
+def falls(D):
+    """爆量下跌股：跌幅 > 5%、成交 > 5,000 張、成交量 ≥ 前 5 個交易日均量 1.5 倍、收盤 < 500 元（由 data/margin 的 CSV 計算）"""
+    all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
+    if D not in all_d:
+        return None
+    prev = all_d[:all_d.index(D)][-5:]
+    if len(prev) < 5:
+        return None
+    today, pv = csv_rows(D), [csv_rows(x) for x in prev]
+    out = []
+    for c, r in today.items():
+        close, diff, vol = fnum(r.get("收盤")), fnum(r.get("漲跌")), fnum(r.get("成交張數"))
+        vs = [fnum(x[c]["成交張數"]) for x in pv if c in x]
+        if close is None or diff is None or not vol or len(vs) < 5 or None in vs:
+            continue
+        avg, base = sum(vs) / 5, close - diff
+        if avg <= 0 or base <= 0:
+            continue
+        pct = diff / base * 100
+        if pct < -SURGE_PCT and vol > SURGE_VOL and vol >= SURGE_RATIO * avg and close < PRICE_MAX:
+            mb = fnum(r.get("融資增減幅%"))
+            fl = []
+            if mb is not None and mb >= 5:
+                fl.append("跌但融資大增")
+            elif mb is not None and mb > 0:
+                fl.append("跌但融資增")
+            if mb is not None and mb <= -5:
+                fl.append("融資大減")
+            out.append(dict(code=c, name=r["名稱"], mkt=r.get("市場", ""), close=close, pct=round(pct, 2),
+                            vol=round(vol), ratio=round(vol / avg, 1), amt=r1(r.get("成交值(億)")),
+                            md=int(fnum(r.get("融資增減")) or 0), mbal=r1(mb, 1), mpct=r1(fnum(r.get("融資佔股本%"))),
+                            flags=fl))
+    return sorted(out, key=lambda x: -x["ratio"])
+
+
 def parse_digest(text):
     """digest.md → {range, sections:[{title, groups:[{title, items:[str]}]}]}"""
     rng, secs = "", []
@@ -67,7 +126,7 @@ def parse_digest(text):
 
 
 def day(D):
-    out = {"date": D, "surge": None, "inc": None, "dec": None, "news": None}
+    out = {"date": D, "surge": None, "fall": None, "inc": None, "dec": None, "news": None}
     a = REP / D / "analysis.json"
     if a.exists():
         j = json.loads(a.read_text(encoding="utf-8"))
@@ -84,6 +143,8 @@ def day(D):
                 rows.append(dict(code=s["code"], name=s["name"], mkt=c[3], close=c[0], pct=c[1], vol=c[2],
                                  mbal=r1(s.get("bal"), 1), md=s.get("d"), mpct=r1(s.get("mpct"))))
             out[k] = rows
+    if out["surge"] is not None:
+        out["fall"] = falls(D)
     n = REP / "news" / D / "digest.md"
     if n.exists():
         out["news"] = parse_digest(n.read_text(encoding="utf-8"))
@@ -115,12 +176,20 @@ def main():
     today = dt.datetime.now(TZ).strftime("%Y%m%d")
     dates = sorted(d for d in dates if re.fullmatch(r"\d{8}", d) and d <= today)[-KEEP:]
     days = [day(D) for D in reversed(dates)]
+    # 連續爆量下跌：前一個交易日也在榜上
+    all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
+    for d in days:
+        if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
+            pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
+            for x in d["fall"]:
+                if x["code"] in pf:
+                    x["flags"].insert(0, "連2日")
     wk = [week(p) for p in sorted((REP / "weekly").glob("2*/analysis.json"), key=lambda p: p.parent.name)[-KEEP:][::-1]]
     data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(
-        f"{d['date']}({'融' if d['inc'] is not None else '-'}{'新' if d['news'] else '-'})" for d in days) + "；集保週報：" + "、".join(w["date"] for w in wk))
+        f"{d['date']}({'融' if d['inc'] is not None else '-'}{'新' if d['news'] else '-'}跌{len(d['fall'] or [])})" for d in days) + "；集保週報：" + "、".join(w["date"] for w in wk))
 
 
 if __name__ == "__main__":
