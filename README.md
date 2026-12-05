@@ -56,3 +56,9 @@
 - 原始資料：`data/warrant/YYYYMMDD.csv`
 
 手動補跑：Actions →「權證籌碼日報」→ Run workflow（可填日期 YYYYMMDD）。
+
+# 每日盤勢彙整頁（Claude 網頁）
+
+`dashboard/build.py` 把最近 5 個交易日的爆量上漲股、融資增幅／減幅排行、盤前新聞整理，彙整成 `dashboard/data.json`
+（只讀 repo 內的 reports/ 與 data/margin/，不連網）。Claude 排程每個交易日 08:2x 與 22:0x 執行它，
+並把 data.json 發布到 Claude 網頁「每日盤勢彙整」（頁面程式：`dashboard/index.html`）。
