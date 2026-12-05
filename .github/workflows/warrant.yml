@@ -1,0 +1,55 @@
+name: 權證籌碼日報
+
+# 主要由 Claude 排程在每個交易日 16:31 寫入 warrant_trigger/run.txt 觸發。
+# 18:40 的定時執行只是備援（當天已有結果就略過）。
+# run.txt 若有一行「DATE=YYYYMMDD」，就改算那一天。
+on:
+  push:
+    branches: [main]
+    paths: ["warrant_trigger/**"]
+  schedule:
+    - cron: "40 10 * * 1-5"   # 台北 18:40 備援
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "日期 YYYYMMDD（空白＝今天）"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: warrant
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝中文字型與套件
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q requests pillow
+      - name: 產生權證籌碼日報
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            D=$(grep -oP '^DATE=\K\d{8}' warrant_trigger/run.txt 2>/dev/null || true)
+            python warrant.py $D --force
+          else
+            python warrant.py ${{ github.event.inputs.date }}
+          fi
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "warrant-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/warrant data/warrant
+          git diff --cached --quiet && exit 0
+          git commit -m "權證籌碼日報 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 3; done
