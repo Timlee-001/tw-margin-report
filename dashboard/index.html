@@ -82,6 +82,20 @@ tr.hl td{background:var(--hi)}
   <div><h3 class="dn" style="font-size:18px;margin:4px 0 6px">融資減幅前 20</h3><div class="scroll" id="decT"></div></div></div></section>
 
 <style>
+.wtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
+.wtab{flex:none;border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.wtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
+</style>
+<section class="sec" id="holders"><h2>集保大戶週報</h2>
+  <p class="hint" id="whint">每週六更新・保留最近 5 週・大戶＝集保 400 張以上；依「大戶增減張數 ÷ 集保總股數」排序</p>
+  <nav class="wtabs" id="wtabs" role="tablist" aria-label="週別"></nav>
+  <div class="two"><div><h3 class="up" style="font-size:18px;margin:4px 0 6px">大戶增加前 20</h3><div class="scroll" id="wtopT"></div></div>
+  <div><h3 class="dn" style="font-size:18px;margin:4px 0 6px">大戶減少前 20</h3><div class="scroll" id="wbotT"></div></div></div>
+  <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。</p></section>
+
+<style>
 .news h3{font-size:18px;margin:0}
 .news details{border-top:1px solid var(--line);padding:4px 0}
 .news summary{cursor:pointer;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
@@ -104,7 +118,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 </style>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
-<footer class="wrap">資料：臺灣證券交易所、證券櫃檯買賣中心、各新聞來源（由 GitHub 每日報表整理）・保留最近 5 個交易日・Tim製作・僅供參考，非投資建議</footer>
+<footer class="wrap">資料：臺灣證券交易所、證券櫃檯買賣中心、各新聞來源（由 GitHub 每日報表整理）・保留最近 5 個交易日與 5 週・Tim製作・僅供參考，非投資建議</footer>
 
 <script>
 {
@@ -143,6 +157,21 @@ function newsB(n){
     return `<details ${i===0?'open class="key"':''}><summary><h3>${esc(s.title)}</h3></summary>${body}</details>`;
   }).join('');
 }
+let curW=null;
+function weekT(rows){
+  if(!rows||!rows.length)return '<p class="empty">沒有資料。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>大戶增減(張)</th><th>÷股本%</th><th>÷日均量(天)</th><th>大戶人數</th><th>本週融資%</th><th>融資佔股本%</th><th>收盤</th></tr></thead><tbody>${
+  rows.map(r=>`<tr><td class="l">${nameBtn(r)}${r.watch?`<span class="tg ${r.watch==='偏多'?'wl':'ws'}">${r.watch}觀察</span>`:''}${r.tot!=null&&Math.abs(r.tot)>=0.5?'<span class="tg">股數變動</span>':''}</td>
+  <td>${sg(r.dl,0)}</td><td><b>${sg(r.ds)}</b></td><td>${sg(r.dv)}</td><td>${num(r.n1,0)} <span class="mu">(${r.dn>0?'+':''}${num(r.dn,0)})</span></td><td>${sg(r.wp,1)}</td><td>${num(r.cap,2)}</td><td>${num(r.close,2)}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderW(D){
+  const W=DATA.weeks||[]; if(!W.length){$('wtopT').innerHTML='<p class="empty">還沒有週報資料。</p>';return}
+  const w=W.find(x=>x.date===D)||W[0]; curW=w.date;
+  $('wtabs').innerHTML=W.map((x,i)=>{const f=fmt(x.date);return `<button class="wtab" role="tab" data-w="${x.date}" aria-selected="${x.date===curW}">${f.md} 週${i===0?'・最新':''}</button>`}).join('');
+  const a=fmt(w.prev||w.date),b=fmt(w.date);
+  $('whint').textContent=`比較 ${a.md} → ${b.md}・${w.universe?`共 ${w.universe} 檔（上市、上櫃市值各前 200，扣除日均量 < 3,000 張）・`:''}每週六更新・保留最近 5 週・大戶＝集保 400 張以上`;
+  $('wtopT').innerHTML=weekT(w.top); $('wbotT').innerHTML=weekT(w.bottom);
+}
 function render(D){
   const day=DATA.days.find(d=>d.date===D)||DATA.days[0]; cur=day.date;
   for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',b.dataset.d===cur);
@@ -170,15 +199,25 @@ function history(code){
     if(inNews)hits.push('新聞摘要有提到');
     out.push(`<li><b>${f.md} ${f.wd}</b>　${hits.length?hits.join('；'):'<span class="mu">未上榜</span>'}</li>`);
   }
-  return {name,html:out.join('')};
+  const wk=[];
+  for(const w of (DATA.weeks||[])){
+    const f=fmt(w.date); let t='';
+    const a=(w.top||[]).find(x=>x.code===code), b=(w.bottom||[]).find(x=>x.code===code);
+    if(a){name=a.name;t=`大戶增加 ${sg(a.dl,0)} 張（${sg(a.ds)}% 股本）${a.watch?'・'+a.watch+'觀察':''}`}
+    if(b){name=b.name;t=`大戶減少 ${sg(b.dl,0)} 張（${sg(b.ds)}% 股本）${b.watch?'・'+b.watch+'觀察':''}`}
+    wk.push(`<li><b>${f.md} 週</b>　${t||'<span class="mu">未上榜</span>'}</li>`);
+  }
+  return {name,html:out.join(''),wk:wk.join('')};
 }
 function openStock(q){
   q=q.trim(); if(!q)return;
   let code=q;
-  if(!/^\d{4}/.test(q)){for(const d of DATA.days)for(const [,L] of lists(d))for(const r of (L||[]))if(r.name.includes(q)){code=r.code;break}}
+  if(!/^\d{4}/.test(q)){const all=[...DATA.days.flatMap(d=>lists(d).flatMap(([,L])=>L||[])),...(DATA.weeks||[]).flatMap(w=>[...(w.top||[]),...(w.bottom||[])])];
+    const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code}
   const h=history(code);
   $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span></h3>
-  <p class="mu" style="margin:6px 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>`;
+  <p class="mu" style="margin:6px 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
+  ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}`;
   $('dlg').classList.add('on'); $('x').focus();
 }
 const close=()=>$('dlg').classList.remove('on');
@@ -188,7 +227,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();
     const i=DATA.days.findIndex(d=>d.date===cur),j=i+(e.key==='ArrowRight'?1:-1);
     if(DATA.days[j]){location.hash='d'+DATA.days[j].date;document.querySelector(`.tab[data-d="${DATA.days[j].date}"]`)?.focus()}}});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(b)openStock(b.dataset.code);
-  const t=e.target.closest('.tab');if(t)location.hash='d'+t.dataset.d});
+  const t=e.target.closest('.tab');if(t)location.hash='d'+t.dataset.d;
+  const w=e.target.closest('.wtab');if(w)renderW(w.dataset.w)});
 $('findf').addEventListener('submit',e=>{e.preventDefault();openStock($('q').value)});
 const route=()=>{const h=location.hash.replace('#d','');render(h)};
 window.addEventListener('hashchange',route);
@@ -199,7 +239,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':''}</small></button>`}).join('');
-  route();
+  route(); renderW();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>

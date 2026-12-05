@@ -1,6 +1,7 @@
 """每日盤勢彙整頁的資料檔
 
-把最近 5 個交易日的「爆量上漲股」「融資增幅／減幅排行」「盤前新聞整理」整理成一個 data.json，
+把最近 5 個交易日的「爆量上漲股」「融資增幅／減幅排行」「盤前新聞整理」，
+以及最近 5 週的「集保大戶週報」整理成一個 data.json，
 給 Claude 網頁（每日盤勢彙整）讀取。只讀 repository 裡已經存好的檔案，不連網。
 
 用法：python dashboard/build.py [輸出路徑，預設 dashboard/data.json]
@@ -89,6 +90,21 @@ def day(D):
     return out
 
 
+def week(path):
+    j = json.loads(path.read_text(encoding="utf-8"))
+    lw, sw = set(j.get("long_watch", [])), set(j.get("short_watch", []))
+
+    def row(r):
+        return dict(code=r["code"], name=r["name"], mkt=r.get("mkt", ""), close=r1(r.get("close")),
+                    dl=r.get("dl"), ds=r1(r.get("ds")), dv=r1(r.get("dv")), p1=r1(r.get("p1"), 1),
+                    n1=r.get("n1"), dn=r.get("dn"), tot=r1(r.get("tot_chg")),
+                    wd=r.get("wd"), wp=r1(r.get("wp"), 1), cap=r1(r.get("cap")),
+                    watch="偏多" if r["code"] in lw else "偏空" if r["code"] in sw else "")
+    return {"date": j.get("date", path.parent.name), "prev": j.get("prev_date", ""),
+            "universe": j.get("universe"), "top": [row(r) for r in j.get("top", [])],
+            "bottom": [row(r) for r in j.get("bottom", [])]}
+
+
 def main():
     dest = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dashboard" / "data.json"
     dates = set()
@@ -99,11 +115,12 @@ def main():
     today = dt.datetime.now(TZ).strftime("%Y%m%d")
     dates = sorted(d for d in dates if re.fullmatch(r"\d{8}", d) and d <= today)[-KEEP:]
     days = [day(D) for D in reversed(dates)]
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days}
+    wk = [week(p) for p in sorted((REP / "weekly").glob("2*/analysis.json"), key=lambda p: p.parent.name)[-KEEP:][::-1]]
+    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(
-        f"{d['date']}({'融' if d['inc'] is not None else '-'}{'新' if d['news'] else '-'})" for d in days))
+        f"{d['date']}({'融' if d['inc'] is not None else '-'}{'新' if d['news'] else '-'})" for d in days) + "；集保週報：" + "、".join(w["date"] for w in wk))
 
 
 if __name__ == "__main__":
