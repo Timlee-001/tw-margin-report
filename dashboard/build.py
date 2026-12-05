@@ -328,6 +328,26 @@ def main():
         for x in w["top"] + w["bottom"]:
             x["b20"] = bias(x["code"], prior[-1], 20, all_d)
             x["b60"] = bias(x["code"], prior[-1], 60, all_d)
+    # 乖離排行：加上最近一次集保週資料的大戶（400 張以上）增減
+    snaps = sorted(p.stem for p in (REP / "weekly" / "holders").glob("2*.json"))
+    hcache = {}
+
+    def snap(k):
+        if k not in hcache:
+            hcache[k] = json.loads((REP / "weekly" / "holders" / f"{k}.json").read_text(encoding="utf-8"))
+        return hcache[k]
+    for d in days:
+        prior = [k for k in snaps if k <= d["date"]]
+        if len(prior) < 2:
+            continue
+        h1, h0 = snap(prior[-1]), snap(prior[-2])
+        for k in ("bpos", "bneg"):
+            for x in d.get(k) or []:
+                a1, a0 = h1.get(x["code"]), h0.get(x["code"])
+                if a1 and a0 and a1.get("tot"):
+                    x["hdl"] = round((a1["sh"] - a0["sh"]) / 1000)
+                    x["hds"] = round((a1["sh"] - a0["sh"]) / a1["tot"] * 100, 2)
+                    x["hwk"] = prior[-1]
     codes = set()
     for d in days:
         for k in ("surge", "fall", "inc", "dec", "bpos", "bneg"):

@@ -212,9 +212,9 @@ details.info .ibox p{margin:4px 0}
 .tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
 </style>
 <section class="panel" data-p="bpos"><h2 class="up">正乖離前 20（股價高於月線最多）</h2>
-  <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真</p><div class="scroll" id="bposT"></div></section>
+  <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真・大戶增減＝集保 400 張以上大戶最近一週（週五資料）持股變化，每週六更新</p><div class="scroll" id="bposT"></div></section>
 <section class="panel" data-p="bneg"><h2 class="dn">負乖離前 20（股價低於月線最多）</h2>
-  <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真</p><div class="scroll" id="bnegT"></div></section>
+  <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真・大戶增減＝集保 400 張以上大戶最近一週（週五資料）持股變化，每週六更新</p><div class="scroll" id="bnegT"></div></section>
 <section class="panel" data-p="warr"><h2>權證籌碼</h2>
   <p class="hint" id="whead2"></p>
   <nav class="wsub" id="wsub" role="tablist" aria-label="權證榜單">
@@ -330,8 +330,8 @@ function bias(v){
 function biasT(rows){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足 20 天。</p>';
   if(!rows.length)return '<p class="empty">沒有符合條件的股票。</p>';
-  return `<table><thead><tr><th class="l">股票</th><th>月線<br>乖離%</th><th>季線<br>乖離%</th><th>收盤</th><th>漲跌%</th><th>5日均量(張)</th><th>融資增減幅%</th><th>融資佔股本%</th></tr></thead><tbody>${
-  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol5,0)}</td><td>${sg(r.mbal,1)}</td><td>${num(r.mpct,2)}</td></tr>`).join('')}</tbody></table>`;
+  return `<table><thead><tr><th class="l">股票</th><th>月線<br>乖離%</th><th>季線<br>乖離%</th><th>收盤</th><th>漲跌%</th><th>5日均量(張)</th><th>融資增減幅%</th><th>融資佔股本%</th><th title="集保 400 張以上大戶，最近一週持股增減">大戶增減<br>(張)</th><th title="大戶增減張數 ÷ 股本">大戶增減<br>÷股本%</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol5,0)}</td><td>${sg(r.mbal,1)}</td><td>${num(r.mpct,2)}</td><td>${sg(r.hdl,0)}</td><td>${r.hds==null?'—':`<b>${sg(r.hds,2)}</b>`}</td></tr>`).join('')}</tbody></table>`;
 }
 let wkey='bull';
 function warrT(W){
