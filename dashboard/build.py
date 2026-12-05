@@ -319,6 +319,15 @@ def main():
                 if x["code"] in pf:
                     x["flags"].insert(0, "連2日")
     wk = [week(p) for p in sorted((REP / "weekly").glob("2*/analysis.json"), key=lambda p: p.parent.name)[-KEEP:][::-1]]
+    # 集保大戶：以週報日（或之前最近一個交易日）的收盤計算月線、季線乖離
+    for w in wk:
+        wd = w["date"].replace("-", "")
+        prior = [x for x in all_d if x <= wd]
+        if not prior:
+            continue
+        for x in w["top"] + w["bottom"]:
+            x["b20"] = bias(x["code"], prior[-1], 20, all_d)
+            x["b60"] = bias(x["code"], prior[-1], 60, all_d)
     codes = set()
     for d in days:
         for k in ("surge", "fall", "inc", "dec", "bpos", "bneg"):

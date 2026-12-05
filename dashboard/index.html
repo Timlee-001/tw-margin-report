@@ -365,9 +365,9 @@ function newsB(n){
 let curW=null;
 function weekT(rows){
   if(!rows||!rows.length)return '<p class="empty">沒有資料。</p>';
-  return `<table><thead><tr><th class="l">股票</th><th>大戶增減(張)</th><th>÷股本%</th><th>÷日均量(天)</th><th>大戶人數</th><th>本週融資%</th><th>融資佔股本%</th><th>收盤</th></tr></thead><tbody>${
+  return `<table><thead><tr><th class="l">股票</th><th>大戶增減(張)</th><th>÷股本%</th><th>÷日均量(天)</th><th>大戶人數</th><th>本週融資%</th><th>融資佔股本%</th><th>收盤</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="(收盤 − 60 日均價) ÷ 60 日均價">季線<br>乖離%</th></tr></thead><tbody>${
   rows.map(r=>`<tr><td class="l">${nameBtn(r)}${r.watch?`<span class="tg ${r.watch==='偏多'?'wl':'ws'}">${r.watch}觀察</span>`:''}${r.tot!=null&&Math.abs(r.tot)>=0.5?'<span class="tg">股數變動</span>':''}</td>
-  <td>${sg(r.dl,0)}</td><td><b>${sg(r.ds)}</b></td><td>${sg(r.dv)}</td><td>${num(r.n1,0)} <span class="mu">(${r.dn>0?'+':''}${num(r.dn,0)})</span></td><td>${sg(r.wp,1)}</td><td>${num(r.cap,2)}</td><td>${num(r.close,2)}</td></tr>`).join('')}</tbody></table>`;
+  <td>${sg(r.dl,0)}</td><td><b>${sg(r.ds)}</b></td><td>${sg(r.dv)}</td><td>${num(r.n1,0)} <span class="mu">(${r.dn>0?'+':''}${num(r.dn,0)})</span></td><td>${sg(r.wp,1)}</td><td>${num(r.cap,2)}</td><td>${num(r.close,2)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td></tr>`).join('')}</tbody></table>`;
 }
 function renderW(D){
   const W=DATA.weeks||[]; if(!W.length){$('wtopT').innerHTML=$('wbotT').innerHTML='<p class="empty">還沒有週報資料。</p>';return}
