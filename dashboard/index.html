@@ -79,7 +79,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 @media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main class="wrap">
-<section class="lead" id="lead"><div class="kpih" id="kpih"></div><div class="kpis" id="kpis"></div>
+<section class="lead" id="lead">
   <div class="meters" id="meters" style="display:none"></div></section>
 
 <style>
@@ -372,12 +372,6 @@ function render(D){
   const f=fmt(cur), dups=dupsOf(day); dupSet=new Set(dups.map(x=>x.code));
   const ns=day.surge?.length??null, ni=day.inc?.length??null, nd=day.dec?.length??null;
   const hot=(day.surge||[]).filter(r=>r.mbal>=5).length;
-  $('kpih').textContent = `${f.md} ${f.wd} 今日重點` + (day.surge==null?'（收盤報表晚上更新）':'');
-  const fl=day.fall||[], fhot=fl.filter(r=>r.mbal>0).length, zc=z=>dups.filter(x=>x.zone===z).length, V=v=>v==null?'—':v;
-  $('kpis').innerHTML = `<div class="kpi up"><div class="l">爆量上漲</div><div class="v up">${V(ns)}</div><div class="s">${day.surge?`${hot} 檔融資大增`:'晚上更新'}</div></div>
-   <div class="kpi dn"><div class="l">爆量下跌</div><div class="v dn">${day.fall?fl.length:'—'}</div><div class="s">${day.fall?`${fhot} 檔跌但融資增`:'晚上更新'}</div></div>
-   <div class="kpi"><div class="l">重複上榜</div><div class="v">${day.surge?dups.length:'—'}</div><div class="s">兩張榜以上</div></div>
-   <button class="kpi ac" id="kpiZone" type="button"><div class="l">多空分布</div><div class="v">${day.surge?`<span class="up">${zc('bull')}</span><i>/</i>${zc('flat')}<i>/</i><span class="dn">${zc('bear')}</span>`:'—'}</div><div class="s">偏多 / 持平 / 偏空</div></button>`;
   $('sub').textContent = dups.length?'當天出現在兩張以上榜單的股票，依上榜組合分成三區（各表格中以黃底標示），點股票看 K 線與 5 日紀錄：':'';
   const Z=[['bull','偏多','up'],['flat','持平',''],['bear','偏空','dn']];
   $('c_zone').innerHTML=dups.length?`<span class="up">${dups.filter(x=>x.zone==='bull').length}</span>／${dups.filter(x=>x.zone==='flat').length}／<span class="dn">${dups.filter(x=>x.zone==='bear').length}</span>`:'';
