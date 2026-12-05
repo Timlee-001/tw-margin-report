@@ -119,6 +119,12 @@ tr.hl td{background:var(--hi)}
 .wadd{min-height:34px;padding:0 14px;font-size:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
 .wdel{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:15px}.wdel:hover{color:var(--up)}
 .wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
+.qbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;font-size:15px;line-height:1;cursor:pointer;margin-left:8px;vertical-align:middle;padding:0}
+.qbtn[aria-expanded=true]{background:var(--teal);color:#fff}
+.cinfo{background:var(--pane);border-radius:10px;padding:10px 14px;margin:10px 0 4px;font-size:14.5px}
+.cinfo .grp{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-bottom:6px}
+.cinfo ul{margin:4px 0 6px;padding-left:1.2em}.cinfo li{margin:3px 0}
+.cinfo .note{font-size:12px;color:var(--mute)}
 .wstar.on{background:var(--hi);border-color:var(--accent)}
 .ptabs.ptop{position:static;border-bottom:2px solid var(--blue)}
 h2.lower{font-size:18px;font-weight:700;color:var(--ink);margin:28px 0 8px}
@@ -425,7 +431,8 @@ function openStock(q){
     const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
     else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
-  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><button class="wstar" data-c="${esc(code)}"></button></h3>
+  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><button class="wstar" data-c="${esc(code)}"></button><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
+  <div class="cinfo" id="cinfo" hidden></div>
   <div class="sgrid"><div><p class="mu" style="margin:0 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
   ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}</div>
   <div class="kc" id="kc"></div></div>`;
@@ -480,6 +487,38 @@ document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]'
       ()=>{clearTimeout(t);$('wmsg').textContent='自選清單讀取失敗'});
   } else {wLocal=true;try{WATCH=JSON.parse(localStorage.getItem('dash_watch')||'[]')}catch(e){WATCH=[]}
     $('wmsg').textContent='（目前只存在這台裝置）';renderWatch()}})();
+
+// ---- 公司簡介（Claude 整理，存在 info/<代號>，14 天內直接顯示，超過 14 天點擊時重新整理） ----
+const INFO_TTL=14*24*3600*1000; let smp=null, idb=null;
+(async()=>{try{smp=await window.claude?.use?.('sample')}catch(e){} try{idb=await window.claude?.use?.('db')}catch(e){}})();
+function infoHTML(d,stale){
+  return `${d.group?`<span class="grp">${esc(d.group)}</span>`:''}<ul>${(d.bullets||[]).slice(0,5).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  <div class="note">由 Claude 整理（${esc((d.at||'').slice(0,10))}），可能不完全正確，僅供參考${stale?'・資料超過 14 天，正在重新整理…':''}</div>`}
+async function showInfo(code,btn){
+  const box=$('cinfo'); if(!box)return;
+  if(btn.getAttribute('aria-expanded')==='true'){btn.setAttribute('aria-expanded','false');box.hidden=true;return}
+  btn.setAttribute('aria-expanded','true'); box.hidden=false; box.innerHTML='<span class="mu">讀取中…</span>';
+  const ref=idb?idb.doc('info/'+code):null; let cached=null;
+  if(ref){try{const sn=await ref.get(); if(sn.exists)cached=sn.data()}catch(e){}}
+  const fresh=cached&&cached.at&&(Date.now()-Date.parse(cached.at)<INFO_TTL);
+  if(fresh){box.innerHTML=infoHTML(cached,false);return}
+  if(!smp){box.innerHTML=cached?infoHTML(cached,false):'<span class="mu">這裡無法呼叫 Claude，請在 Claude 的 App 或網頁開啟此頁。</span>';return}
+  box.innerHTML=cached?infoHTML(cached,true):'<span class="mu">Claude 整理中…（第一次約需幾秒）</span>';
+  const name=nameOf(code)||code;
+  try{
+    const r=await smp.json(`你是台股研究助理。用繁體中文簡要介紹台灣上市櫃公司「${name}（股票代號 ${code}）」。
+只回傳一個 JSON 物件，格式：{"group":"所屬族群或產業，3～10 字","bullets":["主要業務…","主要產品／服務或客戶…","市場常歸類的概念股…"]}
+規則：bullets 2～4 條，每條 30 字內，條列式、白話；只寫你有把握的內容，沒把握就寫較概括的描述；不要寫股價、財務數字或投資建議。`,{modelTier:'default',cache:false});
+    const d={group:String(r?.group||'').slice(0,30),bullets:(Array.isArray(r?.bullets)?r.bullets:[]).map(x=>String(x).slice(0,80)).slice(0,5),at:new Date().toISOString()};
+    if(!d.bullets.length)throw {code:'empty_completion'};
+    if(btn.getAttribute('aria-expanded')==='true'&&$('cinfo')===box)box.innerHTML=infoHTML(d,false);
+    if(ref){try{await ref.set(d)}catch(e){}}
+  }catch(e){
+    const msg={not_granted:'你沒有允許這個頁面使用 Claude，無法產生簡介。',rate_limited:'Claude 使用量暫時達上限，請稍後再試。',sampling_disabled:'這個帳號目前無法使用 Claude。'}[e?.code]||'暫時無法產生簡介，請稍後再點一次。';
+    box.innerHTML=cached?infoHTML(cached,false)+`<div class="note">${esc(msg)}</div>`:`<span class="mu">${esc(msg)}</span>`;
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.qbtn');if(b)showInfo(b.dataset.q,b)});
 
 // ---- 近 20 日 K 線 ----
 let kMode='ma', kCode=null;
