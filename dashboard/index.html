@@ -107,6 +107,8 @@ tr.hl td{background:var(--hi)}
 .wdel{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:15px}.wdel:hover{color:var(--up)}
 .wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
 .wstar.on{background:#fff3c4;border-color:#f0b429}
+.ptabs.ptop{position:static;border-bottom:2px solid var(--ink)}
+h2.lower{font-size:22px;margin:34px 0 0;padding-top:18px;border-top:6px double var(--line)}
 .panel{display:none;padding:16px 0 6px}.panel.on{display:block}
 .panel h2{font-size:24px;margin:0}
 .ttl{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px}
@@ -117,26 +119,17 @@ details.info[open] summary{background:var(--blue);color:#fff}
 details.info .ibox{flex-basis:100%;background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
 details.info .ibox p{margin:4px 0}
 </style>
-<nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
-  <button class="ptab" data-p="watch">⭐ 自選股<em id="c_watch"></em></button>
-  <button class="ptab" data-p="zone">多空分區<em id="c_zone"></em></button>
-  <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
-  <button class="ptab d" data-p="fall">爆量下跌股<em id="c_fall"></em></button>
-  <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
-  <button class="ptab d" data-p="dec">融資減幅<em id="c_dec"></em></button>
-  <button class="ptab u" data-p="bpos">正乖離<em id="c_bpos"></em></button>
-  <button class="ptab d" data-p="bneg">負乖離<em id="c_bneg"></em></button>
-  <button class="ptab" data-p="warr">權證籌碼</button>
-  <button class="ptab u" data-p="wtop">集保大戶增加<em id="c_wtop"></em></button>
-  <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
-  <button class="ptab" data-p="news">盤前新聞</button>
+
+<nav class="ptabs ptop" id="ptabsTop" role="tablist" aria-label="自選與多空分區">
+  <button class="ptab" data-p="watch" data-g="top">⭐ 自選股<em id="c_watch"></em></button>
+  <button class="ptab" data-p="zone" data-g="top">多空分區<em id="c_zone"></em></button>
 </nav>
-<section class="panel" data-p="watch"><h2>⭐ 自選股</h2>
+<section class="panel" data-p="watch" data-g="top"><h2>⭐ 自選股</h2>
   <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
   <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，例如 2330 或 台積電" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
   <div class="scroll" id="watchT"></div></section>
-<section class="panel" data-p="zone"><h2>偏多・持平・偏空</h2>
+<section class="panel" data-p="zone" data-g="top"><h2>偏多・持平・偏空</h2>
   <div class="hint">依當天上榜組合自動分類，僅供觀察，非投資建議。<ul>
   <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
   <li>爆量上漲 +1；爆量下跌 −1。</li>
@@ -148,6 +141,19 @@ details.info .ibox p{margin:4px 0}
   <li>合計 ≥ +2 列「偏多」、≤ −2 列「偏空」，其餘「持平」。</li></ul></div>
   <p class="mu" id="sub" style="margin:0 0 4px;font-size:14px"></p>
   <div class="zones" id="zones"></div></section>
+<h2 class="lower">每日榜單與資料</h2>
+<nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
+  <button class="ptab u" data-p="surge">爆量上漲股<em id="c_surge"></em></button>
+  <button class="ptab d" data-p="fall">爆量下跌股<em id="c_fall"></em></button>
+  <button class="ptab u" data-p="inc">融資增幅<em id="c_inc"></em></button>
+  <button class="ptab d" data-p="dec">融資減幅<em id="c_dec"></em></button>
+  <button class="ptab u" data-p="bpos">正乖離<em id="c_bpos"></em></button>
+  <button class="ptab d" data-p="bneg">負乖離<em id="c_bneg"></em></button>
+  <button class="ptab" data-p="warr">權證籌碼</button>
+  <button class="ptab u" data-p="wtop">集保大戶增加<em id="c_wtop"></em></button>
+  <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
+  <button class="ptab" data-p="news">盤前新聞</button>
+</nav>
 <section class="panel" data-p="surge"><h2>爆量上漲股</h2>
   <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="surgeT"></div></section>
 <section class="panel" data-p="fall"><h2 class="dn">爆量下跌股</h2>
@@ -521,14 +527,6 @@ document.body.addEventListener('click',e=>{
     return next==='asc'?vx-vy:vy-vx;
   }).forEach(r=>body.appendChild(r));
 });
-function showP(p){
-  if(!document.querySelector(`.panel[data-p="${p}"]`))p='surge';
-  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
-  document.querySelectorAll('.ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
-  try{localStorage.setItem('dash_p',p)}catch(e){}
-}
-$('zones').addEventListener('scroll',e=>{const l=e.target;if(!l.classList?.contains('zlist'))return;
-  const h=l.parentNode.querySelector('.zhint'); if(h)h.style.visibility=l.scrollTop+l.clientHeight>=l.scrollHeight-4?'hidden':'visible'},true);
 // 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
 document.querySelectorAll('.panel').forEach(pn=>{
   const h=pn.querySelector('h2'); if(!h)return;
@@ -539,9 +537,18 @@ document.querySelectorAll('.panel').forEach(pn=>{
   d.innerHTML='<summary>ⓘ 說明</summary><div class="ibox"></div>'; row.appendChild(d);
   tips.forEach(t=>d.querySelector('.ibox').appendChild(t));
 });
+function showP(p){
+  const tgt=document.querySelector(`.panel[data-p="${p}"]`); if(!tgt)return;
+  const g=tgt.dataset.g||'main';
+  document.querySelectorAll('.panel').forEach(x=>{if((x.dataset.g||'main')===g)x.classList.toggle('on',x===tgt)});
+  document.querySelectorAll(g==='top'?'#ptabsTop .ptab':'#ptabs .ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
+  try{localStorage.setItem(g==='top'?'dash_pt':'dash_p',p)}catch(e){}
+}
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
-let p0='surge';try{p0=localStorage.getItem('dash_p')||'surge'}catch(e){}
-showP(p0);
+$('ptabsTop').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+let p0='surge',p1='zone';try{p0=localStorage.getItem('dash_p')||'surge';p1=localStorage.getItem('dash_pt')||'zone'}catch(e){}
+if(p0==='watch'||p0==='zone')p0='surge';
+showP(p1); showP(p0);
 const route=()=>{const h=location.hash.replace('#d','');render(h)};
 window.addEventListener('hashchange',route);
 
