@@ -170,6 +170,55 @@ def bias_rank(D, all_d):
     return pos_, neg_
 
 
+K_DAYS, K_MIN_VOL = 20, 1000
+
+
+def kline(codes, all_d):
+    """近 20 日 K 線＋10/20/60/120 日均線＋布林通道（20 日、±2 標準差）。
+    收錄：任何榜上的股票，以及最近 5 日均量 > 1,000 張的個股。"""
+    full = {}
+    for D in all_d:
+        for c, r in csv_rows(D).items():
+            o, h, l, cl, v = (fnum(r.get(k)) for k in ("開盤", "最高", "最低", "收盤", "成交張數"))
+            if cl:
+                full.setdefault(c, {"name": r["名稱"], "rows": {}})["rows"][D] = (o or cl, h or cl, l or cl, cl, v or 0)
+    last = all_d[-K_DAYS:]
+    want = set(codes)
+    for c, x in full.items():
+        vs = [x["rows"][d][4] for d in all_d[-5:] if d in x["rows"]]
+        if len(vs) == 5 and sum(vs) / 5 > K_MIN_VOL:
+            want.add(c)
+    out = {}
+    for c in want:
+        x = full.get(c)
+        if not x:
+            continue
+        seq = [(d, x["rows"][d]) for d in all_d if d in x["rows"]]
+        idx = {d: i for i, (d, _) in enumerate(seq)}
+        closes = [r[3] for _, r in seq]
+
+        def ma(i, n):
+            return round(sum(closes[i - n + 1:i + 1]) / n, 2) if i + 1 >= n else None
+
+        rows = []
+        for d in last:
+            if d not in idx:
+                continue
+            i = idx[d]
+            o, h, l, cl, v = seq[i][1]
+            m20 = ma(i, 20)
+            if m20 is not None:
+                w = closes[i - 19:i + 1]
+                sd = (sum((y - m20) ** 2 for y in w) / 20) ** 0.5
+                bu, bl = round(m20 + 2 * sd, 2), round(m20 - 2 * sd, 2)
+            else:
+                bu = bl = None
+            rows.append([d[4:], o, h, l, cl, round(v), ma(i, 10), m20, ma(i, 60), ma(i, 120), bu, bl])
+        if rows:
+            out[c] = {"n": x["name"], "k": rows}
+    return out
+
+
 def parse_digest(text):
     """digest.md → {range, sections:[{title, groups:[{title, items:[str]}]}]}"""
     rng, secs = "", []
@@ -262,11 +311,20 @@ def main():
                 if x["code"] in pf:
                     x["flags"].insert(0, "連2日")
     wk = [week(p) for p in sorted((REP / "weekly").glob("2*/analysis.json"), key=lambda p: p.parent.name)[-KEEP:][::-1]]
+    codes = set()
+    for d in days:
+        for k in ("surge", "fall", "inc", "dec", "bpos", "bneg"):
+            codes |= {x["code"] for x in d.get(k) or []}
+        for k in ("bull", "bear", "hot_call", "hot_put"):
+            codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
+    for w in wk:
+        codes |= {x["code"] for x in w["top"] + w["bottom"]}
+    kd = kline(codes, all_d)
     cp = ROOT / "data" / "bias_calib.json"
     calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
     if calib:
         calib.pop("history", None)
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib}
+    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(

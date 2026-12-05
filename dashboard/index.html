@@ -184,9 +184,19 @@ details.info .ibox p{margin:4px 0}
 <style>
 .dlg{position:fixed;inset:0;background:rgba(10,12,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:10px}
 .dlg.on{display:flex}
-.card{background:var(--bg);color:var(--ink);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.card{background:var(--bg);color:var(--ink);border-radius:14px;max-width:1000px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .card h3{font-size:22px}.card .x{float:right;min-width:44px;min-height:44px;border:0;background:var(--pane);border-radius:10px;cursor:pointer;font-size:18px}
 .card li{margin:6px 0}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:start;margin-top:8px}
+@media(max-width:760px){.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid .kc{order:-1}}
+.sgrid ul{padding-left:1.1em;margin:4px 0}
+.kc .kbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.kc .kbtn{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px}
+.kc .kbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kc .kinfo{font-size:12.5px;color:var(--mute);min-height:2.6em;line-height:1.45;font-variant-numeric:tabular-nums}
+.kc .kinfo b{color:var(--ink)}
+.kc .kfig{position:relative;height:320px}.kc .kfig svg{position:absolute;inset:0;width:100%;height:100%}
+.kc .klg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:4px}.kc .klg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
 @media(min-width:700px){.dlg{align-items:center}}
 footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid var(--line);margin-top:24px}
 </style>
@@ -331,7 +341,7 @@ function render(D){
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
 }
 function history(code){
-  let name=code; const out=[];
+  let name=DATA.kline?.[code]?.n||code; const out=[];
   for(const d of DATA.days){
     const f=fmt(d.date), hits=[];
     for(const [k,L] of lists(d)){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;
@@ -355,13 +365,57 @@ function openStock(q){
   q=q.trim(); if(!q)return;
   let code=q;
   if(!/^\d{4}/.test(q)){const all=[...DATA.days.flatMap(d=>lists(d).flatMap(([,L])=>L||[])),...(DATA.weeks||[]).flatMap(w=>[...(w.top||[]),...(w.bottom||[])])];
-    const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code}
+    const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
+    else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
   $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span></h3>
-  <p class="mu" style="margin:6px 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
-  ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}`;
-  $('dlg').classList.add('on'); $('x').focus();
+  <div class="sgrid"><div><p class="mu" style="margin:0 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
+  ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}</div>
+  <div class="kc" id="kc"></div></div>`;
+  $('dlg').classList.add('on'); $('x').focus(); kOpen(code);
 }
+// ---- 近 20 日 K 線 ----
+let kMode='ma', kCode=null;
+const KC={ma:[['MA10',6,'#f08c00'],['MA20',7,'#d6336c'],['MA60',8,'#1c7ed6'],['MA120',9,'#7048e8']],
+  bb:[['布林上',10,'#1c7ed6'],['MA20（中軌）',7,'#d6336c'],['布林下',11,'#1c7ed6']]};
+function kOpen(code){kCode=code; const el=$('kc'), K=DATA.kline?.[code];
+  if(!K){el.innerHTML='<p class="mu" style="font-size:13.5px">沒有這檔的 K 線資料（只收錄上榜股票，以及最近 5 日均量 &gt; 1,000 張的個股）。</p>';return}
+  el.innerHTML=`<div class="kbar"><b style="font-size:14px">近 20 日 K 線</b>
+  <button class="kbtn" data-m="ma" aria-pressed="${kMode==='ma'}">均線 10/20/60/120</button><button class="kbtn" data-m="bb" aria-pressed="${kMode==='bb'}">布林通道</button></div>
+  <div class="kinfo" id="kinfo"></div><div class="kfig" id="kfig"></div><div class="klg" id="klg"></div>`;
+  kDraw();}
+function kInfo(r){const L=KC[kMode].map(([n,i,c])=>`<span style="color:${c}">${n} ${r[i]==null?'—':r[i]}</span>`).join('　');
+  $('kinfo').innerHTML=`<b>${r[0].slice(0,2)}/${r[0].slice(2)}</b>　開 ${r[1]}　高 ${r[2]}　低 ${r[3]}　收 <b>${r[4]}</b>　量 ${r[5].toLocaleString()} 張<br>${L}`}
+function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].k, n=K.length;
+  const W=fig.clientWidth, H=fig.clientHeight, padR=46, padB=18, vh=Math.round(H*.18), ph=H-padB-vh-8, pw=W-padR;
+  const lines=KC[kMode]; let lo=Infinity, hi=-Infinity;
+  for(const r of K){lo=Math.min(lo,r[3]);hi=Math.max(hi,r[2]);for(const [,i] of lines)if(r[i]!=null){lo=Math.min(lo,r[i]);hi=Math.max(hi,r[i])}}
+  const pad=(hi-lo)*.05||1; lo-=pad; hi+=pad;
+  const y=v=>4+(hi-v)/(hi-lo)*(ph-4), step=pw/n, cx=i=>step*i+step/2, bw=Math.max(2,step*.62), vmax=Math.max(...K.map(r=>r[5]),1);
+  let g='';
+  for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4, yy=y(v); g+=`<line x1="0" x2="${pw}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pw+4}" y="${yy+4}" font-size="11" fill="var(--mute)">${v>=100?v.toFixed(0):v.toFixed(2)}</text>`}
+  if(kMode==='bb'){const pts=K.map((r,i)=>r[10]!=null?[cx(i),y(r[10])]:null).filter(Boolean), pb=K.map((r,i)=>r[11]!=null?[cx(i),y(r[11])]:null).filter(Boolean);
+    if(pts.length>1)g+=`<path d="M${pts.map(p=>p.join(',')).join('L')}L${pb.reverse().map(p=>p.join(',')).join('L')}Z" fill="#1c7ed6" opacity=".08"/>`}
+  K.forEach((r,i)=>{const up=r[4]>=r[1], c=up?'var(--up)':'var(--dn)', x=cx(i);
+    g+=`<line x1="${x}" x2="${x}" y1="${y(r[2])}" y2="${y(r[3])}" stroke="${c}" stroke-width="1.2"/>`;
+    const t=y(Math.max(r[1],r[4])), b=y(Math.min(r[1],r[4]));
+    g+=`<rect x="${x-bw/2}" y="${t}" width="${bw}" height="${Math.max(1,b-t)}" fill="${c}" stroke="${c}" stroke-width="1.2"/>`;
+    const vhh=r[5]/vmax*vh; g+=`<rect x="${x-bw/2}" y="${ph+8+vh-vhh}" width="${bw}" height="${vhh}" fill="${c}" opacity=".45"/>`;
+    if(i%5===0||i===n-1)g+=`<text x="${x}" y="${H-4}" font-size="11" fill="var(--mute)" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${r[0].slice(0,2)}/${r[0].slice(2)}</text>`});
+  for(const [nm,i,c] of lines){const pts=K.map((r,j)=>r[i]!=null?`${cx(j)},${y(r[i])}`:null).filter(Boolean);
+    if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" ${nm.startsWith('布林')?'stroke-dasharray="4 3"':''}/>`}
+  g+=`<line id="kx" x1="0" x2="0" y1="0" y2="${ph+8+vh}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近 20 日 K 線">${g}<rect x="0" y="0" width="${pw}" height="${H}" fill="transparent" id="khit"/></svg>`;
+  const hit=fig.querySelector('#khit'), kx=fig.querySelector('#kx');
+  const mv=e=>{const bx=fig.getBoundingClientRect(), px=(e.touches?e.touches[0].clientX:e.clientX)-bx.left, i=Math.max(0,Math.min(n-1,Math.floor(px/step)));
+    kx.setAttribute('x1',cx(i));kx.setAttribute('x2',cx(i));kx.setAttribute('visibility','visible');kInfo(K[i])};
+  hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});
+  hit.addEventListener('mouseleave',()=>{kx.setAttribute('visibility','hidden');kInfo(K[n-1])});
+  kInfo(K[n-1]);
+  $('klg').innerHTML=lines.map(([nm,,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join('')+'<span class="mu">紅＝收漲、綠＝收跌；下方為成交量</span>'+(K[n-1][9]==null&&kMode==='ma'?'<span class="mu">（MA120 歷史資料補齊中）</span>':'');}
+$('card').addEventListener('click',e=>{const b=e.target.closest('.kbtn');if(!b)return;kMode=b.dataset.m;
+  document.querySelectorAll('.kbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));kDraw()});
+const kro=new ResizeObserver(()=>{if($('dlg').classList.contains('on'))kDraw()}); kro.observe($('card'));
 const close=()=>$('dlg').classList.remove('on');
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.id==='x')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();
