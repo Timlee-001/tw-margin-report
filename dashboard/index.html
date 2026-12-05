@@ -67,6 +67,8 @@ table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:
 th{font-weight:500;color:var(--mute);font-size:13px;text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
 td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th.l,td.l{text-align:left}
+th{cursor:pointer;user-select:none}th:hover{color:var(--ink)}th[data-dir]{color:var(--blue)}
+th[data-dir=desc]::after{content:" ▼";font-size:10px}th[data-dir=asc]::after{content:" ▲";font-size:10px}
 td.l button{all:unset;cursor:pointer;font-weight:700;border-bottom:1px dotted var(--mute)}
 td.l small{color:var(--mute);margin-left:5px;font-weight:400}
 tr.hl td{background:var(--hi)}
@@ -75,7 +77,7 @@ tr.hl td{background:var(--hi)}
 .empty{color:var(--mute);padding:14px 0}
 </style>
 <section class="sec" id="surge"><h2>爆量上漲股</h2>
-  <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元</p><div class="scroll" id="surgeT"></div></section>
+  <p class="hint">點欄位名稱可排序（大→小、小→大、原順序）・漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元</p><div class="scroll" id="surgeT"></div></section>
 <section class="sec" id="margin"><h2>融資增減排行</h2>
   <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）</p>
   <div class="two"><div><h3 class="up" style="font-size:18px;margin:4px 0 6px">融資增幅前 20</h3><div class="scroll" id="incT"></div></div>
@@ -93,7 +95,7 @@ tr.hl td{background:var(--hi)}
   <nav class="wtabs" id="wtabs" role="tablist" aria-label="週別"></nav>
   <div class="two"><div><h3 class="up" style="font-size:18px;margin:4px 0 6px">大戶增加前 20</h3><div class="scroll" id="wtopT"></div></div>
   <div><h3 class="dn" style="font-size:18px;margin:4px 0 6px">大戶減少前 20</h3><div class="scroll" id="wbotT"></div></div></div>
-  <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。</p></section>
+  <p class="hint" style="margin-top:10px">表格欄位名稱都可以點：第一次由大到小、再點由小到大、第三次恢復原本順序。「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。</p></section>
 
 <style>
 .news h3{font-size:18px;margin:0}
@@ -230,6 +232,25 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-code]
   const t=e.target.closest('.tab');if(t)location.hash='d'+t.dataset.d;
   const w=e.target.closest('.wtab');if(w)renderW(w.dataset.w)});
 $('findf').addEventListener('submit',e=>{e.preventDefault();openStock($('q').value)});
+// 點表頭排序：第一次由大到小，再點由小到大，第三次回到原本順序
+const val=t=>{t=t.replace(/,/g,'');const m=t.match(/[-+]?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
+document.body.addEventListener('click',e=>{
+  const th=e.target.closest('th'); if(!th)return;
+  const tb=th.closest('table'), body=tb.tBodies[0]; if(!body)return;
+  const i=[...th.parentNode.children].indexOf(th), rows=[...body.rows];
+  rows.forEach((r,k)=>{if(r.dataset.o==null)r.dataset.o=k});
+  const next={undefined:'desc',desc:'asc',asc:undefined}[th.dataset.dir];
+  for(const h of th.parentNode.children)delete h.dataset.dir;
+  if(next)th.dataset.dir=next;
+  const isText=th.classList.contains('l');
+  rows.sort((a,b)=>{
+    if(!next)return a.dataset.o-b.dataset.o;
+    const x=a.cells[i]?.textContent.trim()||'', y=b.cells[i]?.textContent.trim()||'';
+    if(isText)return (next==='asc'?1:-1)*x.localeCompare(y,'zh-Hant');
+    const vx=val(x), vy=val(y); if(vx==null&&vy==null)return 0; if(vx==null)return 1; if(vy==null)return -1;
+    return next==='asc'?vx-vy:vy-vx;
+  }).forEach(r=>body.appendChild(r));
+});
 const route=()=>{const h=location.hash.replace('#d','');render(h)};
 window.addEventListener('hashchange',route);
 
