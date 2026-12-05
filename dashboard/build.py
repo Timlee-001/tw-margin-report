@@ -130,6 +130,18 @@ def position(code, D, n, all_d):
     return round((cl - lo) / (hi - lo) * 100) if hi > lo else 50
 
 
+def bias(code, D, n, all_d):
+    """乖離率：(收盤 − n 日均價) ÷ n 日均價 × 100；n＝20 為月線乖離"""
+    if D not in all_d:
+        return None
+    win = all_d[max(0, all_d.index(D) - n + 1):all_d.index(D) + 1]
+    cl = [hl(x)[code][2] for x in win if code in hl(x)]
+    if len(win) < n or len(cl) < n:
+        return None
+    ma = sum(cl) / n
+    return round((hl(D)[code][2] - ma) / ma * 100, 1) if ma else None
+
+
 def parse_digest(text):
     """digest.md → {range, sections:[{title, groups:[{title, items:[str]}]}]}"""
     rng, secs = "", []
@@ -205,11 +217,12 @@ def main():
     days = [day(D) for D in reversed(dates)]
     # 連續爆量下跌：前一個交易日也在榜上
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
-    # 短期（20 日）位階
+    # 短期（20 日）位階、月線乖離率
     for d in days:
         for k in ("surge", "fall", "inc", "dec"):
             for x in d.get(k) or []:
                 x["p20"] = position(x["code"], d["date"], 20, all_d)
+                x["b20"] = bias(x["code"], d["date"], 20, all_d)
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
