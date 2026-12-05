@@ -103,6 +103,33 @@ def falls(D):
     return sorted(out, key=lambda x: -x["ratio"])
 
 
+_HL = {}
+
+
+def hl(D):
+    """某日全市場 {代號: (最高, 最低, 收盤)}"""
+    if D not in _HL:
+        out = {}
+        for c, r in csv_rows(D).items():
+            h, l, cl = fnum(r.get("最高")), fnum(r.get("最低")), fnum(r.get("收盤"))
+            if cl:
+                out[c] = (h or cl, l or cl, cl)
+        _HL[D] = out
+    return _HL[D]
+
+
+def position(code, D, n, all_d):
+    """位階：今天收盤在最近 n 個交易日（含今天）最高～最低區間的位置，0%＝區間最低、100%＝區間最高"""
+    if D not in all_d:
+        return None
+    win = all_d[max(0, all_d.index(D) - n + 1):all_d.index(D) + 1]
+    pts = [hl(x)[code] for x in win if code in hl(x)]
+    if len(win) < n or len(pts) < n * 0.9:
+        return None  # 歷史資料不足
+    hi, lo, cl = max(p[0] for p in pts), min(p[1] for p in pts), hl(D)[code][2]
+    return round((cl - lo) / (hi - lo) * 100) if hi > lo else 50
+
+
 def parse_digest(text):
     """digest.md → {range, sections:[{title, groups:[{title, items:[str]}]}]}"""
     rng, secs = "", []
@@ -178,6 +205,12 @@ def main():
     days = [day(D) for D in reversed(dates)]
     # 連續爆量下跌：前一個交易日也在榜上
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
+    # 短期（20 日）、中期（60 日）位階
+    for d in days:
+        for k in ("surge", "fall", "inc", "dec"):
+            for x in d.get(k) or []:
+                x["p20"] = position(x["code"], d["date"], 20, all_d)
+                x["p60"] = position(x["code"], d["date"], 60, all_d)
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
