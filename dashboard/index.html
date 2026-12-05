@@ -10,8 +10,8 @@
    PICTURE 頭版「今日量能條」：爆量、融資大增、大減、重複上榜的檔數
    COLOUR 白底墨字、群青色主色；台股慣例紅漲綠跌
    TYPE Noto Serif TC 標題 + Noto Sans TC 內文；LAYOUT 單欄，榜單兩欄並排，窄螢幕堆疊 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#6b6f7a,#9a9db0);--line:light-dark(#e6e7ec,#262838);--pane:light-dark(#f5f6fa,#151726);--blue:light-dark(#1d2bd8,#8d97ff);--up:light-dark(#d0021b,#ff6b6b);--dn:light-dark(#0f8a3b,#4fd17f);--hi:light-dark(#fff3c4,#3a3410)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#6b6f7a,#9a9db0);--line:light-dark(#e6e7ec,#262838);--pane:light-dark(#f5f6fa,#151726);--blue:light-dark(#1d2bd8,#8d97ff);--up:light-dark(#d0021b,#ff6b6b);--dn:light-dark(#0f8a3b,#4fd17f);--hi:light-dark(#fff3c4,#3a3410)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;line-height:1.15;text-wrap:balance}
@@ -123,6 +123,7 @@ tr.hl td{background:var(--hi)}
   <button class="ptab d" data-p="dec">融資減幅<em id="c_dec"></em></button>
   <button class="ptab u" data-p="bpos">正乖離<em id="c_bpos"></em></button>
   <button class="ptab d" data-p="bneg">負乖離<em id="c_bneg"></em></button>
+  <button class="ptab" data-p="warr">權證籌碼</button>
   <button class="ptab u" data-p="wtop">集保大戶增加<em id="c_wtop"></em></button>
   <button class="ptab d" data-p="wbot">集保大戶減少<em id="c_wbot"></em></button>
   <button class="ptab" data-p="news">盤前新聞</button>
@@ -137,7 +138,7 @@ tr.hl td{background:var(--hi)}
   <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">短期位階＝收盤在最近 20 個交易日「最低～最高」之間的位置：0%＝區間最低、100%＝區間最高；<span style="color:#e8590c;font-weight:700">≥80% 相對高檔</span>、<span style="color:#1c7ed6;font-weight:700">≤20% 相對低檔</span>。20 日≈1 個月。<br>月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價：正數＝在月線之上、負數＝在月線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="decT"></div></section>
 
 <style>
-.wtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
+.wtabs,.wsub{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
 .wtab{flex:none;border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
 .wtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -147,6 +148,13 @@ tr.hl td{background:var(--hi)}
   <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真</p><div class="scroll" id="bposT"></div></section>
 <section class="panel" data-p="bneg"><h2 class="dn">負乖離前 20（股價低於月線最多）</h2>
   <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真</p><div class="scroll" id="bnegT"></div></section>
+<section class="panel" data-p="warr"><h2>權證籌碼</h2>
+  <p class="hint" id="whead2"></p>
+  <nav class="wsub" id="wsub" role="tablist" aria-label="權證榜單">
+    <button class="wtab" data-k="bull" aria-selected="true">偏多：避險買超</button><button class="wtab" data-k="bear">偏空：避險賣超</button>
+    <button class="wtab" data-k="hot_call">認購成交熱度</button><button class="wtab" data-k="hot_put">認售成交熱度</button></nav>
+  <div class="scroll" id="warrT"></div>
+  <p class="hint" style="margin-top:10px">避險買賣超＝自營商（避險）買賣超；投資人買認購、賣認售時，發行券商會買股票避險（買超），反之賣超。股價大漲大跌時券商也會調整避險，數字會被放大。金額單位百萬元。佔成交量＝避險張數÷當天股票成交張數。點欄位名稱可排序。</p></section>
 <section class="panel" data-p="wtop"><h2 class="up">集保大戶增加前 20</h2>
   <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wtopT"></div>
   <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
@@ -243,6 +251,14 @@ function biasT(rows){
   return `<table><thead><tr><th class="l">股票</th><th>月線<br>乖離%</th><th>短期位階<br>20日</th><th>收盤</th><th>漲跌%</th><th>5日均量(張)</th><th>融資增減幅%</th><th>融資佔股本%</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${bias(r.b20)}</td><td>${pos(r.p20)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol5,0)}</td><td>${sg(r.mbal,1)}</td><td>${num(r.mpct,2)}</td></tr>`).join('')}</tbody></table>`;
 }
+let wkey='bull';
+function warrT(W){
+  if(!W)return '<p class="empty">這一天沒有權證籌碼資料（每個交易日約 16:40 更新）。</p>';
+  const rows=W[wkey]||[]; if(!rows.length)return '<p class="empty">沒有資料。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>避險買賣超<br>張</th><th>避險金額<br>百萬</th><th>佔成交量%</th><th>認購成交<br>百萬</th><th>認售成交<br>百萬</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${(r.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td>
+  <td>${sg(r.hedge_lots,0)}</td><td><b>${sg(r.hedge_m,1)}</b></td><td>${num(r.hedge_vol_pct,1)}</td><td>${num(r.call_m,1)}</td><td>${num(r.put_m,1)}</td></tr>`).join('')}</tbody></table>`;
+}
 function nameBtn(r){return `<button data-code="${esc(r.code)}">${esc(r.name)}</button><small>${esc(r.code)}</small>`}
 
 function surgeT(rows,fall){
@@ -301,6 +317,8 @@ function render(D){
   $('c_surge').textContent=ns??''; $('c_fall').textContent=day.fall?.length??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
   $('c_bpos').textContent=day.bpos?.length??''; $('c_bneg').textContent=day.bneg?.length??'';
   $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
+  $('warrT').innerHTML=warrT(day.warrant);
+  $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
   $('nrange').textContent=day.news?.range||''; $('newsB').innerHTML=newsB(day.news);
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
@@ -345,7 +363,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();
     if(DATA.days[j]){location.hash='d'+DATA.days[j].date;document.querySelector(`.tab[data-d="${DATA.days[j].date}"]`)?.focus()}}});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(b)openStock(b.dataset.code);
   const t=e.target.closest('.tab');if(t)location.hash='d'+t.dataset.d;
-  const w=e.target.closest('.wtab');if(w)renderW(w.dataset.w)});
+  const w=e.target.closest('.wtab');if(w&&w.dataset.w)renderW(w.dataset.w);
+  if(w&&w.dataset.k){wkey=w.dataset.k;document.querySelectorAll('#wsub .wtab').forEach(x=>x.setAttribute('aria-selected',x===w));
+    const day=DATA.days.find(d=>d.date===cur);$('warrT').innerHTML=warrT(day?.warrant)}});
 $('findf').addEventListener('submit',e=>{e.preventDefault();openStock($('q').value)});
 // 點表頭排序：第一次由大到小，再點由小到大，第三次回到原本順序
 const val=t=>{t=t.replace(/,/g,'');const m=t.match(/[-+]?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};

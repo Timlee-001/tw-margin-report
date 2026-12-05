@@ -193,7 +193,10 @@ def parse_digest(text):
 
 
 def day(D):
-    out = {"date": D, "surge": None, "fall": None, "inc": None, "dec": None, "news": None}
+    out = {"date": D, "surge": None, "fall": None, "inc": None, "dec": None, "news": None, "warrant": None}
+    wp = REP / "warrant" / D / "analysis.json"
+    if wp.exists():
+        out["warrant"] = json.loads(wp.read_text(encoding="utf-8"))
     a = REP / D / "analysis.json"
     if a.exists():
         j = json.loads(a.read_text(encoding="utf-8"))
