@@ -431,14 +431,15 @@ def day_quotes(d):
     if not o.get("tables") or o["tables"][0].get("date") != RD or not o["tables"][0].get("data"):
         return None
     out = {}
-    vt = next(t for t in m["tables"] if "證券代號" in t.get("fields", []) and "成交股數" in t.get("fields", []))
-    F = vt["fields"]
+    clean = lambda fs: [re.sub(r"<[^>]+>", "", f).strip() for f in fs]
+    vt = next(t for t in m["tables"] if "證券代號" in clean(t.get("fields", [])) and "成交股數" in clean(t.get("fields", [])))
+    F = clean(vt["fields"])
     for r in vt["data"]:
         c = r[0].strip()
         if STOCK_RE.match(c):
             out[c] = [(fnum(r[F.index("成交股數")]) or 0) / 1000, fnum(r[F.index("收盤價")]), r[1].strip(), "tse"]
     ot = o["tables"][0]
-    G = ot["fields"]
+    G = clean(ot["fields"])
     for r in ot["data"]:
         c = r[0].strip()
         if STOCK_RE.match(c):
