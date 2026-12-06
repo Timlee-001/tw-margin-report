@@ -125,20 +125,28 @@ def _state(rows):
                 bw=round((up[z] - dn[z]) / ma[z] * 100, 1), s20=round(s20, 2), vol20=round(av[z]))
 
 
-def groups(D, ad=None):
+def groups(D, ad=None, live=None):
+    """live：盤中／收盤即時價 {代號: dict(name, mkt, close, diff, vol, h, l)}，當作 D 這一天接在歷史資料後面"""
     ad = ad or strong.all_dates()
-    if D not in ad:
+    if live is not None:
+        ad = [x for x in ad if x < D]
+    elif D not in ad:
         return None
-    ad = ad[:ad.index(D) + 1]
-    if len(ad) < 80:
+    else:
+        ad = ad[:ad.index(D) + 1]
+    if len(ad) < (79 if live is not None else 80):
         return None
     _load_ohl(ad)
     S = _series(ad)
     out = {"top": [], "down": [], "up": [], "near": []}
     for code, seq in S.items():
-        if not seq or seq[-1][0] != D:
-            continue
         rows = [(d, r) + _OHL[d][code] for d, r in seq if code in _OHL.get(d, {})]
+        if live is not None:
+            x = live.get(code)
+            if not x or not rows or rows[-1][0] != ad[-1]:
+                continue
+            rows.append((D, x, x["h"], x["l"]))
+            seq = seq + [(D, x)]
         if not rows or rows[-1][0] != D:
             continue
         s = _state(rows)

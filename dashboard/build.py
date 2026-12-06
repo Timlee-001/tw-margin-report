@@ -304,6 +304,10 @@ def main():
     for p in (REP / "news").glob("2*/digest.md"):
         dates.add(p.parent.name)
     today = dt.datetime.now(TZ).strftime("%Y%m%d")
+    lp = REP / "boll_live" / "latest.json"
+    live = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else None
+    if live and live.get("date") == today:
+        dates.add(today)
     dates = sorted(d for d in dates if re.fullmatch(r"\d{8}", d) and d <= today)[-KEEP:]
     days = [day(D) for D in reversed(dates)]
     # 連續爆量下跌：前一個交易日也在榜上
@@ -316,7 +320,11 @@ def main():
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
         d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
         d["strong"] = strong.groups(d["date"]) if d.get("surge") is not None else None
-        d["boll"] = boll.groups(d["date"]) if d.get("surge") is not None else None
+        d["boll"] = boll.groups(d["date"]) if d["date"] in all_d else None
+        if d["boll"] is not None:
+            d["boll"]["asof"] = {"date": d["date"], "label": "正式收盤資料"}
+        elif live and live.get("date") == d["date"]:
+            d["boll"] = live["groups"]
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}

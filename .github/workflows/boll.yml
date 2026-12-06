@@ -1,0 +1,40 @@
+name: 布林位置盤中更新
+
+# 由 Claude 排程在交易日 12:00、13:35 寫入 boll_trigger/run.txt 觸發。
+# run.txt 若有一行「TEST=1」，用最近一個交易日的即時報價測試（不論今天是否開盤）。
+on:
+  push:
+    branches: [main]
+    paths: ["boll_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boll
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q requests
+      - name: 計算布林位置
+        run: |
+          if grep -q '^TEST=1' boll_trigger/run.txt 2>/dev/null; then python boll_live.py --test; else python boll_live.py; fi
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "boll-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/boll_live
+          git diff --cached --quiet && exit 0
+          git commit -m "布林位置即時 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 3; done
