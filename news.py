@@ -52,6 +52,8 @@ RSS = [
     ("Google新聞-美股", "美股", gnews("美股")),
     ("Google新聞-歐股", "歐股", gnews("歐股")),
     ("Google新聞-聯準會", "總經", gnews("聯準會 OR Fed OR 美債殖利率")),
+    ("Google新聞-申報轉讓", "內部人", gnews("申報轉讓 OR 持股轉讓 OR 董監轉讓")),
+    ("Google新聞-大股東買賣", "內部人", gnews("大股東 增持 OR 董事長 買進 持股 OR 內部人 持股 OR 董監 加碼")),
     ("CNBC-Top News", "美股", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),
     ("CNBC-Markets", "美股", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("CNBC-Finance", "美股", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),
@@ -348,7 +350,7 @@ def build(d, start, end):
             lines.append(f"| {m['name']} | {m['price']:,} | {c} | {m['as_of']} |")
     lines += ["", "## 來源統計（抓到 / 範圍內 / 錯誤）", ""]
     lines += [f"- {n}：{a} / {b}{'　錯誤：' + e if e else ''}" for n, a, b, e in stats]
-    for region in ["台股", "美股", "歐股", "總經", "國際"]:
+    for region in ["內部人", "台股", "美股", "歐股", "總經", "國際"]:
         sub = [x for x in js if x["region"] == region]
         lines += ["", f"## 來源分區：{region}（{len(sub)} 則）", ""]
         for x in sub:
