@@ -19,6 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "dashboard"))
 import boll  # noqa: E402
 import strong  # noqa: E402
+sys.path.insert(0, str(ROOT))
+import news  # noqa: E402  （共用證交所休市日判斷）
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 OUT = ROOT / "reports" / "boll_live"
@@ -57,7 +59,7 @@ def fetch(universe):
         for m in j.get("msgArray", []):
             c = m.get("c")
             y = f(m.get("y"))
-            z = f(m.get("z")) or f((m.get("pz") or "")) or f((m.get("b") or "").split("_")[0])
+            z = f(m.get("z")) or f((m.get("trade") or {}).get("z")) or f(m.get("pz"))
             h, l = f(m.get("h")), f(m.get("l"))
             v = f(m.get("v")) or 0
             if c not in universe or not z or not y:
@@ -79,11 +81,14 @@ def main():
         ad = strong.all_dates()
         last = ad[-1]
         uni = {c: (r["name"], r["mkt"]) for c, r in strong.day_rows(last).items()}
+        if "--test" not in sys.argv and not news.is_trading(now.date()):
+            raise SystemExit
         live, qd = fetch(uni)
-        if "--test" in sys.argv and qd:
-            D = qd
-        if qd != D or len(live) < 300:
-            status = f"HOLIDAY 報價日期 {qd}，取得 {len(live)} 檔"
+        test = "--test" in sys.argv
+        if not test and not news.is_trading(now.date()):
+            status = f"HOLIDAY {D} 台股休市"
+        elif qd != D or len(live) < 300:
+            status = f"ERROR 報價日期 {qd}，只取得 {len(live)} 檔"
         else:
             if D in ad:
                 ad = [x for x in ad if x < D]
@@ -92,9 +97,11 @@ def main():
                 raise RuntimeError("歷史資料不足")
             label = "盤中暫定" if now.hour * 60 + now.minute < 13 * 60 + 31 else "收盤即時價"
             g["asof"] = {"date": D, "time": now.strftime("%H:%M"), "label": label}
-            (OUT / "latest.json").write_text(json.dumps({"date": D, "time": now.strftime("%H:%M"), "label": label, "groups": g},
+            (OUT / ("test.json" if test else "latest.json")).write_text(json.dumps({"date": D, "time": now.strftime("%H:%M"), "label": label, "groups": g},
                                                          ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             status = f"OK {D} {now.strftime('%H:%M')} {label}：" + "、".join(f"{k}{v}" for k, v in g["n"].items()) + f"（報價 {len(live)} 檔）"
+    except SystemExit:
+        status = f"HOLIDAY {D} 台股休市"
     except Exception as e:
         traceback.print_exc()
         status = f"ERROR {type(e).__name__}: {e}"[:300]
