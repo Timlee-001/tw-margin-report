@@ -287,7 +287,8 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
-  <p class="legend">布林通道＝20 日均價 ± 2 個標準差。「布林開口」＝收盤站上上軌、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。「回月線」＝最低價進入月線 +3% 以內；最高價再碰到上軌後，才算下一次。這一波結束＝收盤跌破月線 3%，或回月線後 20 個交易日都沒碰到上軌。今天另需月線 5 日跌幅不超過 0.5%（沒有明顯往下）。股價未還原除權息，資料範圍為可融資個股。</p>
+  <p class="hint" id="bAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="legend">布林通道＝20 日均價 ± 2 個標準差。「布林開口」＝收盤站上上軌、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。「回月線」＝最低價進入月線 +3% 以內；最高價再碰到上軌後，才算下一次。這一波結束＝收盤跌破月線 3%，或回月線後 20 個交易日都沒碰到上軌。今天另需月線 5 日跌幅不超過 0.5%（沒有明顯往下）。股價未還原除權息，資料範圍為可融資個股。更新：交易日 12:00（盤中暫定，用當下成交價）、13:35（收盤即時價）、晚上 21:35（正式收盤資料）。</p>
   <nav class="wsub" id="bsub" role="tablist" aria-label="布林位置分類">
     <button class="wtab" data-b="top" aria-selected="true">在上軌<em id="nb_top"></em></button><button class="wtab" data-b="down">上軌 → 月線（回落中）<em id="nb_down"></em></button><button class="wtab" data-b="up">月線 → 上軌（上漲中）<em id="nb_up"></em></button><button class="wtab" data-b="near">回到月線 ±3%<em id="nb_near"></em></button></nav>
   <style>#bsub .wtab em{font-style:normal;font-weight:700;margin-left:6px}.bpane{display:none}.bpane.on{display:block}</style>
@@ -434,6 +435,7 @@ function render(D){
   $('c_surge').textContent=ns??''; $('c_fall').textContent=day.fall?.length??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
   $('c_bpos').textContent=day.bpos?.length??''; $('c_bneg').textContent=day.bneg?.length??'';
   $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
+  {const B=day.boll,A=B?.asof,af=A?fmt(A.date):null; $('bAsof').textContent=A?`最後更新：${af.md}（${af.wd}）${A.time?' '+A.time:''}・${A.label}${A.label==='正式收盤資料'?'':'（晚上 21:35 會改用正式收盤資料）'}`:'更新時間：交易日 12:00（盤中暫定）、13:35（收盤即時價）、21:35（正式收盤資料）'; }
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
