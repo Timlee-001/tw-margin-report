@@ -316,9 +316,9 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 </nav>
 <section class="panel" data-p="ivol" data-g="intra"><h2>盤中均量比</h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
-  <p class="hint">今天預估全日量是過去平均量的幾倍・上漲、下跌各前 20 名・點欄位名稱可排序</p><p class="legend">範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元的個股（約 500 檔）。盤中累計量來自證交所基本市況報導網站。<b>預估全日量＝累計量 ÷ 這個時間點通常已完成全天量的比例</b>（台股開盤、收盤量大，中午量小；比例每天用實際資料自動校正）。<b>均量比＝預估全日量 ÷ 前 N 個交易日平均量</b>（不含今天）。現價高於昨收列「上漲」、低於昨收列「下跌」，平盤不列，各取均量比前 20 名。更新：交易日 10:00、11:00、12:00、13:00、13:35（收盤）。10:00 以前推估誤差較大，僅供參考。</p>
+  <p class="hint">今天預估全日量是過去平均量的幾倍・上漲、下跌各前 30 名・點欄位名稱可排序</p><p class="legend">範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元的個股（約 500 檔）。盤中累計量來自證交所基本市況報導網站。<b>預估全日量＝累計量 ÷ 這個時間點通常已完成全天量的比例</b>（台股開盤、收盤量大，中午量小；比例每天用實際資料自動校正）。<b>均量比＝預估全日量 ÷ 前 N 個交易日平均量</b>（不含今天）。現價高於昨收列「上漲」、低於昨收列「下跌」，平盤不列，各取均量比前 30 名。更新：交易日 10:00、11:00、12:00、13:00、13:35（收盤）。10:00 以前推估誤差較大，僅供參考。</p>
   <nav class="wsub" id="ivsub" role="tablist" aria-label="均量基準（再點一下切換上漲／下跌）"><button class="wtab" data-n="5" data-side="up" aria-selected="true" title="再點一下切換上漲／下跌">五日均量・<span class="up">上漲</span></button><button class="wtab" data-n="10" data-side="up" title="再點一下切換上漲／下跌">十日均量・<span class="up">上漲</span></button><button class="wtab" data-n="20" data-side="up" title="再點一下切換上漲／下跌">二十日均量・<span class="up">上漲</span></button></nav>
-  <h3 id="ivHead" class="up" style="margin:6px 0">上漲</h3><div class="scroll" id="ivT"></div></section>
+  <h3 id="ivHead" class="up" style="margin:6px 0">五日均量比・上漲前 30 名</h3><div class="scroll" id="ivT"></div></section>
 <section class="panel" data-p="iwar" data-g="intra"><h2>盤中權證成交熱度</h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint" id="iwTot"></p><p class="legend">前一交易日有成交的權證（約 2 萬檔），盤中抓各權證累計成交量 × 現價，約略換算成交金額，依標的股票加總。認購（含牛證）、認售（含熊證）分開排名，各取前 20 名。熱度只代表成交多熱，不代表是買進還是賣出；收盤後的方向判斷請看「每日榜單與資料 → 權證籌碼」。更新時間同均量比。</p>
@@ -458,7 +458,7 @@ function mfT(rows){
 let ivN=5, ivSide='up', iwK='call';
 function ivT(I,side){
   if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 10:00 起每小時更新）。</p>';
-  const k='r'+ivN, rows=(I.vol||[]).filter(r=>side==='up'?r.pct>0:r.pct<0).filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]).slice(0,20);
+  const k='r'+ivN, rows=(I.vol||[]).filter(r=>side==='up'?r.pct>0:r.pct<0).filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]).slice(0,30);
   if(!rows.length)return '<p class="empty">沒有符合的股票。</p>';
   const x=v=>v==null?'—':v.toFixed(2)+'×';
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th>累計量</th><th title="累計量 ÷ 這個時間點通常已完成的比例">預估全日量</th><th>${ivN}日均量</th><th>均量比<br>(${ivN}日)</th>${[5,10,20].filter(n=>n!==ivN).map(n=>`<th>${n}日<br>均量比</th>`).join('')}</tr></thead><tbody>${
@@ -474,7 +474,7 @@ function iwT(W,key){
 function renderIntra(day){
   const I=day.intra;
   document.querySelectorAll('.iasof').forEach(e=>e.textContent=I?`更新時間 ${I.date.slice(4,6)}/${I.date.slice(6)} ${I.time}・${I.label==='收盤'?'收盤結果':`盤中（估計已完成全天量約 ${Math.round(I.frac*100)}%）`}${I.test?'・測試資料':''}`:'');
-  $('ivT').innerHTML=ivT(I,ivSide); const hd=$('ivHead'); hd.className=ivSide; hd.textContent=`${{5:'五',10:'十',20:'二十'}[ivN]}日均量比・${ivSide==='up'?'上漲':'下跌'}前 20 名`;
+  $('ivT').innerHTML=ivT(I,ivSide); const hd=$('ivHead'); hd.className=ivSide; hd.textContent=`${{5:'五',10:'十',20:'二十'}[ivN]}日均量比・${ivSide==='up'?'上漲':'下跌'}前 30 名`;
   const W=I&&I.warrant; $('iwT').innerHTML=iwT(W,iwK); const wh=$('iwHead'); wh.className=iwK==='call'?'up':'dn'; wh.textContent=iwK==='call'?'認購熱度前 20 名':'認售熱度前 20 名';
   $('iwTot').textContent=W&&!W.error?`全市場權證成交（約）：認購 ${num(W.total_call,0)} 百萬、認售 ${num(W.total_put,0)} 百萬・購÷售 ${W.total_put>0?(W.total_call/W.total_put).toFixed(2):'—'}`:'';
 }
