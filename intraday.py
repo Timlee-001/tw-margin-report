@@ -1,0 +1,268 @@
+"""盤中均量比＋權證成交熱度（每日盤勢彙整頁「盤中」區段）
+
+由 Claude 排程在交易日 10:00、11:00、12:00、13:00、13:35 寫入 intraday_trigger/run.txt 觸發。
+
+均量比：
+  範圍：最近一份融資 CSV 中 10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔）
+  盤中累計量來自證交所基本市況報導網站（mis.twse.com.tw）
+  預估全日量 ＝ 累計量 ÷ 該時間點通常已完成全天量的比例（量能曲線）
+  均量比 ＝ 預估全日量 ÷ 前 N 個交易日平均量（N＝5、10、20，不含今天）
+  上漲（現價＞昨收）、下跌各取前 20
+  量能曲線：預設值見 DEFAULT_CURVE；每次執行時用過去的盤中快照（data/intraday/）
+  與當天最終成交量比對，自動校正（至少 3 天資料後才採用）。
+
+權證成交熱度：
+  前一交易日有成交的權證（證交所 MI_INDEX＋櫃買 OpenAPI，含標的與認購／認售）
+  盤中抓各權證累計成交量 × 現價 ≈ 成交金額，依標的加總，認購、認售各取前 20
+
+輸出：reports/intraday/latest.json、reports/intraday/last_run.txt（第 2 行 OK／HOLIDAY／ERROR）
+      data/intraday/YYYYMMDD.json（各時間點的累計量快照，校正量能曲線用，只留 30 天）
+用法：python intraday.py [--test]   （--test：不檢查交易日，輸出 test.json）
+"""
+import datetime as dt
+import json
+import pathlib
+import statistics
+import sys
+import time
+import traceback
+
+import requests
+
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "dashboard"))
+import strong  # noqa: E402
+sys.path.insert(0, str(ROOT))
+import news  # noqa: E402
+import warrant  # noqa: E402
+
+TZ = dt.timezone(dt.timedelta(hours=8))
+OUT = ROOT / "reports" / "intraday"
+SNAP = ROOT / "data" / "intraday"
+CURVE_FILE = ROOT / "data" / "intraday_curve.json"
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+      "Referer": "https://mis.twse.com.tw/stock/index.jsp"}
+API = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={}&json=1&delay=0&_={}"
+TOP = 20
+# 開盤後分鐘數 → 通常已完成全天量的比例（概略值，會自動校正）
+DEFAULT_CURVE = [(0, 0.0), (15, 0.15), (30, 0.25), (60, 0.35), (90, 0.43), (120, 0.50), (150, 0.56),
+                 (180, 0.62), (210, 0.70), (240, 0.80), (265, 0.90), (270, 1.0)]
+
+
+def fnum(x):
+    try:
+        v = float(x)
+        return v if v > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def quotes(sess, chans):
+    """chans: [(代號, 'tse'|'otc')]；回傳 ({代號: dict(z, y, v)}, 資料日期)"""
+    out, dates = {}, {}
+    for i in range(0, len(chans), 50):
+        ex = "|".join(f"{m}_{c}.tw" for c, m in chans[i:i + 50])
+        j = {}
+        for k in range(3):
+            try:
+                j = sess.get(API.format(ex, int(time.time() * 1000)), timeout=30).json()
+                break
+            except Exception:  # noqa: BLE001
+                if k == 2:
+                    print("報價失敗一批", flush=True)
+                time.sleep(2)
+        for m in j.get("msgArray", []):
+            c = m.get("c")
+            z = fnum(m.get("z")) or fnum(m.get("pz"))
+            y = fnum(m.get("y"))
+            if not z:  # 沒有成交價時用買賣價中間
+                b = fnum((m.get("b") or "").split("_")[0])
+                a = fnum((m.get("a") or "").split("_")[0])
+                z = (a + b) / 2 if a and b else (a or b)
+            out[c] = dict(z=z, y=y, v=fnum(m.get("v")) or 0)
+            dates[m.get("d")] = dates.get(m.get("d"), 0) + 1
+        time.sleep(0.4)
+    return out, (max(dates, key=dates.get) if dates else None)
+
+
+def minutes(t):
+    return max(0, min(270, (t.hour - 9) * 60 + t.minute))
+
+
+def curve():
+    try:
+        c = json.loads(CURVE_FILE.read_text("utf-8"))
+        if c.get("days", 0) >= 3:
+            return [tuple(x) for x in c["curve"]], c
+    except Exception:  # noqa: BLE001
+        pass
+    return DEFAULT_CURVE, None
+
+
+def frac_at(m, cv):
+    for (m0, f0), (m1, f1) in zip(cv, cv[1:]):
+        if m0 <= m <= m1:
+            return f0 + (f1 - f0) * (m - m0) / (m1 - m0) if m1 > m0 else f1
+    return 1.0
+
+
+def calibrate():
+    """用過去的盤中快照 ÷ 當天最終成交量，算各時間點的中位數比例，寫回 CURVE_FILE"""
+    pts = {}
+    days = 0
+    for p in sorted(SNAP.glob("2*.json")):
+        D = p.stem
+        final = strong.day_rows(D)
+        if not final:
+            continue
+        snap = json.loads(p.read_text("utf-8"))
+        used = False
+        for hm, vols in snap.items():
+            m = minutes(dt.time(int(hm[:2]), int(hm[2:])))
+            if m <= 0 or m >= 270:
+                continue
+            r = [v / final[c]["vol"] for c, v in vols.items() if c in final and final[c]["vol"] >= 500 and v > 0]
+            if len(r) >= 100:
+                pts.setdefault(m, []).append(statistics.median(r))
+                used = True
+        days += used
+    if not pts:
+        return
+    cv = dict(DEFAULT_CURVE)
+    for m, rs in pts.items():
+        cv[m] = round(min(0.99, statistics.median(rs)), 4)
+    xs = sorted(cv.items())
+    # 確保遞增
+    fixed, last = [], 0.0
+    for m, f in xs:
+        last = max(last, f)
+        fixed.append([m, last])
+    fixed[-1] = [270, 1.0]
+    CURVE_FILE.write_text(json.dumps({"days": days, "curve": fixed}, separators=(",", ":")), "utf-8")
+
+
+def vol_rank(ad, uni, q, m, cv):
+    fr = frac_at(m, cv)
+    i = len(ad) - 1
+    win = {n: ad[max(0, i - n + 1):i + 1] for n in (5, 10, 20)}
+    rows = []
+    for c, info in uni.items():
+        x = q.get(c)
+        if not x or not x["z"] or not x["y"] or not x["v"]:
+            continue
+        est = x["v"] / fr if fr > 0 else None
+        r = dict(code=c, name=info["name"], mkt=info["mkt"], close=round(x["z"], 2),
+                 pct=round((x["z"] / x["y"] - 1) * 100, 2), vol=round(x["v"]), est=round(est) if est else None)
+        for n, w in win.items():
+            a = strong._avgvol(c, w)
+            r[f"a{n}"] = round(a) if a else None
+            r[f"r{n}"] = round(est / a, 2) if est and a else None
+        rows.append(r)
+    keep = {}
+    for n in (5, 10, 20):
+        for side, cond in (("up", lambda r: r["pct"] > 0), ("dn", lambda r: r["pct"] < 0)):
+            lst = sorted([r for r in rows if cond(r) and r[f"r{n}"]], key=lambda r: -r[f"r{n}"])[:TOP]
+            for r in lst:
+                keep[r["code"]] = r
+    return list(keep.values()), round(fr, 3)
+
+
+def warrant_heat(sess, prev, stockq, names):
+    ws = warrant.fetch_warrants(dt.datetime.strptime(prev, "%Y%m%d").date())
+    ws = [w for w in ws if w[3] and w[3] > 0]
+    # 上櫃權證代號 7 開頭，上市 0 開頭
+    chans = [(w[0], "otc" if w[0].startswith("7") else "tse") for w in ws]
+    q, _ = quotes(sess, chans)
+    agg = {}
+    for code, und, side, _amt in ws:
+        x = q.get(code)
+        if not x or not x["v"] or not x["z"]:
+            continue
+        a = agg.setdefault(und, {"call": 0.0, "put": 0.0, "nc": 0, "np": 0})
+        amt = x["v"] * 1000 * x["z"] / 1e6
+        if side > 0:
+            a["call"] += amt
+            a["nc"] += 1
+        else:
+            a["put"] += amt
+            a["np"] += 1
+    rows = []
+    for und, a in agg.items():
+        s = stockq.get(und)
+        nm = names.get(und)
+        if not nm:
+            continue
+        rows.append(dict(code=und, name=nm["name"], mkt=nm["mkt"],
+                         close=round(s["z"], 2) if s and s["z"] else None,
+                         pct=round((s["z"] / s["y"] - 1) * 100, 2) if s and s["z"] and s["y"] else None,
+                         call=round(a["call"], 2), put=round(a["put"], 2), nc=a["nc"], np=a["np"]))
+    tc = round(sum(r["call"] for r in rows), 1)
+    tp = round(sum(r["put"] for r in rows), 1)
+    return dict(call=sorted(rows, key=lambda r: -r["call"])[:TOP], put=sorted(rows, key=lambda r: -r["put"])[:TOP],
+                total_call=tc, total_put=tp, n=len(q))
+
+
+def main():
+    now = dt.datetime.now(TZ)
+    D = now.strftime("%Y%m%d")
+    test = "--test" in sys.argv
+    OUT.mkdir(parents=True, exist_ok=True)
+    status = "ERROR"
+    try:
+        if not test and not news.is_trading(now.date()):
+            raise SystemExit
+        ad = [x for x in strong.all_dates() if x < D]
+        last = ad[-1]
+        allrows = strong.day_rows(last)
+        names = {c: dict(name=r["name"], mkt=r["mkt"]) for c, r in allrows.items()}
+        w10 = ad[-10:]
+        uni = {c: names[c] for c, r in allrows.items()
+               if r["close"] >= strong.PRICE_MIN and (strong._avgvol(c, w10) or 0) >= strong.VOL10}
+        sess = requests.Session()
+        sess.headers.update(UA)
+        sess.get("https://mis.twse.com.tw/stock/index.jsp", timeout=30)
+        chans = [(c, "otc" if names[c]["mkt"] == "櫃" else "tse") for c in sorted(names)]
+        q, qd = quotes(sess, chans)
+        if not test and (qd != D or len(q) < 300):
+            raise RuntimeError(f"報價日期 {qd}，只取得 {len(q)} 檔")
+        D2 = qd if test else D
+        m = 270 if test else minutes(now.time())
+        try:
+            calibrate()
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        cv, cinfo = curve()
+        vrows, fr = vol_rank(ad, uni, q, m, cv)
+        try:
+            wh = warrant_heat(sess, last, q, names)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            wh = {"error": f"{type(e).__name__}: {e}"[:200]}
+        hm = now.strftime("%H:%M")
+        label = "收盤" if m >= 270 else "盤中"
+        res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
+                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh)
+        (OUT / ("test.json" if test else "latest.json")).write_text(
+            json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        if not test:  # 量能曲線校正用快照
+            SNAP.mkdir(parents=True, exist_ok=True)
+            sp = SNAP / f"{D}.json"
+            snap = json.loads(sp.read_text("utf-8")) if sp.exists() else {}
+            snap[now.strftime("%H%M")] = {c: round(q[c]["v"]) for c in uni if c in q and q[c]["v"]}
+            sp.write_text(json.dumps(snap, separators=(",", ":")), "utf-8")
+            for p in sorted(SNAP.glob("2*.json"))[:-30]:
+                p.unlink()
+        status = (f"OK {D2} {hm} {label}：均量比 {len(vrows)} 檔（已完成比例 {fr:.0%}）、"
+                  f"權證 {'失敗' if 'error' in wh else str(wh.get('n')) + ' 檔'}")
+    except SystemExit:
+        status = f"HOLIDAY {D} 台股休市"
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        status = f"ERROR {type(e).__name__}: {e}"[:300]
+    (OUT / "last_run.txt").write_text(now.strftime("%Y-%m-%d %H:%M:%S") + "\n" + status + "\n", encoding="utf-8")
+    print(status)
+
+
+if __name__ == "__main__":
+    main()

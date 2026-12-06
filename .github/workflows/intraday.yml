@@ -1,0 +1,41 @@
+name: 盤中均量比與權證熱度
+
+# 由 Claude 排程在交易日 10:00、11:00、12:00、13:00、13:35 寫入 intraday_trigger/run.txt 觸發。
+# run.txt 若有一行「TEST=1」，用最近一個交易日的即時報價測試（不論今天是否開盤），輸出 test.json。
+on:
+  push:
+    branches: [main]
+    paths: ["intraday_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q requests pillow
+      - name: 計算盤中均量比與權證熱度
+        run: |
+          if grep -q '^TEST=1' intraday_trigger/run.txt 2>/dev/null; then python intraday.py --test; else python intraday.py; fi
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "intraday-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/intraday data/intraday data/intraday_curve.json 2>/dev/null || true
+          git add -A reports/intraday data/intraday
+          git diff --cached --quiet && exit 0
+          git commit -m "盤中均量比 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 3; done
