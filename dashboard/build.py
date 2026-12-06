@@ -333,6 +333,8 @@ def main():
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
         d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
         d["strong"] = strong.groups(d["date"]) if d.get("surge") is not None else None
+        if d["strong"] is not None:
+            d["strong"]["mf"] = strong.mainforce(d["date"])
         d["boll"] = boll.groups(d["date"]) if d["date"] in all_d else None
         if d["boll"] is not None:
             d["boll"]["asof"] = {"date": d["date"], "label": "正式收盤資料"}
@@ -381,6 +383,8 @@ def main():
             codes |= {x["code"] for x in d.get(k) or []}
         for k in ("near", "above", "far"):
             codes |= {x["code"] for x in (d.get("strong") or {}).get(k) or []}
+        for k in ("d1", "d5"):
+            codes |= {x["code"] for x in ((d.get("strong") or {}).get("mf") or {}).get(k) or []}
         for k in ("top", "down", "up", "near"):
             codes |= {x["code"] for x in (d.get("boll") or {}).get(k) or []}
         for k in ("bull", "bear", "hot_call", "hot_put"):

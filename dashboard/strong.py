@@ -124,3 +124,50 @@ def groups(D, ad=None, top=TOP):
     res["n"] = {k: len(v) for k, v in g.items()}
     res["pool"] = pool
     return res
+
+
+MF_DIR = ROOT / "data" / "mainforce"
+MF_MIN = 300
+GRP_NAME = {"near": "月線附近", "above": "站上月線", "far": "強勢遠離"}
+
+
+def mainforce(D, ad=None, top=TOP):
+    """主力（前 15 大分點）買超排行：依 主力買超 ÷ 10 日均量 排序，買超 ≥ 300 張。
+    回傳 {"d1": [...], "d5": [...], "n1": 數量, "n5": 數量}；沒有資料回傳 None"""
+    p = MF_DIR / f"{D}.json"
+    if not p.exists():
+        return None
+    ad = ad or all_dates()
+    if D not in ad:
+        return None
+    mf = __import__("json").loads(p.read_text("utf-8"))
+    i = ad.index(D)
+    w10, w20 = ad[max(0, i - 9):i + 1], ad[max(0, i - 19):i + 1]
+    _, cand = candidates(D, ad)
+    grp = {x["code"]: x["grp"] for x in cand or []}
+    rows = day_rows(D)
+    out = {}
+    for k, (bi, si) in (("d1", (0, 1)), ("d5", (2, 3))):
+        lst = []
+        for c, v in mf.items():
+            r = rows.get(c)
+            if not r or v[bi] is None or v[si] is None:
+                continue
+            net = v[bi] - v[si]
+            if net < MF_MIN:
+                continue
+            v10 = _avgvol(c, w10)
+            if not v10 or v10 < VOL10 or r["close"] < PRICE_MIN:
+                continue
+            m20 = _ma(c, w20) if len(w20) == 20 else None
+            base = r["close"] - (r["diff"] or 0)
+            lst.append(dict(code=c, name=r["name"], mkt=r["mkt"], close=r["close"],
+                            pct=round(r["diff"] / base * 100, 2) if r["diff"] is not None and base else None,
+                            net=net, buy=v[bi], sell=v[si], vol10=round(v10), ratio=round(net / v10 * 100, 1),
+                            b20=round((r["close"] / m20 - 1) * 100, 1) if m20 else None,
+                            mbal=None if r["mbal"] is None else round(r["mbal"], 1),
+                            grp=GRP_NAME.get(grp.get(c))))
+        lst.sort(key=lambda x: -x["ratio"])
+        out[k] = lst[:top]
+        out["n" + k[1]] = len(lst)
+    return out

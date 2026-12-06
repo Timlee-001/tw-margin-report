@@ -283,6 +283,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab u" data-p="snear">月線附近<em id="c_snear"></em></button>
   <button class="ptab u" data-p="sabove">站上月線<em id="c_sabove"></em></button>
   <button class="ptab u" data-p="sfar">強勢遠離<em id="c_sfar"></em></button>
+  <button class="ptab pair" data-p="smf1" data-a="smf1" data-b="smf5" title="再點一下切換近一日／近五日"><span class="sa u">主力買超 1日<em id="c_smf1"></em></span><span class="sb u">主力買超 5日<em id="c_smf5"></em></span></button>
   <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
 <section class="panel" data-p="snear" data-g="strong"><h2 class="up">月線附近（乖離 −3% ～ +3%）</h2>
@@ -291,6 +292,10 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">兩線上彎、股價穩穩站在月線之上的標準多頭股・依季線斜率排序（越陡越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="saboveT"></div></section>
 <section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2>
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
+<section class="panel" data-p="smf1" data-g="strong"><h2 class="up">主力買超（近一日）</h2>
+  <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔・再點一次分頁切換近五日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
+<section class="panel" data-p="smf5" data-g="strong"><h2 class="up">主力買超（近五日）</h2>
+  <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔・再點一次分頁切換近一日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
   <p class="hint" id="bAsof" style="color:var(--blue);font-weight:600"></p>
@@ -427,6 +432,12 @@ function strongT(rows){
 // 公司內部人／大股東申報轉讓、買進、增持等新聞：特別標注
 const INS_RE=/申報轉讓|轉讓持股|持股轉讓|內部人|大股東|董監(事)?[^，。；]{0,8}(增持|買進|加碼|轉讓|處分|出售|賣出|申報)|董事長[^，。；]{0,8}(增持|買進|加碼|轉讓|處分|出售|賣出|申報)|總經理[^，。；]{0,8}(增持|買進|加碼|轉讓|處分|出售|賣出)|(增持|加碼)[^，。；]{0,4}(自家|本公司)|處分持股|持股異動/;
 const insOf=t=>INS_RE.test(t);
+function mfT(rows){
+  if(rows==null)return '<p class="empty">這一天沒有主力進出資料（每個交易日約 19:05 抓取；12/04 以前的日期沒有補抓）。</p>';
+  if(!rows.length)return '<p class="empty">這一天沒有主力買超 ≥ 300 張的股票。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="前 15 大買超分點合計 − 前 15 大賣超分點合計">主力買超<br>(張)</th><th title="主力買超 ÷ 10 日均量">÷10日均量%</th><th>前15大<br>買超合計</th><th>前15大<br>賣超合計</th><th>10日均量</th><th>月線<br>乖離%</th><th>融資增減幅%</th><th class="l">強勢組別</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.net,0)}</b></td><td><b>${num(r.ratio,1)}</b></td><td>${num(r.buy,0)}</td><td>${num(r.sell,0)}</td><td>${num(r.vol10,0)}</td><td>${bias(r.b20)}</td><td>${sg(r.mbal,1)}</td><td class="l">${r.grp?`<span class="tg r">${esc(r.grp)}</span>`:''}</td></tr>`).join('')}</tbody></table>`;
+}
 function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
   const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
@@ -476,7 +487,8 @@ function render(D){
   $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
   {const B=day.boll,A=B?.asof,af=A?fmt(A.date):null; $('bAsof').textContent=A?`最後更新：${af.md}（${af.wd}）${A.time?' '+A.time:''}・${A.label}${A.label==='正式收盤資料'?'':'（晚上 21:35 會改用正式收盤資料）'}`:'更新時間：交易日 12:00（盤中暫定）、13:35（收盤即時價）、21:35（正式收盤資料）'; }
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
-  {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
+  {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
+   const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -692,7 +704,7 @@ function showP(p){
   const tgt=document.querySelector(`.panel[data-p="${p}"]`); if(!tgt)return;
   const g=tgt.dataset.g||'main';
   document.querySelectorAll('.panel').forEach(x=>{if((x.dataset.g||'main')===g)x.classList.toggle('on',x===tgt)});
-  document.querySelectorAll('#ptabs .ptab.pair').forEach(x=>{if(x.dataset.a===p||x.dataset.b===p){x.dataset.p=p;x.classList.toggle('flip',x.dataset.b===p)}});
+  document.querySelectorAll('.ptab.pair').forEach(x=>{if(x.dataset.a===p||x.dataset.b===p){x.dataset.p=p;x.classList.toggle('flip',x.dataset.b===p)}});
   const nav={top:'#ptabsTop',strong:'#ptabsStrong'}[g]||'#ptabs', key={top:'dash_pt',strong:'dash_ps'}[g]||'dash_p';
   document.querySelectorAll(nav+' .ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
   try{localStorage.setItem(key,p)}catch(e){}
@@ -710,7 +722,8 @@ $('ptabsTop').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(
 let p0='surge',p1='zone';try{p0=localStorage.getItem('dash_p')||'surge';p1=localStorage.getItem('dash_pt')||'zone'}catch(e){}
 if(p0==='watch'||p0==='zone'||p0==='news')p0='surge';
 showP(p1); showP(p0);
-$('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+$('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
+  if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
 {let ps='snear';try{ps=localStorage.getItem('dash_ps')||'snear'}catch(e){} showP(ps)}
 function bollT(rows,g){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足。</p>';
