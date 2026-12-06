@@ -13,6 +13,8 @@ import json
 import pathlib
 import re
 import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import strong  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -312,6 +314,7 @@ def main():
                 x["b60"] = bias(x["code"], d["date"], 60, all_d)
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
         d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
+        d["strong"] = strong.groups(d["date"]) if d.get("surge") is not None else None
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
@@ -341,8 +344,9 @@ def main():
         if len(prior) < 2:
             continue
         h1, h0 = snap(prior[-1]), snap(prior[-2])
-        for k in ("bpos", "bneg"):
-            for x in d.get(k) or []:
+        sg = d.get("strong") or {}
+        for x in [y for k in ("bpos", "bneg") for y in d.get(k) or []] + [y for k in ("near", "above", "far") for y in sg.get(k) or []]:
+            if True:
                 a1, a0 = h1.get(x["code"]), h0.get(x["code"])
                 if a1 and a0 and a1.get("tot"):
                     x["hdl"] = round((a1["sh"] - a0["sh"]) / 1000)
@@ -352,6 +356,8 @@ def main():
     for d in days:
         for k in ("surge", "fall", "inc", "dec", "bpos", "bneg"):
             codes |= {x["code"] for x in d.get(k) or []}
+        for k in ("near", "above", "far"):
+            codes |= {x["code"] for x in (d.get("strong") or {}).get(k) or []}
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:

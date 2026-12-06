@@ -1,0 +1,126 @@
+"""強勢股篩選（每日盤勢彙整頁「強勢股」區段與回測共用）
+
+條件（全部要符合）：
+- 最近 10 個交易日平均成交量 ≥ 1,000 張、收盤 ≥ 10 元
+- 月線（20 日均價）比 5 個交易日前高至少 0.5%（上彎）
+- 季線（60 日均價）比 5 個交易日前高（上彎）
+- 月線在季線之上（多頭排列）
+
+依月線乖離分三組，各取前 20：
+- near：−3% ～ +3%（回到月線附近），依離月線遠近排序（越貼近越前面）
+- above：+3% ～ +10%（站上月線），依季線斜率排序
+- far：+10% 以上（強勢遠離），依季線斜率排序
+排序方式依 2026/08～11 回測（74 個交易日）選出：季線斜率排序在 above、far 兩組表現最好，
+near 組各種排序差異很小，採最直覺的「離月線最近」。
+"""
+import csv
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MARGIN = ROOT / "data" / "margin"
+STOCK = re.compile(r"^[1-9]\d{3}$")
+VOL10, PRICE_MIN, LOOK, SLOPE_MIN = 1000, 10.0, 5, 0.5
+NEAR, FAR, TOP = 3.0, 10.0, 20
+HOT_BIAS, HOT_MARGIN = 20.0, 5.0
+
+_C = {}
+
+
+def _f(x):
+    try:
+        v = float(str(x).replace(",", "").replace("+", ""))
+        return v if v == v else None
+    except (TypeError, ValueError):
+        return None
+
+
+def day_rows(D):
+    """{代號: dict(name, mkt, close, diff, vol, mbal, mpct)}"""
+    if D not in _C:
+        out = {}
+        p = MARGIN / f"{D}.csv"
+        if p.exists():
+            with open(p, encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    c = r.get("代號", "")
+                    cl = _f(r.get("收盤"))
+                    if STOCK.match(c) and cl:
+                        out[c] = dict(name=r.get("名稱", ""), mkt=r.get("市場", ""), close=cl,
+                                      diff=_f(r.get("漲跌")), vol=_f(r.get("成交張數")) or 0,
+                                      mbal=_f(r.get("融資增減幅%")), mpct=_f(r.get("融資佔股本%")))
+        _C[D] = out
+    return _C[D]
+
+
+def all_dates():
+    return sorted(p.stem for p in MARGIN.glob("2*.csv"))
+
+
+def _ma(code, dates):
+    v = [day_rows(x)[code]["close"] for x in dates if code in day_rows(x)]
+    return sum(v) / len(v) if len(v) == len(dates) else None
+
+
+def _avgvol(code, dates):
+    v = [day_rows(x)[code]["vol"] for x in dates if code in day_rows(x)]
+    return sum(v) / len(v) if len(v) == len(dates) else None
+
+
+def candidates(D, ad=None):
+    """回傳 (符合基本量價條件的股票數, 全部符合強勢條件的列表)；歷史不足時回傳 (None, None)"""
+    ad = ad or all_dates()
+    if D not in ad:
+        return None, None
+    i = ad.index(D)
+    if i < 60 + LOOK - 1:
+        return None, None
+    w20, w20p = ad[i - 19:i + 1], ad[i - 19 - LOOK:i + 1 - LOOK]
+    w60, w60p = ad[i - 59:i + 1], ad[i - 59 - LOOK:i + 1 - LOOK]
+    w10 = ad[i - 9:i + 1]
+    pool, out = 0, []
+    for c, r in day_rows(D).items():
+        if r["close"] < PRICE_MIN:
+            continue
+        v10 = _avgvol(c, w10)
+        if v10 is None or v10 < VOL10:
+            continue
+        pool += 1
+        m20, m20p, m60, m60p = _ma(c, w20), _ma(c, w20p), _ma(c, w60), _ma(c, w60p)
+        if None in (m20, m20p, m60, m60p) or not m20p or not m60p:
+            continue
+        s20, s60 = (m20 / m20p - 1) * 100, (m60 / m60p - 1) * 100
+        if s20 < SLOPE_MIN or s60 <= 0 or m20 <= m60:
+            continue
+        b20, b60 = (r["close"] / m20 - 1) * 100, (r["close"] / m60 - 1) * 100
+        if b20 < -NEAR:
+            continue
+        v5, v20 = _avgvol(c, ad[i - 4:i + 1]), _avgvol(c, w20)
+        base = r["close"] - (r["diff"] or 0)
+        tags = []
+        if b20 >= HOT_BIAS:
+            tags.append("過熱")
+        if r["mbal"] is not None and r["mbal"] >= HOT_MARGIN:
+            tags.append("融資大增")
+        out.append(dict(code=c, name=r["name"], mkt=r["mkt"], close=r["close"],
+                        pct=round(r["diff"] / base * 100, 2) if r["diff"] is not None and base else None,
+                        vol10=round(v10), vr=round(v5 / v20, 2) if v20 else None,
+                        b20=round(b20, 1), b60=round(b60, 1), s20=round(s20, 2), s60=round(s60, 2),
+                        mbal=None if r["mbal"] is None else round(r["mbal"], 1),
+                        mpct=None if r["mpct"] is None else round(r["mpct"], 2),
+                        tags=tags, grp="near" if b20 < NEAR else "above" if b20 < FAR else "far"))
+    return pool, out
+
+
+def groups(D, ad=None, top=TOP):
+    pool, xs = candidates(D, ad)
+    if xs is None:
+        return None
+    g = {k: [x for x in xs if x["grp"] == k] for k in ("near", "above", "far")}
+    g["near"].sort(key=lambda x: abs(x["b20"]))
+    g["above"].sort(key=lambda x: -x["s60"])
+    g["far"].sort(key=lambda x: -x["s60"])
+    res = {k: v[:top] for k, v in g.items()}
+    res["n"] = {k: len(v) for k, v in g.items()}
+    res["pool"] = pool
+    return res
