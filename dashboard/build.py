@@ -15,6 +15,7 @@ import re
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import strong  # noqa: E402
+import boll  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -315,6 +316,7 @@ def main():
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
         d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
         d["strong"] = strong.groups(d["date"]) if d.get("surge") is not None else None
+        d["boll"] = boll.groups(d["date"]) if d.get("surge") is not None else None
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
@@ -358,6 +360,8 @@ def main():
             codes |= {x["code"] for x in d.get(k) or []}
         for k in ("near", "above", "far"):
             codes |= {x["code"] for x in (d.get("strong") or {}).get(k) or []}
+        for k in ("top", "down", "up", "near"):
+            codes |= {x["code"] for x in (d.get("boll") or {}).get(k) or []}
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:

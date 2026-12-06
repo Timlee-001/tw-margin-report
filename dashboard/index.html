@@ -38,7 +38,8 @@ button,input{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="wrap">
   <div class="row"><div><h1 id="title">每日盤勢彙整</h1><p id="upd">讀取資料中…</p></div>
-  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"></form></div>
+  <style>.blink{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(169,194,174,.22);color:#BFD6C4;font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}.blink:hover{background:rgba(169,194,174,.38);color:#fff}.blink:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
+  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><a class="blink" href="https://claude.ai/artifact/3o1VCZURjvxxEUp7jDYfJd" target="_blank" rel="noopener" title="布林回月線回測結果">回測</a></form></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="交易日"></nav>
 </div></header>
 
@@ -97,6 +98,8 @@ th[data-dir=desc]::after{content:" ▼";font-size:10px}th[data-dir=asc]::after{c
 td.l button{all:unset;cursor:pointer;font-weight:700;border-bottom:1px dotted var(--mute)}
 td.l small{color:var(--mute);margin-left:5px;font-weight:400}
 tr.hl td{background:var(--hi)}
+tr.hl{cursor:pointer}tr.hl.open td{border-bottom-color:transparent}
+tr.hlx td{background:#FBF4DA;white-space:normal;font-size:13.5px;padding:4px 8px 9px 14px;line-height:1.6}tr.hlx td b{font-weight:600}
 .tg{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;margin:0 0 0 4px;background:var(--pane);color:var(--mute);border:1px solid var(--line)}
 .tg.r{color:var(--up);border-color:currentColor}.tg.g{color:var(--dn);border-color:currentColor}
 .empty{color:var(--mute);padding:14px 0}
@@ -274,6 +277,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab u" data-p="snear">月線附近<em id="c_snear"></em></button>
   <button class="ptab u" data-p="sabove">站上月線<em id="c_sabove"></em></button>
   <button class="ptab u" data-p="sfar">強勢遠離<em id="c_sfar"></em></button>
+  <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
 <section class="panel" data-p="snear" data-g="strong"><h2 class="up">月線附近（乖離 −3% ～ +3%）</h2>
   <p class="hint">兩線上彎的多頭股，股價拉回到月線附近，常是找支撐的位置・依離月線遠近排序（越貼近越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="snearT"></div></section>
@@ -281,6 +285,22 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">兩線上彎、股價穩穩站在月線之上的標準多頭股・依季線斜率排序（越陡越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="saboveT"></div></section>
 <section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2>
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
+<section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
+  <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
+  <p class="legend">布林通道＝20 日均價 ± 2 個標準差。「布林開口」＝收盤站上上軌、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。「回月線」＝最低價進入月線 +3% 以內；最高價再碰到上軌後，才算下一次。這一波結束＝收盤跌破月線 3%，或回月線後 20 個交易日都沒碰到上軌。今天另需月線 5 日跌幅不超過 0.5%（沒有明顯往下）。股價未還原除權息，資料範圍為可融資個股。</p>
+  <style>.bigcard .panel h2.bsec{font-size:18px;margin:36px 0 6px}.bigcard .panel h2.bsec.first{margin-top:22px}</style>
+  <h2 class="bsec first up">在上軌<small class="mu" id="nb_top" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
+  <p class="hint">收盤站在上軌之上。依月線乖離排序（離月線越遠越前面）。</p>
+  <div class="scroll" id="bT_top"></div>
+  <h2 class="bsec">上軌 → 月線（回落中）<small class="mu" id="nb_down" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
+  <p class="hint">在上軌和月線 +3% 之間，最近一次碰到的是上軌，正在往月線回落。依月線乖離排序（越接近月線越前面）。</p>
+  <div class="scroll" id="bT_down"></div>
+  <h2 class="bsec">月線 → 上軌（上漲中）<small class="mu" id="nb_up" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
+  <p class="hint">在月線 +3% 和上軌之間，最近一次碰到的是月線，正在往上軌走。依距上軌排序（越接近上軌越前面）。</p>
+  <div class="scroll" id="bT_up"></div>
+  <h2 class="bsec">回到月線 ±3%<small class="mu" id="nb_near" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
+  <p class="hint">收盤在月線上下 3% 以內。依離月線遠近排序（越貼近越前面）。</p>
+  <div class="scroll" id="bT_near"></div></section>
 </div>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
@@ -294,7 +314,7 @@ const num=(v,d=2)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('zh-TW',{min
 const sg=(v,d=2,suf='')=>v==null||isNaN(v)?'<span class="mu">—</span>':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${num(v,d)}${suf}</span>`;
 const WD='日一二三四五六';
 const fmt=D=>{const d=new Date(+D.slice(0,4),+D.slice(4,6)-1,+D.slice(6));return {md:`${+D.slice(4,6)}/${+D.slice(6)}`,wd:'週'+WD[d.getDay()]}};
-let DATA=null,cur=null,dupSet=new Set();
+let DATA=null,cur=null,dupSet=new Set(),dupMap={};
 
 function lists(day){return [['爆量漲',day.surge],['爆量跌',day.fall],['融資增',day.inc],['融資減',day.dec]]}
 function calibScore(b){const C=DATA.calib; if(!C)return 0;
@@ -329,7 +349,7 @@ function dupsOf(day){
     if(t.has('大戶增')){add(2,'大戶增加');if(R['大戶增'].watch==='偏多')add(1,'週報偏多觀察')}
     if(t.has('大戶減')){add(-2,'大戶減少');if(R['大戶減'].watch==='偏空')add(-1,'週報偏空觀察')}
     if(!t.has('爆量漲')&&!t.has('爆量跌')&&t.has('融資增')&&!why.length)why.push('融資增幅榜');
-    out.push({code:x.code,name:x.name,tags:[...t],score:sc,why,zone:sc>=2?'bull':sc<=-2?'bear':'flat'});
+    out.push({code:x.code,name:x.name,tags:[...t],row:R,score:sc,why,zone:sc>=2?'bull':sc<=-2?'bear':'flat'});
   }
   return out.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'zh-Hant'));
 }
@@ -406,7 +426,7 @@ function renderW(D){
 function render(D){
   const day=DATA.days.find(d=>d.date===D)||DATA.days[0]; cur=day.date;
   for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',b.dataset.d===cur);
-  const f=fmt(cur), dups=dupsOf(day); dupSet=new Set(dups.map(x=>x.code));
+  const f=fmt(cur), dups=dupsOf(day); dupSet=new Set(dups.map(x=>x.code)); dupMap=Object.fromEntries(dups.map(x=>[x.code,x]));
   const ns=day.surge?.length??null, ni=day.inc?.length??null, nd=day.dec?.length??null;
   const hot=(day.surge||[]).filter(r=>r.mbal>=5).length;
   $('sub').textContent = dups.length?'當天出現在兩張以上榜單的股票，依上榜組合分成三區（各表格中以黃底標示），點股票看 K 線與 5 日紀錄：':'';
@@ -420,6 +440,7 @@ function render(D){
   $('c_surge').textContent=ns??''; $('c_fall').textContent=day.fall?.length??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
   $('c_bpos').textContent=day.bpos?.length??''; $('c_bneg').textContent=day.bneg?.length??'';
   $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
+  {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?`${B.n[k]} 檔`:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
@@ -656,6 +677,14 @@ if(p0==='watch'||p0==='zone'||p0==='news')p0='surge';
 showP(p1); showP(p0);
 $('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 {let ps='snear';try{ps=localStorage.getItem('dash_ps')||'snear'}catch(e){} showP(ps)}
+function bollT(rows,g){
+  if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足。</p>';
+  if(!rows.length)return '<p class="empty">這一天沒有符合的股票。</p>';
+  const kt=r=>g==='down'?`下一次是第 ${r.k+1} 次`:g==='top'?(r.k?`已回 ${r.k} 次`:'還沒回過'):`第 ${r.k} 次`;
+  const md=x=>x?esc(String(+x.slice(4,6))+'/'+String(+x.slice(6))):'<span class="mu">—</span>';
+  return `<table><thead><tr><th class="l">股票</th><th>回月線</th><th>開口日</th><th>${g==='down'||g==='top'?'最近碰上軌':'最近回月線'}</th><th>收盤</th><th>漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="上軌 ÷ 收盤 − 1；負數＝收盤已在上軌之上">距上軌%</th><th title="(上軌 − 下軌) ÷ 月線">通道<br>寬度%</th><th title="20 日均價 5 天的漲幅">月線斜率<br>(5日%)</th><th>20日均量</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${kt(r)}</td><td>${md(r.ev)}</td><td>${md(g==='down'||g==='top'?r.ud:r.td)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${bias(r.b20)}</td><td>${sg(r.toUp,1)}</td><td>${num(r.bw,1)}</td><td>${sg(r.s20,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
+}
 const route=()=>{const h=location.hash.replace('#d','');render(h)};
 window.addEventListener('hashchange',route);
 
@@ -669,4 +698,6 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>
+</body></html>
+
 </body></html>
