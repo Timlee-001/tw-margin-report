@@ -1,0 +1,27 @@
+name: 除權息還原因子（補抓）
+# 平常每天由融資增減日報（report.yml）順便更新最近 90 天；
+# 這個工作流程用來補抓較長的歷史：修改 exdiv.py 或 exdiv_trigger/ 時執行。
+on:
+  push:
+    branches: [main]
+    paths: ["exdiv.py", "exdiv_trigger/**", ".github/workflows/exdiv.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - run: python exdiv.py 20260101
+      - run: |
+          git config user.name "margin-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/exdiv.json
+          git diff --cached --quiet && exit 0
+          git commit -m "除權息還原因子 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

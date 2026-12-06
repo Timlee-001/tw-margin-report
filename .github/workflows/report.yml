@@ -42,6 +42,8 @@ jobs:
           else
             python report.py ${{ github.event.inputs.date }}
           fi
+      - name: 更新除權息還原因子
+        run: python exdiv.py || echo "除權息因子更新失敗（不影響報表）"
       - name: 存回 repository
         if: always()
         run: |
