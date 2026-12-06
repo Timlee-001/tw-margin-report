@@ -249,6 +249,12 @@ details.info .ibox p{margin:4px 0}
 .news summary::before{content:"▸";color:var(--blue);transition:transform .15s}.news details[open] summary::before{transform:rotate(90deg)}
 .news h4{margin:12px 0 4px;font-size:15px;color:var(--blue)}
 .news ul,.news ol{margin:0 0 8px;padding-left:1.3em;max-width:72ch}.news li{margin:5px 0}
+.news li.ins{background:var(--hi);border-radius:6px;padding:3px 8px;margin-left:-8px}
+.itg{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;margin-right:6px;border-radius:4px;background:var(--accent);color:#3A2C00;vertical-align:1px}
+.news summary .itg{margin-left:4px}
+.insbox{background:var(--hi);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0 14px}
+.insbox h3{font-size:17px;margin:0 0 2px}.insbox h3 em{font-style:normal;color:#8A6400;margin-left:8px}
+.insbox p{margin:0 0 6px;font-size:13px}.insbox ul{margin:0;padding-left:1.3em}.insbox li{margin:5px 0}
 .key ol{font-size:17px}.key li{margin:8px 0}
 </style>
 
@@ -418,11 +424,19 @@ function strongT(rows){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>10日均量</th><th>月線<br>乖離%</th><th>季線<br>乖離%</th><th title="20 日均價 5 天的漲幅">月線斜率<br>(5日%)</th><th title="60 日均價 5 天的漲幅">季線斜率<br>(5日%)</th><th>融資增減幅%</th><th title="集保 400 張以上大戶最近一週持股增減">大戶增減<br>(張)</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${(r.tags||[]).map(t=>`<span class="tg ${t==='過熱'?'r':'r'}">${esc(t)}</span>`).join('')}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol10,0)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td><td>${sg(r.s20,2)}</td><td>${sg(r.s60,2)}</td><td>${sg(r.mbal,1)}</td><td>${sg(r.hdl,0)}</td></tr>`).join('')}</tbody></table>`;
 }
+// 公司內部人／大股東申報轉讓、買進、增持等新聞：特別標注
+const INS_RE=/申報轉讓|轉讓持股|持股轉讓|內部人|大股東|董監(事)?[^，。；]{0,8}(增持|買進|加碼|轉讓|處分|出售|賣出|申報)|董事長[^，。；]{0,8}(增持|買進|加碼|轉讓|處分|出售|賣出|申報)|總經理[^，。；]{0,8}(增持|買進|加碼|轉讓|處分|出售|賣出)|(增持|加碼)[^，。；]{0,4}(自家|本公司)|處分持股|持股異動/;
+const insOf=t=>INS_RE.test(t);
 function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
-  return n.sections.map((s,i)=>{
-    const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(i===0?'<ol>':'<ul>')+g.items.map(t=>`<li>${esc(t)}</li>`).join('')+(i===0?'</ol>':'</ul>')).join('');
-    return `<details ${i===0?'open class="key"':''}><summary><h3>${esc(s.title)}</h3></summary>${body}</details>`;
+  const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
+  const hits=[];
+  n.sections.forEach(s=>{if(/行情快照/.test(s.title))return; s.groups.forEach(g=>g.items.forEach(t=>{if(insOf(t)&&!hits.includes(t))hits.push(t)}))});
+  const box=hits.length?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${hits.length}</em></h3><p class="mu">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息。詳細申報內容以公開資訊觀測站為準。</p><ul>${hits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:'';
+  return box+n.sections.map((s,i)=>{
+    const ins=/內部人|大股東/.test(s.title);
+    const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(i===0?'<ol>':'<ul>')+g.items.map(li).join('')+(i===0?'</ol>':'</ul>')).join('');
+    return `<details ${i===0?'open class="key"':''}><summary><h3>${esc(s.title)}</h3>${s.groups.some(g=>g.items.some(insOf))&&!ins?'<span class="itg">含內部人消息</span>':''}</summary>${body}</details>`;
   }).join('');
 }
 let curW=null;
