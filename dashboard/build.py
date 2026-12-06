@@ -10,6 +10,7 @@
 import csv
 import datetime as dt
 import json
+import os
 import pathlib
 import re
 import sys
@@ -321,6 +322,13 @@ def main():
     live = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else None
     if live and live.get("date") == today:
         dates.add(today)
+    # 盤中均量比＋權證熱度（INTRA_TEST=1 時改讀 test.json，測試用）
+    ip = REP / "intraday" / ("test.json" if os.environ.get("INTRA_TEST") else "latest.json")
+    intra = json.loads(ip.read_text(encoding="utf-8")) if ip.exists() else None
+    if intra and os.environ.get("INTRA_TEST"):
+        intra["test"] = True
+    if intra and intra.get("date") == today:
+        dates.add(today)
     dates = sorted(d for d in dates if re.fullmatch(r"\d{8}", d) and d <= today)[-KEEP:]
     days = [day(D) for D in reversed(dates)]
     # 連續爆量下跌：前一個交易日也在榜上
@@ -340,6 +348,7 @@ def main():
             d["boll"]["asof"] = {"date": d["date"], "label": "正式收盤資料"}
         elif live and live.get("date") == d["date"]:
             d["boll"] = live["groups"]
+        d["intra"] = intra if intra and intra.get("date") == d["date"] else None
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
@@ -385,6 +394,9 @@ def main():
             codes |= {x["code"] for x in (d.get("strong") or {}).get(k) or []}
         for k in ("d1", "d5"):
             codes |= {x["code"] for x in ((d.get("strong") or {}).get("mf") or {}).get(k) or []}
+        codes |= {x["code"] for x in (d.get("intra") or {}).get("vol") or []}
+        for k in ("call", "put"):
+            codes |= {x["code"] for x in ((d.get("intra") or {}).get("warrant") or {}).get(k) or []}
         for k in ("top", "down", "up", "near"):
             codes |= {x["code"] for x in (d.get("boll") or {}).get(k) or []}
         for k in ("bull", "bear", "hot_call", "hot_put"):
