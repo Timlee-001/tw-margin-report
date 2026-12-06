@@ -157,12 +157,16 @@ details.info .ibox p{margin:4px 0}
 .ptab .sw{font-style:normal;margin-left:6px;font-size:13px;color:var(--mute);opacity:.55}
 .ptab.pair[aria-selected=true] .sw{opacity:1;color:var(--accent-ink,#8a6400);background:var(--hi);border-radius:6px;padding:1px 5px}
 .bigcard .ptab .u em{color:var(--up)}.bigcard .ptab .d em{color:var(--dn)}
+.secs{display:flex;gap:4px;margin:20px 0 0;padding:4px;background:var(--pane,#E6E9E4);border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}
+.secs button{all:unset;cursor:pointer;padding:8px 20px;min-height:28px;border-radius:9px;font-size:17px;font-weight:600;color:var(--mute);white-space:nowrap}
+.secs button[aria-selected=true]{background:var(--blue);color:#fff}
+.secs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.secs~.bigcard{margin-top:12px;margin-bottom:20px}
 </style>
 
-<h2 class="lower fold" id="foldNews"><button type="button" aria-expanded="true" aria-controls="newscard">新聞</button></h2>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
-<h2 class="lower fold" id="foldTop"><button type="button" aria-expanded="true" aria-controls="topcard">選股</button></h2>
 <div class="bigcard" id="topcard">
 <nav class="ptabs ptop" id="ptabsTop" role="tablist" aria-label="自選與多空分區">
   <button class="ptab" data-p="watch" data-g="top">自選股<em id="c_watch"></em></button>
@@ -186,7 +190,6 @@ details.info .ibox p{margin:4px 0}
   <p class="mu" id="sub" style="margin:0 0 4px;font-size:14px"></p>
   <div class="zones" id="zones"></div></section>
 </div>
-<h2 class="lower">每日榜單與資料</h2>
 <div class="bigcard" id="maincard">
 <nav class="ptabs" id="ptabs" role="tablist" aria-label="表格">
   <button class="ptab pair" data-p="surge" data-a="surge" data-b="fall" title="再點一下切換上漲／下跌"><span class="sa u">爆量上漲股<em id="c_surge"></em></span><span class="sb d">爆量下跌股<em id="c_fall"></em></span></button>
@@ -619,11 +622,13 @@ function showP(p){
 }
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
-document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
-[['foldTop','topcard','dash_fold_top'],['foldNews','newscard','dash_fold_news']].forEach(([h,id,k])=>{const b=$(h).querySelector('button'), c=$(id);
-  const set=open=>{b.setAttribute('aria-expanded',open);c.classList.toggle('folded',!open);try{localStorage.setItem(k,open?'1':'0')}catch(e){}};
-  let o=true;try{o=localStorage.getItem(k)!=='0'}catch(e){} set(o);
-  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));});
+document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showSec('topcard');showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
+function showSec(id){
+  document.querySelectorAll('#secs button').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);$(b.dataset.s).classList.toggle('folded',!on)});
+  try{localStorage.setItem('dash_sec',id)}catch(e){}
+}
+$('secs').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)showSec(b.dataset.s)});
+(()=>{let s0='topcard';try{s0=localStorage.getItem('dash_sec')||'topcard'}catch(e){} if(!$(s0))s0='topcard'; showSec(s0)})();
 $('ptabsTop').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 let p0='surge',p1='zone';try{p0=localStorage.getItem('dash_p')||'surge';p1=localStorage.getItem('dash_pt')||'zone'}catch(e){}
 if(p0==='watch'||p0==='zone'||p0==='news')p0='surge';
