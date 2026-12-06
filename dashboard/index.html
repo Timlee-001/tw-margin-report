@@ -372,6 +372,30 @@ function warrT(W){
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${(r.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td>
   <td>${sg(r.hedge_lots,0)}</td><td><b>${sg(r.hedge_m,1)}</b></td><td>${num(r.hedge_vol_pct,1)}</td><td>${num(r.call_m,1)}</td><td>${num(r.put_m,1)}</td></tr>`).join('')}</tbody></table>`;
 }
+// 黃底列：點一下展開「同時上榜」說明，再點收起；點股票名稱仍開 K 線視窗
+const HL_NAME={'爆量漲':'爆量上漲股','爆量跌':'爆量下跌股','融資增':'融資增幅榜','融資減':'融資減幅榜','正乖離':'正乖離','負乖離':'負乖離'};
+function hlText(code){
+  const x=dupMap[code]; if(!x)return '';
+  const day=DATA.days.find(d=>d.date===cur), w=day&&weekOf(day.date);
+  const daily=x.tags.filter(t=>HL_NAME[t]).map(t=>HL_NAME[t]);
+  const wk=x.tags.filter(t=>t==='大戶增'||t==='大戶減').map(t=>`${t==='大戶增'?'集保大戶增加':'集保大戶減少'}${w?`（${w.date.slice(5).replace('-','/')} 週）`:''}`);
+  const zn={bull:'偏多',bear:'偏空',flat:'持平'}[x.zone];
+  const parts=[];
+  if(daily.length)parts.push(`<b>同時上榜：</b>${daily.map(esc).join('、')}`);
+  if(wk.length)parts.push(`<b>${esc(wk.join('、'))}</b>`);
+  parts.push(`<b>多空分區：${zn} ${x.score>0?'+':''}${x.score}</b>`);
+  if(x.why.length)parts.push(`<span class="mu">${x.why.map(esc).join('、')}</span>`);
+  return parts.join('・');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('th')){document.querySelectorAll('tr.hlx').forEach(r=>r.remove());document.querySelectorAll('tr.hl.open').forEach(r=>r.classList.remove('open'));return}
+  const tr=e.target.closest('tr.hl'); if(!tr||e.target.closest('button,a,input'))return;
+  const nx=tr.nextElementSibling;
+  if(tr.classList.contains('open')){tr.classList.remove('open');if(nx&&nx.classList.contains('hlx'))nx.remove();return}
+  const code=tr.querySelector('button[data-code]')?.dataset.code, t=code&&hlText(code); if(!t)return;
+  const x=document.createElement('tr'); x.className='hlx'; x.innerHTML=`<td colspan="${tr.children.length}">${t}</td>`;
+  tr.after(x); tr.classList.add('open');
+});
 function nameBtn(r){return `<button data-code="${esc(r.code)}">${esc(r.name)}</button><small>${esc(r.code)}</small>`}
 
 function surgeT(rows,fall){
