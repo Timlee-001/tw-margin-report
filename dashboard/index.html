@@ -288,19 +288,13 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
   <p class="legend">布林通道＝20 日均價 ± 2 個標準差。「布林開口」＝收盤站上上軌、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。「回月線」＝最低價進入月線 +3% 以內；最高價再碰到上軌後，才算下一次。這一波結束＝收盤跌破月線 3%，或回月線後 20 個交易日都沒碰到上軌。今天另需月線 5 日跌幅不超過 0.5%（沒有明顯往下）。股價未還原除權息，資料範圍為可融資個股。</p>
-  <style>.bigcard .panel h2.bsec{font-size:18px;margin:36px 0 6px}.bigcard .panel h2.bsec.first{margin-top:22px}</style>
-  <h2 class="bsec first up">在上軌<small class="mu" id="nb_top" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
-  <p class="hint">收盤站在上軌之上。依月線乖離排序（離月線越遠越前面）。</p>
-  <div class="scroll" id="bT_top"></div>
-  <h2 class="bsec">上軌 → 月線（回落中）<small class="mu" id="nb_down" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
-  <p class="hint">在上軌和月線 +3% 之間，最近一次碰到的是上軌，正在往月線回落。依月線乖離排序（越接近月線越前面）。</p>
-  <div class="scroll" id="bT_down"></div>
-  <h2 class="bsec">月線 → 上軌（上漲中）<small class="mu" id="nb_up" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
-  <p class="hint">在月線 +3% 和上軌之間，最近一次碰到的是月線，正在往上軌走。依距上軌排序（越接近上軌越前面）。</p>
-  <div class="scroll" id="bT_up"></div>
-  <h2 class="bsec">回到月線 ±3%<small class="mu" id="nb_near" style="font-size:14px;font-weight:400;margin-left:8px"></small></h2>
-  <p class="hint">收盤在月線上下 3% 以內。依離月線遠近排序（越貼近越前面）。</p>
-  <div class="scroll" id="bT_near"></div></section>
+  <nav class="wsub" id="bsub" role="tablist" aria-label="布林位置分類">
+    <button class="wtab" data-b="top" aria-selected="true">在上軌<em id="nb_top"></em></button><button class="wtab" data-b="down">上軌 → 月線（回落中）<em id="nb_down"></em></button><button class="wtab" data-b="up">月線 → 上軌（上漲中）<em id="nb_up"></em></button><button class="wtab" data-b="near">回到月線 ±3%<em id="nb_near"></em></button></nav>
+  <style>#bsub .wtab em{font-style:normal;font-weight:700;margin-left:6px}.bpane{display:none}.bpane.on{display:block}</style>
+  <div class="bpane" data-b="top"><p class="hint">收盤站在上軌之上。依月線乖離排序（離月線越遠越前面）。</p><div class="scroll" id="bT_top"></div></div>
+  <div class="bpane" data-b="down"><p class="hint">在上軌和月線 +3% 之間，最近一次碰到的是上軌，正在往月線回落。依月線乖離排序（越接近月線越前面）。</p><div class="scroll" id="bT_down"></div></div>
+  <div class="bpane" data-b="up"><p class="hint">在月線 +3% 和上軌之間，最近一次碰到的是月線，正在往上軌走。依距上軌排序（越接近上軌越前面）。</p><div class="scroll" id="bT_up"></div></div>
+  <div class="bpane" data-b="near"><p class="hint">收盤在月線上下 3% 以內。依離月線遠近排序（越貼近越前面）。</p><div class="scroll" id="bT_near"></div></div></section>
 </div>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
@@ -440,7 +434,7 @@ function render(D){
   $('c_surge').textContent=ns??''; $('c_fall').textContent=day.fall?.length??''; $('c_inc').textContent=ni??''; $('c_dec').textContent=nd??'';
   $('c_bpos').textContent=day.bpos?.length??''; $('c_bneg').textContent=day.bneg?.length??'';
   $('bposT').innerHTML=biasT(day.bpos); $('bnegT').innerHTML=biasT(day.bneg);
-  {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?`${B.n[k]} 檔`:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
+  {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
@@ -685,6 +679,9 @@ function bollT(rows,g){
   return `<table><thead><tr><th class="l">股票</th><th>回月線</th><th>開口日</th><th>${g==='down'||g==='top'?'最近碰上軌':'最近回月線'}</th><th>收盤</th><th>漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="上軌 ÷ 收盤 − 1；負數＝收盤已在上軌之上">距上軌%</th><th title="(上軌 − 下軌) ÷ 月線">通道<br>寬度%</th><th title="20 日均價 5 天的漲幅">月線斜率<br>(5日%)</th><th>20日均量</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${kt(r)}</td><td>${md(r.ev)}</td><td>${md(g==='down'||g==='top'?r.ud:r.td)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${bias(r.b20)}</td><td>${sg(r.toUp,1)}</td><td>${num(r.bw,1)}</td><td>${sg(r.s20,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
 }
+function showB(b){document.querySelectorAll('#bsub .wtab').forEach(x=>x.setAttribute('aria-selected',x.dataset.b===b));document.querySelectorAll('.bpane').forEach(x=>x.classList.toggle('on',x.dataset.b===b));try{localStorage.setItem('dash_pb',b)}catch(e){}}
+$('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)showB(t.dataset.b)});
+{let b0='top';try{b0=localStorage.getItem('dash_pb')||'top'}catch(e){} showB(b0)}
 const route=()=>{const h=location.hash.replace('#d','');render(h)};
 window.addEventListener('hashchange',route);
 
