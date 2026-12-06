@@ -431,7 +431,7 @@ function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
   const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
   const hits=[];
-  n.sections.forEach(s=>{if(/行情快照/.test(s.title))return; s.groups.forEach(g=>g.items.forEach(t=>{if(insOf(t)&&!hits.includes(t))hits.push(t)}))});
+  n.sections.forEach(s=>{if(/行情快照/.test(s.title))return; const all=/內部人|大股東/.test(s.title); s.groups.forEach(g=>g.items.forEach(t=>{if((all&&!/無重大消息/.test(t))||insOf(t)){if(!hits.includes(t))hits.push(t)}}))});
   const box=hits.length?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${hits.length}</em></h3><p class="mu">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息。詳細申報內容以公開資訊觀測站為準。</p><ul>${hits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:'';
   return box+n.sections.map((s,i)=>{
     const ins=/內部人|大股東/.test(s.title);
