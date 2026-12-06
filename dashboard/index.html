@@ -165,7 +165,7 @@ details.info .ibox p{margin:4px 0}
 .secs button[aria-selected=true]{background:var(--blue);color:#fff}
 .secs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .secs~.bigcard{margin-top:12px;margin-bottom:20px}
-#ivsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
+#ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
 <nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button></nav>
@@ -322,8 +322,8 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <section class="panel" data-p="iwar" data-g="intra"><h2>盤中權證成交熱度</h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint" id="iwTot"></p><p class="legend">前一交易日有成交的權證（約 2 萬檔），盤中抓各權證累計成交量 × 現價，約略換算成交金額，依標的股票加總。認購（含牛證）、認售（含熊證）分開排名，各取前 20 名。熱度只代表成交多熱，不代表是買進還是賣出；收盤後的方向判斷請看「每日榜單與資料 → 權證籌碼」。更新時間同均量比。</p>
-  <h3 class="up" style="margin:6px 0">認購熱度前 20</h3><div class="scroll" id="iwCall"></div>
-  <h3 class="dn" style="margin:18px 0 6px">認售熱度前 20</h3><div class="scroll" id="iwPut"></div></section>
+  <nav class="wsub" id="iwsub" role="tablist" aria-label="認購／認售（再點一下切換）"><button class="wtab" data-k="call" aria-selected="true" title="再點一下切換認購／認售">權證熱度・<span class="up">認購</span></button></nav>
+  <h3 id="iwHead" class="up" style="margin:6px 0">認購熱度前 20 名</h3><div class="scroll" id="iwT"></div></section>
 </div>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
@@ -455,7 +455,7 @@ function mfT(rows){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="前 15 大買超分點合計 − 前 15 大賣超分點合計">主力買超<br>(張)</th><th title="主力買超 ÷ 10 日均量">÷10日均量%</th><th>前15大<br>買超合計</th><th>前15大<br>賣超合計</th><th>10日均量</th><th>月線<br>乖離%</th><th>融資增減幅%</th><th class="l">強勢組別</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.net,0)}</b></td><td><b>${num(r.ratio,1)}</b></td><td>${num(r.buy,0)}</td><td>${num(r.sell,0)}</td><td>${num(r.vol10,0)}</td><td>${bias(r.b20)}</td><td>${sg(r.mbal,1)}</td><td class="l">${r.grp?`<span class="tg r">${esc(r.grp)}</span>`:''}</td></tr>`).join('')}</tbody></table>`;
 }
-let ivN=5, ivSide='up';
+let ivN=5, ivSide='up', iwK='call';
 function ivT(I,side){
   if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 10:00 起每小時更新）。</p>';
   const k='r'+ivN, rows=(I.vol||[]).filter(r=>side==='up'?r.pct>0:r.pct<0).filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]).slice(0,20);
@@ -475,13 +475,16 @@ function renderIntra(day){
   const I=day.intra;
   document.querySelectorAll('.iasof').forEach(e=>e.textContent=I?`更新時間 ${I.date.slice(4,6)}/${I.date.slice(6)} ${I.time}・${I.label==='收盤'?'收盤結果':`盤中（估計已完成全天量約 ${Math.round(I.frac*100)}%）`}${I.test?'・測試資料':''}`:'');
   $('ivT').innerHTML=ivT(I,ivSide); const hd=$('ivHead'); hd.className=ivSide; hd.textContent=`${{5:'五',10:'十',20:'二十'}[ivN]}日均量比・${ivSide==='up'?'上漲':'下跌'}前 20 名`;
-  const W=I&&I.warrant; $('iwCall').innerHTML=iwT(W,'call'); $('iwPut').innerHTML=iwT(W,'put');
+  const W=I&&I.warrant; $('iwT').innerHTML=iwT(W,iwK); const wh=$('iwHead'); wh.className=iwK==='call'?'up':'dn'; wh.textContent=iwK==='call'?'認購熱度前 20 名':'認售熱度前 20 名';
   $('iwTot').textContent=W&&!W.error?`全市場權證成交（約）：認購 ${num(W.total_call,0)} 百萬、認售 ${num(W.total_put,0)} 百萬・購÷售 ${W.total_put>0?(W.total_call/W.total_put).toFixed(2):'—'}`:'';
 }
 $('ivsub').addEventListener('click',e=>{const b=e.target.closest('.wtab');if(!b)return;
   if(b.getAttribute('aria-selected')==='true'){b.dataset.side=b.dataset.side==='up'?'dn':'up';const sp=b.querySelector('span');sp.className=b.dataset.side;sp.textContent=b.dataset.side==='up'?'上漲':'下跌'}
   ivN=+b.dataset.n; ivSide=b.dataset.side;
   document.querySelectorAll('#ivsub .wtab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  const day=DATA.days.find(d=>d.date===cur); if(day)renderIntra(day)});
+$('iwsub').addEventListener('click',e=>{const b=e.target.closest('.wtab');if(!b)return;
+  iwK=iwK==='call'?'put':'call'; const sp=b.querySelector('span'); sp.className=iwK==='call'?'up':'dn'; sp.textContent=iwK==='call'?'認購':'認售';
   const day=DATA.days.find(d=>d.date===cur); if(day)renderIntra(day)});
 function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
