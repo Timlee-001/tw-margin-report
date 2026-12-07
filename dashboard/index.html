@@ -259,7 +259,7 @@ details.info .ibox p{margin:4px 0}
 .news summary .itg{margin-left:4px}
 .insbox{background:var(--hi);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0 14px}
 .insbox h3{font-size:17px;margin:0 0 2px}.insbox h3 em{font-style:normal;color:#8A6400;margin-left:8px}
-.insbox p{margin:0 0 6px;font-size:13px}.insbox ul{margin:0;padding-left:1.3em}.insbox li{margin:5px 0}
+.insbox p{margin:0 0 6px;font-size:13px}.insbox table{background:transparent}.instab td{vertical-align:top}.insbox ul{margin:0;padding-left:1.3em}.insbox li{margin:5px 0}
 .key ol{font-size:17px}.key li{margin:8px 0}
 </style>
 
@@ -464,7 +464,7 @@ let dispTag={};
 function nameBtn(r,noTag){const t=noTag?null:dispTag[r.code];return `<button data-code="${esc(r.code)}">${esc(r.name)}</button><small>${esc(r.code)}</small>${t?`<span class="dtag${t.n?' n':''}" title="${esc(t.title)}">${esc(t.t)}</span>`:''}`}
 function setDispTag(day){
   dispTag={}; const P=day&&day.disp; if(!P)return;
-  for(const x of P.notice||[]) if(x.today) dispTag[x.code]={t:`注意${x.consec}`,n:1,title:`今天被公布注意（連續第 ${x.consec} 天，近 10 日 ${x.n10} 次）${x.risk>=2?'・'+(x.risk===3?'已達處置標準':'明天可能處置'):''}`};
+  for(const x of P.notice||[]) if(x.today) dispTag[x.code]={t:x.consec?`注意${x.consec}`:'注意',n:1,title:`今天被公布注意（${x.consec?`連續第 ${x.consec} 天，近 10 日 ${x.n10} 次`:'第 9 款以後的款別，不計入處置次數'}）${x.risk>=2?'・'+(x.risk===3?'已達處置標準':'明天可能處置'):''}`};
   for(const x of P.disposing||[]) dispTag[x.code]={t:'處置中',title:`處置期間 ${md8(x.start)}～${md8(x.end)}・${x.measure||''}`};
 }
 const md8=s=>s?`${s.slice(4,6)}/${s.slice(6)}`:'';
@@ -549,8 +549,17 @@ function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
   const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
   const hits=[];
-  n.sections.forEach(s=>{if(/行情快照/.test(s.title))return; const all=/內部人|大股東/.test(s.title); s.groups.forEach(g=>g.items.forEach(t=>{if((all&&!/無重大消息/.test(t))||insOf(t)){if(!hits.includes(t))hits.push(t)}}))});
-  const box=hits.length?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${hits.length}</em></h3><p class="mu">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息。詳細申報內容以公開資訊觀測站為準。</p><ul>${hits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:'';
+  const IR=(n.insider&&n.insider.rows)||[];
+  n.sections.forEach(s=>{if(/行情快照/.test(s.title))return; const all=/內部人|大股東/.test(s.title); s.groups.forEach(g=>g.items.forEach(t=>{
+    if(/僅供參考|非投資建議|無重大消息/.test(t))return; if(IR.length&&/一覽表/.test(t))return;
+    if(all||insOf(t)){if(!hits.includes(t))hits.push(t)}}))});
+  const md=d=>d?`${d.slice(4,6)}/${d.slice(6)}`:'';
+  const itab=IR.length?`<p class="mu" style="margin:4px 0 6px">公開資訊觀測站 ${md(n.insider.date)} 出表的「內部人持股轉讓事前申報」（上市、上櫃），依預定轉讓張數排序。<b class="up">一般交易</b>＝在市場上賣出，會直接形成賣壓；贈與、信託、鉅額交易等通常不在盤中賣出。</p>
+  <div class="scroll"><table class="instab"><thead><tr><th class="l">股票</th><th class="l">申報人</th><th class="l">轉讓方式</th><th>預定轉讓<br>(張)</th><th title="預定轉讓張數 ÷ 目前持股">佔持股%</th><th title="一般交易每日盤中最多可轉讓張數">每日上限<br>(張)</th><th>目前持股<br>(張)</th><th class="l">有效期間</th></tr></thead><tbody>${
+    IR.map(r=>{const gen=/一般交易/.test(r.method);return `<tr><td class="l">${nameBtn(r)}</td><td class="l">${esc(r.role)}<br><span class="mu" style="font-size:12px">${esc(r.person)}</span></td><td class="l ${gen?'up':'mu'}" style="${gen?'font-weight:700':''}">${esc(r.method.replace(/\(.*\)/,''))}${r.to?`<br><span class="mu" style="font-size:12px">受讓：${esc(r.to)}</span>`:''}</td><td><b>${num(r.lots,0)}</b></td><td>${r.pct==null?'—':num(r.pct,1)}</td><td>${r.daymax?num(r.daymax,0):'—'}</td><td>${num(r.held,0)}</td><td class="l">${md(r.start)}～${md(r.end)}</td></tr>`}).join('')}</tbody></table></div>`:
+    (n.insider?`<p class="mu" style="margin:4px 0">公開資訊觀測站 ${md(n.insider.date)} 出表：沒有內部人申報轉讓。</p>`:'');
+  const cnt=IR.length+hits.length;
+  const box=(IR.length||hits.length)?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${cnt}</em></h3>${itab}${hits.length?`<p class="mu" style="margin:10px 0 4px">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息：</p><ul>${hits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:'';
   return box+n.sections.map((s,i)=>{
     const ins=/內部人|大股東/.test(s.title);
     const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(i===0?'<ol>':'<ul>')+g.items.map(li).join('')+(i===0?'</ol>':'</ul>')).join('');

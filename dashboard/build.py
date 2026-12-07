@@ -285,6 +285,10 @@ def day(D):
     n = REP / "news" / D / "digest.md"
     if n.exists():
         out["news"] = parse_digest(n.read_text(encoding="utf-8"))
+        # 內部人持股轉讓申報：取這天之前最近一個出表日（早上新聞時已公布的那一份）
+        ins = sorted(p for p in (ROOT / "data" / "insider").glob("2*.json") if p.stem < D)
+        if ins:
+            out["news"]["insider"] = {"date": ins[-1].stem, "rows": json.loads(ins[-1].read_text(encoding="utf-8"))}
     return out
 
 
