@@ -272,6 +272,16 @@ details.info .ibox p{margin:4px 0}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:start;margin-top:8px}
 @media(max-width:760px){.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid .kc{order:-1}}
 .sgrid ul{padding-left:1.1em;margin:4px 0}
+.hh,.hr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.hh{font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line,#DDE2DE);padding-bottom:4px}
+.hr{padding:7px 0;border-bottom:1px solid #EEF1EE;font-size:14px}
+.hd{white-space:nowrap}.hl2{display:flex;flex-wrap:wrap;gap:4px}.hp{white-space:nowrap;text-align:right}
+.hc{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12.5px;line-height:20px;background:#EEF1EE;color:var(--ink);white-space:nowrap;border:0}
+.hc.u{background:#F8E4E1;color:#A0362F}.hc.d{background:#E0F0E6;color:#24663F}
+button.hc.nw{cursor:pointer;background:#E6ECEE;color:var(--blue);font-weight:600}button.hc.nw[aria-expanded=true]{background:var(--blue);color:#fff}
+.hs{font-size:12.5px}.hp .rk{font-size:11.5px;padding:0 6px}
+.hnews{background:#F6F8F6;border-left:3px solid var(--blue);padding:4px 10px;margin:0 0 4px 58px;font-size:13.5px}.hnews p{margin:6px 0}
+@media(max-width:560px){.hh span:last-child{display:none}.hr{grid-template-columns:52px minmax(0,1fr)}.hp{grid-column:2;text-align:left}.hp:empty{display:none}.hnews{margin-left:0}}
 .kc .kbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .kc .kbtn{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px}
 .kc .kbtn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -614,25 +624,36 @@ function render(D){
 }
 function history(code){
   let name=DATA.kline?.[code]?.n||code; const out=[];
+  const chip=(t,c)=>`<span class="hc ${c||''}">${t}</span>`;
   for(const d of DATA.days){
-    const f=fmt(d.date), hits=[];
+    const f=fmt(d.date), ch=[];
     for(const [k,L] of lists(d)){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;
-      hits.push(k==='爆量漲'?`爆量上漲 ${sg(r.pct)}%，量 ${num(r.ratio,1)} 倍`:k==='爆量跌'?`爆量下跌 ${sg(r.pct)}%，量 ${num(r.ratio,1)} 倍`:`${k==='融資增'?'融資增幅榜':'融資減幅榜'} ${sg(r.mbal,1)}%（${sg(r.md,0)} 張）`)}}
-    for(const [k,L] of [['正乖離',d.bpos],['負乖離',d.bneg]]){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;hits.push(`${k}榜 ${sg(r.b20,1)}%`)}}
-    const inNews=(d.news?.sections||[]).some(s=>s.groups.some(g=>g.items.some(t=>t.includes(code)||(name!==code&&t.includes(name)))));
-    if(inNews)hits.push('新聞摘要有提到');
+      if(k==='爆量漲')ch.push(chip(`爆量上漲 ${sg(r.pct)}%`,'u')+'');
+      else if(k==='爆量跌')ch.push(chip(`爆量下跌 ${sg(r.pct)}%`,'d'));
+      else if(k==='融資增')ch.push(chip(`融資增幅 ${sg(r.mbal,1)}%`,'u'));
+      else if(k==='融資減')ch.push(chip(`融資減幅 ${sg(r.mbal,1)}%`,'d'));}}
+    for(const [k,L,c] of [['正乖離',d.bpos,'u'],['負乖離',d.bneg,'d']]){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;ch.push(chip(`${k} ${sg(r.b20,1)}%`,c))}}
+    const nw=[];
+    for(const s of (d.news?.sections||[]))for(const g of s.groups)for(const t of g.items)
+      if(t.includes(code)||(name!==code&&name.length>=2&&t.includes(name)))nw.push({s:s.title,g:g.title,t});
+    const nid=`hn_${d.date}`;
+    if(nw.length)ch.push(`<button type="button" class="hc nw" data-hn="${nid}" aria-expanded="false" aria-controls="${nid}">新聞 ${nw.length} ▾</button>`);
+    let dp='';
     {const P=d.disp, a=(P?.disposing||[]).find(x=>x.code===code), n=(P?.notice||[]).find(x=>x.code===code&&x.today);
-     if(a)hits.push(`<span class="dtag" style="margin-left:0">處置中</span> ${md8(a.start)}～${md8(a.end)}・${esc(a.measure||'')}`);
-     else if(n)hits.push(`<span class="dtag n" style="margin-left:0">注意</span> ${n.kuan.length?n.kuan.map(k=>'第'+k+'款').join('、'):'其他款別'}${n.consec?`・連續 ${n.consec} 天`:''}${n.risk>=1?`・<span class="rk ${RISK[n.risk][1]}">${RISK[n.risk][0]}</span>`:''}`);}
-    out.push(`<li><b>${f.md} ${f.wd}</b>　${hits.length?hits.join('；'):'<span class="mu">未上榜</span>'}</li>`);
+     if(a){ if(d.date<a.start)dp=`<span class="dtag" style="margin-left:0">公布處置</span> <span class="hs">${md8(a.start)} 起</span>`;
+       else{let k=0;for(let t=new Date(+a.start.slice(0,4),+a.start.slice(4,6)-1,+a.start.slice(6));;t.setDate(t.getDate()+1)){const ds=`${t.getFullYear()}${String(t.getMonth()+1).padStart(2,'0')}${String(t.getDate()).padStart(2,'0')}`;if(t.getDay()%6)k++;if(ds>=d.date||k>40)break}
+         dp=`<span class="dtag" style="margin-left:0">處置</span> <span class="hs">第 ${k} 天</span>`}}
+     else if(n)dp=`<span class="dtag n" style="margin-left:0" title="${esc((n.kuan.length?n.kuan.map(k=>'第'+k+'款').join('、'):'第 9 款以後')+'・'+(n.text||''))}">注意</span>${n.consec?` <span class="hs">連 ${n.consec}</span>`:''}${n.risk?` <span class="rk ${RISK[n.risk][1]}">${RISK[n.risk][0]}</span>`:''}`;}
+    out.push(`<div class="hr"><div class="hd"><b>${f.md}</b> <span class="mu">${f.wd.replace('週','')}</span></div><div class="hl2">${ch.length?ch.join(''):'<span class="mu">未上榜</span>'}</div><div class="hp">${dp}</div></div>`+
+      (nw.length?`<div class="hnews" id="${nid}" hidden>${nw.map(x=>`<p><span class="mu" style="font-size:12px">${esc(x.s)}${x.g?'・'+esc(x.g):''}</span><br>${esc(x.t)}</p>`).join('')}</div>`:''));
   }
   const wk=[];
   for(const w of (DATA.weeks||[])){
     const f=fmt(w.date); let t='';
     const a=(w.top||[]).find(x=>x.code===code), b=(w.bottom||[]).find(x=>x.code===code);
-    if(a){name=a.name;t=`大戶增加 ${sg(a.dl,0)} 張（${sg(a.ds)}% 股本）${a.watch?'・'+a.watch+'觀察':''}`}
-    if(b){name=b.name;t=`大戶減少 ${sg(b.dl,0)} 張（${sg(b.ds)}% 股本）${b.watch?'・'+b.watch+'觀察':''}`}
-    wk.push(`<li><b>${f.md} 週</b>　${t||'<span class="mu">未上榜</span>'}</li>`);
+    if(a){name=a.name;t=chip(`大戶增加 ${sg(a.dl,0)} 張・${sg(a.ds)}% 股本`,'u')+(a.watch?chip(a.watch+'觀察',''):'')}
+    if(b){name=b.name;t=chip(`大戶減少 ${sg(b.dl,0)} 張・${sg(b.ds)}% 股本`,'d')+(b.watch?chip(b.watch+'觀察',''):'')}
+    wk.push(`<div class="hr"><div class="hd"><b>${f.md}</b> <span class="mu">週</span></div><div class="hl2">${t||'<span class="mu">未上榜</span>'}</div><div class="hp"></div></div>`);
   }
   return {name,html:out.join(''),wk:wk.join('')};
 }
@@ -655,10 +676,11 @@ function openStock(q){
   $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><button class="wstar" data-c="${esc(code)}"></button><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
   <div class="cinfo" id="cinfo" hidden></div>
   ${dispStatus(code)}
-  <div class="sgrid"><div><p class="mu" style="margin:0 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
-  ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}</div>
+  <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
+  ${h.wk?`<div class="hh" style="margin-top:14px"><span>週</span><span>最近 5 週的集保大戶週報</span><span></span></div><div class="hist">${h.wk}</div>`:''}</div>
   <div class="kc" id="kc"></div></div>`;
   $('dlg').classList.add('on'); $('x').focus(); kOpen(code); renderWatch();
+  $('card').querySelectorAll('button[data-hn]').forEach(b=>b.addEventListener('click',()=>{const x=$(b.dataset.hn),o=b.getAttribute('aria-expanded')==='true';x.hidden=o;b.setAttribute('aria-expanded',!o);b.textContent=b.textContent.replace(o?'▴':'▾',o?'▾':'▴')}));
 }
 // ---- 自選股（存在 artifact 資料庫 watch/list；無法使用時改存本機） ----
 let WATCH=[], wdoc=null, wLocal=false;
