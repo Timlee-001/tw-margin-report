@@ -175,7 +175,7 @@ def bias_rank(D, all_d):
     return pos_, neg_
 
 
-K_DAYS, K_MIN_VOL = 20, 1000
+K_DAYS, K_MIN_VOL = 60, 1000
 
 
 _EX = ROOT / "data" / "exdiv.json"
@@ -183,7 +183,7 @@ EXDIV = json.loads(_EX.read_text("utf-8")) if _EX.exists() else {}
 
 
 def kline(codes, all_d):
-    """近 20 日 K 線＋10/20/60/120 日均線＋布林通道（20 日、±2 標準差）。
+    """近 60 日 K 線＋10/20/60/120 日均線＋布林通道（20 日、±2 標準差）。
     收錄：任何榜上的股票，以及最近 5 日均量 > 1,000 張的個股。"""
     full = {}
     for D in all_d:
