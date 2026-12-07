@@ -259,7 +259,7 @@ details.info .ibox p{margin:4px 0}
 .news summary .itg{margin-left:4px}
 .insbox{background:var(--hi);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0 14px}
 .insbox h3{font-size:17px;margin:0 0 2px}.insbox h3 em{font-style:normal;color:#8A6400;margin-left:8px}
-.insbox p{margin:0 0 6px;font-size:13px}.insbox table{background:transparent}.instab td{vertical-align:top}.insbox ul{margin:0;padding-left:1.3em}.insbox li{margin:5px 0}
+.insbox p{margin:0 0 6px;font-size:13px}.bs{display:inline-block;padding:0 6px;margin-right:6px;border-radius:4px;font-size:12px;font-weight:700;line-height:18px;vertical-align:1px;white-space:nowrap}.bs.b{background:var(--up);color:#fff}.bs.s{background:var(--dn);color:#fff}.bs.t{background:#DCE3DF;color:#4A5754}.insbox table{background:transparent}.instab td{vertical-align:top}.insbox ul{margin:0;padding-left:1.3em}.insbox li{margin:5px 0}
 .key ol{font-size:17px}.key li{margin:8px 0}
 </style>
 
@@ -554,12 +554,12 @@ function newsB(n){
     if(/僅供參考|非投資建議|無重大消息/.test(t))return; if(IR.length&&/一覽表/.test(t))return;
     if(all||insOf(t)){if(!hits.includes(t))hits.push(t)}}))});
   const md=d=>d?`${d.slice(4,6)}/${d.slice(6)}`:'';
-  const itab=IR.length?`<p class="mu" style="margin:4px 0 6px">公開資訊觀測站 ${md(n.insider.date)} 出表的「內部人持股轉讓事前申報」（上市、上櫃），依預定轉讓張數排序。<b class="up">一般交易</b>＝在市場上賣出，會直接形成賣壓；贈與、信託、鉅額交易等通常不在盤中賣出。</p>
-  <div class="scroll"><table class="instab"><thead><tr><th class="l">股票</th><th class="l">申報人</th><th class="l">轉讓方式</th><th>預定轉讓<br>(張)</th><th title="預定轉讓張數 ÷ 目前持股">佔持股%</th><th title="一般交易每日盤中最多可轉讓張數">每日上限<br>(張)</th><th>目前持股<br>(張)</th><th class="l">有效期間</th></tr></thead><tbody>${
-    IR.map(r=>{const gen=/一般交易/.test(r.method);return `<tr><td class="l">${nameBtn(r)}</td><td class="l">${esc(r.role)}<br><span class="mu" style="font-size:12px">${esc(r.person)}</span></td><td class="l ${gen?'up':'mu'}" style="${gen?'font-weight:700':''}">${esc(r.method.replace(/\(.*\)/,''))}${r.to?`<br><span class="mu" style="font-size:12px">受讓：${esc(r.to)}</span>`:''}</td><td><b>${num(r.lots,0)}</b></td><td>${r.pct==null?'—':num(r.pct,1)}</td><td>${r.daymax?num(r.daymax,0):'—'}</td><td>${num(r.held,0)}</td><td class="l">${md(r.start)}～${md(r.end)}</td></tr>`}).join('')}</tbody></table></div>`:
+  const itab=IR.length?`<p class="mu" style="margin:4px 0 6px">公開資訊觀測站 ${md(n.insider.date)} 出表的「內部人持股轉讓事前申報」（上市、上櫃），依預定轉讓張數排序。事前申報只有「轉出」：<span class="bs s">賣出</span>＝一般交易或鉅額交易，會在市場上賣；<span class="bs t">轉讓</span>＝贈與、信託等，不在市場上賣。內部人「買進」不必事先申報，只能從新聞（下方標 <span class="bs b">買</span>）得知。</p>
+  <div class="scroll"><table class="instab"><thead><tr><th class="l">股票</th><th class="l">買／賣</th><th class="l">申報人</th><th class="l">轉讓方式</th><th>預定轉讓<br>(張)</th><th title="預定轉讓張數 ÷ 目前持股">佔持股%</th><th title="一般交易每日盤中最多可轉讓張數">每日上限<br>(張)</th><th>目前持股<br>(張)</th><th class="l">有效期間</th></tr></thead><tbody>${
+    IR.map(r=>{const gen=/一般交易/.test(r.method);return `<tr><td class="l">${nameBtn(r)}</td><td class="l">${gen||/鉅額|盤後/.test(r.method)?'<span class="bs s">賣出</span>':'<span class="bs t">轉讓</span>'}</td><td class="l">${esc(r.role)}<br><span class="mu" style="font-size:12px">${esc(r.person)}</span></td><td class="l ${gen?'':'mu'}" style="${gen?'font-weight:600':''}">${esc(r.method.replace(/\(.*\)/,''))}${r.to?`<br><span class="mu" style="font-size:12px">受讓：${esc(r.to)}</span>`:''}</td><td><b>${num(r.lots,0)}</b></td><td>${r.pct==null?'—':num(r.pct,1)}</td><td>${r.daymax?num(r.daymax,0):'—'}</td><td>${num(r.held,0)}</td><td class="l">${md(r.start)}～${md(r.end)}</td></tr>`}).join('')}</tbody></table></div>`:
     (n.insider?`<p class="mu" style="margin:4px 0">公開資訊觀測站 ${md(n.insider.date)} 出表：沒有內部人申報轉讓。</p>`:'');
   const cnt=IR.length+hits.length;
-  const box=(IR.length||hits.length)?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${cnt}</em></h3>${itab}${hits.length?`<p class="mu" style="margin:10px 0 4px">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息：</p><ul>${hits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:'';
+  const box=(IR.length||hits.length)?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${cnt}</em></h3>${itab}${hits.length?`<p class="mu" style="margin:10px 0 4px">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息：</p><ul>${hits.map(t=>{const b=/買進|增持|加碼|買回|申報買/.test(t), x=/轉讓|賣出|處分|出售|減持|申讓/.test(t);return `<li>${b?'<span class="bs b">買</span>':''}${x?'<span class="bs s">賣</span>':''}${esc(t)}</li>`}).join('')}</ul>`:''}</div>`:'';
   return box+n.sections.map((s,i)=>{
     const ins=/內部人|大股東/.test(s.title);
     const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(i===0?'<ol>':'<ul>')+g.items.map(li).join('')+(i===0?'</ol>':'</ul>')).join('');
