@@ -4,7 +4,8 @@
   證交所 公布注意股票  /rwd/zh/announcement/notice   處置股票 /rwd/zh/announcement/punish
   櫃買中心 注意股      /www/zh-tw/bulletin/attention  處置股   /www/zh-tw/bulletin/disposal
 
-處置條件（2026/8/10 新制，證交所與櫃買相同）：注意股達下列任一，隔日起處置：
+處置條件（2026/8/10 新制，證交所與櫃買相同）：注意股達下列任一，隔日起處置
+（已經據以處置過的注意紀錄不重複計算，本程式只計算最近一次處置公布日之後的注意）：
   ① 連續 3 個營業日因第 1 款被公布注意
   ② 連續 5 個營業日因第 1～8 款被公布注意
   ③ 最近 10 個營業日內有 6 個營業日因第 1～8 款被公布注意
@@ -156,8 +157,13 @@ def compute(D, ad, notes, punish):
     i = ad.index(D)
     w30 = ad[max(0, i - 29):i + 1]
     day = lambda d: notes.get(d, {})  # noqa: E731
-    q = lambda d, c: any(1 <= k <= 8 for k in day(d).get(c, {}).get("kuan", []))  # noqa: E731
-    k1 = lambda d, c: 1 in day(d).get(c, {}).get("kuan", [])  # noqa: E731
+    # 已經據以處置過的注意紀錄不重複計算：只算最近一次處置公布日之後的注意
+    lastpub = {}
+    for p in punish:
+        if p["pub"] <= D and p["pub"] > lastpub.get(p["code"], ""):
+            lastpub[p["code"]] = p["pub"]
+    q = lambda d, c: d > lastpub.get(c, "") and any(1 <= k <= 8 for k in day(d).get(c, {}).get("kuan", []))  # noqa: E731
+    k1 = lambda d, c: d > lastpub.get(c, "") and 1 in day(d).get(c, {}).get("kuan", [])  # noqa: E731
     active = {}
     for p in punish:  # 當天已公布、且處置期間尚未結束
         if p["pub"] <= D <= p["end"] or (p["pub"] <= D and p["start"] > D):
@@ -258,7 +264,7 @@ def main():
             (NOTICE / f"{d}.json").write_text(json.dumps(notes_new.get(d, {}), ensure_ascii=False, separators=(",", ":")), "utf-8")
     notes = {p.stem: json.loads(p.read_text("utf-8")) for p in NOTICE.glob("2*.json")}
     time.sleep(2)
-    start = (dt.datetime.strptime(ad[-8], "%Y%m%d") - dt.timedelta(days=45)).strftime("%Y%m%d")
+    start = (dt.datetime.strptime(ad[-5], "%Y%m%d") - dt.timedelta(days=50)).strftime("%Y%m%d")
     punish = fetch_punish(start, D)
     for d in ad[-5:]:
         res = compute(d, ad, notes, punish)
