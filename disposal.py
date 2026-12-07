@@ -264,8 +264,16 @@ def main():
             (NOTICE / f"{d}.json").write_text(json.dumps(notes_new.get(d, {}), ensure_ascii=False, separators=(",", ":")), "utf-8")
     notes = {p.stem: json.loads(p.read_text("utf-8")) for p in NOTICE.glob("2*.json")}
     time.sleep(2)
-    start = (dt.datetime.strptime(ad[-5], "%Y%m%d") - dt.timedelta(days=50)).strftime("%Y%m%d")
+    # 處置紀錄：抓最近約 100 天（K 線 60 個交易日標示處置期間用），與既有紀錄合併存檔
+    start = (dt.datetime.strptime(ad[-1], "%Y%m%d") - dt.timedelta(days=100)).strftime("%Y%m%d")
     punish = fetch_punish(start, D)
+    pf = ROOT / "data" / "punish.json"
+    old = json.loads(pf.read_text("utf-8")) if pf.exists() else []
+    keyf = lambda p: (p["code"], p["pub"], p["start"])  # noqa: E731
+    have_k = {keyf(p) for p in punish}
+    punish = sorted(punish + [p for p in old if keyf(p) not in have_k], key=lambda p: (p["start"], p["code"]))
+    punish = [p for p in punish if p["end"] >= (dt.datetime.strptime(ad[-1], "%Y%m%d") - dt.timedelta(days=200)).strftime("%Y%m%d")]
+    pf.write_text(json.dumps(punish, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for d in ad[-5:]:
         res = compute(d, ad, notes, punish)
         (OUT / f"{d}.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")

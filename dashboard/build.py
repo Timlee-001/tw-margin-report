@@ -178,6 +178,10 @@ def bias_rank(D, all_d):
 K_DAYS, K_MIN_VOL = 60, 1000
 
 
+_PU = ROOT / "data" / "punish.json"
+PUNISH = {}
+for _p in (json.loads(_PU.read_text("utf-8")) if _PU.exists() else []):
+    PUNISH.setdefault(_p["code"], []).append(_p)
 _EX = ROOT / "data" / "exdiv.json"
 EXDIV = json.loads(_EX.read_text("utf-8")) if _EX.exists() else {}
 
@@ -234,6 +238,15 @@ def kline(codes, all_d):
             rows.append([d[4:], o, h, l, cl, round(v), ma(i, 10), m20, ma(i, 60), ma(i, 120), bu, bl])
         if rows:
             out[c] = {"n": x["name"], "k": rows}
+            # 處置期間（標在 K 線上）：[起始索引, 結束索引, 處置措施]
+            ds = [d for d in last if d in idx]
+            dp = []
+            for p in PUNISH.get(c, []):
+                ii = [k for k, d in enumerate(ds) if p["start"] <= d <= p["end"]]
+                if ii:
+                    dp.append([ii[0], ii[-1], p.get("measure", ""), p["start"], p["end"]])
+            if dp:
+                out[c]["dp"] = dp
     return out
 
 
