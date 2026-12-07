@@ -9,7 +9,8 @@
   ② 連續 5 個營業日因第 1～8 款被公布注意
   ③ 最近 10 個營業日內有 6 個營業日因第 1～8 款被公布注意
   ④ 最近 30 個營業日內有 12 個營業日因第 1～8 款被公布注意
-本程式依公告自行計算次數，標記「明天可能處置」（再 1 次注意即達標）、「接近處置」（差 2 次）。
+本程式依公告自行計算次數，標記「已達處置標準」（今天已達標，處置公告可能稍晚才發布）、
+「明天可能處置」（再 1 次注意即達標）、「接近處置」（差 2 次）。
 交易所也可能不依上述條件直接處置，僅供參考。
 
 範圍：個股與 ETF（不含權證、可轉債）。
@@ -205,7 +206,18 @@ def compute(D, ad, notes, punish):
             why2.append(f"近 8 日 {l8} 次")
         if l28 >= 10:
             why2.append(f"近 28 日 {l28} 次")
-        risk = 2 if why1 else 1 if why2 else 0
+        met = []
+        if consec1 >= 3:
+            met.append(f"連續 {consec1} 天第 1 款")
+        if consec >= 5:
+            met.append(f"連續 {consec} 天注意")
+        if n10 >= 6:
+            met.append(f"近 10 日 {n10} 次")
+        if n30 >= 12:
+            met.append(f"近 30 日 {n30} 次")
+        risk = 3 if met else 2 if why1 else 1 if why2 else 0
+        if met:
+            why1 = met
         if c in active:
             risk = 0
         if not today and not risk:
@@ -257,7 +269,7 @@ def main():
         p.unlink()
     r = json.loads((OUT / f"{D}.json").read_text("utf-8"))
     print(f"處置／注意 {D}：處置中 {len(r['disposing'])} 檔、注意（含風險）{len(r['notice'])} 檔、"
-          f"明天可能處置 {sum(x['risk'] == 2 for x in r['notice'])} 檔")
+          f"已達標準 {sum(x['risk'] == 3 for x in r['notice'])} 檔、明天可能處置 {sum(x['risk'] == 2 for x in r['notice'])} 檔")
 
 
 if __name__ == "__main__":
