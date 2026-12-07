@@ -1,0 +1,1289 @@
+{
+ "date": "20261207",
+ "total_call_m": 1388.9,
+ "total_put_m": 140.9,
+ "bull": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "close": 2140.0,
+   "pct": -5.31,
+   "hedge_lots": 706,
+   "hedge_m": 1511.7,
+   "hedge_vol_pct": 2.0,
+   "call_m": 74.6,
+   "put_m": 13.2,
+   "n_call": 470,
+   "n_put": 73,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3017",
+   "name": "奇鋐",
+   "close": 2570.0,
+   "pct": -9.98,
+   "hedge_lots": 91,
+   "hedge_m": 233.6,
+   "hedge_vol_pct": 3.0,
+   "call_m": 10.9,
+   "put_m": 1.6,
+   "n_call": 129,
+   "n_put": 18,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3653",
+   "name": "健策",
+   "close": 4590.0,
+   "pct": -10.0,
+   "hedge_lots": 44,
+   "hedge_m": 202.6,
+   "hedge_vol_pct": 8.2,
+   "call_m": 1.6,
+   "put_m": 0.6,
+   "n_call": 37,
+   "n_put": 12,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2887",
+   "name": "台新新光金",
+   "close": 31.85,
+   "pct": -4.78,
+   "hedge_lots": 4511,
+   "hedge_m": 143.7,
+   "hedge_vol_pct": 6.3,
+   "call_m": 1.3,
+   "put_m": 0.0,
+   "n_call": 13,
+   "n_put": 0,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2360",
+   "name": "致茂",
+   "close": 1160.0,
+   "pct": -9.73,
+   "hedge_lots": 64,
+   "hedge_m": 74.1,
+   "hedge_vol_pct": 1.7,
+   "call_m": 6.7,
+   "put_m": 0.3,
+   "n_call": 59,
+   "n_put": 5,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2603",
+   "name": "長榮",
+   "close": 260.0,
+   "pct": -2.44,
+   "hedge_lots": 188,
+   "hedge_m": 48.8,
+   "hedge_vol_pct": 2.4,
+   "call_m": 6.6,
+   "put_m": 0.5,
+   "n_call": 78,
+   "n_put": 2,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2884",
+   "name": "玉山金",
+   "close": 38.35,
+   "pct": -3.64,
+   "hedge_lots": 1043,
+   "hedge_m": 40.0,
+   "hedge_vol_pct": 3.2,
+   "call_m": 0.7,
+   "put_m": 0.5,
+   "n_call": 13,
+   "n_put": 2,
+   "tags": []
+  },
+  {
+   "code": "2368",
+   "name": "金像電",
+   "close": 782.0,
+   "pct": -9.91,
+   "hedge_lots": 51,
+   "hedge_m": 39.9,
+   "hedge_vol_pct": 0.5,
+   "call_m": 8.9,
+   "put_m": 2.4,
+   "n_call": 133,
+   "n_put": 18,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2454",
+   "name": "聯發科",
+   "close": 3725.0,
+   "pct": -3.25,
+   "hedge_lots": 9,
+   "hedge_m": 35.0,
+   "hedge_vol_pct": 0.1,
+   "call_m": 78.5,
+   "put_m": 5.6,
+   "n_call": 267,
+   "n_put": 27,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3231",
+   "name": "緯創",
+   "close": 157.0,
+   "pct": -4.27,
+   "hedge_lots": 214,
+   "hedge_m": 33.6,
+   "hedge_vol_pct": 0.9,
+   "call_m": 17.6,
+   "put_m": 0.3,
+   "n_call": 131,
+   "n_put": 10,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2059",
+   "name": "川湖",
+   "close": 6555.0,
+   "pct": -9.08,
+   "hedge_lots": 5,
+   "hedge_m": 31.9,
+   "hedge_vol_pct": 0.9,
+   "call_m": 10.8,
+   "put_m": 5.3,
+   "n_call": 58,
+   "n_put": 11,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2379",
+   "name": "瑞昱",
+   "close": 692.0,
+   "pct": -0.57,
+   "hedge_lots": 44,
+   "hedge_m": 30.2,
+   "hedge_vol_pct": 1.8,
+   "call_m": 5.1,
+   "put_m": 0.1,
+   "n_call": 46,
+   "n_put": 2,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2344",
+   "name": "華邦電",
+   "close": 116.0,
+   "pct": -1.69,
+   "hedge_lots": 252,
+   "hedge_m": 29.2,
+   "hedge_vol_pct": 0.4,
+   "call_m": 24.1,
+   "put_m": 2.0,
+   "n_call": 192,
+   "n_put": 26,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2618",
+   "name": "長榮航",
+   "close": 44.75,
+   "pct": -0.22,
+   "hedge_lots": 626,
+   "hedge_m": 28.0,
+   "hedge_vol_pct": 2.5,
+   "call_m": 1.5,
+   "put_m": 0.0,
+   "n_call": 22,
+   "n_put": 0,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "8299",
+   "name": "群聯",
+   "close": 1750.0,
+   "pct": -0.57,
+   "hedge_lots": 16,
+   "hedge_m": 27.3,
+   "hedge_vol_pct": 0.4,
+   "call_m": 26.4,
+   "put_m": 1.1,
+   "n_call": 206,
+   "n_put": 12,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2408",
+   "name": "南亞科",
+   "close": 334.0,
+   "pct": -6.83,
+   "hedge_lots": 59,
+   "hedge_m": 19.7,
+   "hedge_vol_pct": 0.1,
+   "call_m": 14.0,
+   "put_m": 6.2,
+   "n_call": 202,
+   "n_put": 47,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3034",
+   "name": "聯詠",
+   "close": 438.5,
+   "pct": -2.34,
+   "hedge_lots": 43,
+   "hedge_m": 19.0,
+   "hedge_vol_pct": 2.4,
+   "call_m": 1.5,
+   "put_m": 0.1,
+   "n_call": 25,
+   "n_put": 3,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2313",
+   "name": "華通",
+   "close": 217.0,
+   "pct": 0.0,
+   "hedge_lots": 86,
+   "hedge_m": 18.6,
+   "hedge_vol_pct": 0.7,
+   "call_m": 24.5,
+   "put_m": 4.3,
+   "n_call": 139,
+   "n_put": 18,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2303",
+   "name": "聯電",
+   "close": 87.1,
+   "pct": -4.81,
+   "hedge_lots": 206,
+   "hedge_m": 18.0,
+   "hedge_vol_pct": 0.2,
+   "call_m": 12.3,
+   "put_m": 1.0,
+   "n_call": 159,
+   "n_put": 12,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2890",
+   "name": "永豐金",
+   "close": 38.95,
+   "pct": -2.63,
+   "hedge_lots": 436,
+   "hedge_m": 17.0,
+   "hedge_vol_pct": 0.7,
+   "call_m": 1.1,
+   "put_m": 0.0,
+   "n_call": 11,
+   "n_put": 0,
+   "tags": [
+    "認購為主"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "code": "3661",
+   "name": "世芯-KY",
+   "close": 4085.0,
+   "pct": -3.2,
+   "hedge_lots": -46,
+   "hedge_m": -189.5,
+   "hedge_vol_pct": -1.0,
+   "call_m": 75.4,
+   "put_m": 3.6,
+   "n_call": 281,
+   "n_put": 12,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2383",
+   "name": "台光電",
+   "close": 4025.0,
+   "pct": -9.96,
+   "hedge_lots": -38,
+   "hedge_m": -154.1,
+   "hedge_vol_pct": -0.7,
+   "call_m": 27.7,
+   "put_m": 7.2,
+   "n_call": 159,
+   "n_put": 17,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3037",
+   "name": "欣興",
+   "close": 710.0,
+   "pct": -9.9,
+   "hedge_lots": -213,
+   "hedge_m": -151.4,
+   "hedge_vol_pct": -1.5,
+   "call_m": 12.8,
+   "put_m": 2.0,
+   "n_call": 109,
+   "n_put": 10,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "6213",
+   "name": "聯茂",
+   "close": 528.0,
+   "pct": -9.9,
+   "hedge_lots": -172,
+   "hedge_m": -90.9,
+   "hedge_vol_pct": -0.4,
+   "call_m": 13.1,
+   "put_m": 1.4,
+   "n_call": 22,
+   "n_put": 1,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "4958",
+   "name": "臻鼎-KY",
+   "close": 366.0,
+   "pct": -9.96,
+   "hedge_lots": -232,
+   "hedge_m": -84.9,
+   "hedge_vol_pct": -2.0,
+   "call_m": 10.2,
+   "put_m": 0.3,
+   "n_call": 112,
+   "n_put": 3,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "5274",
+   "name": "信驊",
+   "close": 10955.0,
+   "pct": -9.72,
+   "hedge_lots": -7,
+   "hedge_m": -77.6,
+   "hedge_vol_pct": -2.0,
+   "call_m": 3.5,
+   "put_m": 2.7,
+   "n_call": 57,
+   "n_put": 19,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "8046",
+   "name": "南電",
+   "close": 675.0,
+   "pct": -10.0,
+   "hedge_lots": -89,
+   "hedge_m": -60.0,
+   "hedge_vol_pct": -1.1,
+   "call_m": 3.1,
+   "put_m": 2.4,
+   "n_call": 57,
+   "n_put": 7,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "1815",
+   "name": "富喬",
+   "close": 113.0,
+   "pct": -9.96,
+   "hedge_lots": -464,
+   "hedge_m": -52.4,
+   "hedge_vol_pct": -0.8,
+   "call_m": 12.6,
+   "put_m": 0.5,
+   "n_call": 105,
+   "n_put": 6,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3105",
+   "name": "穩懋",
+   "close": 526.0,
+   "pct": -9.93,
+   "hedge_lots": -88,
+   "hedge_m": -46.3,
+   "hedge_vol_pct": -0.4,
+   "call_m": 13.8,
+   "put_m": 4.6,
+   "n_call": 123,
+   "n_put": 14,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "6770",
+   "name": "力積電",
+   "close": 49.55,
+   "pct": -6.33,
+   "hedge_lots": -921,
+   "hedge_m": -45.7,
+   "hedge_vol_pct": -1.8,
+   "call_m": 2.9,
+   "put_m": 1.2,
+   "n_call": 80,
+   "n_put": 15,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "1303",
+   "name": "南亞",
+   "close": 237.0,
+   "pct": -9.89,
+   "hedge_lots": -189,
+   "hedge_m": -44.9,
+   "hedge_vol_pct": -0.4,
+   "call_m": 24.2,
+   "put_m": 2.7,
+   "n_call": 205,
+   "n_put": 19,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3443",
+   "name": "創意",
+   "close": 6460.0,
+   "pct": -4.01,
+   "hedge_lots": -7,
+   "hedge_m": -43.1,
+   "hedge_vol_pct": -0.2,
+   "call_m": 30.0,
+   "put_m": 5.0,
+   "n_call": 75,
+   "n_put": 16,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2327",
+   "name": "國巨*",
+   "close": 360.5,
+   "pct": -6.12,
+   "hedge_lots": -112,
+   "hedge_m": -40.3,
+   "hedge_vol_pct": -0.3,
+   "call_m": 12.8,
+   "put_m": 2.1,
+   "n_call": 156,
+   "n_put": 16,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "6531",
+   "name": "愛普*",
+   "close": 504.0,
+   "pct": -8.86,
+   "hedge_lots": -78,
+   "hedge_m": -39.4,
+   "hedge_vol_pct": -2.8,
+   "call_m": 3.9,
+   "put_m": 0.1,
+   "n_call": 65,
+   "n_put": 4,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2317",
+   "name": "鴻海",
+   "close": 214.0,
+   "pct": -4.04,
+   "hedge_lots": -179,
+   "hedge_m": -38.4,
+   "hedge_vol_pct": -0.6,
+   "call_m": 20.1,
+   "put_m": 1.3,
+   "n_call": 160,
+   "n_put": 14,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "1802",
+   "name": "台玻",
+   "close": 59.6,
+   "pct": -9.97,
+   "hedge_lots": -641,
+   "hedge_m": -38.2,
+   "hedge_vol_pct": -0.7,
+   "call_m": 5.4,
+   "put_m": 2.7,
+   "n_call": 69,
+   "n_put": 8,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3481",
+   "name": "群創",
+   "close": 32.9,
+   "pct": -7.97,
+   "hedge_lots": -1152,
+   "hedge_m": -37.9,
+   "hedge_vol_pct": -1.6,
+   "call_m": 2.6,
+   "put_m": 0.6,
+   "n_call": 44,
+   "n_put": 4,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "6274",
+   "name": "台燿",
+   "close": 746.0,
+   "pct": -9.9,
+   "hedge_lots": -44,
+   "hedge_m": -32.8,
+   "hedge_vol_pct": -1.2,
+   "call_m": 1.5,
+   "put_m": 0.1,
+   "n_call": 58,
+   "n_put": 1,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2449",
+   "name": "京元電子",
+   "close": 181.0,
+   "pct": -9.95,
+   "hedge_lots": -159,
+   "hedge_m": -28.7,
+   "hedge_vol_pct": -1.1,
+   "call_m": 1.9,
+   "put_m": 0.8,
+   "n_call": 80,
+   "n_put": 3,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3035",
+   "name": "智原",
+   "close": 178.5,
+   "pct": -4.29,
+   "hedge_lots": -156,
+   "hedge_m": -27.8,
+   "hedge_vol_pct": -1.9,
+   "call_m": 15.4,
+   "put_m": 0.3,
+   "n_call": 110,
+   "n_put": 4,
+   "tags": [
+    "大跌"
+   ]
+  }
+ ],
+ "hot_call": [
+  {
+   "code": "2454",
+   "name": "聯發科",
+   "close": 3725.0,
+   "pct": -3.25,
+   "hedge_lots": 9,
+   "hedge_m": 35.0,
+   "hedge_vol_pct": 0.1,
+   "call_m": 78.5,
+   "put_m": 5.6,
+   "n_call": 267,
+   "n_put": 27,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3661",
+   "name": "世芯-KY",
+   "close": 4085.0,
+   "pct": -3.2,
+   "hedge_lots": -46,
+   "hedge_m": -189.5,
+   "hedge_vol_pct": -1.0,
+   "call_m": 75.4,
+   "put_m": 3.6,
+   "n_call": 281,
+   "n_put": 12,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2330",
+   "name": "台積電",
+   "close": 2140.0,
+   "pct": -5.31,
+   "hedge_lots": 706,
+   "hedge_m": 1511.7,
+   "hedge_vol_pct": 2.0,
+   "call_m": 74.6,
+   "put_m": 13.2,
+   "n_call": 470,
+   "n_put": 73,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3443",
+   "name": "創意",
+   "close": 6460.0,
+   "pct": -4.01,
+   "hedge_lots": -7,
+   "hedge_m": -43.1,
+   "hedge_vol_pct": -0.2,
+   "call_m": 30.0,
+   "put_m": 5.0,
+   "n_call": 75,
+   "n_put": 16,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2308",
+   "name": "台達電",
+   "close": 1080.0,
+   "pct": -10.0,
+   "hedge_lots": 10,
+   "hedge_m": 10.6,
+   "hedge_vol_pct": 0.1,
+   "call_m": 27.9,
+   "put_m": 1.0,
+   "n_call": 224,
+   "n_put": 10,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2383",
+   "name": "台光電",
+   "close": 4025.0,
+   "pct": -9.96,
+   "hedge_lots": -38,
+   "hedge_m": -154.1,
+   "hedge_vol_pct": -0.7,
+   "call_m": 27.7,
+   "put_m": 7.2,
+   "n_call": 159,
+   "n_put": 17,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "6669",
+   "name": "緯穎",
+   "close": 1440.0,
+   "pct": -7.1,
+   "hedge_lots": 10,
+   "hedge_m": 13.8,
+   "hedge_vol_pct": 0.1,
+   "call_m": 27.1,
+   "put_m": 1.3,
+   "n_call": 204,
+   "n_put": 16,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "8299",
+   "name": "群聯",
+   "close": 1750.0,
+   "pct": -0.57,
+   "hedge_lots": 16,
+   "hedge_m": 27.3,
+   "hedge_vol_pct": 0.4,
+   "call_m": 26.4,
+   "put_m": 1.1,
+   "n_call": 206,
+   "n_put": 12,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2313",
+   "name": "華通",
+   "close": 217.0,
+   "pct": 0.0,
+   "hedge_lots": 86,
+   "hedge_m": 18.6,
+   "hedge_vol_pct": 0.7,
+   "call_m": 24.5,
+   "put_m": 4.3,
+   "n_call": 139,
+   "n_put": 18,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "1303",
+   "name": "南亞",
+   "close": 237.0,
+   "pct": -9.89,
+   "hedge_lots": -189,
+   "hedge_m": -44.9,
+   "hedge_vol_pct": -0.4,
+   "call_m": 24.2,
+   "put_m": 2.7,
+   "n_call": 205,
+   "n_put": 19,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2344",
+   "name": "華邦電",
+   "close": 116.0,
+   "pct": -1.69,
+   "hedge_lots": 252,
+   "hedge_m": 29.2,
+   "hedge_vol_pct": 0.4,
+   "call_m": 24.1,
+   "put_m": 2.0,
+   "n_call": 192,
+   "n_put": 26,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2464",
+   "name": "盟立",
+   "close": 168.0,
+   "pct": -6.15,
+   "hedge_lots": -22,
+   "hedge_m": -3.6,
+   "hedge_vol_pct": -0.1,
+   "call_m": 21.9,
+   "put_m": 0.7,
+   "n_call": 104,
+   "n_put": 7,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2317",
+   "name": "鴻海",
+   "close": 214.0,
+   "pct": -4.04,
+   "hedge_lots": -179,
+   "hedge_m": -38.4,
+   "hedge_vol_pct": -0.6,
+   "call_m": 20.1,
+   "put_m": 1.3,
+   "n_call": 160,
+   "n_put": 14,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3715",
+   "name": "定穎投控",
+   "close": 145.5,
+   "pct": -9.06,
+   "hedge_lots": -129,
+   "hedge_m": -18.8,
+   "hedge_vol_pct": -0.5,
+   "call_m": 18.3,
+   "put_m": 0.4,
+   "n_call": 105,
+   "n_put": 3,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3231",
+   "name": "緯創",
+   "close": 157.0,
+   "pct": -4.27,
+   "hedge_lots": 214,
+   "hedge_m": 33.6,
+   "hedge_vol_pct": 0.9,
+   "call_m": 17.6,
+   "put_m": 0.3,
+   "n_call": 131,
+   "n_put": 10,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2345",
+   "name": "智邦",
+   "close": 1455.0,
+   "pct": -7.03,
+   "hedge_lots": -9,
+   "hedge_m": -13.5,
+   "hedge_vol_pct": -0.2,
+   "call_m": 15.9,
+   "put_m": 0.9,
+   "n_call": 141,
+   "n_put": 14,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "4916",
+   "name": "事欣科",
+   "close": 103.0,
+   "pct": -5.94,
+   "hedge_lots": 3,
+   "hedge_m": 0.3,
+   "hedge_vol_pct": 0.0,
+   "call_m": 15.6,
+   "put_m": 0.0,
+   "n_call": 47,
+   "n_put": 0,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3008",
+   "name": "大立光",
+   "close": 4105.0,
+   "pct": -7.23,
+   "hedge_lots": -4,
+   "hedge_m": -17.5,
+   "hedge_vol_pct": -0.3,
+   "call_m": 15.6,
+   "put_m": 1.9,
+   "n_call": 209,
+   "n_put": 18,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3035",
+   "name": "智原",
+   "close": 178.5,
+   "pct": -4.29,
+   "hedge_lots": -156,
+   "hedge_m": -27.8,
+   "hedge_vol_pct": -1.9,
+   "call_m": 15.4,
+   "put_m": 0.3,
+   "n_call": 110,
+   "n_put": 4,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "4919",
+   "name": "新唐",
+   "close": 107.5,
+   "pct": 0.0,
+   "hedge_lots": 79,
+   "hedge_m": 8.5,
+   "hedge_vol_pct": 0.7,
+   "call_m": 15.0,
+   "put_m": 0.2,
+   "n_call": 92,
+   "n_put": 2,
+   "tags": [
+    "認購為主"
+   ]
+  }
+ ],
+ "hot_put": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "close": 2140.0,
+   "pct": -5.31,
+   "hedge_lots": 706,
+   "hedge_m": 1511.7,
+   "hedge_vol_pct": 2.0,
+   "call_m": 74.6,
+   "put_m": 13.2,
+   "n_call": 470,
+   "n_put": 73,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2383",
+   "name": "台光電",
+   "close": 4025.0,
+   "pct": -9.96,
+   "hedge_lots": -38,
+   "hedge_m": -154.1,
+   "hedge_vol_pct": -0.7,
+   "call_m": 27.7,
+   "put_m": 7.2,
+   "n_call": 159,
+   "n_put": 17,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2408",
+   "name": "南亞科",
+   "close": 334.0,
+   "pct": -6.83,
+   "hedge_lots": 59,
+   "hedge_m": 19.7,
+   "hedge_vol_pct": 0.1,
+   "call_m": 14.0,
+   "put_m": 6.2,
+   "n_call": 202,
+   "n_put": 47,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2454",
+   "name": "聯發科",
+   "close": 3725.0,
+   "pct": -3.25,
+   "hedge_lots": 9,
+   "hedge_m": 35.0,
+   "hedge_vol_pct": 0.1,
+   "call_m": 78.5,
+   "put_m": 5.6,
+   "n_call": 267,
+   "n_put": 27,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2059",
+   "name": "川湖",
+   "close": 6555.0,
+   "pct": -9.08,
+   "hedge_lots": 5,
+   "hedge_m": 31.9,
+   "hedge_vol_pct": 0.9,
+   "call_m": 10.8,
+   "put_m": 5.3,
+   "n_call": 58,
+   "n_put": 11,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3443",
+   "name": "創意",
+   "close": 6460.0,
+   "pct": -4.01,
+   "hedge_lots": -7,
+   "hedge_m": -43.1,
+   "hedge_vol_pct": -0.2,
+   "call_m": 30.0,
+   "put_m": 5.0,
+   "n_call": 75,
+   "n_put": 16,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3105",
+   "name": "穩懋",
+   "close": 526.0,
+   "pct": -9.93,
+   "hedge_lots": -88,
+   "hedge_m": -46.3,
+   "hedge_vol_pct": -0.4,
+   "call_m": 13.8,
+   "put_m": 4.6,
+   "n_call": 123,
+   "n_put": 14,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2313",
+   "name": "華通",
+   "close": 217.0,
+   "pct": 0.0,
+   "hedge_lots": 86,
+   "hedge_m": 18.6,
+   "hedge_vol_pct": 0.7,
+   "call_m": 24.5,
+   "put_m": 4.3,
+   "n_call": 139,
+   "n_put": 18,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3006",
+   "name": "晶豪科",
+   "close": 200.0,
+   "pct": -6.54,
+   "hedge_lots": -93,
+   "hedge_m": -18.6,
+   "hedge_vol_pct": -0.9,
+   "call_m": 5.4,
+   "put_m": 4.2,
+   "n_call": 94,
+   "n_put": 12,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "3491",
+   "name": "昇達科",
+   "close": 1470.0,
+   "pct": -9.26,
+   "hedge_lots": 3,
+   "hedge_m": 4.2,
+   "hedge_vol_pct": 0.1,
+   "call_m": 12.9,
+   "put_m": 4.0,
+   "n_call": 43,
+   "n_put": 4,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "3661",
+   "name": "世芯-KY",
+   "close": 4085.0,
+   "pct": -3.2,
+   "hedge_lots": -46,
+   "hedge_m": -189.5,
+   "hedge_vol_pct": -1.0,
+   "call_m": 75.4,
+   "put_m": 3.6,
+   "n_call": 281,
+   "n_put": 12,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2376",
+   "name": "技嘉",
+   "close": 240.0,
+   "pct": -7.16,
+   "hedge_lots": -18,
+   "hedge_m": -4.3,
+   "hedge_vol_pct": -0.2,
+   "call_m": 2.6,
+   "put_m": 3.6,
+   "n_call": 40,
+   "n_put": 3,
+   "tags": [
+    "認售為主",
+    "大跌"
+   ]
+  },
+  {
+   "code": "6173",
+   "name": "信昌電",
+   "close": 163.5,
+   "pct": -9.92,
+   "hedge_lots": -12,
+   "hedge_m": -2.0,
+   "hedge_vol_pct": -0.3,
+   "call_m": 1.7,
+   "put_m": 3.6,
+   "n_call": 41,
+   "n_put": 3,
+   "tags": [
+    "認售為主",
+    "大跌"
+   ]
+  },
+  {
+   "code": "5274",
+   "name": "信驊",
+   "close": 10955.0,
+   "pct": -9.72,
+   "hedge_lots": -7,
+   "hedge_m": -77.6,
+   "hedge_vol_pct": -2.0,
+   "call_m": 3.5,
+   "put_m": 2.7,
+   "n_call": 57,
+   "n_put": 19,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "1802",
+   "name": "台玻",
+   "close": 59.6,
+   "pct": -9.97,
+   "hedge_lots": -641,
+   "hedge_m": -38.2,
+   "hedge_vol_pct": -0.7,
+   "call_m": 5.4,
+   "put_m": 2.7,
+   "n_call": 69,
+   "n_put": 8,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "1303",
+   "name": "南亞",
+   "close": 237.0,
+   "pct": -9.89,
+   "hedge_lots": -189,
+   "hedge_m": -44.9,
+   "hedge_vol_pct": -0.4,
+   "call_m": 24.2,
+   "put_m": 2.7,
+   "n_call": 205,
+   "n_put": 19,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "8046",
+   "name": "南電",
+   "close": 675.0,
+   "pct": -10.0,
+   "hedge_lots": -89,
+   "hedge_m": -60.0,
+   "hedge_vol_pct": -1.1,
+   "call_m": 3.1,
+   "put_m": 2.4,
+   "n_call": 57,
+   "n_put": 7,
+   "tags": [
+    "大跌"
+   ]
+  },
+  {
+   "code": "2368",
+   "name": "金像電",
+   "close": 782.0,
+   "pct": -9.91,
+   "hedge_lots": 51,
+   "hedge_m": 39.9,
+   "hedge_vol_pct": 0.5,
+   "call_m": 8.9,
+   "put_m": 2.4,
+   "n_call": 133,
+   "n_put": 18,
+   "tags": [
+    "認購為主"
+   ]
+  },
+  {
+   "code": "2357",
+   "name": "華碩",
+   "close": 750.0,
+   "pct": -6.02,
+   "hedge_lots": 19,
+   "hedge_m": 14.5,
+   "hedge_vol_pct": 0.4,
+   "call_m": 2.8,
+   "put_m": 2.3,
+   "n_call": 28,
+   "n_put": 5,
+   "tags": []
+  },
+  {
+   "code": "3260",
+   "name": "威剛",
+   "close": 269.0,
+   "pct": -2.71,
+   "hedge_lots": -59,
+   "hedge_m": -15.9,
+   "hedge_vol_pct": -1.4,
+   "call_m": 5.1,
+   "put_m": 2.2,
+   "n_call": 74,
+   "n_put": 10,
+   "tags": []
+  }
+ ]
+}
