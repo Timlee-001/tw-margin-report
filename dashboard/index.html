@@ -165,10 +165,14 @@ details.info .ibox p{margin:4px 0}
 .secs button[aria-selected=true]{background:var(--blue);color:#fff}
 .secs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .secs~.bigcard{margin-top:12px;margin-bottom:20px}
+.dtag{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;font-size:11.5px;font-weight:600;line-height:18px;background:#7A2E2A;color:#fff;vertical-align:1px;white-space:nowrap}
+.dtag.n{background:#F3DDB0;color:#6A4A00}
+.rk{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.rk.r3{background:#7A2E2A;color:#fff}.rk.r2{background:var(--up);color:#fff}.rk.r1{background:#F0C38A;color:#5A3A00}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
 <div class="bigcard" id="topcard">
@@ -325,6 +329,37 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <nav class="wsub" id="iwsub" role="tablist" aria-label="認購／認售（再點一下切換）"><button class="wtab" data-k="call" aria-selected="true" title="再點一下切換認購／認售">權證熱度・<span class="up">認購</span></button></nav>
   <h3 id="iwHead" class="up" style="margin:6px 0">認購熱度前 20 名</h3><div class="scroll" id="iwT"></div></section>
 </div>
+<div class="bigcard folded" id="dispcard">
+<nav class="ptabs" id="ptabsDisp" role="tablist" aria-label="處置">
+  <button class="ptab pair" data-p="dact" data-a="dact" data-b="dnot" title="再點一下切換處置中／注意股"><span class="sa">處置中<em id="c_dact"></em></span><span class="sb">注意股<em id="c_dnot"></em></span></button>
+  <button class="ptab" data-p="drule">處置條件說明</button>
+</nav>
+<section class="panel" data-p="dact" data-g="disp"><h2>處置中</h2>
+  <p class="hint">目前正在處置（或已公布、即將開始處置）的個股與 ETF・再點一次分頁切換「注意股」・剩餘天數以平日估算</p>
+  <div class="scroll" id="dactT"></div></section>
+<section class="panel" data-p="dnot" data-g="disp"><h2>注意股與處置風險</h2>
+  <p class="hint">今天被公布注意的股票，加上近期注意次數多、接近處置的股票・依風險排序・再點一次分頁切換「處置中」</p>
+  <div class="scroll" id="dnotT"></div></section>
+<section class="panel" data-p="drule" data-g="disp"><h2>處置條件說明</h2>
+  <div class="rules" style="max-width:76ch;line-height:1.75">
+  <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
+  <p style="margin:0 0 6px">證交所、櫃買中心每天收盤後公布「注意股」。同一檔股票被公布注意達到下列<b>任一</b>條件，隔天起就會被<b>處置</b>（2026/8/10 起新制）：</p>
+  <table><thead><tr><th class="l">條件</th><th class="l">說明</th></tr></thead><tbody>
+  <tr><td class="l"><b>① 連續 3 個營業日</b></td><td class="l">都因<b>第 1 款</b>被公布注意（第 1 款：最近 6 個營業日累積漲跌幅過大）</td></tr>
+  <tr><td class="l"><b>② 連續 5 個營業日</b></td><td class="l">因第 1～8 款任一款被公布注意</td></tr>
+  <tr><td class="l"><b>③ 10 個營業日內 6 天</b></td><td class="l">最近 10 個營業日內，有 6 天因第 1～8 款被公布注意</td></tr>
+  <tr><td class="l"><b>④ 30 個營業日內 12 天</b></td><td class="l">最近 30 個營業日內，有 12 天因第 1～8 款被公布注意</td></tr>
+  </tbody></table>
+  <p style="margin:6px 0">即使沒達到上述條件，交易所也可以因其他異常情形開會決議直接處置。</p>
+  <h3 style="margin:14px 0 4px">注意股常見款別</h3>
+  <ul style="margin:0;padding-left:1.3em"><li>第 1 款：最近 6 個營業日累積漲跌幅過大（並有價差門檻）</li><li>第 2 款：最近 30／60／90 個營業日起迄漲跌幅過大</li><li>第 3 款：當日成交量是最近 60 日均量的好幾倍</li><li>第 4 款：當日週轉率過高</li><li>第 5～8 款：本益比、股價淨值比、券商或單一投資人集中買賣等異常</li><li>第 9 款以後：當沖比率過高等其他情形（不計入上面②～④的次數）</li></ul>
+  <h3 style="margin:14px 0 4px">處置之後</h3>
+  <ul style="margin:0;padding-left:1.3em"><li>處置期間：第 1 次、第 2 次以上都是 <b>5 個營業日</b>；計算期間內同時因當沖占比過高被列注意者為 <b>7 個營業日</b>。</li><li>撮合方式：改由人工管制撮合，<b>約每 2 分鐘撮合一次</b>。</li><li>第一次處置：單筆 10 張或當日累計 30 張以上的委託，要先收足款券。</li><li>再次處置（最近 30 個營業日內曾被處置）：<b>所有委託</b>都要先收足款券。</li><li>信用交易：融資要收足自備款、融券要收足保證金。</li></ul>
+  <h3 style="margin:14px 0 4px">本頁的標記</h3>
+  <ul style="margin:0;padding-left:1.3em"><li><span class="rk r3">已達標準</span> 依今天的注意紀錄已達上面任一條件，處置公告可能稍晚發布。</li><li><span class="rk r2">明天可能處置</span> 明天再被列注意一次就會達標（第 1 款的條件要明天也是第 1 款）。</li><li><span class="rk r1">接近處置</span> 還差 2 次。</li><li>其他表格股票名稱旁：<span class="dtag">處置中</span>、<span class="dtag n">注意3</span>（今天被列注意，連續第 3 天）。</li></ul>
+  <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
+  </div></section>
+</div>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 <footer class="wrap">資料：臺灣證券交易所、證券櫃檯買賣中心、各新聞來源（由 GitHub 每日報表整理）・保留最近 5 個交易日與 5 週・Tim製作・僅供參考，非投資建議</footer>
@@ -425,7 +460,31 @@ document.addEventListener('click',e=>{
   const x=document.createElement('tr'); x.className='hlx'; x.innerHTML=`<td colspan="${tr.children.length}">${t}</td>`;
   tr.after(x); tr.classList.add('open');
 });
-function nameBtn(r){return `<button data-code="${esc(r.code)}">${esc(r.name)}</button><small>${esc(r.code)}</small>`}
+let dispTag={};
+function nameBtn(r,noTag){const t=noTag?null:dispTag[r.code];return `<button data-code="${esc(r.code)}">${esc(r.name)}</button><small>${esc(r.code)}</small>${t?`<span class="dtag${t.n?' n':''}" title="${esc(t.title)}">${esc(t.t)}</span>`:''}`}
+function setDispTag(day){
+  dispTag={}; const P=day&&day.disp; if(!P)return;
+  for(const x of P.notice||[]) if(x.today) dispTag[x.code]={t:`注意${x.consec}`,n:1,title:`今天被公布注意（連續第 ${x.consec} 天，近 10 日 ${x.n10} 次）${x.risk>=2?'・'+(x.risk===3?'已達處置標準':'明天可能處置'):''}`};
+  for(const x of P.disposing||[]) dispTag[x.code]={t:'處置中',title:`處置期間 ${md8(x.start)}～${md8(x.end)}・${x.measure||''}`};
+}
+const md8=s=>s?`${s.slice(4,6)}/${s.slice(6)}`:'';
+const RISK={3:['已達標準','r3'],2:['明天可能處置','r2'],1:['接近處置','r1']};
+function dactT(P){
+  if(!P)return '<p class="empty">這一天沒有處置資料（每天約 21:40 更新）。</p>';
+  const rows=P.disposing||[]; if(!rows.length)return '<p class="empty">目前沒有處置中的股票。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>處置起</th><th>處置迄</th><th title="以平日估算，不含國定假日">剩餘<br>營業日</th><th class="l">次別</th><th class="l">處置原因</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${md8(r.start)}</td><td>${md8(r.end)}</td><td><b>${r.left}</b></td><td class="l">${esc(r.measure)}</td><td class="l" style="white-space:normal;min-width:12em">${esc(r.cond)}</td></tr>`).join('')}</tbody></table>`;
+}
+function dnotT(P){
+  if(!P)return '<p class="empty">這一天沒有注意股資料（每天約 21:40 更新）。</p>';
+  const rows=P.notice||[]; if(!rows.length)return '<p class="empty">今天沒有注意股。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th class="l">處置風險</th><th class="l">今日款別</th><th title="連續被公布注意（第 1～8 款）的營業日數">連續<br>注意天數</th><th title="連續因第 1 款被公布注意的營業日數">連續<br>第1款</th><th>近10日<br>次數</th><th>近30日<br>次數</th><th class="l">達標／接近的原因</th></tr></thead><tbody>${
+  rows.map(r=>{const k=RISK[r.risk];return `<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}${r.disposing?'<span class="dtag">處置中</span>':''}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td class="l">${k?`<span class="rk ${k[1]}">${k[0]}</span>`:''}</td><td class="l" title="${esc(r.text)}">${r.today?(r.kuan.length?r.kuan.map(n=>'第'+n+'款').join('、'):'其他'):'<span class="mu">今天未列</span>'}</td><td>${r.consec||'—'}</td><td>${r.consec1||'—'}</td><td>${r.n10}</td><td>${r.n30}</td><td class="l" style="white-space:normal;min-width:10em">${esc(r.why||'')}</td></tr>`}).join('')}</tbody></table>`;
+}
+function renderDisp(day){
+  const P=day.disp; $('dactT').innerHTML=dactT(P); $('dnotT').innerHTML=dnotT(P);
+  $('c_dact').textContent=P?(P.disposing||[]).length:''; $('c_dnot').textContent=P?(P.notice||[]).filter(x=>x.today).length:'';
+}
 
 function surgeT(rows,fall){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生（每天約 21:40 更新）。</p>';
@@ -519,7 +578,7 @@ function renderW(D){
 function render(D){
   const day=DATA.days.find(d=>d.date===D)||DATA.days[0]; cur=day.date;
   for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',b.dataset.d===cur);
-  const f=fmt(cur), dups=dupsOf(day); dupSet=new Set(dups.map(x=>x.code)); dupMap=Object.fromEntries(dups.map(x=>[x.code,x]));
+  const f=fmt(cur), dups=dupsOf(day); dupSet=new Set(dups.map(x=>x.code)); dupMap=Object.fromEntries(dups.map(x=>[x.code,x])); setDispTag(day);
   const ns=day.surge?.length??null, ni=day.inc?.length??null, nd=day.dec?.length??null;
   const hot=(day.surge||[]).filter(r=>r.mbal>=5).length;
   $('sub').textContent = dups.length?'當天出現在兩張以上榜單的股票，依上榜組合分成三區（各表格中以黃底標示），點股票看 K 線與 5 日紀錄：':'';
@@ -537,7 +596,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-  renderIntra(day);
+  renderIntra(day); renderDisp(day);
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -754,7 +813,7 @@ function showP(p){
   const g=tgt.dataset.g||'main';
   document.querySelectorAll('.panel').forEach(x=>{if((x.dataset.g||'main')===g)x.classList.toggle('on',x===tgt)});
   document.querySelectorAll('.ptab.pair').forEach(x=>{if(x.dataset.a===p||x.dataset.b===p){x.dataset.p=p;x.classList.toggle('flip',x.dataset.b===p)}});
-  const nav={top:'#ptabsTop',strong:'#ptabsStrong',intra:'#ptabsIntra'}[g]||'#ptabs', key={top:'dash_pt',strong:'dash_ps',intra:'dash_pi'}[g]||'dash_p';
+  const nav={top:'#ptabsTop',strong:'#ptabsStrong',intra:'#ptabsIntra',disp:'#ptabsDisp'}[g]||'#ptabs', key={top:'dash_pt',strong:'dash_ps',intra:'dash_pi',disp:'dash_pd'}[g]||'dash_p';
   document.querySelectorAll(nav+' .ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
   try{localStorage.setItem(key,p)}catch(e){}
 }
@@ -776,6 +835,9 @@ $('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');
 {let ps='snear';try{ps=localStorage.getItem('dash_ps')||'snear'}catch(e){} showP(ps)}
 $('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 {let pi='ivol';try{pi=localStorage.getItem('dash_pi')||'ivol'}catch(e){} showP(pi)}
+$('ptabsDisp').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
+  if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
+{let pd='dact';try{pd=localStorage.getItem('dash_pd')||'dact'}catch(e){} showP(pd)}
 function bollT(rows,g){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足。</p>';
   if(!rows.length)return '<p class="empty">這一天沒有符合的股票。</p>';

@@ -349,6 +349,8 @@ def main():
         elif live and live.get("date") == d["date"]:
             d["boll"] = live["groups"]
         d["intra"] = intra if intra and intra.get("date") == d["date"] else None
+        dp = ROOT / "data" / "disposal" / f"{d['date']}.json"
+        d["disp"] = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else None
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
@@ -395,6 +397,8 @@ def main():
         for k in ("d1", "d5"):
             codes |= {x["code"] for x in ((d.get("strong") or {}).get("mf") or {}).get(k) or []}
         codes |= {x["code"] for x in (d.get("intra") or {}).get("vol") or []}
+        for k in ("disposing", "notice"):
+            codes |= {x["code"] for x in (d.get("disp") or {}).get(k) or []}
         for k in ("call", "put"):
             codes |= {x["code"] for x in ((d.get("intra") or {}).get("warrant") or {}).get(k) or []}
         for k in ("top", "down", "up", "near"):
