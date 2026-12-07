@@ -621,6 +621,9 @@ function history(code){
     for(const [k,L] of [['正乖離',d.bpos],['負乖離',d.bneg]]){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;hits.push(`${k}榜 ${sg(r.b20,1)}%`)}}
     const inNews=(d.news?.sections||[]).some(s=>s.groups.some(g=>g.items.some(t=>t.includes(code)||(name!==code&&t.includes(name)))));
     if(inNews)hits.push('新聞摘要有提到');
+    {const P=d.disp, a=(P?.disposing||[]).find(x=>x.code===code), n=(P?.notice||[]).find(x=>x.code===code&&x.today);
+     if(a)hits.push(`<span class="dtag" style="margin-left:0">處置中</span> ${md8(a.start)}～${md8(a.end)}・${esc(a.measure||'')}`);
+     else if(n)hits.push(`<span class="dtag n" style="margin-left:0">注意</span> ${n.kuan.length?n.kuan.map(k=>'第'+k+'款').join('、'):'其他款別'}${n.consec?`・連續 ${n.consec} 天`:''}${n.risk>=1?`・<span class="rk ${RISK[n.risk][1]}">${RISK[n.risk][0]}</span>`:''}`);}
     out.push(`<li><b>${f.md} ${f.wd}</b>　${hits.length?hits.join('；'):'<span class="mu">未上榜</span>'}</li>`);
   }
   const wk=[];
@@ -633,6 +636,15 @@ function history(code){
   }
   return {name,html:out.join(''),wk:wk.join('')};
 }
+function dispStatus(code){
+  const d=DATA.days[0], P=d&&d.disp; if(!P)return '';
+  const a=(P.disposing||[]).find(x=>x.code===code), n=(P.notice||[]).find(x=>x.code===code), f=fmt(d.date);
+  let t;
+  if(a)t=`<span class="dtag" style="margin-left:0">處置中</span> ${md8(a.start)}～${md8(a.end)}・${esc(a.measure||'')}・剩約 ${a.left} 個營業日・${esc(a.cond||'')}`;
+  else if(n&&(n.today||n.risk))t=`${n.today?'<span class="dtag n" style="margin-left:0">注意</span> ':''}${n.today?`${f.md} 被公布注意${n.consec?`（連續 ${n.consec} 天）`:''}・`:''}近 10 日 ${n.n10} 次、近 30 日 ${n.n30} 次${n.risk?`・<span class="rk ${RISK[n.risk][1]}">${RISK[n.risk][0]}</span>${n.why?'（'+esc(n.why)+'）':''}`:''}`;
+  else t=`<span class="mu">${f.md} 沒有注意或處置紀錄</span>`;
+  return `<p class="dstat" style="margin:2px 0 10px;font-size:14px"><b>處置狀態</b>　${t}</p>`;
+}
 function openStock(q){
   q=q.trim(); if(!q)return;
   let code=q;
@@ -642,6 +654,7 @@ function openStock(q){
   const h=history(code);
   $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><button class="wstar" data-c="${esc(code)}"></button><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
   <div class="cinfo" id="cinfo" hidden></div>
+  ${dispStatus(code)}
   <div class="sgrid"><div><p class="mu" style="margin:0 0 4px;font-size:14px">最近 5 個交易日出現在哪些榜</p><ul>${h.html}</ul>
   ${h.wk?`<p class="mu" style="margin:12px 0 4px;font-size:14px">最近 5 週的集保大戶週報</p><ul>${h.wk}</ul>`:''}</div>
   <div class="kc" id="kc"></div></div>`;
