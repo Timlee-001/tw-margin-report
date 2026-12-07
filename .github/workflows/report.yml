@@ -42,6 +42,8 @@ jobs:
           else
             python report.py ${{ github.event.inputs.date }}
           fi
+      - name: 內部人持股轉讓申報
+        run: python insider.py || echo "內部人申報讀取失敗（不影響報表）"
       - name: 更新注意／處置股
         run: python disposal.py || echo "注意／處置股更新失敗（不影響報表）"
       - name: 更新除權息還原因子

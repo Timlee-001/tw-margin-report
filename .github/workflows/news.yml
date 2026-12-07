@@ -40,12 +40,15 @@ jobs:
           else
             python news.py ${{ github.event.inputs.date }}
           fi
+      - name: 內部人持股轉讓申報
+        run: python insider.py || echo "內部人申報讀取失敗（不影響新聞）"
       - name: 存回 repository
         if: always()
         run: |
           git config user.name "news-bot"
           git config user.email "actions@users.noreply.github.com"
           git add reports/news
+          [ -d data/insider ] && git add data/insider
           git diff --cached --quiet && exit 0
           git commit -m "盤前新聞 $(TZ=Asia/Taipei date +'%F %H:%M')"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

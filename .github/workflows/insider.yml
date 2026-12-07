@@ -1,0 +1,26 @@
+name: 內部人持股轉讓申報（手動）
+# 平常由盤前新聞（news.yml）與融資日報（report.yml）順便更新；修改 insider_trigger/ 時手動執行一次。
+on:
+  push:
+    branches: [main]
+    paths: ["insider_trigger/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - run: python insider.py
+      - run: |
+          git config user.name "margin-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/insider
+          git diff --cached --quiet && exit 0
+          git commit -m "內部人申報轉讓 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
