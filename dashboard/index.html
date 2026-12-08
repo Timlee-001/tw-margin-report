@@ -108,6 +108,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .side .gbody[hidden]{display:none}
 .side button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:6px 14px 6px 32px;min-height:34px;cursor:pointer;font-size:15px;color:#3E4A48;border-left:3px solid transparent}
 .side button.top{font-weight:700;padding:10px 14px 10px 32px;font-size:14.5px;color:var(--ink)}
+.side .gbody+button.top{border-top:1px solid var(--line)}
 .side button:hover{background:var(--pane)}
 .side button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .side button[aria-current=true]{background:#E4ECEA;border-left-color:var(--blue);color:var(--blue);font-weight:700}
@@ -337,9 +338,9 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 </div>
 <div class="bigcard folded" id="strongcard">
 <nav class="ptabs" id="ptabsStrong" role="tablist" aria-label="強勢股">
-  <button class="ptab u" data-p="snear">月線附近<em id="c_snear"></em></button>
-  <button class="ptab u" data-p="sabove">站上月線<em id="c_sabove"></em></button>
-  <button class="ptab u" data-p="sfar">強勢遠離<em id="c_sfar"></em></button>
+  <button class="ptab u" data-p="snear" hidden>月線附近<em id="c_snear"></em></button>
+  <button class="ptab u" data-p="sabove" hidden>站上月線<em id="c_sabove"></em></button>
+  <button class="ptab u" data-p="sfar" hidden>強勢遠離<em id="c_sfar"></em></button>
   <button class="ptab pair" data-p="smf1" data-a="smf1" data-b="smf5" title="再點一下切換近一日／近五日"><span class="sa u">主力買超 1日<em id="c_smf1"></em></span><span class="sb u">主力買超 5日<em id="c_smf5"></em></span></button>
   <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
@@ -958,7 +959,7 @@ if(p0==='watch'||p0==='zone'||p0==='news')p0='surge';
 showP(p1); showP(p0);
 $('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
-{let ps='snear';try{ps=localStorage.getItem('dash_ps')||'snear'}catch(e){} showP(ps)}
+{let ps='smf1';try{ps=localStorage.getItem('dash_ps')||'smf1'}catch(e){} if(/^s(near|above|far)$/.test(ps))ps='smf1'; showP(ps)}
 $('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 {let pi='ivol';try{pi=localStorage.getItem('dash_pi')||'ivol'}catch(e){} showP(pi)}
 $('ptabsDisp').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
@@ -995,9 +996,10 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 // ---- 電腦版左側選單 ----
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
-  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['disp',['處置／注意','處置／注意'],'dispcard',['dact','dnot']]]],
+  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']]]],
+  ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
-  ['技術線型',[['ma','均線多頭','strongcard',['snear','sabove','sfar']],['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
+  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let FOLD={};try{FOLD=JSON.parse(localStorage.getItem('dash_fold')||'{}')}catch(e){}
@@ -1012,8 +1014,8 @@ function sideState(){
 function drawSide(){
   const [act]=sideState();
   $('side').innerHTML=SIDE.map(([g,xs])=>{
-    const one=xs.length===1&&!xs[0][3].length;
-    if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"><span class="lb">${esc(lb)}</span></button>`}
+    const one=xs.length===1;
+    if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"${Array.isArray(lb)?' title="再點一下切換"':''}><span class="lb">${esc(g)}</span></button>`}
     const fo=!!FOLD[g], has=fo&&xs.some(x=>x[0]===act);
     return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="chev">▼</span><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
       xs.map(([k,lb])=>{const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('');
