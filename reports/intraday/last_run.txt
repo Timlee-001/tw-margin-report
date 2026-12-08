@@ -1,2 +1,2 @@
-2026-12-07 13:33:51
-OK 20261207 13:33 收盤：均量比 63 檔（已完成比例 100%）、權證 19093 檔
+2026-12-08 09:54:50
+ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
