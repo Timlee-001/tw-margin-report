@@ -79,7 +79,36 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .chip em{font-style:normal;color:var(--mute);font-size:12px;margin-left:4px}
 @media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+/* 電腦版：左側選單 */
+.side{display:none}
+.masub{display:none}
+@media(min-width:1000px){
+  main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
+  main.wrap>*:not(.side){grid-column:2}
+  .side{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:12px;margin-top:16px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:8px 0 10px}
+  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp{display:none!important}
+  .bigcard{margin-top:16px!important;padding-top:4px}
+  .masub{display:flex}
+  footer.wrap,.top .wrap{max-width:1480px}
+  .side{margin-top:32px}
+}
+.side h3{font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin:12px 16px 4px}
+.side h3:first-child{margin-top:4px}
+.side button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:7px 14px 7px 22px;min-height:36px;cursor:pointer;font-size:15px;color:var(--ink);border-left:3px solid transparent}
+.side button.top{font-weight:700;padding-left:16px;font-size:16px}
+.side button:hover{background:var(--pane)}
+.side button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.side button[aria-current=true]{background:#E4ECEA;border-left-color:var(--blue);color:var(--blue);font-weight:700}
+.side button .lb{flex:1;white-space:nowrap}
+.side button .sw{font-size:12px;color:var(--mute);opacity:.6}
+.side button[aria-current=true] .sw{opacity:1;color:#8A6400;background:var(--hi);border-radius:5px;padding:0 4px}
+.side button em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.side button em.u{color:var(--up)}.side button em.d{color:var(--dn)}
+.side .note{font-size:11.5px;color:var(--mute);margin:10px 16px 0;line-height:1.5}
+</style>
 <main class="wrap">
+<aside class="side" id="side" aria-label="選單"></aside>
 <section class="lead" id="lead">
   <div class="meters" id="meters" style="display:none"></div></section>
 
@@ -302,11 +331,11 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab pair" data-p="smf1" data-a="smf1" data-b="smf5" title="再點一下切換近一日／近五日"><span class="sa u">主力買超 1日<em id="c_smf1"></em></span><span class="sb u">主力買超 5日<em id="c_smf5"></em></span></button>
   <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
-<section class="panel" data-p="snear" data-g="strong"><h2 class="up">月線附近（乖離 −3% ～ +3%）</h2>
+<section class="panel" data-p="snear" data-g="strong"><h2 class="up">月線附近（乖離 −3% ～ +3%）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
   <p class="hint">兩線上彎的多頭股，股價拉回到月線附近，常是找支撐的位置・依離月線遠近排序（越貼近越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="snearT"></div></section>
-<section class="panel" data-p="sabove" data-g="strong"><h2 class="up">站上月線（乖離 +3% ～ +10%）</h2>
+<section class="panel" data-p="sabove" data-g="strong"><h2 class="up">站上月線（乖離 +3% ～ +10%）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
   <p class="hint">兩線上彎、股價穩穩站在月線之上的標準多頭股・依季線斜率排序（越陡越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="saboveT"></div></section>
-<section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2>
+<section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
 <section class="panel" data-p="smf1" data-g="strong"><h2 class="up">主力買超（近一日）</h2>
   <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔・再點一次分頁切換近五日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
@@ -933,7 +962,55 @@ $('bssub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)s
 function showB(b){document.querySelectorAll('#bsub .wtab').forEach(x=>x.setAttribute('aria-selected',x.dataset.b===b));document.querySelectorAll('.bpane').forEach(x=>x.classList.toggle('on',x.dataset.b===b));try{localStorage.setItem('dash_pb',b)}catch(e){}}
 $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)showB(t.dataset.b)});
 {let b0='top';try{b0=localStorage.getItem('dash_pb')||'top'}catch(e){} showB(b0)}
-const route=()=>{const h=location.hash.replace('#d','');render(h)};
+
+// ---- 電腦版左側選單 ----
+const SIDE=[
+  ['新聞',[['news','新聞','newscard',[]]]],
+  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['disp',['處置中','注意股'],'dispcard',['dact','dnot']],['drule','處置條件說明','dispcard',['drule']]]],
+  ['籌碼',[['surge',['爆量上漲','爆量下跌'],'maincard',['surge','fall']],['inc',['融資增幅','融資減幅'],'maincard',['inc','dec']],['wk',['集保大戶增加','集保大戶減少'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超 1日','主力買超 5日'],'strongcard',['smf1','smf5']]]],
+  ['技術線型',[['ma','均線多頭','strongcard',['snear','sabove','sfar']],['bias',['正乖離','負乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
+  ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']]]]];
+const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
+const cntOf=p=>{const e=$('c_'+p);return e?e.innerHTML:''};
+const onP=y=>document.querySelector(`.panel[data-p="${y}"]`)?.classList.contains('on');
+function sideState(){
+  const card=[...document.querySelectorAll('.bigcard')].find(c=>!c.classList.contains('folded'));
+  const on=card&&card.querySelector('.panel.on[data-p]'), p=on?.dataset.p;
+  for(const x of Object.values(SIDX)) if(x[2]===card?.id&&(x[3].length?x[3].includes(p):true)) return [x[0],p];
+  return [null,null];
+}
+function drawSide(){
+  const [act,p]=sideState();
+  $('side').innerHTML=SIDE.map(([g,xs])=>{
+    const one=xs.length===1&&!xs[0][3].length;
+    return (one?'':`<h3>${g}</h3>`)+xs.map(([k,lb,card,ps])=>{
+      const cur=k===act, pair=Array.isArray(lb);
+      const side=pair?(cur?(p===ps[1]?1:0):(onP(ps[1])?1:0)):0;
+      const lab=pair?lb[side]:lb, cp=pair?ps[side]:ps[0];
+      let c=cp?cntOf(cp):'';
+      if(k==='bsel')c=['upper','mid','lower'].map(x=>$('nbs_'+x).textContent).filter(Boolean).join('／');
+      if(k==='ma')c=['snear','sabove','sfar'].map(x=>$('c_'+x).textContent).filter(Boolean).join('／');
+      if(k==='disp'||k==='bsel'||k==='ma')c=c.replace(/<[^>]+>/g,'');
+      const cls=pair&&/^[0-9／]+$/.test(c)?(side?' class="d"':' class="u"'):'';
+      return `<button type="button" data-side="${k}" class="${one?'top':''}" aria-current="${cur}" title="${pair?'再點一下切換'+lb.join('／'):''}"><span class="lb">${esc(lab)}</span>${pair?'<span class="sw">⇄</span>':''}<em${cls}>${c}</em></button>`}).join('')}).join('')+
+    '<p class="note">有 ⇄ 的項目，再點一下可切換成對的兩張表。</p>';
+}
+function goSide(k){
+  const x=SIDX[k]; if(!x)return; const [act,p]=sideState();
+  showSec(x[2]);
+  if(x[3].length){
+    let t=x[3].find(onP)||x[3][0];
+    if(Array.isArray(x[1])&&act===k)t=p===x[3][0]?x[3][1]:x[3][0];
+    showP(t);
+  }
+  drawSide(); syncMa(); window.scrollTo({top:0});
+}
+$('side').addEventListener('click',e=>{const b=e.target.closest('button[data-side]');if(b)goSide(b.dataset.side)});
+function syncMa(){const on=['snear','sabove','sfar'].find(onP);
+  document.querySelectorAll('.masub .wtab').forEach(b=>b.setAttribute('aria-selected',b.dataset.ma===on))}
+document.addEventListener('click',e=>{const m=e.target.closest('.masub .wtab');if(m){showP(m.dataset.ma);syncMa()} if(!e.target.closest('#side'))setTimeout(drawSide,0)});
+syncMa(); drawSide();
+const route=()=>{const h=location.hash.replace('#d','');render(h);drawSide();syncMa()};
 window.addEventListener('hashchange',route);
 
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
@@ -942,7 +1019,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':''}</small></button>`}).join('');
-  route(); renderW(); $('calibLi').outerHTML=calibHTML();
+  route(); renderW(); $('calibLi').outerHTML=calibHTML(); drawSide();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>
