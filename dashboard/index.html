@@ -998,8 +998,7 @@ function drawSide(){
       if(k==='ma')c=['snear','sabove','sfar'].map(x=>$('c_'+x).textContent).filter(Boolean).join('／');
       if(k==='disp'||k==='bsel'||k==='ma')c=c.replace(/<[^>]+>/g,'');
       const cls=pair&&/^[0-9／]+$/.test(c)?(side?' class="d"':' class="u"'):'';
-      return `<button type="button" data-side="${k}" class="${one?'top':''}" aria-current="${cur}" title="${pair?'再點一下切換'+lb.join('／'):''}"><span class="lb">${esc(lab)}</span>${pair?'<span class="sw">⇄</span>':''}<em${cls}>${c}</em></button>`}).join('')+'</div>'}).join('')+
-    '<p class="note">有 ⇄ 的項目，再點一下可切換成對的兩張表。點分類名稱可收起或展開。</p>';
+      return `<button type="button" data-side="${k}" class="${one?'top':''}" aria-current="${cur}" title="${pair?'再點一下切換'+lb.join('／'):''}"><span class="lb">${esc(lab)}</span>${pair?'<span class="sw">⇄</span>':''}<em${cls}>${c}</em></button>`}).join('')+'</div>'}).join('');
 }
 function goSide(k){
   const x=SIDX[k]; if(!x)return; const [act,p]=sideState();
