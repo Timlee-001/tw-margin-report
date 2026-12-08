@@ -1,2 +1,2 @@
-2026-12-08 12:08:03
-ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-08 12:08:33
+OK 20261208 12:08 盤中暫定：top10、down24、up10、near9（報價 1889 檔）
