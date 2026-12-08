@@ -375,6 +375,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <nav class="ptabs" id="ptabsIntra" role="tablist" aria-label="盤中">
   <button class="ptab" data-p="ivol">均量比</button>
   <button class="ptab" data-p="iwar">權證成交熱度</button>
+  <button class="ptab" data-p="idisp">處置股漲跌</button>
 </nav>
 <section class="panel" data-p="ivol" data-g="intra"><h2>盤中均量比</h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
@@ -386,6 +387,11 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint" id="iwTot"></p><p class="legend">前一交易日有成交的權證（約 2 萬檔），盤中抓各權證累計成交量 × 現價，約略換算成交金額，依標的股票加總。認購（含牛證）、認售（含熊證）分開排名，各取前 20 名。熱度只代表成交多熱，不代表是買進還是賣出；收盤後的方向判斷請看「每日榜單與資料 → 權證籌碼」。更新時間同均量比。</p>
   <nav class="wsub" id="iwsub" role="tablist" aria-label="認購／認售（再點一下切換）"><button class="wtab" data-k="call" aria-selected="true" title="再點一下切換認購／認售">權證熱度・<span class="up">認購</span></button></nav>
   <h3 id="iwHead" class="up" style="margin:6px 0">認購熱度前 20 名</h3><div class="scroll" id="iwT"></div></section>
+<section class="panel" data-p="idisp" data-g="intra"><h2>處置股累積漲跌</h2>
+  <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">今天在處置期間內的股票，從處置開始到現在的累積漲跌幅・依累積漲跌排序・點欄位名稱可排序</p>
+  <p class="legend"><b>累積漲跌％＝現價 ÷ 處置開始前一個交易日收盤 − 1</b>（例如 12/3 開始處置，基準是 12/2 收盤）。「第幾天」＝今天是處置期間的第幾個營業日；「剩餘」＝今天之後還有幾個營業日（以平日估算，不含國定假日）。處置名單來自前一個交易日晚上的處置公告。股價未還原除權息。更新時間同均量比（交易日 10:00、11:00、12:00、13:00、13:35）。</p>
+  <div class="scroll" id="idT"></div></section>
 </div>
 <div class="bigcard folded" id="dispcard">
 <nav class="ptabs" id="ptabsDisp" role="tablist" aria-label="處置">
@@ -618,7 +624,15 @@ function iwT(W,key){
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th>認購成交<br>(百萬)</th><th>認售成交<br>(百萬)</th><th>購÷售</th><th>有成交檔數<br>購／售</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${key==='call'?'<b>':''}${num(r.call,1)}${key==='call'?'</b>':''}</td><td>${key==='put'?'<b>':''}${num(r.put,1)}${key==='put'?'</b>':''}</td><td>${r.put>0?(r.call/r.put).toFixed(1):'∞'}</td><td>${r.nc}／${r.np}</td></tr>`).join('')}</tbody></table>`;
 }
+function idT(I){
+  if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 10:00 起每小時更新）。</p>';
+  const rows=I.disp; if(rows==null)return '<p class="empty">這次更新還沒有處置股資料（下一次盤中更新後出現）。</p>';
+  if(!rows.length)return '<p class="empty">今天沒有處置中的股票。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>今日<br>漲跌%</th><th title="現價 ÷ 處置開始前一個交易日收盤 − 1">累積<br>漲跌%</th><th>處置前<br>收盤</th><th>處置起</th><th>處置迄</th><th>第幾天</th><th>剩餘</th><th class="l">次別</th><th class="l">處置原因</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.cum)}</b></td><td>${num(r.base,2)}<br><span class="mu" style="font-size:12px">${md8(r.bd)}</span></td><td>${md8(r.start)}</td><td>${md8(r.end)}</td><td>${r.day}</td><td>${r.left}</td><td class="l">${esc(r.measure||'')}</td><td class="l" style="white-space:normal;min-width:10em">${esc(r.cond||'')}</td></tr>`).join('')}</tbody></table>`;
+}
 function renderIntra(day){
+  $('idT').innerHTML=idT(day.intra);
   const I=day.intra;
   document.querySelectorAll('.iasof').forEach(e=>e.textContent=I?`更新時間 ${I.date.slice(4,6)}/${I.date.slice(6)} ${I.time}・${I.label==='收盤'?'收盤結果':`盤中（估計已完成全天量約 ${Math.round(I.frac*100)}%）`}${I.test?'・測試資料':''}`:'');
   $('ivT').innerHTML=ivT(I,ivSide); const hd=$('ivHead'); hd.className=ivSide; hd.textContent=`${{5:'五',10:'十',20:'二十'}[ivN]}日均量比・${ivSide==='up'?'上漲':'下跌'}前 30 名`;
@@ -1005,7 +1019,7 @@ const SIDE=[
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
-  ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']]]]];
+  ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']],['idisp','處置股漲跌','intracard',['idisp']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}
 const setOpen=g=>{OPEN=g;try{localStorage.setItem('dash_open',g||'')}catch(e){}};

@@ -427,6 +427,7 @@ def main():
         for k in ("d1", "d5"):
             codes |= {x["code"] for x in ((d.get("strong") or {}).get("mf") or {}).get(k) or []}
         codes |= {x["code"] for x in (d.get("intra") or {}).get("vol") or []}
+        codes |= {x["code"] for x in (d.get("intra") or {}).get("disp") or []}
         for k in ("disposing", "notice"):
             codes |= {x["code"] for x in (d.get("disp") or {}).get(k) or []}
         for k in ("call", "put"):

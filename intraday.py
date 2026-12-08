@@ -15,6 +15,10 @@
   前一交易日有成交的權證（證交所 MI_INDEX＋櫃買 OpenAPI，含標的與認購／認售）
   盤中抓各權證累計成交量 × 現價 ≈ 成交金額，依標的加總，認購、認售各取前 20
 
+處置股累積漲跌：
+  今天在處置期間內的股票（data/disposal/ 最近一份），以「處置開始前一個交易日收盤」為基準，
+  算到現在的累積漲跌幅；同時列今日漲跌、處置第幾天、剩餘天數
+
 輸出：reports/intraday/latest.json、reports/intraday/last_run.txt（第 2 行 OK／HOLIDAY／ERROR）
       data/intraday/YYYYMMDD.json（各時間點的累計量快照，校正量能曲線用，只留 30 天）
 用法：python intraday.py [--test]   （--test：不檢查交易日，輸出 test.json）
@@ -204,6 +208,49 @@ def warrant_heat(sess, prev, stockq, names):
                 total_call=tc, total_put=tp, n=len(q))
 
 
+def disp_track(sess, D, ad, q):
+    """處置中股票：從處置開始算的累積漲跌幅（基準＝處置開始前一個交易日收盤）"""
+    files = sorted(p for p in (ROOT / "data" / "disposal").glob("2*.json") if p.stem < D)
+    if not files:
+        return None
+    P = json.loads(files[-1].read_text("utf-8"))
+    rows = [x for x in P.get("disposing") or [] if x.get("start") and x.get("end") and x["start"] <= D <= x["end"]]
+    miss = [(x["code"], "otc" if x.get("mkt") == "櫃" else "tse") for x in rows if x["code"] not in q]
+    if miss:
+        q2, _ = quotes(sess, miss)
+        q = {**q, **q2}
+    out = []
+    for x in rows:
+        c, st = x["code"], x["start"]
+        before = [d for d in ad if d < st]
+        base, bd = None, None
+        if before:
+            bd = before[-1]
+            r = strong.day_rows(bd).get(c)
+            if r:
+                base = r["close"]
+            else:  # ETF 等不在融資資料裡：用當天處置檔的收盤
+                bp = ROOT / "data" / "disposal" / f"{bd}.json"
+                if bp.exists():
+                    bj = json.loads(bp.read_text("utf-8"))
+                    hit = [y for y in (bj.get("disposing") or []) + (bj.get("notice") or []) if y["code"] == c and y.get("close")]
+                    if hit:
+                        base = hit[0]["close"]
+        z = q.get(c) or {}
+        now = z.get("z")
+        day_n = len([d for d in ad if st <= d]) + 1   # 今天是處置第幾個營業日
+        left = len([1 for k in range(1, 40) if (lambda t: t.weekday() < 5 and t.strftime("%Y%m%d") <= x["end"])(
+            dt.datetime.strptime(D, "%Y%m%d") + dt.timedelta(days=k))])
+        out.append(dict(code=c, name=x["name"], mkt=x.get("mkt"), start=st, end=x["end"], measure=x.get("measure"),
+                        cond=x.get("cond"), base=base, bd=bd, close=round(now, 2) if now else None,
+                        pct=round((now / z["y"] - 1) * 100, 2) if now and z.get("y") else None,
+                        cum=round((now / base - 1) * 100, 2) if now and base else None,
+                        hi=round(z["h"], 2) if z.get("h") else None, lo=round(z["l"], 2) if z.get("l") else None,
+                        day=day_n, left=left))
+    out.sort(key=lambda r: -(r["cum"] if r["cum"] is not None else -1e9))
+    return out
+
+
 def main():
     now = dt.datetime.now(TZ)
     D = now.strftime("%Y%m%d")
@@ -245,6 +292,11 @@ def main():
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             wh = {"error": f"{type(e).__name__}: {e}"[:200]}
+        try:
+            dsp = disp_track(sess, D2, ad, q)
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            dsp = None
         hm = now.strftime("%H:%M")
         label = "收盤" if m >= 270 else "盤中"
         # 今天盤中 K 棒（給彙整頁個股 K 線）：{代號: [開, 高, 低, 現價, 累計量(張)]}
@@ -255,7 +307,7 @@ def main():
                 o, h, lo = x.get("o") or x["z"], x.get("h") or x["z"], x.get("l") or x["z"]
                 kq[c] = [round(o, 2), round(max(h, x["z"]), 2), round(min(lo, x["z"]), 2), round(x["z"], 2), round(x["v"])]
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
-                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq)
+                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp)
         (OUT / ("test.json" if test else "latest.json")).write_text(
             json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
         if not test:  # 量能曲線校正用快照
@@ -267,7 +319,7 @@ def main():
             for p in sorted(SNAP.glob("2*.json"))[:-30]:
                 p.unlink()
         status = (f"OK {D2} {hm} {label}：均量比 {len(vrows)} 檔（已完成比例 {fr:.0%}）、"
-                  f"權證 {'失敗' if 'error' in wh else str(wh.get('n')) + ' 檔'}")
+                  f"權證 {'失敗' if 'error' in wh else str(wh.get('n')) + ' 檔'}、處置股 {len(dsp or [])} 檔")
     except SystemExit:
         status = f"HOLIDAY {D} 台股休市"
     except Exception as e:  # noqa: BLE001
