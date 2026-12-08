@@ -1,2 +1,2 @@
-2026-12-08 12:54:49
-ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-08 13:34:07
+OK 20261208 13:34 收盤：均量比 89 檔（已完成比例 100%）、權證 15512 檔
