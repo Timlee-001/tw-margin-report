@@ -2,9 +2,10 @@
 
 對象：最近 60 個交易日內出現過「布林開口」、而且這一波還沒結束的股票。
 - 布林通道：20 日均價 ± 2 個標準差
-- 布林開口（波段起點）：收盤站上上軌、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元
+- 布林開口（波段起點）：最高價碰到上軌（不必收盤站上）、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元
 - 回月線：最低價進入月線 +3% 以內（算第 1、2、3… 次；碰到上軌＝最高價碰到上軌之後，才算下一次）
-- 這一波結束：收盤跌破月線 3%；或回月線後 20 個交易日內都沒碰到上軌
+- 這一波結束：收盤跌破月線 3% 後 5 個交易日內沒有收回月線；或回月線後 20 個交易日內都沒碰到上軌
+  （跌破後 5 日內收回月線＝同一波繼續；跌破、還沒收回的期間不列入名單）
 - 今天還要符合：20 日均量 ≥ 1,000 張、收盤 ≥ 10 元、月線 5 日跌幅不超過 0.5%（沒有明顯往下）
 
 依今天收盤分四類：
@@ -19,6 +20,7 @@ import math
 import strong
 
 VOL, PRICE_MIN, TOUCH, BRK, WIN, LOOKBACK, SLOPE_FLOOR = 1000, 10.0, 1.03, 0.97, 20, 60, -0.5
+GRACE = 5   # 跌破月線 3% 後，幾個交易日內收回月線仍算同一波
 
 _S = {}
 
@@ -73,31 +75,46 @@ def _state(rows):
     st = None
     i = 20
     while i < n:
-        ev = (c[i] > up[i] and up[i] > up[i - 1] and dn[i] < dn[i - 1] and ma[i] > ma[i - 1]
+        ev = (h[i] >= up[i] and up[i] > up[i - 1] and dn[i] < dn[i - 1] and ma[i] > ma[i - 1]
               and av[i] >= VOL and c[i] >= PRICE_MIN)
         if not ev:
             i += 1
             continue
-        phase, k, tj, last_up, end = "away", 0, None, i, None
+        phase, k, tj, last_up, end, brk = "away", 0, None, i, None, None
         for j in range(i + 1, n):
+            if brk is not None:                 # 跌破月線 3% 後的觀察期
+                if c[j] >= ma[j]:               # 收回月線：同一波繼續
+                    brk = None
+                    phase, tj = "touch", j
+                    if h[j] >= up[j]:
+                        phase, last_up = "away", j
+                    continue
+                if j - brk >= GRACE:
+                    end = brk
+                    break
+                continue
             if phase == "away":
                 if lo[j] <= ma[j] * TOUCH:
                     k, tj, phase = k + 1, j, "touch"
                     if c[j] < ma[j] * BRK:
-                        end = j
-                        break
+                        brk = j
+                        continue
                 elif c[j] < ma[j] * BRK:
-                    end = j
-                    break
+                    brk = j
+                    continue
                 if h[j] >= up[j]:
                     last_up = j
             else:
                 if h[j] >= up[j]:
                     phase, last_up = "away", j
-                elif c[j] < ma[j] * BRK or j - tj >= WIN:
+                elif c[j] < ma[j] * BRK:
+                    brk = j
+                elif j - tj >= WIN:
                     end = j
                     break
         if end is None:
+            if brk is not None:                 # 跌破後還在觀察期：繼續追蹤，但今天不列入
+                return None
             st = dict(ev=i, phase=phase, k=k, tj=tj, last_up=last_up)
             break
         i = end + 1

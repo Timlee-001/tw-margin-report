@@ -315,7 +315,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
   <p class="hint" id="bAsof" style="color:var(--blue);font-weight:600"></p>
-  <p class="legend">布林通道＝20 日均價 ± 2 個標準差。「布林開口」＝收盤站上上軌、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。「回月線」＝最低價進入月線 +3% 以內；最高價再碰到上軌後，才算下一次。這一波結束＝收盤跌破月線 3%，或回月線後 20 個交易日都沒碰到上軌。今天另需月線 5 日跌幅不超過 0.5%（沒有明顯往下）。股價未還原除權息，資料範圍為可融資個股。更新：交易日 12:00（盤中暫定，用當下成交價）、13:35（收盤即時價）、晚上 21:35（正式收盤資料）。</p>
+  <p class="legend">布林通道＝20 日均價 ± 2 個標準差。「布林開口」＝最高價碰到上軌（不必收盤站上）、上軌往上、下軌往下、月線往上、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。「回月線」＝最低價進入月線 +3% 以內；最高價再碰到上軌後，才算下一次。這一波結束＝收盤跌破月線 3% 後 5 個交易日內沒有收回月線（5 日內收回就算同一波繼續；跌破、還沒收回的期間不列入名單），或回月線後 20 個交易日都沒碰到上軌。今天另需月線 5 日跌幅不超過 0.5%（沒有明顯往下）。股價未還原除權息，資料範圍為可融資個股。更新：交易日 12:00（盤中暫定，用當下成交價）、13:35（收盤即時價）、晚上 21:35（正式收盤資料）。</p>
   <nav class="wsub" id="bsub" role="tablist" aria-label="布林位置分類">
     <button class="wtab" data-b="top" aria-selected="true">在上軌<em id="nb_top"></em></button><button class="wtab" data-b="down">上軌 → 月線（回落中）<em id="nb_down"></em></button><button class="wtab" data-b="up">月線 → 上軌（上漲中）<em id="nb_up"></em></button><button class="wtab" data-b="near">回到月線 ±3%<em id="nb_near"></em></button></nav>
   <style>#bsub .wtab em{font-style:normal;font-weight:700;margin-left:6px}.bpane{display:none}.bpane.on{display:block}</style>
