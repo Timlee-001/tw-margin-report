@@ -222,7 +222,12 @@ def main():
                if r["close"] >= strong.PRICE_MIN and (strong._avgvol(c, w10) or 0) >= strong.VOL10}
         sess = requests.Session()
         sess.headers.update(UA)
-        sess.get("https://mis.twse.com.tw/stock/index.jsp", timeout=30)
+        for k in range(4):  # 先開首頁取得 cookie；偶爾連線被重置，重試幾次
+            try:
+                sess.get("https://mis.twse.com.tw/stock/index.jsp", timeout=30)
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(5 * (k + 1))
         chans = [(c, "otc" if names[c]["mkt"] == "櫃" else "tse") for c in sorted(names)]
         q, qd = quotes(sess, chans)
         if not test and (qd != D or len(q) < 300):

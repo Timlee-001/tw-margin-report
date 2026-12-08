@@ -39,4 +39,4 @@ jobs:
           [ -f data/intraday_curve.json ] && git add data/intraday_curve.json
           git diff --cached --quiet && exit 0
           git commit -m "盤中均量比 $(TZ=Asia/Taipei date +'%F %H:%M')"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 3; done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 3; done
