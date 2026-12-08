@@ -259,7 +259,7 @@ details.info .ibox p{margin:4px 0}
 .itg{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;margin-right:6px;border-radius:4px;background:var(--accent);color:#3A2C00;vertical-align:1px}
 .news summary .itg{margin-left:4px}
 .insbox{background:var(--hi);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0 14px}
-.insbox h3{font-size:17px;margin:0 0 2px}.insbox h3 em{font-style:normal;color:#8A6400;margin-left:8px}
+.insbox h3{font-size:17px;margin:0 0 2px;display:inline}.insbox>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.insbox>summary::-webkit-details-marker{display:none}.insbox>summary::before{content:"▸";color:#8A6400;font-size:14px;transition:transform .15s}.insbox[open]>summary::before{transform:rotate(90deg)}.insbox[open]>summary{margin-bottom:0}.insum{font-size:13px}.news details.insbox{padding:12px 16px;border:1px solid var(--accent);border-radius:12px}.news details.insbox>summary{padding:0}.insbox h3 em{font-style:normal;color:#8A6400;margin-left:8px}
 .insbox p{margin:0 0 6px;font-size:13px}.bs{display:inline-block;padding:0 6px;margin-right:6px;border-radius:4px;font-size:12px;font-weight:700;line-height:18px;vertical-align:1px;white-space:nowrap}.bs.b{background:var(--up);color:#fff}.bs.s{background:var(--dn);color:#fff}.bs.t{background:#DCE3DF;color:#4A5754}.insbox table{background:transparent}.instab td{vertical-align:top}.insbox ul{margin:0;padding-left:1.3em}.insbox li{margin:5px 0}
 .key ol{font-size:17px}.key li{margin:8px 0}
 </style>
@@ -556,6 +556,9 @@ $('ivsub').addEventListener('click',e=>{const b=e.target.closest('.wtab');if(!b)
 $('iwsub').addEventListener('click',e=>{const b=e.target.closest('.wtab');if(!b)return;
   iwK=iwK==='call'?'put':'call'; const sp=b.querySelector('span'); sp.className=iwK==='call'?'up':'dn'; sp.textContent=iwK==='call'?'認購':'認售';
   const day=DATA.days.find(d=>d.date===cur); if(day)renderIntra(day)});
+const insOpen=()=>{try{return localStorage.getItem('dash_ins')!=='0'}catch(e){return true}};
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('insbox'))return;
+  try{localStorage.setItem('dash_ins',d.open?'1':'0')}catch(x){} const t=d.querySelector('.insum');if(t)t.textContent=t.textContent.replace(/點一下(收起|展開)$/,'點一下'+(d.open?'收起':'展開'))},true);
 function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
   const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
@@ -570,7 +573,7 @@ function newsB(n){
     IR.map(r=>{const gen=/一般交易/.test(r.method);return `<tr><td class="l">${nameBtn(r)}</td><td class="l">${gen||/鉅額|盤後/.test(r.method)?'<span class="bs s">賣出</span>':'<span class="bs t">轉讓</span>'}</td><td class="l">${esc(r.role)}<br><span class="mu" style="font-size:12px">${esc(r.person)}</span></td><td class="l ${gen?'':'mu'}" style="${gen?'font-weight:600':''}">${esc(r.method.replace(/\(.*\)/,''))}${r.to?`<br><span class="mu" style="font-size:12px">受讓：${esc(r.to)}</span>`:''}</td><td><b>${num(r.lots,0)}</b></td><td>${r.pct==null?'—':num(r.pct,1)}</td><td>${r.daymax?num(r.daymax,0):'—'}</td><td>${num(r.held,0)}</td><td class="l">${md(r.start)}～${md(r.end)}</td></tr>`}).join('')}</tbody></table></div>`:
     (n.insider?`<p class="mu" style="margin:4px 0">公開資訊觀測站 ${md(n.insider.date)} 出表：沒有內部人申報轉讓。</p>`:'');
   const cnt=IR.length+hits.length;
-  const box=(IR.length||hits.length)?`<div class="insbox"><h3>內部人申報／大股東買賣<em>${cnt}</em></h3>${itab}${hits.length?`<p class="mu" style="margin:10px 0 4px">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息：</p><ul>${hits.map(t=>{const b=/買進|增持|加碼|買回|申報買/.test(t), x=/轉讓|賣出|處分|出售|減持|申讓/.test(t);return `<li>${b?'<span class="bs b">買</span>':''}${x?'<span class="bs s">賣</span>':''}${esc(t)}</li>`}).join('')}</ul>`:''}</div>`:'';
+  const box=(IR.length||hits.length)?`<details class="insbox" ${insOpen()?'open':''}><summary><h3>內部人申報／大股東買賣<em>${cnt}</em></h3><span class="mu insum">${IR.length?`申報轉讓 ${IR.length} 筆`:''}${IR.length&&hits.length?'・':''}${hits.length?`新聞 ${hits.length} 則`:''}・點一下${insOpen()?'收起':'展開'}</span></summary>${itab}${hits.length?`<p class="mu" style="margin:10px 0 4px">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息：</p><ul>${hits.map(t=>{const b=/買進|增持|加碼|買回|申報買/.test(t), x=/轉讓|賣出|處分|出售|減持|申讓/.test(t);return `<li>${b?'<span class="bs b">買</span>':''}${x?'<span class="bs s">賣</span>':''}${esc(t)}</li>`}).join('')}</ul>`:''}</details>`:'';
   return box+n.sections.map((s,i)=>{
     const ins=/內部人|大股東/.test(s.title);
     const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(i===0?'<ol>':'<ul>')+g.items.map(li).join('')+(i===0?'</ol>':'</ul>')).join('');
