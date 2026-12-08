@@ -173,7 +173,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
 <div class="bigcard" id="topcard">
@@ -370,6 +370,19 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <ul style="margin:0;padding-left:1.3em"><li><span class="rk r3">已達標準</span> 依今天的注意紀錄已達上面任一條件，處置公告可能稍晚發布。</li><li><span class="rk r2">明天可能處置</span> 明天再被列注意一次就會達標（第 1 款的條件要明天也是第 1 款）。</li><li><span class="rk r1">接近處置</span> 還差 2 次。</li><li>其他表格股票名稱旁：<span class="dtag">處置中</span>、<span class="dtag n">注意3</span>（今天被列注意，連續第 3 天）。</li></ul>
   <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
   </div></section>
+</div>
+<div class="bigcard folded" id="bselcard">
+<section class="panel on" data-g="bsel" style="padding-top:14px"><h2>布林選股</h2>
+  <p class="hint" id="bsAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">條件：收盤價 10～150 元、最近 10 日平均成交量 &gt; 2,000 張。依收盤價在布林通道的位置分三類・點欄位名稱可排序</p>
+  <p class="legend">布林通道＝20 日均價（月線，中軌）± 2 個標準差。<b>距上軌%</b>＝收盤 ÷ 上軌 − 1；<b>月線乖離%</b>＝收盤 ÷ 月線 − 1；<b>距下軌%</b>＝收盤 ÷ 下軌 − 1（正數＝在線之上、負數＝在線之下）。通道很窄的股票可能同時符合兩類，會在「也在」欄標示。通道寬度＝(上軌 − 下軌) ÷ 月線；月線斜率＝月線 5 天的漲幅%。股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 隨融資日報更新。僅供參考，非投資建議。</p>
+  <nav class="wsub" id="bssub" role="tablist" aria-label="布林選股分類">
+    <button class="wtab" data-bs="upper" aria-selected="true">上軌 −1%～+5%<em id="nbs_upper"></em></button><button class="wtab" data-bs="mid">月線 ±5%<em id="nbs_mid"></em></button><button class="wtab" data-bs="lower">下軌 +1%～−5%<em id="nbs_lower"></em></button></nav>
+  <style>#bssub .wtab em{font-style:normal;font-weight:700;margin-left:6px}.bspane{display:none}.bspane.on{display:block}</style>
+  <div class="bspane" data-bs="upper"><p class="mu" style="font-size:13.5px;margin:0 0 8px">收盤在上軌下方 1% 到上方 5% 之間（貼著或剛突破上軌）。依距上軌排序（越高越前面）。</p><div class="scroll" id="bsT_upper"></div></div>
+  <div class="bspane" data-bs="mid"><p class="mu" style="font-size:13.5px;margin:0 0 8px">收盤在月線（中軌）上下 5% 以內。依離月線遠近排序（越貼近越前面）。</p><div class="scroll" id="bsT_mid"></div></div>
+  <div class="bspane" data-bs="lower"><p class="mu" style="font-size:13.5px;margin:0 0 8px">收盤在下軌上方 1% 到下方 5% 之間（貼著或跌破下軌）。依距下軌排序（越低越前面）。</p><div class="scroll" id="bsT_lower"></div></div>
+</section>
 </div>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
@@ -619,7 +632,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-  renderIntra(day); renderDisp(day);
+  renderIntra(day); renderDisp(day); renderBsel(day);
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -856,7 +869,7 @@ document.body.addEventListener('click',e=>{
 // 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
 document.querySelectorAll('.panel').forEach(pn=>{
   const h=pn.querySelector('h2'); if(!h)return;
-  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot');
+  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof');
   if(!tips.length)return;
   const row=document.createElement('div'); row.className='ttl'; h.before(row); row.appendChild(h);
   const d=document.createElement('details'); d.className='info';
@@ -901,6 +914,22 @@ function bollT(rows,g){
   return `<table><thead><tr><th class="l">股票</th><th>回月線</th><th>開口日</th><th>${g==='down'||g==='top'?'最近碰上軌':'最近回月線'}</th><th>收盤</th><th>漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="上軌 ÷ 收盤 − 1；負數＝收盤已在上軌之上">距上軌%</th><th title="(上軌 − 下軌) ÷ 月線">通道<br>寬度%</th><th title="20 日均價 5 天的漲幅">月線斜率<br>(5日%)</th><th>20日均量</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${kt(r)}</td><td>${md(r.ev)}</td><td>${md(g==='down'||g==='top'?r.ud:r.td)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${bias(r.b20)}</td><td>${sg(r.toUp,1)}</td><td>${num(r.bw,1)}</td><td>${sg(r.s20,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
 }
+const BSN={upper:'上軌',mid:'月線',lower:'下軌'};
+function bselT(rows,g){
+  if(rows==null)return '<p class="empty">這一天的收盤資料還沒產生（每個交易日約 21:40 更新）。</p>';
+  if(!rows.length)return '<p class="empty">這一天沒有符合的股票。</p>';
+  const B=(k,v)=>g===k?`<b>${sg(v,2)}</b>`:sg(v,2);
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="收盤 ÷ 上軌 − 1">距上軌%</th><th title="收盤 ÷ 月線 − 1">月線<br>乖離%</th><th title="收盤 ÷ 下軌 − 1">距下軌%</th><th title="(上軌 − 下軌) ÷ 月線">通道<br>寬度%</th><th title="月線 5 天的漲幅">月線斜率<br>(5日%)</th><th>10日均量</th><th>融資增減幅%</th><th class="l">也在</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${B('upper',r.dU)}</td><td>${B('mid',r.b20)}</td><td>${B('lower',r.dL)}</td><td>${num(r.bw,1)}</td><td>${sg(r.s20,2)}</td><td>${num(r.vol10,0)}</td><td>${sg(r.mbal,1)}</td><td class="l">${(r.also||[]).map(k=>`<span class="tg">${BSN[k]}</span>`).join('')}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderBsel(day){
+  const S=day.bsel, f=fmt(day.date);
+  $('bsAsof').textContent=S?`資料日期：${f.md}（${f.wd}）收盤`:'';
+  for(const k of ['upper','mid','lower']){$('bsT_'+k).innerHTML=bselT(S?S[k]:null,k); $('nbs_'+k).textContent=S?.n?S.n[k]:''}
+}
+function showBS(b){document.querySelectorAll('#bssub .wtab').forEach(x=>x.setAttribute('aria-selected',x.dataset.bs===b));document.querySelectorAll('.bspane').forEach(x=>x.classList.toggle('on',x.dataset.bs===b));try{localStorage.setItem('dash_pbs',b)}catch(e){}}
+$('bssub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)showBS(t.dataset.bs)});
+{let b0='upper';try{b0=localStorage.getItem('dash_pbs')||'upper'}catch(e){} if(!BSN[b0])b0='upper'; showBS(b0)}
 function showB(b){document.querySelectorAll('#bsub .wtab').forEach(x=>x.setAttribute('aria-selected',x.dataset.b===b));document.querySelectorAll('.bpane').forEach(x=>x.classList.toggle('on',x.dataset.b===b));try{localStorage.setItem('dash_pb',b)}catch(e){}}
 $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)showB(t.dataset.b)});
 {let b0='top';try{b0=localStorage.getItem('dash_pb')||'top'}catch(e){} showB(b0)}

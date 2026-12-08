@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import strong  # noqa: E402
 import boll  # noqa: E402
+import bsel  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -376,6 +377,7 @@ def main():
             d["boll"]["asof"] = {"date": d["date"], "label": "正式收盤資料"}
         elif live and live.get("date") == d["date"]:
             d["boll"] = live["groups"]
+        d["bsel"] = bsel.groups(d["date"], all_d) if d["date"] in all_d else None
         d["intra"] = intra if intra and intra.get("date") == d["date"] else None
         dp = ROOT / "data" / "disposal" / f"{d['date']}.json"
         d["disp"] = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else None
@@ -431,6 +433,8 @@ def main():
             codes |= {x["code"] for x in ((d.get("intra") or {}).get("warrant") or {}).get(k) or []}
         for k in ("top", "down", "up", "near"):
             codes |= {x["code"] for x in (d.get("boll") or {}).get(k) or []}
+        for k in ("upper", "mid", "lower"):
+            codes |= {x["code"] for x in (d.get("bsel") or {}).get(k) or []}
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:
