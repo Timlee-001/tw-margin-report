@@ -82,9 +82,13 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 <style>
 /* 電腦版：左側選單 */
 .side{display:none}
-.flipb{display:none;margin-left:10px;vertical-align:3px;border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:3px 12px;min-height:30px;cursor:pointer;font-size:13px;font-weight:600;color:var(--blue);font-family:inherit}
-.flipb:hover{background:var(--hi);border-color:var(--accent)}
-.flipb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg{display:none;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane);vertical-align:middle}
+.segb{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 16px;min-height:36px;font-size:16px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center}
+.segb+.segb{border-left:1px solid var(--line)}
+.segb:hover{background:#EDF1EE;color:var(--ink)}
+.segb[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}
+.segb.u[aria-pressed=false]{color:#B4574F}.segb.d[aria-pressed=false]{color:#3F7A5A}
+.segb:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .masub{display:none}
 @media(min-width:1000px){
   main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
@@ -93,7 +97,8 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
   #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp{display:none!important}
   .bigcard{margin-top:16px!important;padding-top:4px}
   .masub{display:flex}
-  .flipb{display:inline-block}
+  .seg{display:inline-flex}
+  h2 .t0:has(+ .seg){display:none}
   footer.wrap,.top .wrap{max-width:1480px}
   .side{margin-top:32px}
 }
@@ -249,13 +254,13 @@ details.info .ibox p{margin:4px 0}
   <button class="ptab pair" data-p="wtop" data-a="wtop" data-b="wbot" title="再點一下切換增加／減少"><span class="sa u">集保大戶增加<em id="c_wtop"></em></span><span class="sb d">集保大戶減少<em id="c_wbot"></em></span></button>
   <button class="ptab" data-p="warr">權證籌碼</button>
 </nav>
-<section class="panel" data-p="surge"><h2 class="up">爆量上漲股<button type="button" class="flipb" data-to="fall">⇄ 切換成下跌</button></h2>
+<section class="panel" data-p="surge"><h2 class="up"><span class="t0">爆量上漲股</span><span class="seg" role="group"><button type="button" class="segb u" data-to="surge" aria-pressed="true">爆量上漲股</button><button type="button" class="segb d" data-to="fall" aria-pressed="false">爆量下跌股</button></span></h2>
   <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="surgeT"></div></section>
-<section class="panel" data-p="fall"><h2 class="dn">爆量下跌股<button type="button" class="flipb" data-to="surge">⇄ 切換成上漲</button></h2>
+<section class="panel" data-p="fall"><h2 class="dn"><span class="t0">爆量下跌股</span><span class="seg" role="group"><button type="button" class="segb u" data-to="surge" aria-pressed="false">爆量上漲股</button><button type="button" class="segb d" data-to="fall" aria-pressed="true">爆量下跌股</button></span></h2>
   <p class="hint">跌幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元（與爆量上漲股相同條件）・「跌但融資增」＝下跌時融資反而增加（有人借錢接刀）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="fallT"></div></section>
-<section class="panel" data-p="inc"><h2 class="up">融資增幅前 20<button type="button" class="flipb" data-to="dec">⇄ 切換成減幅</button></h2>
+<section class="panel" data-p="inc"><h2 class="up"><span class="t0">融資增幅前 20</span><span class="seg" role="group"><button type="button" class="segb u" data-to="inc" aria-pressed="true">融資增幅前 20</button><button type="button" class="segb d" data-to="dec" aria-pressed="false">融資減幅前 20</button></span></h2>
   <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="incT"></div></section>
-<section class="panel" data-p="dec"><h2 class="dn">融資減幅前 20<button type="button" class="flipb" data-to="inc">⇄ 切換成增幅</button></h2>
+<section class="panel" data-p="dec"><h2 class="dn"><span class="t0">融資減幅前 20</span><span class="seg" role="group"><button type="button" class="segb u" data-to="inc" aria-pressed="false">融資增幅前 20</button><button type="button" class="segb d" data-to="dec" aria-pressed="true">融資減幅前 20</button></span></h2>
   <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="decT"></div></section>
 
 <style>
@@ -265,9 +270,9 @@ details.info .ibox p{margin:4px 0}
 .wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
 </style>
-<section class="panel" data-p="bpos"><h2 class="up">正乖離前 20（股價高於月線最多）<button type="button" class="flipb" data-to="bneg">⇄ 切換成負乖離</button></h2>
+<section class="panel" data-p="bpos"><h2 class="up"><span class="t0">正乖離前 20（股價高於月線最多）</span><span class="seg" role="group"><button type="button" class="segb u" data-to="bpos" aria-pressed="true">正乖離前 20</button><button type="button" class="segb d" data-to="bneg" aria-pressed="false">負乖離前 20</button></span></h2>
   <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真・大戶增減＝集保 400 張以上大戶最近一週（週五資料）持股變化，每週六更新</p><div class="scroll" id="bposT"></div></section>
-<section class="panel" data-p="bneg"><h2 class="dn">負乖離前 20（股價低於月線最多）<button type="button" class="flipb" data-to="bpos">⇄ 切換成正乖離</button></h2>
+<section class="panel" data-p="bneg"><h2 class="dn"><span class="t0">負乖離前 20（股價低於月線最多）</span><span class="seg" role="group"><button type="button" class="segb u" data-to="bpos" aria-pressed="false">正乖離前 20</button><button type="button" class="segb d" data-to="bneg" aria-pressed="true">負乖離前 20</button></span></h2>
   <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真・大戶增減＝集保 400 張以上大戶最近一週（週五資料）持股變化，每週六更新</p><div class="scroll" id="bnegT"></div></section>
 <section class="panel" data-p="warr"><h2>權證籌碼</h2>
   <p class="hint" id="whead2"></p>
@@ -282,10 +287,10 @@ details.info .ibox p{margin:4px 0}
   ・<b>偏多：避險買超</b>／<b>偏空：避險賣超</b>：依「避險金額」排名，代表當天透過權證「方向」最明顯的股票（買超≈投資人淨買認購或賣認售；賣超反之）。<br>
   ・<b>認購成交熱度</b>／<b>認售成交熱度</b>：把同一檔股票所有認購（含牛證）或認售（含熊證）權證的成交金額加總後排名，代表市場「關注度」最高的股票。熱度只看成交金額，<b>不分買或賣</b>：認購很熱、但避險是賣超，常是投資人在賣出手上的認購（獲利了結或停損）；認購很熱、避險也是買超，才比較像有人在追買。<br>
   ・認售成交金額通常遠小於認購，所以認售熱度榜的金額小很多是正常的。</p></section>
-<section class="panel" data-p="wtop"><h2 class="up">集保大戶增加前 20<button type="button" class="flipb" data-to="wbot">⇄ 切換成減少</button></h2>
+<section class="panel" data-p="wtop"><h2 class="up"><span class="t0">集保大戶增加前 20</span><span class="seg" role="group"><button type="button" class="segb u" data-to="wtop" aria-pressed="true">集保大戶增加前 20</button><button type="button" class="segb d" data-to="wbot" aria-pressed="false">集保大戶減少前 20</button></span></h2>
   <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wtopT"></div>
   <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
-<section class="panel" data-p="wbot"><h2 class="dn">集保大戶減少前 20<button type="button" class="flipb" data-to="wtop">⇄ 切換成增加</button></h2>
+<section class="panel" data-p="wbot"><h2 class="dn"><span class="t0">集保大戶減少前 20</span><span class="seg" role="group"><button type="button" class="segb u" data-to="wtop" aria-pressed="false">集保大戶增加前 20</button><button type="button" class="segb d" data-to="wbot" aria-pressed="true">集保大戶減少前 20</button></span></h2>
   <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wbotT"></div>
   <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
 
@@ -350,9 +355,9 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">兩線上彎、股價穩穩站在月線之上的標準多頭股・依季線斜率排序（越陡越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="saboveT"></div></section>
 <section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
-<section class="panel" data-p="smf1" data-g="strong"><h2 class="up">主力買超（近一日）<button type="button" class="flipb" data-to="smf5">⇄ 切換成近五日</button></h2>
+<section class="panel" data-p="smf1" data-g="strong"><h2 class="up"><span class="t0">主力買超（近一日）</span><span class="seg" role="group"><button type="button" class="segb " data-to="smf1" aria-pressed="true">主力買超（近一日）</button><button type="button" class="segb " data-to="smf5" aria-pressed="false">主力買超（近五日）</button></span></h2>
   <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔・再點一次分頁切換近五日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
-<section class="panel" data-p="smf5" data-g="strong"><h2 class="up">主力買超（近五日）<button type="button" class="flipb" data-to="smf1">⇄ 切換成近一日</button></h2>
+<section class="panel" data-p="smf5" data-g="strong"><h2 class="up"><span class="t0">主力買超（近五日）</span><span class="seg" role="group"><button type="button" class="segb " data-to="smf1" aria-pressed="false">主力買超（近一日）</button><button type="button" class="segb " data-to="smf5" aria-pressed="true">主力買超（近五日）</button></span></h2>
   <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔・再點一次分頁切換近一日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
@@ -386,7 +391,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <nav class="ptabs" id="ptabsDisp" role="tablist" aria-label="處置">
   <button class="ptab pair" data-p="dact" data-a="dact" data-b="dnot" title="再點一下切換處置中／注意股"><span class="sa">處置中<em id="c_dact"></em></span><span class="sb">注意股<em id="c_dnot"></em></span></button>
 </nav>
-<section class="panel" data-p="dact" data-g="disp"><h2>處置中<button type="button" class="flipb" data-to="dnot">⇄ 切換成注意股</button></h2>
+<section class="panel" data-p="dact" data-g="disp"><h2><span class="t0">處置中</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="true">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="false">注意股</button></span></h2>
   <p class="hint">目前正在處置（或已公布、即將開始處置）的個股與 ETF・再點一次分頁切換「注意股」・剩餘天數以平日估算</p>
   <div class="legend rules" style="max-width:76ch;line-height:1.75;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)">
   <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
@@ -407,7 +412,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
   </div>
   <div class="scroll" id="dactT"></div></section>
-<section class="panel" data-p="dnot" data-g="disp"><h2>注意股與處置風險<button type="button" class="flipb" data-to="dact">⇄ 切換成處置中</button></h2>
+<section class="panel" data-p="dnot" data-g="disp"><h2><span class="t0">注意股與處置風險</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="false">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="true">注意股</button></span></h2>
   <p class="hint">今天被公布注意的股票，加上近期注意次數多、接近處置的股票・依風險排序・再點一次分頁切換「處置中」</p>
   <div class="legend rules" style="max-width:76ch;line-height:1.75;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)">
   <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
@@ -1030,7 +1035,7 @@ function goSide(k){
   }
   drawSide(); syncMa(); window.scrollTo({top:0});
 }
-document.addEventListener('click',e=>{const f=e.target.closest('.flipb');if(f){e.stopPropagation();showP(f.dataset.to);drawSide()}},true);
+document.addEventListener('click',e=>{const f=e.target.closest('.segb');if(f){e.stopPropagation();showP(f.dataset.to);drawSide()}},true);
 $('side').addEventListener('click',e=>{const g=e.target.closest('button[data-grp]');
   if(g){const k=g.dataset.grp;FOLD[k]=!FOLD[k];try{localStorage.setItem('dash_fold',JSON.stringify(FOLD))}catch(x){}drawSide();$('side').querySelector(`button[data-grp="${k}"]`)?.focus();return}
   const b=e.target.closest('button[data-side]');if(b)goSide(b.dataset.side)});
