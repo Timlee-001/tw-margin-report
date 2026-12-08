@@ -82,6 +82,9 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 <style>
 /* 電腦版：左側選單 */
 .side{display:none}
+.flipb{display:none;margin-left:10px;vertical-align:3px;border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:3px 12px;min-height:30px;cursor:pointer;font-size:13px;font-weight:600;color:var(--blue);font-family:inherit}
+.flipb:hover{background:var(--hi);border-color:var(--accent)}
+.flipb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .masub{display:none}
 @media(min-width:1000px){
   main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
@@ -90,17 +93,21 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
   #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp{display:none!important}
   .bigcard{margin-top:16px!important;padding-top:4px}
   .masub{display:flex}
+  .flipb{display:inline-block}
   footer.wrap,.top .wrap{max-width:1480px}
   .side{margin-top:32px}
 }
-.side h3{margin:8px 0 0}
-.side h3 .grp{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;padding:6px 14px 6px 16px;min-height:30px}
-.side h3 .grp .chev{font-size:11px;color:var(--teal);transition:transform .15s;display:inline-block}
+.side h3{margin:0;border-top:1px solid var(--line)}
+.side h3:first-of-type{margin-top:6px}
+.side h3 .grp{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:.04em;padding:10px 14px 6px 14px;min-height:34px;gap:6px}
+.side h3 .grp .chev{font-size:10px;color:var(--mute);width:12px;display:inline-block;transition:transform .15s}
 .side h3 .grp[aria-expanded=false] .chev{transform:rotate(-90deg)}
-.side h3 .grp.has{color:var(--blue)}
+.side h3 .grp[aria-expanded=false]{padding-bottom:10px}
+.side h3 .grp .dot{font-size:8px;color:var(--blue);vertical-align:2px;margin-left:4px}
+.side .gbody{padding-bottom:6px}
 .side .gbody[hidden]{display:none}
-.side button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:7px 14px 7px 22px;min-height:36px;cursor:pointer;font-size:15px;color:var(--ink);border-left:3px solid transparent}
-.side button.top{font-weight:700;padding-left:16px;font-size:16px}
+.side button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:6px 14px 6px 32px;min-height:34px;cursor:pointer;font-size:15px;color:#3E4A48;border-left:3px solid transparent}
+.side button.top{font-weight:700;padding:10px 14px 10px 32px;font-size:14.5px;color:var(--ink)}
 .side button:hover{background:var(--pane)}
 .side button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .side button[aria-current=true]{background:#E4ECEA;border-left-color:var(--blue);color:var(--blue);font-weight:700}
@@ -187,7 +194,8 @@ details.info{display:contents}
 details.info summary{list-style:none;cursor:pointer;font-size:13px;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;min-height:28px;display:inline-flex;align-items:center;gap:4px;user-select:none}
 details.info summary::-webkit-details-marker{display:none}
 details.info[open] summary{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
-details.info .ibox{flex-basis:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
+details.info::details-content{flex:0 0 100%}
+details.info .ibox{flex:0 0 100%;min-width:min(60vw,100%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
 details.info .ibox p{margin:4px 0}
 .ptab.pair .sb{display:none}.ptab.pair.flip .sa{display:none}.ptab.pair.flip .sb{display:inline}
 .ptab .sw{font-style:normal;margin-left:6px;font-size:13px;color:var(--mute);opacity:.55}
@@ -240,13 +248,13 @@ details.info .ibox p{margin:4px 0}
   <button class="ptab pair" data-p="wtop" data-a="wtop" data-b="wbot" title="再點一下切換增加／減少"><span class="sa u">集保大戶增加<em id="c_wtop"></em></span><span class="sb d">集保大戶減少<em id="c_wbot"></em></span></button>
   <button class="ptab" data-p="warr">權證籌碼</button>
 </nav>
-<section class="panel" data-p="surge"><h2 class="up">爆量上漲股</h2>
+<section class="panel" data-p="surge"><h2 class="up">爆量上漲股<button type="button" class="flipb" data-to="fall">⇄ 切換成下跌</button></h2>
   <p class="hint">漲幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元・點欄位名稱可排序（大→小、小→大、原順序）</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="surgeT"></div></section>
-<section class="panel" data-p="fall"><h2 class="dn">爆量下跌股</h2>
+<section class="panel" data-p="fall"><h2 class="dn">爆量下跌股<button type="button" class="flipb" data-to="surge">⇄ 切換成上漲</button></h2>
   <p class="hint">跌幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元（與爆量上漲股相同條件）・「跌但融資增」＝下跌時融資反而增加（有人借錢接刀）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="fallT"></div></section>
-<section class="panel" data-p="inc"><h2 class="up">融資增幅前 20</h2>
+<section class="panel" data-p="inc"><h2 class="up">融資增幅前 20<button type="button" class="flipb" data-to="dec">⇄ 切換成減幅</button></h2>
   <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="incT"></div></section>
-<section class="panel" data-p="dec"><h2 class="dn">融資減幅前 20</h2>
+<section class="panel" data-p="dec"><h2 class="dn">融資減幅前 20<button type="button" class="flipb" data-to="inc">⇄ 切換成增幅</button></h2>
   <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="decT"></div></section>
 
 <style>
@@ -256,9 +264,9 @@ details.info .ibox p{margin:4px 0}
 .wtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tg.wl{background:var(--up);color:#fff;border-color:var(--up)}.tg.ws{background:var(--dn);color:#fff;border-color:var(--dn)}
 </style>
-<section class="panel" data-p="bpos"><h2 class="up">正乖離前 20（股價高於月線最多）</h2>
+<section class="panel" data-p="bpos"><h2 class="up">正乖離前 20（股價高於月線最多）<button type="button" class="flipb" data-to="bneg">⇄ 切換成負乖離</button></h2>
   <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真・大戶增減＝集保 400 張以上大戶最近一週（週五資料）持股變化，每週六更新</p><div class="scroll" id="bposT"></div></section>
-<section class="panel" data-p="bneg"><h2 class="dn">負乖離前 20（股價低於月線最多）</h2>
+<section class="panel" data-p="bneg"><h2 class="dn">負乖離前 20（股價低於月線最多）<button type="button" class="flipb" data-to="bpos">⇄ 切換成正乖離</button></h2>
   <p class="hint">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價・條件：最近 5 日平均成交 &gt; 3,000 張、收盤 &lt; 500 元（上市＋上櫃個股）・點欄位名稱可排序・注意：股價未還原除權息，除權息前後的乖離會失真・大戶增減＝集保 400 張以上大戶最近一週（週五資料）持股變化，每週六更新</p><div class="scroll" id="bnegT"></div></section>
 <section class="panel" data-p="warr"><h2>權證籌碼</h2>
   <p class="hint" id="whead2"></p>
@@ -273,10 +281,10 @@ details.info .ibox p{margin:4px 0}
   ・<b>偏多：避險買超</b>／<b>偏空：避險賣超</b>：依「避險金額」排名，代表當天透過權證「方向」最明顯的股票（買超≈投資人淨買認購或賣認售；賣超反之）。<br>
   ・<b>認購成交熱度</b>／<b>認售成交熱度</b>：把同一檔股票所有認購（含牛證）或認售（含熊證）權證的成交金額加總後排名，代表市場「關注度」最高的股票。熱度只看成交金額，<b>不分買或賣</b>：認購很熱、但避險是賣超，常是投資人在賣出手上的認購（獲利了結或停損）；認購很熱、避險也是買超，才比較像有人在追買。<br>
   ・認售成交金額通常遠小於認購，所以認售熱度榜的金額小很多是正常的。</p></section>
-<section class="panel" data-p="wtop"><h2 class="up">集保大戶增加前 20</h2>
+<section class="panel" data-p="wtop"><h2 class="up">集保大戶增加前 20<button type="button" class="flipb" data-to="wbot">⇄ 切換成減少</button></h2>
   <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wtopT"></div>
   <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
-<section class="panel" data-p="wbot"><h2 class="dn">集保大戶減少前 20</h2>
+<section class="panel" data-p="wbot"><h2 class="dn">集保大戶減少前 20<button type="button" class="flipb" data-to="wtop">⇄ 切換成增加</button></h2>
   <p class="hint whint"></p><nav class="wtabs" role="tablist" aria-label="週別"></nav><div class="scroll" id="wbotT"></div>
   <p class="hint" style="margin-top:10px">「偏多觀察」＝大戶增加且本週融資減少；「偏空觀察」＝大戶減少且本週融資增加。「股數變動」＝集保總股數變動 ≥0.5%，可能是增資／減資，大戶張數變化不一定來自買賣。點欄位名稱可排序。</p></section>
 
@@ -341,9 +349,9 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">兩線上彎、股價穩穩站在月線之上的標準多頭股・依季線斜率排序（越陡越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="saboveT"></div></section>
 <section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
-<section class="panel" data-p="smf1" data-g="strong"><h2 class="up">主力買超（近一日）</h2>
+<section class="panel" data-p="smf1" data-g="strong"><h2 class="up">主力買超（近一日）<button type="button" class="flipb" data-to="smf5">⇄ 切換成近五日</button></h2>
   <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔・再點一次分頁切換近五日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
-<section class="panel" data-p="smf5" data-g="strong"><h2 class="up">主力買超（近五日）</h2>
+<section class="panel" data-p="smf5" data-g="strong"><h2 class="up">主力買超（近五日）<button type="button" class="flipb" data-to="smf1">⇄ 切換成近一日</button></h2>
   <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔・再點一次分頁切換近一日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
@@ -376,16 +384,10 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <div class="bigcard folded" id="dispcard">
 <nav class="ptabs" id="ptabsDisp" role="tablist" aria-label="處置">
   <button class="ptab pair" data-p="dact" data-a="dact" data-b="dnot" title="再點一下切換處置中／注意股"><span class="sa">處置中<em id="c_dact"></em></span><span class="sb">注意股<em id="c_dnot"></em></span></button>
-  <button class="ptab" data-p="drule">處置條件說明</button>
 </nav>
-<section class="panel" data-p="dact" data-g="disp"><h2>處置中</h2>
+<section class="panel" data-p="dact" data-g="disp"><h2>處置中<button type="button" class="flipb" data-to="dnot">⇄ 切換成注意股</button></h2>
   <p class="hint">目前正在處置（或已公布、即將開始處置）的個股與 ETF・再點一次分頁切換「注意股」・剩餘天數以平日估算</p>
-  <div class="scroll" id="dactT"></div></section>
-<section class="panel" data-p="dnot" data-g="disp"><h2>注意股與處置風險</h2>
-  <p class="hint">今天被公布注意的股票，加上近期注意次數多、接近處置的股票・依風險排序・再點一次分頁切換「處置中」</p>
-  <div class="scroll" id="dnotT"></div></section>
-<section class="panel" data-p="drule" data-g="disp"><h2>處置條件說明</h2>
-  <div class="rules" style="max-width:76ch;line-height:1.75">
+  <div class="legend rules" style="max-width:76ch;line-height:1.75;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)">
   <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
   <p style="margin:0 0 6px">證交所、櫃買中心每天收盤後公布「注意股」。同一檔股票被公布注意達到下列<b>任一</b>條件，隔天起就會被<b>處置</b>（2026/8/10 起新制）：</p>
   <table><thead><tr><th class="l">條件</th><th class="l">說明</th></tr></thead><tbody>
@@ -402,7 +404,30 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <h3 style="margin:14px 0 4px">本頁的標記</h3>
   <ul style="margin:0;padding-left:1.3em"><li><span class="rk r3">已達標準</span> 依今天的注意紀錄已達上面任一條件，處置公告可能稍晚發布。</li><li><span class="rk r2">明天可能處置</span> 明天再被列注意一次就會達標（第 1 款的條件要明天也是第 1 款）。</li><li><span class="rk r1">接近處置</span> 還差 2 次。</li><li>其他表格股票名稱旁：<span class="dtag">處置中</span>、<span class="dtag n">注意3</span>（今天被列注意，連續第 3 天）。</li></ul>
   <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
-  </div></section>
+  </div>
+  <div class="scroll" id="dactT"></div></section>
+<section class="panel" data-p="dnot" data-g="disp"><h2>注意股與處置風險<button type="button" class="flipb" data-to="dact">⇄ 切換成處置中</button></h2>
+  <p class="hint">今天被公布注意的股票，加上近期注意次數多、接近處置的股票・依風險排序・再點一次分頁切換「處置中」</p>
+  <div class="legend rules" style="max-width:76ch;line-height:1.75;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)">
+  <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
+  <p style="margin:0 0 6px">證交所、櫃買中心每天收盤後公布「注意股」。同一檔股票被公布注意達到下列<b>任一</b>條件，隔天起就會被<b>處置</b>（2026/8/10 起新制）：</p>
+  <table><thead><tr><th class="l">條件</th><th class="l">說明</th></tr></thead><tbody>
+  <tr><td class="l"><b>① 連續 3 個營業日</b></td><td class="l">都因<b>第 1 款</b>被公布注意（第 1 款：最近 6 個營業日累積漲跌幅過大）</td></tr>
+  <tr><td class="l"><b>② 連續 5 個營業日</b></td><td class="l">因第 1～8 款任一款被公布注意</td></tr>
+  <tr><td class="l"><b>③ 10 個營業日內 6 天</b></td><td class="l">最近 10 個營業日內，有 6 天因第 1～8 款被公布注意</td></tr>
+  <tr><td class="l"><b>④ 30 個營業日內 12 天</b></td><td class="l">最近 30 個營業日內，有 12 天因第 1～8 款被公布注意</td></tr>
+  </tbody></table>
+  <p style="margin:6px 0">即使沒達到上述條件，交易所也可以因其他異常情形開會決議直接處置。</p>
+  <h3 style="margin:14px 0 4px">注意股常見款別</h3>
+  <ul style="margin:0;padding-left:1.3em"><li>第 1 款：最近 6 個營業日累積漲跌幅過大（並有價差門檻）</li><li>第 2 款：最近 30／60／90 個營業日起迄漲跌幅過大</li><li>第 3 款：當日成交量是最近 60 日均量的好幾倍</li><li>第 4 款：當日週轉率過高</li><li>第 5～8 款：本益比、股價淨值比、券商或單一投資人集中買賣等異常</li><li>第 9 款以後：當沖比率過高等其他情形（不計入上面②～④的次數）</li></ul>
+  <h3 style="margin:14px 0 4px">處置之後</h3>
+  <ul style="margin:0;padding-left:1.3em"><li>處置期間：第 1 次、第 2 次以上都是 <b>5 個營業日</b>；計算期間內同時因當沖占比過高被列注意者為 <b>7 個營業日</b>。</li><li>撮合方式：改由人工管制撮合，<b>約每 2 分鐘撮合一次</b>。</li><li>第一次處置：單筆 10 張或當日累計 30 張以上的委託，要先收足款券。</li><li>再次處置（最近 30 個營業日內曾被處置）：<b>所有委託</b>都要先收足款券。</li><li>信用交易：融資要收足自備款、融券要收足保證金。</li></ul>
+  <h3 style="margin:14px 0 4px">本頁的標記</h3>
+  <ul style="margin:0;padding-left:1.3em"><li><span class="rk r3">已達標準</span> 依今天的注意紀錄已達上面任一條件，處置公告可能稍晚發布。</li><li><span class="rk r2">明天可能處置</span> 明天再被列注意一次就會達標（第 1 款的條件要明天也是第 1 款）。</li><li><span class="rk r1">接近處置</span> 還差 2 次。</li><li>其他表格股票名稱旁：<span class="dtag">處置中</span>、<span class="dtag n">注意3</span>（今天被列注意，連續第 3 天）。</li></ul>
+  <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
+  </div>
+  <div class="scroll" id="dnotT"></div></section>
+
 </div>
 <div class="bigcard folded" id="bselcard">
 <section class="panel on" data-g="bsel" style="padding-top:14px"><h2>布林選股</h2>
@@ -938,7 +963,7 @@ $('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');i
 {let pi='ivol';try{pi=localStorage.getItem('dash_pi')||'ivol'}catch(e){} showP(pi)}
 $('ptabsDisp').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
-{let pd='dact';try{pd=localStorage.getItem('dash_pd')||'dact'}catch(e){} showP(pd)}
+{let pd='dact';try{pd=localStorage.getItem('dash_pd')||'dact'}catch(e){} if(pd!=='dnot')pd='dact'; showP(pd)}
 function bollT(rows,g){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足。</p>';
   if(!rows.length)return '<p class="empty">這一天沒有符合的股票。</p>';
@@ -970,9 +995,9 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 // ---- 電腦版左側選單 ----
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
-  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['disp',['處置中','注意股'],'dispcard',['dact','dnot']],['drule','處置條件說明','dispcard',['drule']]]],
-  ['籌碼',[['surge',['爆量上漲','爆量下跌'],'maincard',['surge','fall']],['inc',['融資增幅','融資減幅'],'maincard',['inc','dec']],['wk',['集保大戶增加','集保大戶減少'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超 1日','主力買超 5日'],'strongcard',['smf1','smf5']]]],
-  ['技術線型',[['ma','均線多頭','strongcard',['snear','sabove','sfar']],['bias',['正乖離','負乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
+  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['disp',['處置／注意','處置／注意'],'dispcard',['dact','dnot']]]],
+  ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
+  ['技術線型',[['ma','均線多頭','strongcard',['snear','sabove','sfar']],['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let FOLD={};try{FOLD=JSON.parse(localStorage.getItem('dash_fold')||'{}')}catch(e){}
@@ -985,20 +1010,13 @@ function sideState(){
   return [null,null];
 }
 function drawSide(){
-  const [act,p]=sideState();
+  const [act]=sideState();
   $('side').innerHTML=SIDE.map(([g,xs])=>{
     const one=xs.length===1&&!xs[0][3].length;
-    const fo=!one&&FOLD[g], has=fo&&xs.some(x=>x[0]===act);
-    return (one?'':`<h3><button type="button" class="grp${has?' has':''}" data-grp="${g}" aria-expanded="${!fo}"><span class="lb">${g}${has?' <span style="font-size:9px;vertical-align:2px" title="目前看的表在這一類">●</span>':''}</span><span class="chev">▼</span></button></h3>`)+`<div class="gbody"${fo?' hidden':''}>`+xs.map(([k,lb,card,ps])=>{
-      const cur=k===act, pair=Array.isArray(lb);
-      const side=pair?(cur?(p===ps[1]?1:0):(onP(ps[1])?1:0)):0;
-      const lab=pair?lb[side]:lb, cp=pair?ps[side]:ps[0];
-      let c=cp?cntOf(cp):'';
-      if(k==='bsel')c=['upper','mid','lower'].map(x=>$('nbs_'+x).textContent).filter(Boolean).join('／');
-      if(k==='ma')c=['snear','sabove','sfar'].map(x=>$('c_'+x).textContent).filter(Boolean).join('／');
-      if(k==='disp'||k==='bsel'||k==='ma')c=c.replace(/<[^>]+>/g,'');
-      const cls=pair&&/^[0-9／]+$/.test(c)?(side?' class="d"':' class="u"'):'';
-      return `<button type="button" data-side="${k}" class="${one?'top':''}" aria-current="${cur}" title="${pair?'再點一下切換'+lb.join('／'):''}"><span class="lb">${esc(lab)}</span>${pair?'<span class="sw">⇄</span>':''}<em${cls}>${c}</em></button>`}).join('')+'</div>'}).join('');
+    if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"><span class="lb">${esc(lb)}</span></button>`}
+    const fo=!!FOLD[g], has=fo&&xs.some(x=>x[0]===act);
+    return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="chev">▼</span><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
+      xs.map(([k,lb])=>{const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('');
 }
 function goSide(k){
   const x=SIDX[k]; if(!x)return; const [act,p]=sideState();
@@ -1010,6 +1028,7 @@ function goSide(k){
   }
   drawSide(); syncMa(); window.scrollTo({top:0});
 }
+document.addEventListener('click',e=>{const f=e.target.closest('.flipb');if(f){e.stopPropagation();showP(f.dataset.to);drawSide()}},true);
 $('side').addEventListener('click',e=>{const g=e.target.closest('button[data-grp]');
   if(g){const k=g.dataset.grp;FOLD[k]=!FOLD[k];try{localStorage.setItem('dash_fold',JSON.stringify(FOLD))}catch(x){}drawSide();$('side').querySelector(`button[data-grp="${k}"]`)?.focus();return}
   const b=e.target.closest('button[data-side]');if(b)goSide(b.dataset.side)});
