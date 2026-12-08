@@ -93,8 +93,12 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
   footer.wrap,.top .wrap{max-width:1480px}
   .side{margin-top:32px}
 }
-.side h3{font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin:12px 16px 4px}
-.side h3:first-child{margin-top:4px}
+.side h3{margin:8px 0 0}
+.side h3 .grp{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;padding:6px 14px 6px 16px;min-height:30px}
+.side h3 .grp .chev{font-size:11px;color:var(--teal);transition:transform .15s;display:inline-block}
+.side h3 .grp[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.side h3 .grp.has{color:var(--blue)}
+.side .gbody[hidden]{display:none}
 .side button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:7px 14px 7px 22px;min-height:36px;cursor:pointer;font-size:15px;color:var(--ink);border-left:3px solid transparent}
 .side button.top{font-weight:700;padding-left:16px;font-size:16px}
 .side button:hover{background:var(--pane)}
@@ -971,6 +975,7 @@ const SIDE=[
   ['技術線型',[['ma','均線多頭','strongcard',['snear','sabove','sfar']],['bias',['正乖離','負乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
+let FOLD={};try{FOLD=JSON.parse(localStorage.getItem('dash_fold')||'{}')}catch(e){}
 const cntOf=p=>{const e=$('c_'+p);return e?e.innerHTML:''};
 const onP=y=>document.querySelector(`.panel[data-p="${y}"]`)?.classList.contains('on');
 function sideState(){
@@ -983,7 +988,8 @@ function drawSide(){
   const [act,p]=sideState();
   $('side').innerHTML=SIDE.map(([g,xs])=>{
     const one=xs.length===1&&!xs[0][3].length;
-    return (one?'':`<h3>${g}</h3>`)+xs.map(([k,lb,card,ps])=>{
+    const fo=!one&&FOLD[g], has=fo&&xs.some(x=>x[0]===act);
+    return (one?'':`<h3><button type="button" class="grp${has?' has':''}" data-grp="${g}" aria-expanded="${!fo}"><span class="lb">${g}${has?' <span style="font-size:9px;vertical-align:2px" title="目前看的表在這一類">●</span>':''}</span><span class="chev">▼</span></button></h3>`)+`<div class="gbody"${fo?' hidden':''}>`+xs.map(([k,lb,card,ps])=>{
       const cur=k===act, pair=Array.isArray(lb);
       const side=pair?(cur?(p===ps[1]?1:0):(onP(ps[1])?1:0)):0;
       const lab=pair?lb[side]:lb, cp=pair?ps[side]:ps[0];
@@ -992,8 +998,8 @@ function drawSide(){
       if(k==='ma')c=['snear','sabove','sfar'].map(x=>$('c_'+x).textContent).filter(Boolean).join('／');
       if(k==='disp'||k==='bsel'||k==='ma')c=c.replace(/<[^>]+>/g,'');
       const cls=pair&&/^[0-9／]+$/.test(c)?(side?' class="d"':' class="u"'):'';
-      return `<button type="button" data-side="${k}" class="${one?'top':''}" aria-current="${cur}" title="${pair?'再點一下切換'+lb.join('／'):''}"><span class="lb">${esc(lab)}</span>${pair?'<span class="sw">⇄</span>':''}<em${cls}>${c}</em></button>`}).join('')}).join('')+
-    '<p class="note">有 ⇄ 的項目，再點一下可切換成對的兩張表。</p>';
+      return `<button type="button" data-side="${k}" class="${one?'top':''}" aria-current="${cur}" title="${pair?'再點一下切換'+lb.join('／'):''}"><span class="lb">${esc(lab)}</span>${pair?'<span class="sw">⇄</span>':''}<em${cls}>${c}</em></button>`}).join('')+'</div>'}).join('')+
+    '<p class="note">有 ⇄ 的項目，再點一下可切換成對的兩張表。點分類名稱可收起或展開。</p>';
 }
 function goSide(k){
   const x=SIDX[k]; if(!x)return; const [act,p]=sideState();
@@ -1005,7 +1011,9 @@ function goSide(k){
   }
   drawSide(); syncMa(); window.scrollTo({top:0});
 }
-$('side').addEventListener('click',e=>{const b=e.target.closest('button[data-side]');if(b)goSide(b.dataset.side)});
+$('side').addEventListener('click',e=>{const g=e.target.closest('button[data-grp]');
+  if(g){const k=g.dataset.grp;FOLD[k]=!FOLD[k];try{localStorage.setItem('dash_fold',JSON.stringify(FOLD))}catch(x){}drawSide();$('side').querySelector(`button[data-grp="${k}"]`)?.focus();return}
+  const b=e.target.closest('button[data-side]');if(b)goSide(b.dataset.side)});
 function syncMa(){const on=['snear','sabove','sfar'].find(onP);
   document.querySelectorAll('.masub .wtab').forEach(b=>b.setAttribute('aria-selected',b.dataset.ma===on))}
 document.addEventListener('click',e=>{const m=e.target.closest('.masub .wtab');if(m){showP(m.dataset.ma);syncMa()} if(!e.target.closest('#side'))setTimeout(drawSide,0)});
