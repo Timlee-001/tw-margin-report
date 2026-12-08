@@ -104,7 +104,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 }
 .side h3{margin:0;border-top:1px solid var(--line)}
 .side h3:first-of-type{margin-top:6px}
-.side h3 .grp{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:.04em;padding:10px 14px 6px 14px;min-height:34px;gap:6px}
+.side h3 .grp{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:.04em;padding:10px 14px 6px 32px;min-height:34px;gap:6px}
 .side h3 .grp .chev{font-size:10px;color:var(--mute);width:12px;display:inline-block;transition:transform .15s}
 .side h3 .grp[aria-expanded=false] .chev{transform:rotate(-90deg)}
 .side h3 .grp[aria-expanded=false]{padding-bottom:10px}
@@ -1007,7 +1007,8 @@ const SIDE=[
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
-let FOLD={};try{FOLD=JSON.parse(localStorage.getItem('dash_fold')||'{}')}catch(e){}
+let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}
+const setOpen=g=>{OPEN=g;try{localStorage.setItem('dash_open',g||'')}catch(e){}};
 const cntOf=p=>{const e=$('c_'+p);return e?e.innerHTML:''};
 const onP=y=>document.querySelector(`.panel[data-p="${y}"]`)?.classList.contains('on');
 function sideState(){
@@ -1021,8 +1022,8 @@ function drawSide(){
   $('side').innerHTML=SIDE.map(([g,xs])=>{
     const one=xs.length===1;
     if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"${Array.isArray(lb)?' title="再點一下切換"':''}><span class="lb">${esc(g)}</span></button>`}
-    const fo=!!FOLD[g], has=fo&&xs.some(x=>x[0]===act);
-    return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="chev">▼</span><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
+    const fo=OPEN!==g, has=fo&&xs.some(x=>x[0]===act);
+    return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
       xs.map(([k,lb])=>{const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('');
 }
 function goSide(k){
@@ -1037,11 +1038,12 @@ function goSide(k){
 }
 document.addEventListener('click',e=>{const f=e.target.closest('.segb');if(f){e.stopPropagation();showP(f.dataset.to);drawSide()}},true);
 $('side').addEventListener('click',e=>{const g=e.target.closest('button[data-grp]');
-  if(g){const k=g.dataset.grp;FOLD[k]=!FOLD[k];try{localStorage.setItem('dash_fold',JSON.stringify(FOLD))}catch(x){}drawSide();$('side').querySelector(`button[data-grp="${k}"]`)?.focus();return}
-  const b=e.target.closest('button[data-side]');if(b)goSide(b.dataset.side)});
+  if(g){const k=g.dataset.grp;setOpen(OPEN===k?'':k);drawSide();$('side').querySelector(`button[data-grp="${k}"]`)?.focus();return}
+  const b=e.target.closest('button[data-side]');if(b){if(b.classList.contains('top'))setOpen('');goSide(b.dataset.side)}});
 function syncMa(){const on=['snear','sabove','sfar'].find(onP);
   document.querySelectorAll('.masub .wtab').forEach(b=>b.setAttribute('aria-selected',b.dataset.ma===on))}
 document.addEventListener('click',e=>{const m=e.target.closest('.masub .wtab');if(m){showP(m.dataset.ma);syncMa()} if(!e.target.closest('#side'))setTimeout(drawSide,0)});
+if(OPEN==null){const [a]=sideState();const g=SIDE.find(([,xs])=>xs.length>1&&xs.some(x=>x[0]===a));OPEN=g?g[0]:''}
 syncMa(); drawSide();
 const route=()=>{const h=location.hash.replace('#d','');render(h);drawSide();syncMa()};
 window.addEventListener('hashchange',route);
