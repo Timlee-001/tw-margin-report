@@ -165,6 +165,7 @@ details.info .ibox p{margin:4px 0}
 .secs button[aria-selected=true]{background:var(--blue);color:#fff}
 .secs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .secs~.bigcard{margin-top:12px;margin-bottom:20px}
+.klive{display:inline-block;margin:0 6px;padding:1px 8px;border-radius:999px;background:var(--hi);color:#6A4A00;font-size:12px;font-weight:700}
 .dtag{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;font-size:11.5px;font-weight:600;line-height:18px;background:#7A2E2A;color:#fff;vertical-align:1px;white-space:nowrap}
 .dtag.n{background:#F3DDB0;color:#6A4A00}
 .rk{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
@@ -771,6 +772,7 @@ const KC={ma:[['MA10',6,'#D9A21B'],['MA20',7,'#3F5F63'],['MA60',8,'#8E6AA8'],['M
 function kOpen(code){kCode=code; const el=$('kc'), K=DATA.kline?.[code];
   if(!K){el.innerHTML='<p class="mu" style="font-size:13.5px">沒有這檔的 K 線資料（只收錄上榜股票，以及最近 5 日均量 &gt; 1,000 張的個股）。</p>';return}
   el.innerHTML=`<div class="kbar"><b style="font-size:14px">近 60 日還原日 K</b><span class="mu" style="font-size:12px;margin-left:6px" title="除權息前的價格依除權息參考價向前調整，均線與布林也用還原價計算；最新價格不變">已還原除權息</span>
+${K.live?`<span class="klive" title="今天的 K 棒是盤中資料，交易日 10:00、11:00、12:00、13:00、約 13:38 更新；晚上 21:35 換成正式收盤資料">今日盤中 ${esc(K.live)}</span>`:''}
   <button class="kbtn" data-m="ma" aria-pressed="${kMode==='ma'}">均線 10/20/60/120</button><button class="kbtn" data-m="bb" aria-pressed="${kMode==='bb'}">布林通道</button></div>
   <div class="kinfo" id="kinfo"></div><div class="kfig" id="kfig"></div><div class="klg" id="klg"></div>`;
   kDraw();}
@@ -783,6 +785,7 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
   const pad=(hi-lo)*.05||1; lo-=pad; hi+=pad;
   const y=v=>4+(hi-v)/(hi-lo)*(ph-4), step=pw/n, cx=i=>step*i+step/2, bw=Math.max(2,step*.62), vmax=Math.max(...K.map(r=>r[5]),1);
   let g='';
+  if(DATA.kline[kCode].live){const x0=step*(n-1); g+=`<rect x="${x0}" y="0" width="${step}" height="${ph}" fill="#E9B949" opacity=".16"/><text x="${x0+step/2}" y="${ph-4}" font-size="10" fill="#8A6400" text-anchor="middle">盤中</text>`;}
   // 處置期間：淡紅底色＋上方標籤
   for(const [i0,i1,ms,st,en] of (DATA.kline[kCode].dp||[])){const x0=step*i0, x1=step*(i1+1);
     g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${ph+16+vh}" fill="#C8453C" opacity=".09"><title>處置 ${st.slice(4,6)}/${st.slice(6)}～${en.slice(4,6)}/${en.slice(6)}・${ms}</title></rect>`;

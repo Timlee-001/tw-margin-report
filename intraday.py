@@ -81,7 +81,7 @@ def quotes(sess, chans):
                 b = fnum((m.get("b") or "").split("_")[0])
                 a = fnum((m.get("a") or "").split("_")[0])
                 z = (a + b) / 2 if a and b else (a or b)
-            out[c] = dict(z=z, y=y, v=fnum(m.get("v")) or 0)
+            out[c] = dict(z=z, y=y, v=fnum(m.get("v")) or 0, o=fnum(m.get("o")), h=fnum(m.get("h")), l=fnum(m.get("l")))
             dates[m.get("d")] = dates.get(m.get("d"), 0) + 1
         time.sleep(0.4)
     return out, (max(dates, key=dates.get) if dates else None)
@@ -242,8 +242,15 @@ def main():
             wh = {"error": f"{type(e).__name__}: {e}"[:200]}
         hm = now.strftime("%H:%M")
         label = "收盤" if m >= 270 else "盤中"
+        # 今天盤中 K 棒（給彙整頁個股 K 線）：{代號: [開, 高, 低, 現價, 累計量(張)]}
+        kq = {}
+        for c in names:
+            x = q.get(c)
+            if x and x["z"] and x["v"]:
+                o, h, lo = x.get("o") or x["z"], x.get("h") or x["z"], x.get("l") or x["z"]
+                kq[c] = [round(o, 2), round(max(h, x["z"]), 2), round(min(lo, x["z"]), 2), round(x["z"], 2), round(x["v"])]
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
-                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh)
+                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq)
         (OUT / ("test.json" if test else "latest.json")).write_text(
             json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
         if not test:  # 量能曲線校正用快照

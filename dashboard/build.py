@@ -186,15 +186,24 @@ _EX = ROOT / "data" / "exdiv.json"
 EXDIV = json.loads(_EX.read_text("utf-8")) if _EX.exists() else {}
 
 
-def kline(codes, all_d):
+def kline(codes, all_d, live=None):
     """近 60 日 K 線＋10/20/60/120 日均線＋布林通道（20 日、±2 標準差）。
-    收錄：任何榜上的股票，以及最近 5 日均量 > 1,000 張的個股。"""
+    收錄：任何榜上的股票，以及最近 5 日均量 > 1,000 張的個股。
+    live：盤中均量比的結果（reports/intraday/latest.json）；當天收盤資料還沒進來時，
+    用其中的 kq 加上今天的盤中 K 棒，並標示更新時間。"""
     full = {}
     for D in all_d:
         for c, r in csv_rows(D).items():
             o, h, l, cl, v = (fnum(r.get(k)) for k in ("開盤", "最高", "最低", "收盤", "成交張數"))
             if cl:
                 full.setdefault(c, {"name": r["名稱"], "rows": {}})["rows"][D] = (o or cl, h or cl, l or cl, cl, v or 0)
+    live_d = None
+    if live and live.get("kq") and live.get("date") and live["date"] > all_d[-1] and not live.get("test"):
+        live_d = live["date"]
+        for c, (o, h, l, cl, v) in live["kq"].items():
+            if c in full:
+                full[c]["rows"][live_d] = (o, h, l, cl, v)
+        all_d = all_d + [live_d]
     last = all_d[-K_DAYS:]
     want = set(codes)
     for c, x in full.items():
@@ -238,6 +247,8 @@ def kline(codes, all_d):
             rows.append([d[4:], o, h, l, cl, round(v), ma(i, 10), m20, ma(i, 60), ma(i, 120), bu, bl])
         if rows:
             out[c] = {"n": x["name"], "k": rows}
+            if live_d and live_d in idx:
+                out[c]["live"] = live.get("time", "")
             # 處置期間（標在 K 線上）：[起始索引, 結束索引, 處置措施]
             ds = [d for d in last if d in idx]
             dp = []
@@ -424,7 +435,7 @@ def main():
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:
         codes |= {x["code"] for x in w["top"] + w["bottom"]}
-    kd = kline(codes | watch, all_d)
+    kd = kline(codes | watch, all_d, intra)
     cp = ROOT / "data" / "bias_calib.json"
     calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
     if calib:
