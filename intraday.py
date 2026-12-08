@@ -62,8 +62,8 @@ def fnum(x):
 def quotes(sess, chans):
     """chans: [(代號, 'tse'|'otc')]；回傳 ({代號: dict(z, y, v)}, 資料日期)"""
     out, dates = {}, {}
-    for i in range(0, len(chans), 50):
-        ex = "|".join(f"{m}_{c}.tw" for c, m in chans[i:i + 50])
+    for i in range(0, len(chans), 100):   # 一次問 100 檔
+        ex = "|".join(f"{m}_{c}.tw" for c, m in chans[i:i + 100])
         j = {}
         for k in range(3):
             try:
@@ -83,7 +83,7 @@ def quotes(sess, chans):
                 z = (a + b) / 2 if a and b else (a or b)
             out[c] = dict(z=z, y=y, v=fnum(m.get("v")) or 0, o=fnum(m.get("o")), h=fnum(m.get("h")), l=fnum(m.get("l")))
             dates[m.get("d")] = dates.get(m.get("d"), 0) + 1
-        time.sleep(0.4)
+        time.sleep(0.3)
     return out, (max(dates, key=dates.get) if dates else None)
 
 
