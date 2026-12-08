@@ -248,7 +248,7 @@ def kline(codes, all_d, live=None):
         if rows:
             out[c] = {"n": x["name"], "k": rows}
             if live_d and live_d in idx:
-                out[c]["live"] = live.get("time", "")
+                out[c]["live"] = "收盤（暫定）" if live.get("label") == "收盤" else f"盤中 {live.get('time', '')}"
             # 處置期間（標在 K 線上）：[起始索引, 結束索引, 處置措施]
             ds = [d for d in last if d in idx]
             dp = []

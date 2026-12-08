@@ -772,7 +772,7 @@ const KC={ma:[['MA10',6,'#D9A21B'],['MA20',7,'#3F5F63'],['MA60',8,'#8E6AA8'],['M
 function kOpen(code){kCode=code; const el=$('kc'), K=DATA.kline?.[code];
   if(!K){el.innerHTML='<p class="mu" style="font-size:13.5px">沒有這檔的 K 線資料（只收錄上榜股票，以及最近 5 日均量 &gt; 1,000 張的個股）。</p>';return}
   el.innerHTML=`<div class="kbar"><b style="font-size:14px">近 60 日還原日 K</b><span class="mu" style="font-size:12px;margin-left:6px" title="除權息前的價格依除權息參考價向前調整，均線與布林也用還原價計算；最新價格不變">已還原除權息</span>
-${K.live?`<span class="klive" title="今天的 K 棒是盤中資料，交易日 10:00、11:00、12:00、13:00、約 13:38 更新；晚上 21:35 換成正式收盤資料">今日盤中 ${esc(K.live)}</span>`:''}
+${K.live?`<span class="klive" title="今天的 K 棒是盤中資料，交易日 10:00、11:00、12:00、13:00、約 13:38 更新；晚上 21:35 換成正式收盤資料">今日${esc(K.live)}</span>`:''}
   <button class="kbtn" data-m="ma" aria-pressed="${kMode==='ma'}">均線 10/20/60/120</button><button class="kbtn" data-m="bb" aria-pressed="${kMode==='bb'}">布林通道</button></div>
   <div class="kinfo" id="kinfo"></div><div class="kfig" id="kfig"></div><div class="klg" id="klg"></div>`;
   kDraw();}
