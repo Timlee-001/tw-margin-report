@@ -36,6 +36,7 @@ import requests
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "dashboard"))
 import strong  # noqa: E402
+import abn as abnmod  # noqa: E402
 sys.path.insert(0, str(ROOT))
 import news  # noqa: E402
 import warrant  # noqa: E402
@@ -293,6 +294,11 @@ def main():
             traceback.print_exc()
             wh = {"error": f"{type(e).__name__}: {e}"[:200]}
         try:
+            abn = abnmod.abnormal(ad, uni, q, frac_at(m, cv))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            abn = None
+        try:
             dsp = disp_track(sess, D2, ad, q)
         except Exception:  # noqa: BLE001
             traceback.print_exc()
@@ -307,7 +313,7 @@ def main():
                 o, h, lo = x.get("o") or x["z"], x.get("h") or x["z"], x.get("l") or x["z"]
                 kq[c] = [round(o, 2), round(max(h, x["z"]), 2), round(min(lo, x["z"]), 2), round(x["z"], 2), round(x["v"])]
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
-                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp)
+                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp, abn=abn)
         (OUT / ("test.json" if test else "latest.json")).write_text(
             json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
         if not test:  # 量能曲線校正用快照
@@ -319,7 +325,8 @@ def main():
             for p in sorted(SNAP.glob("2*.json"))[:-30]:
                 p.unlink()
         status = (f"OK {D2} {hm} {label}：均量比 {len(vrows)} 檔（已完成比例 {fr:.0%}）、"
-                  f"權證 {'失敗' if 'error' in wh else str(wh.get('n')) + ' 檔'}、處置股 {len(dsp or [])} 檔")
+                  f"權證 {'失敗' if 'error' in wh else str(wh.get('n')) + ' 檔'}、處置股 {len(dsp or [])} 檔、"
+                  f"異動 漲 {len((abn or {}).get('up') or [])} 跌 {len((abn or {}).get('dn') or [])}")
     except SystemExit:
         status = f"HOLIDAY {D} 台股休市"
     except Exception as e:  # noqa: BLE001

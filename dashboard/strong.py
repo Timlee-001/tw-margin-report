@@ -48,6 +48,7 @@ def day_rows(D):
                     if STOCK.match(c) and cl:
                         out[c] = dict(name=r.get("名稱", ""), mkt=r.get("市場", ""), close=cl,
                                       diff=_f(r.get("漲跌")), vol=_f(r.get("成交張數")) or 0,
+                                      hi=_f(r.get("最高")), lo=_f(r.get("最低")),
                                       mbal=_f(r.get("融資增減幅%")), mpct=_f(r.get("融資佔股本%")))
         _C[D] = out
     return _C[D]

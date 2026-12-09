@@ -417,10 +417,11 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab" data-p="ivol">均量比</button>
   <button class="ptab" data-p="iwar">權證成交熱度</button>
   <button class="ptab" data-p="idisp">處置股漲跌</button>
+  <button class="ptab pair" data-p="iabup" data-a="iabup" data-b="iabdn" title="再點一下切換突然上漲／突然下跌"><span class="sa u">盤中異動・漲<em id="c_iabup"></em></span><span class="sb d">盤中異動・跌<em id="c_iabdn"></em></span></button>
 </nav>
 <section class="panel" data-p="ivol" data-g="intra"><h2>盤中均量比</h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
-  <p class="hint">今天預估全日量是過去平均量的幾倍・上漲、下跌各前 30 名・點欄位名稱可排序</p><p class="legend">範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元的個股（約 500 檔）。盤中累計量來自證交所基本市況報導網站。<b>預估全日量＝累計量 ÷ 這個時間點通常已完成全天量的比例</b>（台股開盤、收盤量大，中午量小；比例每天用實際資料自動校正）。<b>均量比＝預估全日量 ÷ 前 N 個交易日平均量</b>（不含今天）；<b>昨日量比＝預估全日量 ÷ 昨天成交量</b>。<b>連續上榜</b>＝今天在榜上算第 1 天，往前每個交易日收盤時也在同一榜（同均量基準、同漲跌方向、前 30 名）就加 1；3 天以上以粗體標示。現價高於昨收列「上漲」、低於昨收列「下跌」，平盤不列，各取均量比前 30 名。更新：交易日 10:00、11:00、12:00、13:00、13:35（收盤）。10:00 以前推估誤差較大，僅供參考。</p>
+  <p class="hint">今天預估全日量是過去平均量的幾倍・上漲、下跌各前 30 名・點欄位名稱可排序</p><p class="legend">範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元的個股（約 500 檔）。盤中累計量來自證交所基本市況報導網站。<b>預估全日量＝累計量 ÷ 這個時間點通常已完成全天量的比例</b>（台股開盤、收盤量大，中午量小；比例每天用實際資料自動校正）。<b>均量比＝預估全日量 ÷ 前 N 個交易日平均量</b>（不含今天）；<b>昨日量比＝預估全日量 ÷ 昨天成交量</b>。<b>連續上榜</b>＝今天在榜上算第 1 天，往前每個交易日收盤時也在同一榜（同均量基準、同漲跌方向、前 30 名）就加 1；3 天以上以粗體標示。現價高於昨收列「上漲」、低於昨收列「下跌」，平盤不列，各取均量比前 30 名。更新：交易日 09:10、10:00、11:00、12:00、13:00、13:35（收盤）。10:00 以前推估誤差較大，僅供參考。</p>
   <nav class="wsub" id="ivsub" role="tablist" aria-label="均量基準（再點一下切換上漲／下跌）"><button class="wtab" data-n="1" data-side="up" title="再點一下切換上漲／下跌">昨日量・<span class="up">上漲</span></button><button class="wtab" data-n="5" data-side="up" aria-selected="true" title="再點一下切換上漲／下跌">五日均量・<span class="up">上漲</span></button><button class="wtab" data-n="10" data-side="up" title="再點一下切換上漲／下跌">十日均量・<span class="up">上漲</span></button><button class="wtab" data-n="20" data-side="up" title="再點一下切換上漲／下跌">二十日均量・<span class="up">上漲</span></button></nav>
   <h3 id="ivHead" class="up" style="margin:6px 0">五日均量比・上漲前 30 名</h3><div class="scroll" id="ivT"></div></section>
 <section class="panel" data-p="iwar" data-g="intra"><h2>盤中權證成交熱度</h2>
@@ -428,6 +429,16 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint" id="iwTot"></p><p class="legend">前一交易日有成交的權證（約 2 萬檔），盤中抓各權證累計成交量 × 現價，約略換算成交金額，依標的股票加總。認購（含牛證）、認售（含熊證）分開排名，各取前 20 名。熱度只代表成交多熱，不代表是買進還是賣出；收盤後的方向判斷請看「每日榜單與資料 → 權證籌碼」。更新時間同均量比。</p>
   <nav class="wsub" id="iwsub" role="tablist" aria-label="認購／認售（再點一下切換）"><button class="wtab" data-k="call" aria-selected="true" title="再點一下切換認購／認售">權證熱度・<span class="up">認購</span></button></nav>
   <h3 id="iwHead" class="up" style="margin:6px 0">認購熱度前 20 名</h3><div class="scroll" id="iwT"></div></section>
+<section class="panel" data-p="iabup" data-g="intra"><h2 class="up"><span class="t0">盤中異動・突然上漲</span><span class="seg" role="group"><button type="button" class="segb u" data-to="iabup" aria-pressed="true">突然上漲</button><button type="button" class="segb d" data-to="iabdn" aria-pressed="false">突然下跌</button></span></h2>
+  <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">今天漲得比平常激烈很多、衝出前 5 日高點、而且有量的股票・點欄位名稱可排序</p>
+  <p class="legend">三個條件都要符合：① <b>波動倍數</b>＝|今日漲跌%| ÷ 前 10 日平均真實波幅（ATR%，每天最高最低或與前一天收盤的最大差距 ÷ 前一天收盤，取 10 天平均）≥ 2 倍；②上漲要<b>突破前 5 日最高價</b>、下跌要<b>跌破前 5 日最低價</b>（同時突破前 10 日的打 ✓）；③<b>均量比</b>＝預估全日量 ÷ 前 5 日均量 ≥ 1.5 倍。範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元。依波動倍數排序，各列前 30 名。<b>連續上榜</b>＝今天算第 1 天，往前每個交易日收盤時也符合同一邊條件就加 1（用收盤資料重算）。最近大盤波動大時，個股的 ATR 也大，符合的股票會變少。更新：交易日 09:10、10:00、11:00、12:00、13:00、13:35。</p>
+  <div class="scroll" id="iabT_up"></div></section>
+<section class="panel" data-p="iabdn" data-g="intra"><h2 class="dn"><span class="t0">盤中異動・突然下跌</span><span class="seg" role="group"><button type="button" class="segb u" data-to="iabup" aria-pressed="false">突然上漲</button><button type="button" class="segb d" data-to="iabdn" aria-pressed="true">突然下跌</button></span></h2>
+  <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">今天跌得比平常激烈很多、跌破前 5 日低點、而且有量的股票・點欄位名稱可排序</p>
+  <p class="legend">三個條件都要符合：① <b>波動倍數</b>＝|今日漲跌%| ÷ 前 10 日平均真實波幅（ATR%，每天最高最低或與前一天收盤的最大差距 ÷ 前一天收盤，取 10 天平均）≥ 2 倍；②上漲要<b>突破前 5 日最高價</b>、下跌要<b>跌破前 5 日最低價</b>（同時突破前 10 日的打 ✓）；③<b>均量比</b>＝預估全日量 ÷ 前 5 日均量 ≥ 1.5 倍。範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元。依波動倍數排序，各列前 30 名。<b>連續上榜</b>＝今天算第 1 天，往前每個交易日收盤時也符合同一邊條件就加 1（用收盤資料重算）。最近大盤波動大時，個股的 ATR 也大，符合的股票會變少。更新：交易日 09:10、10:00、11:00、12:00、13:00、13:35。</p>
+  <div class="scroll" id="iabT_dn"></div></section>
 <section class="panel" data-p="idisp" data-g="intra"><h2>處置股累積漲跌</h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint">今天在處置期間內的股票，從處置開始到現在的累積漲跌幅・依累積漲跌排序・點欄位名稱可排序</p>
@@ -685,10 +696,18 @@ function idT(I){
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>今日<br>漲跌%</th><th title="現價 ÷ 處置開始前一個交易日收盤 − 1">累積<br>漲跌%</th><th>處置前<br>收盤</th><th>處置起</th><th>處置迄</th><th>第幾天</th><th>剩餘</th><th class="l">次別</th><th class="l">處置原因</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.cum)}</b></td><td>${num(r.base,2)}<br><span class="mu" style="font-size:12px">${md8(r.bd)}</span></td><td>${md8(r.start)}</td><td>${md8(r.end)}</td><td>${r.day}</td><td>${r.left}</td><td class="l">${esc(r.measure||'')}</td><td class="l" style="white-space:normal;min-width:10em">${esc(r.cond||'')}</td></tr>`).join('')}</tbody></table>`;
 }
+function iabT(I,side){
+  if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 09:10 起更新）。</p>';
+  if(!I.abn)return '<p class="empty">這次更新還沒有盤中異動資料（下一次盤中更新後出現）。</p>';
+  const rows=I.abn[side]||[]; if(!rows.length)return `<p class="empty">目前沒有符合條件的突然${side==='up'?'上漲':'下跌'}股票。</p>`;
+  return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th title="|今日漲跌%| ÷ 前 10 日 ATR%">波動倍數<br>(10日)</th><th title="|今日漲跌%| ÷ 前 5 日 ATR%">波動倍數<br>(5日)</th><th title="前 10 日平均真實波幅">ATR%<br>(10日)</th><th title="${side==='up'?'也突破前 10 日最高價':'也跌破前 10 日最低價'}">${side==='up'?'突破':'跌破'}<br>10日</th><th title="預估全日量 ÷ 前 5 日均量">均量比<br>(5日)</th><th>累計量</th><th title="今天算第 1 天">連續<br>上榜</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${r.lim?`<span class="tg ${side==='up'?'r':'g'}">${side==='up'?'漲停':'跌停'}</span>`:''}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pct)}</b></td><td><b>${num(r.x10,2)}×</b></td><td>${r.x5==null?'—':num(r.x5,2)+'×'}</td><td>${num(r.atr,2)}</td><td>${r.b10?'✓':''}</td><td>${num(r.vr,2)}×</td><td>${num(r.vol,0)}</td><td>${r.st==null?'—':r.st>=3?`<b class="${side==='up'?'up':'dn'}">${r.st}</b>`:r.st}</td></tr>`).join('')}</tbody></table>`;
+}
 function renderIntra(day){
+  {const I=day.intra; for(const k of ['up','dn']){$('iabT_'+k).innerHTML=iabT(I,k)} $('c_iabup').textContent=I?.abn?I.abn.up.length:''; $('c_iabdn').textContent=I?.abn?I.abn.dn.length:'';}
   $('idT').innerHTML=idT(day.intra);
   const I=day.intra;
-  document.querySelectorAll('.iasof').forEach(e=>e.textContent=I?`更新時間 ${I.date.slice(4,6)}/${I.date.slice(6)} ${I.time}・${I.label==='收盤'?'收盤結果':`盤中（估計已完成全天量約 ${Math.round(I.frac*100)}%）`}${I.test?'・測試資料':''}`:'');
+  document.querySelectorAll('.iasof').forEach(e=>e.textContent=I?`更新時間 ${I.date.slice(4,6)}/${I.date.slice(6)} ${I.time}・${I.label==='收盤'?'收盤結果':`盤中（估計已完成全天量約 ${Math.round(I.frac*100)}%）${(I.minutes??99)<30?'・開盤初期，預估量誤差大，僅供參考':''}`}${I.test?'・測試資料':''}`:'');
   $('ivT').innerHTML=ivT(I,ivSide); const hd=$('ivHead'); hd.className=ivSide; hd.textContent=`${ivN===1?'昨日量比':{5:'五',10:'十',20:'二十'}[ivN]+'日均量比'}・${ivSide==='up'?'上漲':'下跌'}前 30 名`;
   const W=I&&I.warrant; $('iwT').innerHTML=iwT(W,iwK); const wh=$('iwHead'); wh.className=iwK==='call'?'up':'dn'; wh.textContent=iwK==='call'?'認購熱度前 20 名':'認售熱度前 20 名';
   $('iwTot').textContent=W&&!W.error?`全市場權證成交（約）：認購 ${num(W.total_call,0)} 百萬、認售 ${num(W.total_put,0)} 百萬・購÷售 ${W.total_put>0?(W.total_call/W.total_put).toFixed(2):'—'}`:'';
@@ -1033,7 +1052,8 @@ showP(p1); showP(p0);
 $('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
 {let ps='smf1';try{ps=localStorage.getItem('dash_ps')||'smf1'}catch(e){} if(/^s(near|above|far)$/.test(ps))ps='smf1'; showP(ps)}
-$('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+$('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
+  if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
 {let pi='ivol';try{pi=localStorage.getItem('dash_pi')||'ivol'}catch(e){} showP(pi)}
 $('ptabsSq').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 {let pq='sqnew';try{pq=localStorage.getItem('dash_psq')||'sqnew'}catch(e){} if(pq!=='sqhold')pq='sqnew'; showP(pq)}
@@ -1126,7 +1146,7 @@ const SIDE=[
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
-  ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']],['idisp','處置股漲跌','intracard',['idisp']]]]];
+  ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}
 const setOpen=g=>{OPEN=g;try{localStorage.setItem('dash_open',g||'')}catch(e){}};

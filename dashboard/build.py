@@ -21,6 +21,7 @@ import bsel  # noqa: E402
 import squeeze  # noqa: E402
 import themes  # noqa: E402
 import highyield  # noqa: E402
+import abn as abnmod  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -375,6 +376,37 @@ def _vr_lists(j, all_d):
     return out
 
 
+_ABN_CACHE = {}
+
+
+def _abn_sets(j, all_d):
+    """第 j 個交易日收盤時的盤中異動名單（用收盤資料重算）：{'up': set, 'dn': set}"""
+    if j not in _ABN_CACHE:
+        ad = all_d[:j]
+        last = strong.day_rows(ad[-1])
+        uni = {c: dict(name=r["name"], mkt=r["mkt"]) for c, r in last.items()
+               if r["close"] >= strong.PRICE_MIN and (strong._avgvol(c, ad[-10:]) or 0) >= strong.VOL10}
+        q = {c: dict(z=r["close"], y=r["close"] - (r["diff"] or 0), v=r["vol"])
+             for c, r in strong.day_rows(all_d[j]).items()}
+        a = abnmod.abnormal(ad, uni, q, 1.0)
+        _ABN_CACHE[j] = {k: {r["code"] for r in a[k]} for k in ("up", "dn")}
+    return _ABN_CACHE[j]
+
+
+def abn_streak(intra, all_d):
+    """盤中異動每檔加 st：今天算第 1 天，往前每個交易日收盤時也在同一邊名單就 +1"""
+    D = intra["date"]
+    past = [i for i, x in enumerate(all_d) if x < D]
+    for side in ("up", "dn"):
+        for r in (intra.get("abn") or {}).get(side) or []:
+            k = 1
+            for j in reversed(past[-15:]):
+                if j < 12 or r["code"] not in _abn_sets(j, all_d)[side]:
+                    break
+                k += 1
+            r["st"] = k
+
+
 def vol_streak(intra, all_d):
     """盤中均量比每檔加上「連續上榜天數」s5／s10／s20：
     今天在榜上算第 1 天，往前每個交易日收盤時也在同一榜（同均量基準、同漲跌方向、前 30 名）就 +1"""
@@ -461,6 +493,7 @@ def main():
         if d["intra"]:
             try:
                 vol_streak(d["intra"], all_d)
+                abn_streak(d["intra"], all_d)
             except Exception as e:  # noqa: BLE001
                 print("均量比連續上榜計算失敗：", e)
         dp = ROOT / "data" / "disposal" / f"{d['date']}.json"
@@ -519,6 +552,8 @@ def main():
             codes |= {x["code"] for x in ((d.get("strong") or {}).get("mf") or {}).get(k) or []}
         codes |= {x["code"] for x in (d.get("intra") or {}).get("vol") or []}
         codes |= {x["code"] for x in (d.get("intra") or {}).get("disp") or []}
+        for k in ("up", "dn"):
+            codes |= {x["code"] for x in ((d.get("intra") or {}).get("abn") or {}).get(k) or []}
         for k in ("disposing", "notice"):
             codes |= {x["code"] for x in (d.get("disp") or {}).get(k) or []}
         for k in ("call", "put"):
