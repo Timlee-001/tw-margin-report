@@ -51,6 +51,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 API = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={}&json=1&delay=0&_={}"
 TOP = 20          # 權證熱度
 VOL_TOP = 30      # 均量比
+VOL_JUMP = 10     # 均量比（5日）名次一次往前幾名以上才提醒
 # 開盤後分鐘數 → 通常已完成全天量的比例（概略值，會自動校正）
 DEFAULT_CURVE = [(0, 0.0), (15, 0.15), (30, 0.25), (60, 0.35), (90, 0.43), (120, 0.50), (150, 0.56),
                  (180, 0.62), (210, 0.70), (240, 0.80), (265, 0.90), (270, 1.0)]
@@ -172,6 +173,41 @@ def vol_rank(ad, uni, q, m, cv):
             for r in lst:
                 keep[r["code"]] = r
     return list(keep.values()), round(fr, 3)
+
+
+def vol_ranks(vrows, n=5):
+    """5 日均量比上漲／下跌前 30 名的名次 {side: {代號: 名次}}（和彙整頁預設那張表一致）"""
+    out = {}
+    for side, cond in (("up", lambda r: r["pct"] > 0), ("dn", lambda r: r["pct"] < 0)):
+        lst = sorted([r for r in vrows if cond(r) and r.get(f"r{n}")], key=lambda r: -r[f"r{n}"])[:VOL_TOP]
+        out[side] = {r["code"]: i + 1 for i, r in enumerate(lst)}
+    return out
+
+
+def vol_alerts(vrows, old, D):
+    """和今天上一次盤中更新比：新上榜（今天之前幾次都沒上過）、名次一次往前 VOL_JUMP 名以上。
+    今天第一次更新沒有比較對象 → 不提醒。"""
+    ranks = vol_ranks(vrows)
+    by = {r["code"]: r for r in vrows}
+    first = old.get("date") != D or not old.get("vol_rank")
+    prev = {} if first else old.get("vol_rank") or {}
+    seen = {k: set() for k in ("up", "dn")}
+    if not first:
+        for k in ("up", "dn"):
+            seen[k] = set((old.get("vol_seen") or {}).get(k, [])) | set((prev.get(k) or {}).keys())
+    alert = {"prev_time": None if first else old.get("time"), "up": [], "dn": []}
+    for k in ("up", "dn"):
+        for c, rk in sorted(ranks[k].items(), key=lambda x: x[1]):
+            r = by[c]
+            base = dict(code=c, name=r["name"], pct=r["pct"], r5=r.get("r5"), rank=rk)
+            if first:
+                continue
+            if c not in seen[k]:
+                alert[k].append(dict(base, kind="new"))
+            elif c in (prev.get(k) or {}) and prev[k][c] - rk >= VOL_JUMP:
+                alert[k].append(dict(base, kind="jump", from_rank=prev[k][c]))
+    newseen = {k: sorted(seen[k] | set(ranks[k])) for k in ("up", "dn")}
+    return ranks, newseen, alert
 
 
 def warrant_heat(sess, prev, stockq, names):
@@ -322,10 +358,16 @@ def main():
                                      {r["code"] for r in ((old.get("abn") or {}).get(k) or [])})
         except Exception:  # noqa: BLE001
             pass
+        try:
+            old2 = json.loads((OUT / "latest.json").read_text("utf-8")) if not test else {}
+        except Exception:  # noqa: BLE001
+            old2 = {}
+        vrank, vseen, valert = vol_alerts(vrows, old2, D2)
         abn_new = {k: [dict(code=r["code"], name=r["name"], pct=r["pct"], x10=r["x10"])
                        for r in ((abn or {}).get(k) or []) if r["code"] not in seen[k]] for k in ("up", "dn")}
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
-                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp, abn=abn, abn_seen=seen, abn_new=abn_new)
+                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp, abn=abn, abn_seen=seen, abn_new=abn_new,
+                   vol_rank=vrank, vol_seen=vseen, vol_alert=valert)
         (OUT / ("test.json" if test else "latest.json")).write_text(
             json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
         if not test:  # 量能曲線校正用快照

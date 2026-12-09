@@ -19,6 +19,7 @@ h1,h2,h3{font-family:"IBM Plex Sans","Chiron Hei HK","PingFang TC",sans-serif;fo
 .up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mute)}
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vtag{display:inline-block;font-size:11px;line-height:1;padding:2px 5px;border-radius:8px;background:#f59e0b;color:#fff;font-weight:700;vertical-align:middle}
 </style></head><body>
 
 <style>
@@ -685,22 +686,24 @@ function mfT(rows){
 }
 let ivN=5, ivSide='up', iwK='call';
 function ivT(I,side){
-  if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 10:00 起每小時更新）。</p>';
+  if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 09:10、09:30 起約每小時更新）。</p>';
   const k='r'+ivN, rows=(I.vol||[]).filter(r=>side==='up'?r.pct>0:r.pct<0).filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]).slice(0,30);
   if(!rows.length)return '<p class="empty">沒有符合的股票。</p>';
   const x=v=>v==null?'—':v.toFixed(2)+'×';
+  const al={}; if(ivN===5)for(const a of ((I.vol_alert||{})[side]||[]))al[a.code]=a;
+  const tag=c=>{const a=al[c]; if(!a)return ''; return a.kind==='new'?` <span class="vtag" title="${esc(I.vol_alert.prev_time||'')} 那次還不在榜上（今天第一次上榜）">新</span>`:` <span class="vtag" title="${esc(I.vol_alert.prev_time||'')} 那次第 ${a.from_rank} 名">↑${a.from_rank-a.rank}</span>`};
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th>累計量</th><th title="累計量 ÷ 這個時間點通常已完成的比例">預估全日量</th><th>${ivN===1?'昨日量':ivN+'日均量'}</th><th>${ivN===1?'昨日量比':`均量比<br>(${ivN}日)`}</th><th title="今天在榜上算第 1 天；往前每個交易日收盤時也在同一榜（同均量基準、同漲跌方向、前 30 名）就加 1">連續<br>上榜(天)</th>${[1,5,10,20].filter(n=>n!==ivN).map(n=>`<th>${n===1?'昨日<br>量比':n+'日<br>均量比'}</th>`).join('')}</tr></thead><tbody>${
-  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol,0)}</td><td>${num(r.est,0)}</td><td>${num(r['a'+ivN],0)}</td><td><b>${x(r[k])}</b></td><td>${(v=>v==null?'—':v>=3?`<b class="${side==='up'?'up':'dn'}">${v}</b>`:v)(r['s'+ivN])}</td>${[1,5,10,20].filter(n=>n!==ivN).map(n=>`<td>${x(r['r'+n])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${tag(r.code)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol,0)}</td><td>${num(r.est,0)}</td><td>${num(r['a'+ivN],0)}</td><td><b>${x(r[k])}</b></td><td>${(v=>v==null?'—':v>=3?`<b class="${side==='up'?'up':'dn'}">${v}</b>`:v)(r['s'+ivN])}</td>${[1,5,10,20].filter(n=>n!==ivN).map(n=>`<td>${x(r['r'+n])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function iwT(W,key){
-  if(!W)return '<p class="empty">這一天沒有盤中資料（交易日 10:00 起每小時更新）。</p>';
+  if(!W)return '<p class="empty">這一天沒有盤中資料（交易日 09:10、09:30 起約每小時更新）。</p>';
   if(W.error)return `<p class="empty">權證資料這次沒抓到：${esc(W.error)}</p>`;
   const rows=W[key]||[]; if(!rows.length)return '<p class="empty">沒有資料。</p>';
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th>認購成交<br>(百萬)</th><th>認售成交<br>(百萬)</th><th>購÷售</th><th>有成交檔數<br>購／售</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${key==='call'?'<b>':''}${num(r.call,1)}${key==='call'?'</b>':''}</td><td>${key==='put'?'<b>':''}${num(r.put,1)}${key==='put'?'</b>':''}</td><td>${r.put>0?(r.call/r.put).toFixed(1):'∞'}</td><td>${r.nc}／${r.np}</td></tr>`).join('')}</tbody></table>`;
 }
 function idT(I){
-  if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 10:00 起每小時更新）。</p>';
+  if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 09:10、09:30 起約每小時更新）。</p>';
   const rows=I.disp; if(rows==null)return '<p class="empty">這次更新還沒有處置股資料（下一次盤中更新後出現）。</p>';
   if(!rows.length)return '<p class="empty">今天沒有處置中的股票。</p>';
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>今日<br>漲跌%</th><th title="現價 ÷ 處置開始前一個交易日收盤 − 1">累積<br>漲跌%</th><th>處置前<br>收盤</th><th>處置起</th><th>處置迄</th><th>第幾天</th><th>剩餘</th><th class="l">次別</th><th class="l">處置原因</th></tr></thead><tbody>${
