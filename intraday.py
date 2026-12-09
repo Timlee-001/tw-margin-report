@@ -6,7 +6,7 @@
   範圍：最近一份融資 CSV 中 10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔）
   盤中累計量來自證交所基本市況報導網站（mis.twse.com.tw）
   預估全日量 ＝ 累計量 ÷ 該時間點通常已完成全天量的比例（量能曲線）
-  均量比 ＝ 預估全日量 ÷ 前 N 個交易日平均量（N＝5、10、20，不含今天）
+  均量比 ＝ 預估全日量 ÷ 前 N 個交易日平均量（N＝1（昨日量）、5、10、20，不含今天）
   上漲（現價＞昨收）、下跌各取前 30
   量能曲線：預設值見 DEFAULT_CURVE；每次執行時用過去的盤中快照（data/intraday/）
   與當天最終成交量比對，自動校正（至少 3 天資料後才採用）。
@@ -150,7 +150,7 @@ def calibrate():
 def vol_rank(ad, uni, q, m, cv):
     fr = frac_at(m, cv)
     i = len(ad) - 1
-    win = {n: ad[max(0, i - n + 1):i + 1] for n in (5, 10, 20)}
+    win = {n: ad[max(0, i - n + 1):i + 1] for n in (1, 5, 10, 20)}
     rows = []
     for c, info in uni.items():
         x = q.get(c)
@@ -165,7 +165,7 @@ def vol_rank(ad, uni, q, m, cv):
             r[f"r{n}"] = round(est / a, 2) if est and a else None
         rows.append(r)
     keep = {}
-    for n in (5, 10, 20):
+    for n in (1, 5, 10, 20):
         for side, cond in (("up", lambda r: r["pct"] > 0), ("dn", lambda r: r["pct"] < 0)):
             lst = sorted([r for r in rows if cond(r) and r[f"r{n}"]], key=lambda r: -r[f"r{n}"])[:VOL_TOP]
             for r in lst:

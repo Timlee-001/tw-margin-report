@@ -350,7 +350,7 @@ def _vr_lists(j, all_d):
         if not r["diff"]:
             continue
         cand.append((c, r))
-    for n in (5, 10, 20):
+    for n in (1, 5, 10, 20):
         w = all_d[max(0, j - n):j]
         sc = []
         for c, r in cand:
@@ -370,7 +370,7 @@ def vol_streak(intra, all_d):
     past = [i for i, x in enumerate(all_d) if x < D]
     for r in intra.get("vol") or []:
         side = "up" if (r.get("pct") or 0) > 0 else "dn"
-        for n in (5, 10, 20):
+        for n in (1, 5, 10, 20):
             k = 1
             for j in reversed(past[-25:]):
                 if r["code"] in _vr_lists(j, all_d)[(n, side)]:
