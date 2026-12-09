@@ -248,13 +248,39 @@ def compute(D, ad, notes, punish):
             if b6 and r0 and b6.get("close"):
                 c6 = round((r0["close"] / b6["close"] - 1) * 100, 2)
         info = today or next((day(d)[c] for d in reversed(w30) if c in day(d)), {})
+        # 第 1 款門檻（估計）：明天收盤要漲到／跌到多少，近 6 日累積漲跌幅才會超過門檻
+        k1txt = ""
+        if risk in (1, 2) and i >= 5:
+            b5 = strong.day_rows(ad[i - 5]).get(c)
+            r0 = rows.get(c)
+            if b5 and r0 and b5.get("close") and r0.get("close"):
+                base, now = b5["close"], r0["close"]
+                otc = (r0.get("mkt") or info.get("mkt") or "") in ("櫃", "otc", "上櫃")
+                if otc:
+                    up, dn = base * 1.30, base * 0.70
+                else:   # 上市：超過 32%，或超過 25% 且 6 日起迄價差達 50 元
+                    up = min(base * 1.32, max(base * 1.25, base + 50))
+                    dn = max(base * 0.68, min(base * 0.75, base - 50))
+                pu, pdn = (up / now - 1) * 100, (dn / now - 1) * 100
+                parts = []
+                if pu <= 0:
+                    parts.append(f"只要不低於 {up:.2f} 元（跌幅在 {-pu:.1f}% 以內）就會超過門檻")
+                elif pu <= 10:
+                    parts.append(f"漲到 {up:.2f} 元以上（再漲 {pu:.1f}%）")
+                if pdn >= 0:
+                    parts.append(f"只要不高於 {dn:.2f} 元（漲幅在 {pdn:.1f}% 以內）就會超過門檻")
+                elif pdn >= -10:
+                    parts.append(f"跌到 {dn:.2f} 元以下（再跌 {-pdn:.1f}%）")
+                lab = "上櫃約 30%" if otc else "上市 32%，或 25% 且價差 50 元"
+                k1txt = (f"第 1 款（{lab}，估計）：明天收盤" + "；或".join(parts)) if parts else \
+                    f"第 1 款（{lab}，估計）：明天漲停或跌停都到不了，只能靠其他款"
         r = rows.get(c, {})
         base = (r.get("close") or 0) - (r.get("diff") or 0)
         notice.append(dict(code=c, name=info.get("name") or r.get("name", ""), mkt=info.get("mkt", ""),
                            close=r.get("close"), pct=round(r["diff"] / base * 100, 2) if r.get("diff") is not None and base else None,
                            today=bool(today), kuan=(today or {}).get("kuan", []), text=(today or {}).get("text", "")[:300],
                            consec=consec, consec1=consec1, n10=n10, n30=n30, risk=risk,
-                           why="、".join(why1 or why2), disposing=c in active, need=need, c6=c6))
+                           why="、".join(why1 or why2), disposing=c in active, need=need, c6=c6, k1=k1txt))
     notice.sort(key=lambda x: (-x["risk"], -x["today"], -x["consec"], -x["n10"], x["code"]))
     disp = []
     for c, p in active.items():
