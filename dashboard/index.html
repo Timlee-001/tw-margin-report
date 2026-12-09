@@ -20,7 +20,7 @@ h1,h2,h3{font-family:"IBM Plex Sans","Chiron Hei HK","PingFang TC",sans-serif;fo
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .vtag{display:inline-block;font-size:11px;line-height:1;padding:2px 5px;border-radius:8px;background:#f59e0b;color:#fff;font-weight:700;vertical-align:middle}
-.thsel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;max-width:300px}
+.thsel{margin-left:auto;font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;max-width:300px}
 .thpick{color:inherit;text-decoration:none;border-bottom:1px dashed #999}
 </style></head><body>
 
@@ -256,8 +256,8 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">依概念族群成員的平均漲跌幅，排出最熱、最冷各 5 個族群・成員只列最近 5 日均量 &gt; 2,000 張的股票・點欄位名稱可排序</p>
   <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%、10 日 ±10%、20 日 ±15%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
   <div class="thtop"><span class="seg2" id="thSide"><button type="button" data-v="hot" aria-pressed="true">最熱五族群</button><button type="button" data-v="cold" aria-pressed="false">最冷五族群</button></span>
-  <select id="thSel" class="thsel" aria-label="選擇族群"></select>
-  <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button><button type="button" data-v="10" aria-pressed="false">近 10 日</button><button type="button" data-v="20" aria-pressed="false">近 20 日</button></span></div>
+  <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button><button type="button" data-v="10" aria-pressed="false">近 10 日</button><button type="button" data-v="20" aria-pressed="false">近 20 日</button></span>
+  <select id="thSel" class="thsel" aria-label="選擇族群"></select></div>
   <div id="thList"></div>
   <details class="rules" style="margin-top:6px"><summary>全部族群排行</summary><div class="scroll" id="thAll"></div></details>
   <p class="mu" id="thLog" style="font-size:12.5px;margin-top:8px"></p>
