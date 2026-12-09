@@ -443,15 +443,15 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 </div>
 <div class="bigcard folded" id="sqcard">
 <nav class="ptabs" id="ptabsSq" role="tablist" aria-label="收斂突破"><button class="ptab u" data-p="sqnew">剛突破<em id="c_sqnew"></em></button><button class="ptab u" data-p="sqhold">突破後整理<em id="c_sqhold"></em></button></nav>
-<section class="panel" data-p="sqnew" data-g="sq"><h2 class="up"><span class="t0">收斂突破・剛突破</span><span class="seg" role="group"><button type="button" class="segb" data-to="sqnew" aria-pressed="true">剛突破（1～5 天）</button><button type="button" class="segb" data-to="sqhold" aria-pressed="false">突破後整理（6～25 天）</button></span></h2>
+<section class="panel" data-p="sqnew" data-g="sq"><h2 class="up"><span class="t0">收斂突破・剛突破</span><span class="seg" role="group"><button type="button" class="segb" data-to="sqnew" aria-pressed="true">剛突破（1～5 天）</button><button type="button" class="segb" data-to="sqhold" aria-pressed="false">突破後整理（6～30 天）</button></span></h2>
   <p class="hint sqasof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint">布林通道收斂好幾週後，爆量長紅突破上軌、通道開始張開的股票・點欄位名稱可排序</p>
-  <p class="legend"><b>盤整期</b>：突破日前至少 10 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%；<b>盤整天數</b>＝突破前通道寬度連續 ≤ 15% 的天數（越多＝收斂越久）。<b>突破日</b>：漲幅 ≥ 4%、收盤站上前一天的上軌或收漲停（漲幅 ≥ 9.5%，標「漲停」）、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張；連續好幾天都符合時，取第一天。追蹤最近 25 個交易日內的突破（突破日算第 1 天）。<b>剛突破</b>＝第 1～5 天；<b>突破後整理</b>＝第 6～25 天、且今天收盤在月線之上（跌破月線就不列）。「突破後漲跌」＝今天收盤 ÷ 突破日收盤 − 1。布林通道＝20 日均價 ± 2 個標準差，股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 用正式收盤資料更新；當天晚上以前先用盤中最後一次報價暫算。僅供參考，非投資建議。</p>
+  <p class="legend"><b>盤整期</b>：突破日前至少 10 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%；<b>盤整天數</b>＝突破前通道寬度連續 ≤ 15% 的天數（越多＝收斂越久）。<b>突破日</b>：漲幅 ≥ 4%、收盤站上前一天的上軌或收漲停（漲幅 ≥ 9.5%，標「漲停」）、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張；連續好幾天都符合時，取第一天。追蹤最近 30 個交易日內的突破（突破日算第 1 天）。<b>剛突破</b>＝第 1～5 天；<b>突破後整理</b>＝第 6～30 天、且今天收盤在月線之上（跌破月線就不列）。「突破後漲跌」＝今天收盤 ÷ 突破日收盤 − 1。布林通道＝20 日均價 ± 2 個標準差，股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 用正式收盤資料更新；當天晚上以前先用盤中最後一次報價暫算。僅供參考，非投資建議。</p>
   <div class="scroll" id="sqT_new"></div></section>
-<section class="panel" data-p="sqhold" data-g="sq"><h2 class="up"><span class="t0">收斂突破・突破後整理</span><span class="seg" role="group"><button type="button" class="segb" data-to="sqnew" aria-pressed="false">剛突破（1～5 天）</button><button type="button" class="segb" data-to="sqhold" aria-pressed="true">突破後整理（6～25 天）</button></span></h2>
+<section class="panel" data-p="sqhold" data-g="sq"><h2 class="up"><span class="t0">收斂突破・突破後整理</span><span class="seg" role="group"><button type="button" class="segb" data-to="sqnew" aria-pressed="false">剛突破（1～5 天）</button><button type="button" class="segb" data-to="sqhold" aria-pressed="true">突破後整理（6～30 天）</button></span></h2>
   <p class="hint sqasof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint">突破後拉回整理、還守在月線之上的股票・點欄位名稱可排序</p>
-  <p class="legend"><b>盤整期</b>：突破日前至少 10 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%；<b>盤整天數</b>＝突破前通道寬度連續 ≤ 15% 的天數（越多＝收斂越久）。<b>突破日</b>：漲幅 ≥ 4%、收盤站上前一天的上軌或收漲停（漲幅 ≥ 9.5%，標「漲停」）、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張；連續好幾天都符合時，取第一天。追蹤最近 25 個交易日內的突破（突破日算第 1 天）。<b>剛突破</b>＝第 1～5 天；<b>突破後整理</b>＝第 6～25 天、且今天收盤在月線之上（跌破月線就不列）。「突破後漲跌」＝今天收盤 ÷ 突破日收盤 − 1。布林通道＝20 日均價 ± 2 個標準差，股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 用正式收盤資料更新；當天晚上以前先用盤中最後一次報價暫算。僅供參考，非投資建議。</p>
+  <p class="legend"><b>盤整期</b>：突破日前至少 10 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%；<b>盤整天數</b>＝突破前通道寬度連續 ≤ 15% 的天數（越多＝收斂越久）。<b>突破日</b>：漲幅 ≥ 4%、收盤站上前一天的上軌或收漲停（漲幅 ≥ 9.5%，標「漲停」）、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張；連續好幾天都符合時，取第一天。追蹤最近 30 個交易日內的突破（突破日算第 1 天）。<b>剛突破</b>＝第 1～5 天；<b>突破後整理</b>＝第 6～30 天、且今天收盤在月線之上（跌破月線就不列）。「突破後漲跌」＝今天收盤 ÷ 突破日收盤 − 1。布林通道＝20 日均價 ± 2 個標準差，股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 用正式收盤資料更新；當天晚上以前先用盤中最後一次報價暫算。僅供參考，非投資建議。</p>
   <div class="scroll" id="sqT_hold"></div></section>
 </div>
 <div class="bigcard folded" id="bselcard">
