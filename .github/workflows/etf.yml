@@ -1,0 +1,31 @@
+name: 00981A 持股（暫時測試）
+on:
+  push:
+    branches: [main]
+    paths: ["etf_trigger/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: report
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests openpyxl
+      - run: python etf_probe.py
+      - name: 存回
+        if: always()
+        run: |
+          git config user.name "etf-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/etf data/etf 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "00981A 持股 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
