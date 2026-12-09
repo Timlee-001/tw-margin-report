@@ -1,4 +1,6 @@
-name: 00981A 持股（暫時測試）
+name: 00981A 持股（每日）
+
+# 由 Claude 排程在交易日晚上寫入 etf_trigger/run.txt 觸發：抓統一投信公布的 00981A 持股，存到 data/etf/00981A/。
 on:
   push:
     branches: [main]
@@ -18,14 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests openpyxl
-      - run: python etf_probe.py
+      - run: pip install -q requests
+      - run: python etf981.py
       - name: 存回
         if: always()
         run: |
           git config user.name "etf-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add reports/etf data/etf 2>/dev/null || true
+          git add reports/etf
+          git add data/etf || true
           git diff --cached --quiet && exit 0
           git commit -m "00981A 持股 $(TZ=Asia/Taipei date +'%F %H:%M')"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
