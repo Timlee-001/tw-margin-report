@@ -369,6 +369,12 @@ details.info .ibox p{margin:4px 0}
 <style>
 .dlg{position:fixed;inset:0;background:rgba(10,12,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:10px}
 .dlg.on{display:flex}
+.stknav{display:flex;flex-direction:column;align-items:center;gap:10px;margin-left:14px;align-self:center;flex:0 0 auto}
+.stknav button{width:52px;height:52px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.stknav button:hover{background:#e8efee}
+.stknav span{color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5);min-height:1em}
+.stknav.off{display:none}
+@media(max-width:699px){.stknav{position:fixed;right:12px;bottom:40%;margin:0;z-index:10}.stknav button{width:44px;height:44px}}
 .card{background:var(--card);color:var(--ink);border-radius:14px;max-width:1000px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .card h3{font-size:22px}.card .x{float:right;min-width:44px;min-height:44px;border:0;background:var(--pane);border-radius:10px;cursor:pointer;font-size:18px}
 .card li{margin:6px 0}
@@ -534,7 +540,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 </section>
 </div>
 </main>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card" id="card"></div><div class="stknav" id="stknav"><button type="button" id="stkUp" title="上一檔（鍵盤 ↑）" aria-label="上一檔">▲</button><span id="stkPos"></span><button type="button" id="stkDn" title="下一檔（鍵盤 ↓）" aria-label="下一檔">▼</button></div></div>
 <footer class="wrap">資料：臺灣證券交易所、證券櫃檯買賣中心、各新聞來源（由 GitHub 每日報表整理）・保留最近 5 個交易日與 5 週・Tim製作・僅供參考，非投資建議</footer>
 
 <script>
@@ -863,7 +869,7 @@ function openStock(q){
   <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
   ${h.wk?`<div class="hh" style="margin-top:14px"><span>週</span><span>最近 5 週的集保大戶週報</span><span></span></div><div class="hist">${h.wk}</div>`:''}</div>
   <div class="kc" id="kc"></div></div>`;
-  $('dlg').classList.add('on'); $('x').focus(); kOpen(code); renderWatch();
+  $('dlg').classList.add('on'); $('x').focus(); kOpen(code); renderWatch(); stkCur=code; stkNavUpd();
   $('card').querySelectorAll('button[data-hn]').forEach(b=>b.addEventListener('click',()=>{const x=$(b.dataset.hn),o=b.getAttribute('aria-expanded')==='true';x.hidden=o;b.setAttribute('aria-expanded',!o);b.textContent=b.textContent.replace(o?'▴':'▾',o?'▾':'▴')}));
 }
 // ---- 自選股（存在 artifact 資料庫 watch/list；無法使用時改存本機） ----
@@ -1017,6 +1023,16 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('.kbtn');if(!b)r
   document.querySelectorAll('.kbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));kDraw()});
 const kro=new ResizeObserver(()=>{if($('dlg').classList.contains('on'))kDraw()}); kro.observe($('card'));
 const close=()=>$('dlg').classList.remove('on');
+// 個股視窗：在目前頁面的股票清單中切換上一檔／下一檔（循環）
+let stkCur='';
+function stkList(){const seen=new Set(),out=[];
+  document.querySelectorAll('[data-code]').forEach(el=>{if(el.closest('#dlg')||!el.getClientRects().length)return;const c=el.dataset.code;if(c&&!seen.has(c)){seen.add(c);out.push(c)}});return out}
+function stkNavUpd(){const L=stkList(),i=L.indexOf(stkCur);$('stknav').classList.toggle('off',L.length<2);$('stkPos').textContent=i>=0?`${i+1}／${L.length}`:''}
+function stkGo(d){const L=stkList();if(L.length<2)return;let i=L.indexOf(stkCur);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;openStock(L[i])}
+$('stkUp').addEventListener('click',e=>{e.stopPropagation();stkGo(-1)});
+$('stkDn').addEventListener('click',e=>{e.stopPropagation();stkGo(1)});
+document.addEventListener('keydown',e=>{if(!$('dlg').classList.contains('on'))return;
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){const t=document.activeElement;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault();stkGo(e.key==='ArrowUp'?-1:1)}});
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.id==='x')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();
   if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&DATA&&document.activeElement?.classList.contains('tab')){
