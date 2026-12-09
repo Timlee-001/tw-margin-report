@@ -332,6 +332,54 @@ def week(path):
             "bottom": [row(r) for r in j.get("bottom", [])]}
 
 
+_VR_CACHE = {}
+
+
+def _vr_lists(j, all_d):
+    """第 j 個交易日收盤時的均量比榜單：{(N, 'up'|'dn'): set(代號)}（與盤中同樣的範圍與前 30 名）"""
+    if j in _VR_CACHE:
+        return _VR_CACHE[j]
+    D = all_d[j]
+    rows = strong.day_rows(D)
+    w10 = all_d[max(0, j - 10):j]
+    out = {}
+    cand = []
+    for c, r in rows.items():
+        if r["close"] - (r["diff"] or 0) < strong.PRICE_MIN or (strong._avgvol(c, w10) or 0) < strong.VOL10:
+            continue
+        if not r["diff"]:
+            continue
+        cand.append((c, r))
+    for n in (5, 10, 20):
+        w = all_d[max(0, j - n):j]
+        sc = []
+        for c, r in cand:
+            a = strong._avgvol(c, w)
+            if a:
+                sc.append((r["vol"] / a, c, "up" if r["diff"] > 0 else "dn"))
+        for side in ("up", "dn"):
+            out[(n, side)] = {c for _, c, sd in sorted([x for x in sc if x[2] == side], reverse=True)[:30]}
+    _VR_CACHE[j] = out
+    return out
+
+
+def vol_streak(intra, all_d):
+    """盤中均量比每檔加上「連續上榜天數」s5／s10／s20：
+    今天在榜上算第 1 天，往前每個交易日收盤時也在同一榜（同均量基準、同漲跌方向、前 30 名）就 +1"""
+    D = intra["date"]
+    past = [i for i, x in enumerate(all_d) if x < D]
+    for r in intra.get("vol") or []:
+        side = "up" if (r.get("pct") or 0) > 0 else "dn"
+        for n in (5, 10, 20):
+            k = 1
+            for j in reversed(past[-25:]):
+                if r["code"] in _vr_lists(j, all_d)[(n, side)]:
+                    k += 1
+                else:
+                    break
+            r[f"s{n}"] = k
+
+
 def main():
     args = sys.argv[1:]
     watch = set()
@@ -379,6 +427,11 @@ def main():
             d["boll"] = live["groups"]
         d["bsel"] = bsel.groups(d["date"], all_d) if d["date"] in all_d else None
         d["intra"] = intra if intra and intra.get("date") == d["date"] else None
+        if d["intra"]:
+            try:
+                vol_streak(d["intra"], all_d)
+            except Exception as e:  # noqa: BLE001
+                print("均量比連續上榜計算失敗：", e)
         dp = ROOT / "data" / "disposal" / f"{d['date']}.json"
         d["disp"] = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else None
     for d in days:
