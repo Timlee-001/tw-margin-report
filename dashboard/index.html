@@ -94,7 +94,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
   main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
   main.wrap>*:not(.side){grid-column:2}
   .side{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:12px;margin-top:16px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:8px 0 10px}
-  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp{display:none!important}
+  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp,#ptabsSq{display:none!important}
   .bigcard{margin-top:16px!important;padding-top:4px}
   .masub{display:flex}
   .seg{display:inline-flex}
@@ -220,7 +220,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
 <div class="bigcard" id="topcard">
@@ -440,6 +440,19 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   </div>
   <div class="scroll" id="dnotT"></div></section>
 
+</div>
+<div class="bigcard folded" id="sqcard">
+<nav class="ptabs" id="ptabsSq" role="tablist" aria-label="收斂突破"><button class="ptab u" data-p="sqnew">剛突破<em id="c_sqnew"></em></button><button class="ptab u" data-p="sqhold">突破後整理<em id="c_sqhold"></em></button></nav>
+<section class="panel" data-p="sqnew" data-g="sq"><h2 class="up"><span class="t0">收斂突破・剛突破</span><span class="seg" role="group"><button type="button" class="segb" data-to="sqnew" aria-pressed="true">剛突破（1～5 天）</button><button type="button" class="segb" data-to="sqhold" aria-pressed="false">突破後整理（6～25 天）</button></span></h2>
+  <p class="hint sqasof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">布林通道收斂好幾週後，爆量長紅突破上軌、通道開始張開的股票・點欄位名稱可排序</p>
+  <p class="legend"><b>盤整期</b>：突破日前 30 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%。<b>突破日</b>：漲幅 ≥ 4%、收盤站上前一天的上軌、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張。追蹤最近 25 個交易日內的突破（突破日算第 1 天）。<b>剛突破</b>＝第 1～5 天；<b>突破後整理</b>＝第 6～25 天、且今天收盤在月線之上（跌破月線就不列）。「突破後漲跌」＝今天收盤 ÷ 突破日收盤 − 1。布林通道＝20 日均價 ± 2 個標準差，股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 用正式收盤資料更新；當天晚上以前先用盤中最後一次報價暫算。僅供參考，非投資建議。</p>
+  <div class="scroll" id="sqT_new"></div></section>
+<section class="panel" data-p="sqhold" data-g="sq"><h2 class="up"><span class="t0">收斂突破・突破後整理</span><span class="seg" role="group"><button type="button" class="segb" data-to="sqnew" aria-pressed="false">剛突破（1～5 天）</button><button type="button" class="segb" data-to="sqhold" aria-pressed="true">突破後整理（6～25 天）</button></span></h2>
+  <p class="hint sqasof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">突破後拉回整理、還守在月線之上的股票・點欄位名稱可排序</p>
+  <p class="legend"><b>盤整期</b>：突破日前 30 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%。<b>突破日</b>：漲幅 ≥ 4%、收盤站上前一天的上軌、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張。追蹤最近 25 個交易日內的突破（突破日算第 1 天）。<b>剛突破</b>＝第 1～5 天；<b>突破後整理</b>＝第 6～25 天、且今天收盤在月線之上（跌破月線就不列）。「突破後漲跌」＝今天收盤 ÷ 突破日收盤 − 1。布林通道＝20 日均價 ± 2 個標準差，股價未還原除權息，資料範圍為可融資個股。每個交易日晚上 21:35 用正式收盤資料更新；當天晚上以前先用盤中最後一次報價暫算。僅供參考，非投資建議。</p>
+  <div class="scroll" id="sqT_hold"></div></section>
 </div>
 <div class="bigcard folded" id="bselcard">
 <section class="panel on" data-g="bsel" style="padding-top:14px"><h2>布林選股</h2>
@@ -710,7 +723,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-  renderIntra(day); renderDisp(day); renderBsel(day);
+  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day);
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -947,7 +960,7 @@ document.body.addEventListener('click',e=>{
 // 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
 document.querySelectorAll('.panel').forEach(pn=>{
   const h=pn.querySelector('h2'); if(!h)return;
-  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof');
+  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&!x.classList.contains('sqasof'));
   if(!tips.length)return;
   const row=document.createElement('div'); row.className='ttl'; h.before(row); row.appendChild(h);
   const d=document.createElement('details'); d.className='info';
@@ -959,7 +972,7 @@ function showP(p){
   const g=tgt.dataset.g||'main';
   document.querySelectorAll('.panel').forEach(x=>{if((x.dataset.g||'main')===g)x.classList.toggle('on',x===tgt)});
   document.querySelectorAll('.ptab.pair').forEach(x=>{if(x.dataset.a===p||x.dataset.b===p){x.dataset.p=p;x.classList.toggle('flip',x.dataset.b===p)}});
-  const nav={top:'#ptabsTop',strong:'#ptabsStrong',intra:'#ptabsIntra',disp:'#ptabsDisp'}[g]||'#ptabs', key={top:'dash_pt',strong:'dash_ps',intra:'dash_pi',disp:'dash_pd'}[g]||'dash_p';
+  const nav={top:'#ptabsTop',strong:'#ptabsStrong',intra:'#ptabsIntra',disp:'#ptabsDisp',sq:'#ptabsSq'}[g]||'#ptabs', key={top:'dash_pt',strong:'dash_ps',intra:'dash_pi',disp:'dash_pd',sq:'dash_psq'}[g]||'dash_p';
   document.querySelectorAll(nav+' .ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
   try{localStorage.setItem(key,p)}catch(e){}
 }
@@ -981,6 +994,8 @@ $('ptabsStrong').addEventListener('click',e=>{const b=e.target.closest('.ptab');
 {let ps='smf1';try{ps=localStorage.getItem('dash_ps')||'smf1'}catch(e){} if(/^s(near|above|far)$/.test(ps))ps='smf1'; showP(ps)}
 $('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 {let pi='ivol';try{pi=localStorage.getItem('dash_pi')||'ivol'}catch(e){} showP(pi)}
+$('ptabsSq').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+{let pq='sqnew';try{pq=localStorage.getItem('dash_psq')||'sqnew'}catch(e){} if(pq!=='sqhold')pq='sqnew'; showP(pq)}
 $('ptabsDisp').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
 {let pd='dact';try{pd=localStorage.getItem('dash_pd')||'dact'}catch(e){} if(pd!=='dnot')pd='dact'; showP(pd)}
@@ -1000,6 +1015,17 @@ function bselT(rows,g){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="收盤 ÷ 上軌 − 1">距上軌%</th><th title="收盤 ÷ 月線 − 1">月線<br>乖離%</th><th title="收盤 ÷ 下軌 − 1">距下軌%</th><th title="(上軌 − 下軌) ÷ 月線">通道<br>寬度%</th><th title="月線 5 天的漲幅">月線斜率<br>(5日%)</th><th>10日均量</th><th>融資增減幅%</th><th class="l">也在</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${B('upper',r.dU)}</td><td>${B('mid',r.b20)}</td><td>${B('lower',r.dL)}</td><td>${num(r.bw,1)}</td><td>${sg(r.s20,2)}</td><td>${num(r.vol10,0)}</td><td>${sg(r.mbal,1)}</td><td class="l">${(r.also||[]).map(k=>`<span class="tg">${BSN[k]}</span>`).join('')}</td></tr>`).join('')}</tbody></table>`;
 }
+function sqT(rows,g){
+  if(rows==null)return '<p class="empty">這一天的資料還沒產生（每個交易日晚上約 21:40 更新）。</p>';
+  if(!rows.length)return `<p class="empty">這一天沒有${g==='new'?'剛突破':'突破後整理中'}的股票。</p>`;
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>今日<br>漲跌%</th><th>突破日</th><th title="突破日算第 1 天">第幾天</th><th title="突破日當天的漲幅">突破日<br>漲幅%</th><th title="突破日成交量 ÷ 前 20 日均量">突破日<br>量倍數</th><th title="突破前 30 天中，布林通道最寬的那天">盤整期<br>最寬%</th><th title="今天收盤 ÷ 突破日收盤 − 1">突破後<br>漲跌%</th><th title="(收盤 − 月線) ÷ 月線">月線<br>乖離%</th><th title="今天的布林通道寬度">通道<br>寬度%</th><th>成交張</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${md8(r.bdate)}</td><td>${r.day}</td><td>${sg(r.bpct)}</td><td>${num(r.vx,1)} 倍</td><td>${num(r.bwmax,1)}</td><td><b>${sg(r.since)}</b></td><td>${bias(r.b20)}</td><td>${num(r.bw,1)}</td><td>${num(r.vol,0)}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderSq(day){
+  const S=day.sq, f=fmt(day.date);
+  document.querySelectorAll('.sqasof').forEach(e=>e.textContent=S?`資料日期：${f.md}（${f.wd}）${S.live?`・盤中 ${S.asof||''} 報價暫算（晚上 21:35 改用正式收盤資料）`:'收盤'}`:'');
+  for(const k of ['new','hold']){$('sqT_'+k).innerHTML=sqT(S?S[k]:null,k); $('c_sq'+k).textContent=S?.n?S.n[k]:''}
+}
 function renderBsel(day){
   const S=day.bsel, f=fmt(day.date);
   $('bsAsof').textContent=S?`資料日期：${f.md}（${f.wd}）收盤`:'';
@@ -1018,7 +1044,7 @@ const SIDE=[
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
-  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]]]],
+  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iwar','權證成交熱度','intracard',['iwar']],['idisp','處置股漲跌','intracard',['idisp']]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}

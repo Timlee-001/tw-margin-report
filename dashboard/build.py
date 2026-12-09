@@ -18,6 +18,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import strong  # noqa: E402
 import boll  # noqa: E402
 import bsel  # noqa: E402
+import squeeze  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -427,6 +428,18 @@ def main():
             d["boll"] = live["groups"]
         d["bsel"] = bsel.groups(d["date"], all_d) if d["date"] in all_d else None
         d["intra"] = intra if intra and intra.get("date") == d["date"] else None
+        try:
+            if d["date"] in all_d:
+                d["sq"] = squeeze.groups(d["date"], all_d)
+            elif d["intra"] and d["intra"].get("kq"):
+                d["sq"] = squeeze.groups(d["date"], all_d, live=d["intra"]["kq"])
+                if d["sq"]:
+                    d["sq"]["asof"] = d["intra"].get("time")
+            else:
+                d["sq"] = None
+        except Exception as e:  # noqa: BLE001
+            print("收斂突破計算失敗：", e)
+            d["sq"] = None
         if d["intra"]:
             try:
                 vol_streak(d["intra"], all_d)
@@ -489,6 +502,8 @@ def main():
             codes |= {x["code"] for x in (d.get("boll") or {}).get(k) or []}
         for k in ("upper", "mid", "lower"):
             codes |= {x["code"] for x in (d.get("bsel") or {}).get(k) or []}
+        for k in ("new", "hold"):
+            codes |= {x["code"] for x in (d.get("sq") or {}).get(k) or []}
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:
