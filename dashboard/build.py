@@ -75,7 +75,12 @@ def fnum(x):
         return None
 
 
-def falls(D):
+def rises(D):
+    """爆量上漲股（下午版）：晚上的融資日報還沒產生時，先用 data/margin 的收盤行情算（條件與 report.py 相同）"""
+    return falls(D, up=True)
+
+
+def falls(D, up=False):
     """爆量下跌股：跌幅 > 5%、成交 > 5,000 張、成交量 ≥ 前 5 個交易日均量 1.5 倍、收盤 < 500 元（由 data/margin 的 CSV 計算）"""
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
     if D not in all_d:
@@ -94,7 +99,7 @@ def falls(D):
         if avg <= 0 or base <= 0:
             continue
         pct = diff / base * 100
-        if pct < -SURGE_PCT and vol > SURGE_VOL and vol >= SURGE_RATIO * avg and close < PRICE_MAX:
+        if (pct > SURGE_PCT if up else pct < -SURGE_PCT) and vol > SURGE_VOL and vol >= SURGE_RATIO * avg and close < PRICE_MAX:
             mb = fnum(r.get("融資增減幅%"))
             fl = []
             if mb is not None and mb >= 5:
@@ -105,7 +110,7 @@ def falls(D):
                 fl.append("融資大減")
             out.append(dict(code=c, name=r["名稱"], mkt=r.get("市場", ""), close=close, pct=round(pct, 2),
                             vol=round(vol), ratio=round(vol / avg, 1), amt=r1(r.get("成交值(億)")),
-                            md=int(fnum(r.get("融資增減")) or 0), mbal=r1(mb, 1), mpct=r1(fnum(r.get("融資佔股本%"))),
+                            md=int(fnum(r.get("融資增減"))) if fnum(r.get("融資增減")) is not None else None, mbal=r1(mb, 1), mpct=r1(fnum(r.get("融資佔股本%"))),
                             flags=fl))
     return sorted(out, key=lambda x: -x["ratio"])
 
@@ -306,6 +311,10 @@ def day(D):
                 rows.append(dict(code=s["code"], name=s["name"], mkt=c[3], close=c[0], pct=c[1], vol=c[2],
                                  mbal=r1(s.get("bal"), 1), md=s.get("d"), mpct=r1(s.get("mpct"))))
             out[k] = rows
+    elif (ROOT / "data" / "margin" / f"{D}.csv").exists():
+        # 下午：只有收盤行情、還沒有融資資料
+        out["surge"] = rises(D)
+        out["partial"] = True
     if out["surge"] is not None:
         out["fall"] = falls(D)
     n = REP / "news" / D / "digest.md"
@@ -395,6 +404,8 @@ def main():
         dates.add(p.parent.name)
     for p in (REP / "news").glob("2*/digest.md"):
         dates.add(p.parent.name)
+    if (ROOT / "data" / "margin" / f"{dt.datetime.now(TZ):%Y%m%d}.csv").exists():
+        dates.add(dt.datetime.now(TZ).strftime("%Y%m%d"))
     today = dt.datetime.now(TZ).strftime("%Y%m%d")
     lp = REP / "boll_live" / "latest.json"
     live = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else None

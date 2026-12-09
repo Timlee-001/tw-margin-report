@@ -1093,7 +1093,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   if(!DATA.days?.length){$('upd').textContent='還沒有資料';return}
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
-    return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':''}</small></button>`}).join('');
+    return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':d.partial?'・融資晚上更新':''}</small></button>`}).join('');
   route(); renderW(); $('calibLi').outerHTML=calibHTML(); drawSide();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }

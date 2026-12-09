@@ -1,0 +1,40 @@
+name: 收盤行情先存（下午）
+
+# 由 Claude 排程在交易日約 14:45 寫入 afternoon_trigger/run.txt 觸發。
+# 把當天收盤價、成交量先存進 data/margin/YYYYMMDD.csv（融資欄位空白），讓彙整頁下午就能更新；
+# 晚上 21:35 融資日報會整份覆寫成完整資料。
+on:
+  push:
+    branches: [main]
+    paths: ["afternoon_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: report
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q requests pillow
+      - name: 存當天收盤行情
+        run: python afternoon.py
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "afternoon-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/afternoon data
+          git diff --cached --quiet && exit 0
+          git commit -m "收盤行情先存 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done

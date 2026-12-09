@@ -479,7 +479,10 @@ def backfill(start, end):
     """補存 start～end（含）之間每個交易日的全市場資料，只存 CSV，不產生圖。"""
     d, done, skip = start, [], []
     while d <= end:
-        if d.weekday() < 5 and not (DATA / f"{d:%Y%m%d}.csv").exists():
+        fn = DATA / f"{d:%Y%m%d}.csv"
+        partial = fn.exists() and "融資餘額" in fn.read_text("utf-8-sig")[:300] and not any(
+            line.split(",")[13].strip() for line in fn.read_text("utf-8-sig").splitlines()[1:] if line.count(",") >= 16)
+        if d.weekday() < 5 and (not fn.exists() or partial):   # 下午先存的行情檔（沒有融資）也要補
             rows = fetch(d)
             if rows:
                 archive(d, rows)
