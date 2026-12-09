@@ -18,5 +18,5 @@ probe("moneydj","https://www.moneydj.com/ETF/X/Basic/Basic0007B.xdjhtm?etfid=009
 probe("pocket","https://www.pocket.tw/etf/tw/00981A/fundholding/")
 probe("wantgoo","https://www.wantgoo.com/stock/etf/00981A/constituent")
 probe("yahoo","https://tw.stock.yahoo.com/quote/00981A.TW/holding")
-pathlib.Path("reports/etf/probe.txt").write_text("\n".join(out),"utf-8")
+pathlib.Path("reports/etf").mkdir(parents=True,exist_ok=True); pathlib.Path("reports/etf/probe.txt").write_text("\n".join(out),"utf-8")
 print("\n".join(out)[:3000])
