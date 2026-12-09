@@ -312,8 +312,20 @@ def main():
             if x and x["z"] and x["v"]:
                 o, h, lo = x.get("o") or x["z"], x.get("h") or x["z"], x.get("l") or x["z"]
                 kq[c] = [round(o, 2), round(max(h, x["z"]), 2), round(min(lo, x["z"]), 2), round(x["z"], 2), round(x["v"])]
+        # 盤中異動：今天前幾次已出現過的股票 → 這次新出現的（給手機通知用）
+        seen = {"up": [], "dn": []}
+        try:
+            old = json.loads((OUT / "latest.json").read_text("utf-8")) if not test else {}
+            if old.get("date") == D2:
+                for k in ("up", "dn"):
+                    seen[k] = sorted(set((old.get("abn_seen") or {}).get(k, [])) |
+                                     {r["code"] for r in ((old.get("abn") or {}).get(k) or [])})
+        except Exception:  # noqa: BLE001
+            pass
+        abn_new = {k: [dict(code=r["code"], name=r["name"], pct=r["pct"], x10=r["x10"])
+                       for r in ((abn or {}).get(k) or []) if r["code"] not in seen[k]] for k in ("up", "dn")}
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
-                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp, abn=abn)
+                   curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp, abn=abn, abn_seen=seen, abn_new=abn_new)
         (OUT / ("test.json" if test else "latest.json")).write_text(
             json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
         if not test:  # 量能曲線校正用快照
