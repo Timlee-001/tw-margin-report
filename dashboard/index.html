@@ -154,6 +154,7 @@ tr.hlx td{background:#FBF4DA;white-space:normal;font-size:13.5px;padding:4px 14p
 .pos b i{position:absolute;left:0;top:0;bottom:0;background:var(--mute)}
 .pos.hi b i{background:#C8453C}.pos.lo b i{background:#3F5F63}.pos.hi span{color:#C8453C;font-weight:700}.pos.lo span{color:#3F5F63;font-weight:700}
 .legend{font-size:13px;color:var(--mute);margin:0 0 10px}
+#dispcard table{font-size:13.5px}#dispcard th{padding:5px 6px;font-size:12.5px}#dispcard td{padding:5px 6px;vertical-align:middle;line-height:1.35}#dispcard .rk{font-size:11.5px;padding:1px 6px}
 </style>
 <style>
 .ptabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:2px solid var(--ink)}
@@ -647,7 +648,7 @@ function dnotT(P){
   if(!P)return '<p class="empty">這一天沒有注意股資料（每天約 21:40 更新）。</p>';
   const rows=P.notice||[]; if(!rows.length)return '<p class="empty">今天沒有注意股。</p>';
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th class="l">處置風險</th><th class="l">今日款別</th><th title="連續被公布注意（第 1～8 款）的營業日數">連續<br>注意天數</th><th title="連續因第 1 款被公布注意的營業日數">連續<br>第1款</th><th>近10日<br>次數</th><th>近30日<br>次數</th><th title="最近 6 個營業日（含當日）累積漲跌幅，第 1 款看這個">近6日<br>漲跌%</th><th class="l">達標／接近的原因</th><th class="l">備註：什麼情況會進處置</th></tr></thead><tbody>${
-  rows.map(r=>{const k=RISK[r.risk];return `<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}${r.disposing?'<span class="dtag">處置中</span>':''}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td class="l">${k?`<span class="rk ${k[1]}">${k[0]}</span>`:''}</td><td class="l" title="${esc(r.text)}">${r.today?(r.kuan.length?r.kuan.map(n=>'第'+n+'款').join('、'):'其他'):'<span class="mu">今天未列</span>'}</td><td>${r.consec||'—'}</td><td>${r.consec1||'—'}</td><td>${r.n10}</td><td>${r.n30}</td><td>${r.c6==null?'—':sg(r.c6)}</td><td class="l" style="white-space:normal;min-width:10em">${esc(r.why||'')}</td><td class="l" style="white-space:normal;min-width:16em">${r.need?`<b class="${r.risk>=2?'up':''}">${esc(r.need)}</b>`:''}${r.k1?`<br><span style="font-size:13px">${esc(r.k1)}</span>`:''}</td></tr>`}).join('')}</tbody></table>`;
+  rows.map(r=>{const k=RISK[r.risk];return `<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}${r.disposing?'<span class="dtag">處置中</span>':''}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td class="l">${k?`<span class="rk ${k[1]}">${k[0]}</span>`:''}</td><td class="l" style="white-space:normal;max-width:7em" title="${esc(r.text)}">${r.today?(r.kuan.length?'第 '+r.kuan.join('、')+' 款':'其他'):'<span class="mu">今天未列</span>'}</td><td>${r.consec||'—'}</td><td>${r.consec1||'—'}</td><td>${r.n10}</td><td>${r.n30}</td><td>${r.c6==null?'—':sg(r.c6)}</td><td class="l" style="white-space:normal;min-width:7em;max-width:10em">${esc(r.why||'')}</td><td class="l" style="white-space:normal;min-width:15em;max-width:22em">${r.need?`<b class="${r.risk>=2?'up':''}">${esc(r.need)}</b>`:''}${r.k1?`<br><span class="mu" style="font-size:12px">${esc(r.k1)}</span>`:''}</td></tr>`}).join('')}</tbody></table>`;
 }
 function renderDisp(day){
   const P=day.disp; $('dactT').innerHTML=dactT(P); $('dnotT').innerHTML=dnotT(P);

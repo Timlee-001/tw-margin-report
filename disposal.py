@@ -232,15 +232,15 @@ def compute(D, ad, notes, punish):
         need = ""
         any18 = consec >= 4 or l9 >= 5 or l29 >= 11
         if risk == 3:
-            need = "已達處置標準，處置公告可能稍晚發布，最快明天起處置"
+            need = "已達標準，最快明天起處置"
         elif risk == 2:
-            need = ("明天再被公布注意（第 1～8 款任一款都算）→ 後天起處置" if any18 else
-                    "明天再因第 1 款（近 6 日累積漲跌幅過大）被公布注意 → 後天起處置")
+            need = ("明天再被列注意（任一款）→ 後天處置" if any18 else
+                    "明天再因第 1 款被列注意 → 後天處置")
         elif risk == 1:
-            need = "明天、後天都再被公布注意 → 大後天起處置"
+            need = "明後天都再被列注意 → 大後天處置"
         if need and risk:
             again = any(p["code"] == c and p["end"] >= ad[max(0, i - 29)] and p["pub"] <= D for p in punish)
-            need += "（再次處置：所有委託都要先收足款券）" if again else "（第一次處置：單筆 10 張或當日累計 30 張以上要先收足款券）"
+            need += "（再次處置・全部預收）" if again else "（第一次處置）"
         c6 = None
         if i >= 6:
             b6 = strong.day_rows(ad[i - 6]).get(c)
@@ -264,16 +264,14 @@ def compute(D, ad, notes, punish):
                 pu, pdn = (up / now - 1) * 100, (dn / now - 1) * 100
                 parts = []
                 if pu <= 0:
-                    parts.append(f"只要不低於 {up:.2f} 元（跌幅在 {-pu:.1f}% 以內）就會超過門檻")
+                    parts.append(f"≥ {up:.2f}（可跌 {-pu:.1f}%）")
                 elif pu <= 10:
-                    parts.append(f"漲到 {up:.2f} 元以上（再漲 {pu:.1f}%）")
+                    parts.append(f"≥ {up:.2f}（再漲 {pu:.1f}%）")
                 if pdn >= 0:
-                    parts.append(f"只要不高於 {dn:.2f} 元（漲幅在 {pdn:.1f}% 以內）就會超過門檻")
+                    parts.append(f"≤ {dn:.2f}（可漲 {pdn:.1f}%）")
                 elif pdn >= -10:
-                    parts.append(f"跌到 {dn:.2f} 元以下（再跌 {-pdn:.1f}%）")
-                lab = "上櫃約 30%" if otc else "上市 32%，或 25% 且價差 50 元"
-                k1txt = (f"第 1 款（{lab}，估計）：明天收盤" + "；或".join(parts)) if parts else \
-                    f"第 1 款（{lab}，估計）：明天漲停或跌停都到不了，只能靠其他款"
+                    parts.append(f"≤ {dn:.2f}（再跌 {-pdn:.1f}%）")
+                k1txt = ("第1款估計：明天收盤 " + "；或 ".join(parts)) if parts else "第1款估計：明天漲跌停都到不了"
         r = rows.get(c, {})
         base = (r.get("close") or 0) - (r.get("diff") or 0)
         notice.append(dict(code=c, name=info.get("name") or r.get("name", ""), mkt=info.get("mkt", ""),
