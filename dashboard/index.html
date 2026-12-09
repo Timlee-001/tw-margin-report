@@ -1070,7 +1070,7 @@ function thCard(t,i,side){
   const tag=m=>{const d=(m[k]??0)-(av??0);return d>=TH_TH[thPer]?'<span class="tg lead">領漲</span>':d<=-TH_TH[thPer]?'<span class="tg lag">落後</span>':''};
   return `<div class="thc ${side}"><h3><span class="rk2">${side==='hot'?'熱':'冷'} ${i+1}</span>${esc(t.name)}
   <span class="st">${[['1','今天'],['3','3 日'],['5','5 日'],['10','10 日'],['20','20 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3>
-  <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th>${thPer==='1'?'今日':'近 '+thPer+' 日'}%</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
+  <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th style="text-align:center" title="橫條中線＝0，往右紅色＝漲、往左綠色＝跌，長度＝漲跌幅大小">${thPer==='1'?'今天':'近 '+thPer+' 日'}漲跌比較<br><span style="font-size:11.5px">← 跌｜漲 →</span></th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
   ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p10)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function renderTh(day){
