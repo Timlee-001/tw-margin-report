@@ -166,6 +166,8 @@ tr.hlx td{background:#FBF4DA;white-space:normal;font-size:13.5px;padding:4px 14p
 .wform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
 .wform .q{width:min(220px,60vw);height:34px;font-size:14px;border-radius:8px;padding:0 10px}
 .wadd{min-height:34px;padding:0 14px;font-size:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.wdrag{display:inline-flex;align-items:center;justify-content:center;width:26px;height:30px;cursor:grab;color:var(--mute);font-size:18px;touch-action:none;user-select:none;border-radius:6px}.wdrag:hover{background:var(--pane);color:var(--ink)}
+tr.wdragging td{background:var(--hi)!important;box-shadow:0 2px 8px rgba(0,0,0,.12)}body.wdrag-on{cursor:grabbing;user-select:none}
 .wdel{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:15px}.wdel:hover{color:var(--up)}
 .wstar{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:10px;vertical-align:middle}
 .qbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;font-size:15px;line-height:1;cursor:pointer;margin-left:8px;vertical-align:middle;padding:0}
@@ -270,7 +272,7 @@ details.info .ibox p{margin:4px 0}
   <button class="ptab" data-p="zone" data-g="top">多空分區<em id="c_zone"></em></button>
 </nav>
 <section class="panel" data-p="watch" data-g="top"><h2>自選股</h2>
-  <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
+  <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除、按住左邊 ⠿ 上下拖曳可以調整順序。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
   <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，如 2330" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
   <div class="scroll" id="watchT"></div></section>
@@ -880,13 +882,27 @@ function renderWatch(){
   if(!DATA)return;
   if(!WATCH.length){$('watchT').innerHTML='<p class="empty">還沒有自選股。在上面輸入代號或名稱加入。</p>';return}
   const rows=WATCH.map(wRow), zl={bull:'偏多',bear:'偏空',flat:'持平'};
-  $('watchT').innerHTML=`<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>成交張</th><th>量÷5日均</th><th>月線<br>乖離%</th><th>季線<br>乖離%</th><th>站上均線</th><th class="l">當天上榜／分區</th><th></th></tr></thead><tbody>${
-  rows.map(r=>r.none?`<tr><td class="l">${esc(r.code)} <span class="mu">${esc(r.name)}</span></td><td colspan="8" class="mu" style="text-align:left">下次排程更新後出現資料</td><td><button class="wdel" data-del="${esc(r.code)}" aria-label="移除">✕</button></td></tr>`:
-  `<tr><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol,0)}</td><td>${r.vr==null?'—':num(r.vr,1)+' 倍'}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td>
+  $('watchT').innerHTML=`<table class="wtbl"><thead><tr><th class="l" style="width:28px;cursor:default" title="按住 ⠿ 上下拖曳可以調整順序"></th><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>成交張</th><th>量÷5日均</th><th>月線<br>乖離%</th><th>季線<br>乖離%</th><th>站上均線</th><th class="l">當天上榜／分區</th><th></th></tr></thead><tbody>${
+  rows.map(r=>r.none?`<tr data-wc="${esc(r.code)}"><td class="l"><span class="wdrag" title="按住上下拖曳調整順序">⠿</span></td><td class="l">${esc(r.code)} <span class="mu">${esc(r.name)}</span></td><td colspan="8" class="mu" style="text-align:left">下次排程更新後出現資料</td><td><button class="wdel" data-del="${esc(r.code)}" aria-label="移除">✕</button></td></tr>`:
+  `<tr data-wc="${esc(r.code)}"><td class="l"><span class="wdrag" title="按住上下拖曳調整順序">⠿</span></td><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol,0)}</td><td>${r.vr==null?'—':num(r.vr,1)+' 倍'}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td>
   <td>${r.ma.map(([n,m])=>m==null?'':`<span class="tg ${r.close>=m?'r':'g'}" title="MA${n} ${m}">${n}</span>`).join('')}</td>
   <td class="l">${r.zone?`<span class="tg ${r.zone==='bull'?'wl':r.zone==='bear'?'ws':''}">${zl[r.zone]} ${r.score>0?'+':''}${r.score}</span>`:''}${r.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join('')||(r.zone?'':'<span class="mu">—</span>')}</td>
   <td><button class="wdel" data-del="${esc(r.code)}" aria-label="移除 ${esc(r.name)}">✕</button></td></tr>`).join('')}</tbody></table>`;
 }
+// 自選股拖曳排序：按住 ⠿ 上下拖，放開後儲存順序（電腦、手機都可以）
+(()=>{let drag=null;
+  $('watchT').addEventListener('pointerdown',e=>{const h=e.target.closest('.wdrag');if(!h)return;e.preventDefault();
+    const tr=h.closest('tr');drag={tr,body:tr.parentNode};tr.classList.add('wdragging');document.body.classList.add('wdrag-on');h.setPointerCapture(e.pointerId)});
+  $('watchT').addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();
+    const rows=[...drag.body.querySelectorAll('tr[data-wc]')].filter(r=>r!==drag.tr);
+    let before=null;for(const r of rows){const b=r.getBoundingClientRect();if(e.clientY<b.top+b.height/2){before=r;break}}
+    if(before)drag.body.insertBefore(drag.tr,before);else drag.body.appendChild(drag.tr);
+    const sc=document.scrollingElement;if(e.clientY<60)sc.scrollTop-=12;else if(e.clientY>innerHeight-60)sc.scrollTop+=12});
+  const end=()=>{if(!drag)return;drag.tr.classList.remove('wdragging');document.body.classList.remove('wdrag-on');
+    const order=[...drag.body.querySelectorAll('tr[data-wc]')].map(r=>r.dataset.wc);drag=null;
+    if(order.join()!==WATCH.join()){WATCH=order.filter(c=>WATCH.includes(c));wSave();renderWatch()}};
+  $('watchT').addEventListener('pointerup',end);$('watchT').addEventListener('pointercancel',end);
+})();
 $('wform').addEventListener('submit',e=>{e.preventDefault();const c=findCode($('wq').value);
   if(!c){$('wmsg').textContent='找不到這檔股票，請改用代號';return}
   $('wmsg').textContent=WATCH.includes(c)?'已經在自選裡了':`已加入 ${nameOf(c)||c}`; wAdd(c); $('wq').value='';});
