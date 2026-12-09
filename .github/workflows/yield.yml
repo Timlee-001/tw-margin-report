@@ -1,0 +1,38 @@
+name: 高殖利率股（每週六）
+# 由 Claude 排程每週六寫入 yield_trigger/run.txt 觸發：抓上市櫃個股殖利率、本益比、股價淨值比，存到 data/yield/。
+
+on:
+  push:
+    branches: [main]
+    paths: ["yield_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: report
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q requests pillow
+      - name: 抓殖利率
+        run: python yields.py
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "yield-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/yield data/yield
+          git diff --cached --quiet && exit 0
+          git commit -m "高殖利率 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
