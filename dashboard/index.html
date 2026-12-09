@@ -248,9 +248,9 @@ details.info .ibox p{margin:4px 0}
 <section class="panel on" data-g="th" style="padding-top:14px"><h2>族群熱度</h2>
   <p class="hint" id="thAsof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint">依概念族群成員的平均漲跌幅，排出最熱、最冷各 5 個族群・成員只列最近 5 日均量 &gt; 2,000 張的股票・點欄位名稱可排序</p>
-  <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3 日、近 5 日三種，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
+  <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%、10 日 ±10%、20 日 ±15%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
   <div class="thtop"><span class="seg2" id="thSide"><button type="button" data-v="hot" aria-pressed="true">最熱五族群</button><button type="button" data-v="cold" aria-pressed="false">最冷五族群</button></span>
-  <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button></span></div>
+  <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button><button type="button" data-v="10" aria-pressed="false">近 10 日</button><button type="button" data-v="20" aria-pressed="false">近 20 日</button></span></div>
   <div id="thList"></div>
   <details class="rules" style="margin-top:6px"><summary>全部族群排行</summary><div class="scroll" id="thAll"></div></details>
   <p class="mu" id="thLog" style="font-size:12.5px;margin-top:8px"></p>
@@ -1061,7 +1061,7 @@ function renderSq(day){
 }
 let thSide='hot', thPer='5';
 try{thSide=localStorage.getItem('dash_ths')||'hot';thPer=localStorage.getItem('dash_thp')||'5'}catch(e){}
-const TH_TH={1:3,3:5,5:8};
+const TH_TH={1:3,3:5,5:8,10:10,20:15};
 function thCard(t,i,side){
   const k='p'+thPer, av=t['a'+thPer], ms=[...t.members].sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9));
   const mx=Math.max(5,...ms.map(m=>Math.abs(m[k]||0)));
@@ -1069,9 +1069,9 @@ function thCard(t,i,side){
     return `<span class="bar2"><span class="z"><i style="${v>=0?`left:50%;width:${w}px;background:var(--up)`:`left:calc(50% - ${w}px);width:${w}px;background:var(--dn)`}"></i></span>${sg(v)}</span>`};
   const tag=m=>{const d=(m[k]??0)-(av??0);return d>=TH_TH[thPer]?'<span class="tg lead">領漲</span>':d<=-TH_TH[thPer]?'<span class="tg lag">落後</span>':''};
   return `<div class="thc ${side}"><h3><span class="rk2">${side==='hot'?'熱':'冷'} ${i+1}</span>${esc(t.name)}
-  <span class="st">${[['1','今天'],['3','3 日'],['5','5 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3>
-  <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th>${thPer==='1'?'今日':'近 '+thPer+' 日'}%</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
-  ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  <span class="st">${[['1','今天'],['3','3 日'],['5','5 日'],['10','10 日'],['20','20 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3>
+  <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th>${thPer==='1'?'今日':'近 '+thPer+' 日'}%</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
+  ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p10)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function renderTh(day){
   const T=day.themes, f=fmt(day.date);
@@ -1082,8 +1082,8 @@ function renderTh(day){
   const by=Object.fromEntries(T.themes.map(t=>[t.name,t])), names=(T.rank[thPer]||{})[thSide]||[];
   $('thList').innerHTML=names.map((n,i)=>thCard(by[n],i,thSide)).join('')||'<p class="empty">沒有資料。</p>';
   const all=[...T.themes].sort((a,b)=>(b['a'+thPer]??-1e9)-(a['a'+thPer]??-1e9));
-  $('thAll').innerHTML=`<table><thead><tr><th class="l">族群</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>量比</th><th>成員</th><th>今天漲／跌</th></tr></thead><tbody>${
-    all.map(t=>`<tr><td class="l"><b>${esc(t.name)}</b></td><td>${sg(t.a1)}</td><td>${sg(t.a3)}</td><td>${sg(t.a5)}</td><td>${t.vr==null?'—':num(t.vr,2)}</td><td>${t.n}／${t.total}</td><td>${t.up}／${t.dn}</td></tr>`).join('')}</tbody></table>`;
+  $('thAll').innerHTML=`<table><thead><tr><th class="l">族群</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>量比</th><th>成員</th><th>今天漲／跌</th></tr></thead><tbody>${
+    all.map(t=>`<tr><td class="l"><b>${esc(t.name)}</b></td><td>${sg(t.a1)}</td><td>${sg(t.a3)}</td><td>${sg(t.a5)}</td><td>${sg(t.a10)}</td><td>${sg(t.a20)}</td><td>${t.vr==null?'—':num(t.vr,2)}</td><td>${t.n}／${t.total}</td><td>${t.up}／${t.dn}</td></tr>`).join('')}</tbody></table>`;
   const L=(T.log||[]).slice().reverse();
   $('thLog').innerHTML=`族群對照表：${T.ntheme} 個族群，最近更新 ${esc(T.updated||'')}`+(L.length?'・'+L.map(x=>`${esc(x.date.slice(5).replace('-','/'))} ${esc(x.text)}`).join('；'):'');
 }

@@ -2,7 +2,7 @@
 
 族群對照表：data/themes.json（概念族群，一檔股票可屬於多個族群；由 Claude 建立、每週依新聞增補）
 成員門檻：最近 5 日平均成交量 > 2,000 張；符合的成員不足 3 檔的族群不排名
-族群漲跌：符合門檻成員的平均漲跌幅（今天、近 3 日、近 5 日三種）
+族群漲跌：符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日）
 量比：成員近 5 日成交量合計 ÷ 前 20 日（不含近 5 日）平均每 5 日成交量合計 → 代表資金有沒有湧入
 最熱／最冷：依各期間族群平均漲跌幅排出前 5 名與後 5 名
 股價未還原除權息；資料範圍為可融資個股。
@@ -13,7 +13,7 @@ import strong
 
 FILE = strong.ROOT / "data" / "themes.json"
 VOL5_MIN, MIN_N, TOP = 2000, 3, 5
-PERIODS = (1, 3, 5)
+PERIODS = (1, 3, 5, 10, 20)
 
 
 def load():
@@ -51,7 +51,7 @@ def compute(D, ad=None):
         prev = [x["vol"] for x in s[-25:-5] if x]
         v20 = sum(prev) / len(prev) if len(prev) >= 15 else None
         return dict(code=c, name=r["name"], close=r["close"], p1=pc(1), p3=pc(3), p5=pc(5),
-                    p20=pc(20) if cl[-21] else None, vol5=round(v5), vr=round(v5 / v20, 2) if v20 else None)
+                    p10=pc(10), p20=pc(20) if cl[-21] else None, vol5=round(v5), vr=round(v5 / v20, 2) if v20 else None)
 
     cache = {}
     themes = []
@@ -72,7 +72,7 @@ def compute(D, ad=None):
         v5s = sum(a for a, _ in vrs)
         v20s = sum(a / b for a, b in vrs)
         themes.append(dict(name=t["name"], n=len(ms), total=len(t["codes"]),
-                           a1=avg[1], a3=avg[3], a5=avg[5], vr=round(v5s / v20s, 2) if v20s else None,
+                           a1=avg[1], a3=avg[3], a5=avg[5], a10=avg[10], a20=avg[20], vr=round(v5s / v20s, 2) if v20s else None,
                            up=sum(1 for m in ms if (m["p1"] or 0) > 0), dn=sum(1 for m in ms if (m["p1"] or 0) < 0),
                            members=ms))
     rank = {}
