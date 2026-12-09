@@ -220,7 +220,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thcard">
@@ -254,6 +254,14 @@ details.info .ibox p{margin:4px 0}
   <div id="thList"></div>
   <details class="rules" style="margin-top:6px"><summary>全部族群排行</summary><div class="scroll" id="thAll"></div></details>
   <p class="mu" id="thLog" style="font-size:12.5px;margin-top:8px"></p>
+</section>
+</div>
+<div class="bigcard folded" id="ycard">
+<section class="panel on" data-g="yield" style="padding-top:14px"><h2>高殖利率前 30</h2>
+  <p class="hint" id="yAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
+  <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
+  <div class="scroll" id="yT"></div>
 </section>
 </div>
 <div class="bigcard" id="topcard">
@@ -756,7 +764,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day);
+  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderYield();
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -993,7 +1001,7 @@ document.body.addEventListener('click',e=>{
 // 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
 document.querySelectorAll('.panel').forEach(pn=>{
   const h=pn.querySelector('h2'); if(!h)return;
-  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&x.id!=='thAsof'&&!x.classList.contains('sqasof'));
+  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&x.id!=='thAsof'&&x.id!=='yAsof'&&!x.classList.contains('sqasof'));
   if(!tips.length)return;
   const row=document.createElement('div'); row.className='ttl'; h.before(row); row.appendChild(h);
   const d=document.createElement('details'); d.className='info';
@@ -1089,6 +1097,14 @@ function renderTh(day){
 }
 $('thSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thSide=b.dataset.v;try{localStorage.setItem('dash_ths',thSide)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
 $('thPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thPer=b.dataset.v;try{localStorage.setItem('dash_thp',thPer)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
+function renderYield(){
+  const Y=DATA.yield;
+  if(!Y){$('yAsof').textContent='';$('yT').innerHTML='<p class="empty">還沒有殖利率資料（每週六更新）。</p>';return}
+  const f=fmt(Y.date);
+  $('yAsof').textContent=`資料日期：${f.md}（${f.wd}）・符合條件 ${Y.n} 檔，列出殖利率前 ${Y.rows.length} 名・每週六更新`;
+  $('yT').innerHTML=`<table><thead><tr><th>#</th><th class="l">股票</th><th>殖利率%</th><th>股利<br>年度</th><th>收盤</th><th>5 日%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th>本益比</th><th>股價<br>淨值比</th><th>20日均量</th></tr></thead><tbody>${
+    Y.rows.map((r,i)=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="mu">${i+1}</td><td class="l">${nameBtn(r)}${r.y>=10?'<span class="tg r" title="可能含一次性特別股利或股價大跌，未來不一定能維持">偏高</span>':''}</td><td><b>${num(r.y,2)}</b></td><td>${esc(r.yr||'')}</td><td>${num(r.close,2)}</td><td>${sg(r.p5)}</td><td>${bias(r.b20)}</td><td>${r.pe==null?'—':num(r.pe,2)}</td><td>${r.pb==null?'—':num(r.pb,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
+}
 function renderBsel(day){
   const S=day.bsel, f=fmt(day.date);
   $('bsAsof').textContent=S?`資料日期：${f.md}（${f.wd}）收盤`:'';
@@ -1105,6 +1121,7 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['族群熱度',[['th','族群熱度','thcard',[]]]],
+  ['高殖利率',[['yield','高殖利率','ycard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],

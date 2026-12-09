@@ -20,6 +20,7 @@ import boll  # noqa: E402
 import bsel  # noqa: E402
 import squeeze  # noqa: E402
 import themes  # noqa: E402
+import highyield  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -502,6 +503,13 @@ def main():
                     x["hds"] = round((a1["sh"] - a0["sh"]) / a1["tot"] * 100, 2)
                     x["hwk"] = prior[-1]
     codes = set()
+    try:
+        hy = highyield.compute(all_d)
+    except Exception as e:  # noqa: BLE001
+        print("高殖利率計算失敗：", e)
+        hy = None
+    if hy:
+        codes |= {r["code"] for r in hy["rows"]}
     for d in days:
         for k in ("surge", "fall", "inc", "dec", "bpos", "bneg"):
             codes |= {x["code"] for x in d.get(k) or []}
@@ -533,7 +541,7 @@ def main():
     calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
     if calib:
         calib.pop("history", None)
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
+    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(
