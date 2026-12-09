@@ -228,6 +228,25 @@ def compute(D, ad, notes, punish):
             risk = 0
         if not today and not risk:
             continue
+        # 備註：明天要符合什麼條件，後天就會開始處置
+        need = ""
+        any18 = consec >= 4 or l9 >= 5 or l29 >= 11
+        if risk == 3:
+            need = "已達處置標準，處置公告可能稍晚發布，最快明天起處置"
+        elif risk == 2:
+            need = ("明天再被公布注意（第 1～8 款任一款都算）→ 後天起處置" if any18 else
+                    "明天再因第 1 款（近 6 日累積漲跌幅過大）被公布注意 → 後天起處置")
+        elif risk == 1:
+            need = "明天、後天都再被公布注意 → 大後天起處置"
+        if need and risk:
+            again = any(p["code"] == c and p["end"] >= ad[max(0, i - 29)] and p["pub"] <= D for p in punish)
+            need += "（再次處置：所有委託都要先收足款券）" if again else "（第一次處置：單筆 10 張或當日累計 30 張以上要先收足款券）"
+        c6 = None
+        if i >= 6:
+            b6 = strong.day_rows(ad[i - 6]).get(c)
+            r0 = rows.get(c)
+            if b6 and r0 and b6.get("close"):
+                c6 = round((r0["close"] / b6["close"] - 1) * 100, 2)
         info = today or next((day(d)[c] for d in reversed(w30) if c in day(d)), {})
         r = rows.get(c, {})
         base = (r.get("close") or 0) - (r.get("diff") or 0)
@@ -235,7 +254,7 @@ def compute(D, ad, notes, punish):
                            close=r.get("close"), pct=round(r["diff"] / base * 100, 2) if r.get("diff") is not None and base else None,
                            today=bool(today), kuan=(today or {}).get("kuan", []), text=(today or {}).get("text", "")[:300],
                            consec=consec, consec1=consec1, n10=n10, n30=n30, risk=risk,
-                           why="、".join(why1 or why2), disposing=c in active))
+                           why="、".join(why1 or why2), disposing=c in active, need=need, c6=c6))
     notice.sort(key=lambda x: (-x["risk"], -x["today"], -x["consec"], -x["n10"], x["code"]))
     disp = []
     for c, p in active.items():
