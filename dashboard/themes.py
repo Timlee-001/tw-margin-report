@@ -1,0 +1,95 @@
+"""族群熱度（彙整頁「族群熱度」）
+
+族群對照表：data/themes.json（概念族群，一檔股票可屬於多個族群；由 Claude 建立、每週依新聞增補）
+成員門檻：最近 5 日平均成交量 > 2,000 張；符合的成員不足 3 檔的族群不排名
+族群漲跌：符合門檻成員的平均漲跌幅（今天、近 3 日、近 5 日三種）
+量比：成員近 5 日成交量合計 ÷ 前 20 日（不含近 5 日）平均每 5 日成交量合計 → 代表資金有沒有湧入
+最熱／最冷：依各期間族群平均漲跌幅排出前 5 名與後 5 名
+股價未還原除權息；資料範圍為可融資個股。
+"""
+import json
+
+import strong
+
+FILE = strong.ROOT / "data" / "themes.json"
+VOL5_MIN, MIN_N, TOP = 2000, 3, 5
+PERIODS = (1, 3, 5)
+
+
+def load():
+    try:
+        return json.loads(FILE.read_text("utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def compute(D, ad=None):
+    ad = ad or strong.all_dates()
+    if D not in ad:
+        return None
+    i = ad.index(D)
+    if i < 25:
+        return None
+    doc = load()
+    if not doc:
+        return None
+    rows = [strong.day_rows(x) for x in ad[i - 25:i + 1]]   # 26 天，最後一天＝D
+    today = rows[-1]
+
+    def member(c):
+        r = today.get(c)
+        if not r:
+            return None
+        s = [x.get(c) for x in rows]
+        if any(x is None for x in s[-6:]):
+            return None
+        v5 = sum(x["vol"] for x in s[-5:]) / 5
+        if v5 <= VOL5_MIN:
+            return None
+        cl = [x["close"] if x else None for x in s]
+        pc = lambda n: round((cl[-1] / cl[-1 - n] - 1) * 100, 2) if cl[-1 - n] else None  # noqa: E731
+        prev = [x["vol"] for x in s[-25:-5] if x]
+        v20 = sum(prev) / len(prev) if len(prev) >= 15 else None
+        return dict(code=c, name=r["name"], close=r["close"], p1=pc(1), p3=pc(3), p5=pc(5),
+                    p20=pc(20) if cl[-21] else None, vol5=round(v5), vr=round(v5 / v20, 2) if v20 else None)
+
+    cache = {}
+    themes = []
+    for t in doc.get("themes", []):
+        ms = []
+        for c in t["codes"]:
+            if c not in cache:
+                cache[c] = member(c)
+            if cache[c]:
+                ms.append(cache[c])
+        if len(ms) < MIN_N:
+            continue
+        avg = {}
+        for n in PERIODS:
+            vs = [m[f"p{n}"] for m in ms if m[f"p{n}"] is not None]
+            avg[n] = round(sum(vs) / len(vs), 2) if vs else None
+        vrs = [(m["vol5"], m["vr"]) for m in ms if m["vr"]]
+        v5s = sum(a for a, _ in vrs)
+        v20s = sum(a / b for a, b in vrs)
+        themes.append(dict(name=t["name"], n=len(ms), total=len(t["codes"]),
+                           a1=avg[1], a3=avg[3], a5=avg[5], vr=round(v5s / v20s, 2) if v20s else None,
+                           up=sum(1 for m in ms if (m["p1"] or 0) > 0), dn=sum(1 for m in ms if (m["p1"] or 0) < 0),
+                           members=ms))
+    rank = {}
+    for n in PERIODS:
+        k = f"a{n}"
+        ok = [t for t in themes if t[k] is not None]
+        s = sorted(ok, key=lambda t: -t[k])
+        rank[str(n)] = {"hot": [t["name"] for t in s[:TOP]], "cold": [t["name"] for t in s[::-1][:TOP]]}
+    return dict(themes=themes, rank=rank, updated=doc.get("updated"), log=(doc.get("log") or [])[-5:],
+                ntheme=len(doc.get("themes", [])))
+
+
+if __name__ == "__main__":
+    import sys
+    D = sys.argv[1] if len(sys.argv) > 1 else strong.all_dates()[-1]
+    g = compute(D)
+    by = {t["name"]: t for t in g["themes"]}
+    for n, r in g["rank"].items():
+        print(n, "熱", [(x, by[x][f"a{n}"]) for x in r["hot"]])
+        print(n, "冷", [(x, by[x][f"a{n}"]) for x in r["cold"]])

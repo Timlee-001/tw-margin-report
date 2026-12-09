@@ -19,6 +19,7 @@ import strong  # noqa: E402
 import boll  # noqa: E402
 import bsel  # noqa: E402
 import squeeze  # noqa: E402
+import themes  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -438,6 +439,11 @@ def main():
         elif live and live.get("date") == d["date"]:
             d["boll"] = live["groups"]
         d["bsel"] = bsel.groups(d["date"], all_d) if d["date"] in all_d else None
+        try:
+            d["themes"] = themes.compute(d["date"], all_d) if d["date"] in all_d else None
+        except Exception as e:  # noqa: BLE001
+            print("族群熱度計算失敗：", e)
+            d["themes"] = None
         d["intra"] = intra if intra and intra.get("date") == d["date"] else None
         try:
             if d["date"] in all_d:
@@ -515,6 +521,9 @@ def main():
             codes |= {x["code"] for x in (d.get("bsel") or {}).get(k) or []}
         for k in ("new", "hold"):
             codes |= {x["code"] for x in (d.get("sq") or {}).get(k) or []}
+        if d.get("themes") and d is days[0]:
+            hot = {n for r in d["themes"]["rank"].values() for n in r["hot"] + r["cold"]}
+            codes |= {m["code"] for t in d["themes"]["themes"] if t["name"] in hot for m in t["members"]}
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:

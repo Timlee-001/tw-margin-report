@@ -220,9 +220,42 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
+<div class="bigcard folded" id="thcard">
+<style>
+.thtop{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 10px}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane)}
+.seg2 button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 16px;min-height:36px;font-size:16px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center}
+.seg2 button+button{border-left:1px solid var(--line)}
+.seg2 button:hover{background:#EDF1EE;color:var(--ink)}
+.seg2 button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}
+.seg2 button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.seg2.sm button{font-size:14px;padding:4px 12px;min-height:32px}
+.thc{border:1px solid var(--line);border-radius:12px;padding:10px 12px 4px;margin:0 0 14px;background:var(--card)}
+.thc.hot{border-top:4px solid var(--up)}.thc.cold{border-top:4px solid var(--dn)}
+.thc h3{font-size:18px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.thc h3 .rk2{font-size:13px;color:var(--mute);font-weight:600}
+.thc .st{font-size:13.5px;font-weight:500;color:var(--mute)}.thc .st b{font-weight:700}
+.bar2{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;min-width:150px}
+.bar2 i{display:block;height:9px;border-radius:3px}
+.bar2 .z{position:relative;width:90px;height:9px;background:var(--pane);border-radius:3px}
+.bar2 .z i{position:absolute;top:0}
+.bar2 .z::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #9AA5A2}
+.tg.lead{background:var(--up);color:#fff;border-color:var(--up)}.tg.lag{background:#7C8B88;color:#fff;border-color:#7C8B88}
+</style>
+<section class="panel on" data-g="th" style="padding-top:14px"><h2>族群熱度</h2>
+  <p class="hint" id="thAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">依概念族群成員的平均漲跌幅，排出最熱、最冷各 5 個族群・成員只列最近 5 日均量 &gt; 2,000 張的股票・點欄位名稱可排序</p>
+  <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3 日、近 5 日三種，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
+  <div class="thtop"><span class="seg2" id="thSide"><button type="button" data-v="hot" aria-pressed="true">最熱五族群</button><button type="button" data-v="cold" aria-pressed="false">最冷五族群</button></span>
+  <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button></span></div>
+  <div id="thList"></div>
+  <details class="rules" style="margin-top:6px"><summary>全部族群排行</summary><div class="scroll" id="thAll"></div></details>
+  <p class="mu" id="thLog" style="font-size:12.5px;margin-top:8px"></p>
+</section>
+</div>
 <div class="bigcard" id="topcard">
 <nav class="ptabs ptop" id="ptabsTop" role="tablist" aria-label="自選與多空分區">
   <button class="ptab" data-p="watch" data-g="top">自選股<em id="c_watch"></em></button>
@@ -723,7 +756,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day);
+  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day);
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -960,7 +993,7 @@ document.body.addEventListener('click',e=>{
 // 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
 document.querySelectorAll('.panel').forEach(pn=>{
   const h=pn.querySelector('h2'); if(!h)return;
-  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&!x.classList.contains('sqasof'));
+  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&x.id!=='thAsof'&&!x.classList.contains('sqasof'));
   if(!tips.length)return;
   const row=document.createElement('div'); row.className='ttl'; h.before(row); row.appendChild(h);
   const d=document.createElement('details'); d.className='info';
@@ -1026,6 +1059,36 @@ function renderSq(day){
   document.querySelectorAll('.sqasof').forEach(e=>e.textContent=S?`資料日期：${f.md}（${f.wd}）${S.live?`・盤中 ${S.asof||''} 報價暫算（晚上 21:35 改用正式收盤資料）`:'收盤'}`:'');
   for(const k of ['new','hold']){$('sqT_'+k).innerHTML=sqT(S?S[k]:null,k); $('c_sq'+k).textContent=S?.n?S.n[k]:''}
 }
+let thSide='hot', thPer='5';
+try{thSide=localStorage.getItem('dash_ths')||'hot';thPer=localStorage.getItem('dash_thp')||'5'}catch(e){}
+const TH_TH={1:3,3:5,5:8};
+function thCard(t,i,side){
+  const k='p'+thPer, av=t['a'+thPer], ms=[...t.members].sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9));
+  const mx=Math.max(5,...ms.map(m=>Math.abs(m[k]||0)));
+  const bar=v=>{if(v==null)return '<span class="mu">—</span>';const w=Math.min(45,Math.abs(v)/mx*45);
+    return `<span class="bar2"><span class="z"><i style="${v>=0?`left:50%;width:${w}px;background:var(--up)`:`left:calc(50% - ${w}px);width:${w}px;background:var(--dn)`}"></i></span>${sg(v)}</span>`};
+  const tag=m=>{const d=(m[k]??0)-(av??0);return d>=TH_TH[thPer]?'<span class="tg lead">領漲</span>':d<=-TH_TH[thPer]?'<span class="tg lag">落後</span>':''};
+  return `<div class="thc ${side}"><h3><span class="rk2">${side==='hot'?'熱':'冷'} ${i+1}</span>${esc(t.name)}
+  <span class="st">${[['1','今天'],['3','3 日'],['5','5 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3>
+  <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th>${thPer==='1'?'今日':'近 '+thPer+' 日'}%</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
+  ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function renderTh(day){
+  const T=day.themes, f=fmt(day.date);
+  document.querySelectorAll('#thSide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===thSide));
+  document.querySelectorAll('#thPer button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===thPer));
+  if(!T){$('thAsof').textContent='';$('thList').innerHTML='<p class="empty">這一天沒有族群熱度資料（每個交易日 14:47 收盤後更新）。</p>';$('thAll').innerHTML='';$('thLog').textContent='';return}
+  $('thAsof').textContent=`資料日期：${f.md}（${f.wd}）收盤・共 ${T.themes.length} 個族群參與排名`;
+  const by=Object.fromEntries(T.themes.map(t=>[t.name,t])), names=(T.rank[thPer]||{})[thSide]||[];
+  $('thList').innerHTML=names.map((n,i)=>thCard(by[n],i,thSide)).join('')||'<p class="empty">沒有資料。</p>';
+  const all=[...T.themes].sort((a,b)=>(b['a'+thPer]??-1e9)-(a['a'+thPer]??-1e9));
+  $('thAll').innerHTML=`<table><thead><tr><th class="l">族群</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>量比</th><th>成員</th><th>今天漲／跌</th></tr></thead><tbody>${
+    all.map(t=>`<tr><td class="l"><b>${esc(t.name)}</b></td><td>${sg(t.a1)}</td><td>${sg(t.a3)}</td><td>${sg(t.a5)}</td><td>${t.vr==null?'—':num(t.vr,2)}</td><td>${t.n}／${t.total}</td><td>${t.up}／${t.dn}</td></tr>`).join('')}</tbody></table>`;
+  const L=(T.log||[]).slice().reverse();
+  $('thLog').innerHTML=`族群對照表：${T.ntheme} 個族群，最近更新 ${esc(T.updated||'')}`+(L.length?'・'+L.map(x=>`${esc(x.date.slice(5).replace('-','/'))} ${esc(x.text)}`).join('；'):'');
+}
+$('thSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thSide=b.dataset.v;try{localStorage.setItem('dash_ths',thSide)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
+$('thPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thPer=b.dataset.v;try{localStorage.setItem('dash_thp',thPer)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
 function renderBsel(day){
   const S=day.bsel, f=fmt(day.date);
   $('bsAsof').textContent=S?`資料日期：${f.md}（${f.wd}）收盤`:'';
@@ -1041,6 +1104,7 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 // ---- 電腦版左側選單 ----
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
+  ['族群熱度',[['th','族群熱度','thcard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
