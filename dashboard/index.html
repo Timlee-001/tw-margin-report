@@ -20,6 +20,8 @@ h1,h2,h3{font-family:"IBM Plex Sans","Chiron Hei HK","PingFang TC",sans-serif;fo
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .vtag{display:inline-block;font-size:11px;line-height:1;padding:2px 5px;border-radius:8px;background:#f59e0b;color:#fff;font-weight:700;vertical-align:middle}
+.thsel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;max-width:300px}
+.thpick{color:inherit;text-decoration:none;border-bottom:1px dashed #999}
 </style></head><body>
 
 <style>
@@ -254,6 +256,7 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">依概念族群成員的平均漲跌幅，排出最熱、最冷各 5 個族群・成員只列最近 5 日均量 &gt; 2,000 張的股票・點欄位名稱可排序</p>
   <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%、10 日 ±10%、20 日 ±15%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
   <div class="thtop"><span class="seg2" id="thSide"><button type="button" data-v="hot" aria-pressed="true">最熱五族群</button><button type="button" data-v="cold" aria-pressed="false">最冷五族群</button></span>
+  <select id="thSel" class="thsel" aria-label="選擇族群"></select>
   <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button><button type="button" data-v="10" aria-pressed="false">近 10 日</button><button type="button" data-v="20" aria-pressed="false">近 20 日</button></span></div>
   <div id="thList"></div>
   <details class="rules" style="margin-top:6px"><summary>全部族群排行</summary><div class="scroll" id="thAll"></div></details>
@@ -1114,16 +1117,16 @@ function renderSq(day){
   document.querySelectorAll('.sqasof').forEach(e=>e.textContent=S?`資料日期：${f.md}（${f.wd}）${S.live?`・盤中 ${S.asof||''} 報價暫算（晚上 21:35 改用正式收盤資料）`:'收盤'}`:'');
   for(const k of ['new','hold']){$('sqT_'+k).innerHTML=sqT(S?S[k]:null,k); $('c_sq'+k).textContent=S?.n?S.n[k]:''}
 }
-let thSide='hot', thPer='5';
-try{thSide=localStorage.getItem('dash_ths')||'hot';thPer=localStorage.getItem('dash_thp')||'5'}catch(e){}
+let thSide='hot', thPer='5', thPick='';
+try{thSide=localStorage.getItem('dash_ths')||'hot';thPer=localStorage.getItem('dash_thp')||'5';thPick=localStorage.getItem('dash_thk')||''}catch(e){}
 const TH_TH={1:3,3:5,5:8,10:10,20:15};
-function thCard(t,i,side){
+function thCard(t,i,side,lab){
   const k='p'+thPer, av=t['a'+thPer], ms=[...t.members].sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9));
   const mx=Math.max(5,...ms.map(m=>Math.abs(m[k]||0)));
   const bar=v=>{if(v==null)return '<span class="mu">—</span>';const w=Math.min(45,Math.abs(v)/mx*45);
     return `<span class="bar2"><span class="z"><i style="${v>=0?`left:50%;width:${w}px;background:var(--up)`:`left:calc(50% - ${w}px);width:${w}px;background:var(--dn)`}"></i></span>${sg(v)}</span>`};
   const tag=m=>{const d=(m[k]??0)-(av??0);return d>=TH_TH[thPer]?'<span class="tg lead">領漲</span>':d<=-TH_TH[thPer]?'<span class="tg lag">落後</span>':''};
-  return `<div class="thc ${side}"><h3><span class="rk2">${side==='hot'?'熱':'冷'} ${i+1}</span>${esc(t.name)}
+  return `<div class="thc ${side}"><h3><span class="rk2">${lab||(side==='hot'?'熱':'冷')+' '+(i+1)}</span>${esc(t.name)}
   <span class="st">${[['1','今天'],['3','3 日'],['5','5 日'],['10','10 日'],['20','20 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3>
   <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th style="text-align:center" title="橫條中線＝0，往右紅色＝漲、往左綠色＝跌，長度＝漲跌幅大小">${thPer==='1'?'今天':'近 '+thPer+' 日'}漲跌比較<br><span style="font-size:11.5px">← 跌｜漲 →</span></th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
   ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p10)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></div>`;
@@ -1135,14 +1138,25 @@ function renderTh(day){
   if(!T){$('thAsof').textContent='';$('thList').innerHTML='<p class="empty">這一天沒有族群熱度資料（每個交易日 14:47 收盤後更新）。</p>';$('thAll').innerHTML='';$('thLog').textContent='';return}
   $('thAsof').textContent=`資料日期：${f.md}（${f.wd}）收盤・共 ${T.themes.length} 個族群參與排名`;
   const by=Object.fromEntries(T.themes.map(t=>[t.name,t])), names=(T.rank[thPer]||{})[thSide]||[];
-  $('thList').innerHTML=names.map((n,i)=>thCard(by[n],i,thSide)).join('')||'<p class="empty">沒有資料。</p>';
   const all=[...T.themes].sort((a,b)=>(b['a'+thPer]??-1e9)-(a['a'+thPer]??-1e9));
+  const pl=thPer==='1'?'今天':thPer+' 日';
+  $('thSel').innerHTML=`<option value="">選擇族群（目前顯示${thSide==='hot'?'最熱':'最冷'}五族群）</option>`+
+    all.map((t,i)=>`<option value="${esc(t.name)}">${i+1}. ${esc(t.name)}（${pl} ${sg(t['a'+thPer])}%）</option>`).join('');
+  if(thPick&&!by[thPick])thPick='';
+  $('thSel').value=thPick;
+  document.querySelectorAll('#thSide button').forEach(b=>b.setAttribute('aria-pressed',!thPick&&b.dataset.v===thSide));
+  if(thPick){const i=all.findIndex(t=>t.name===thPick), t=by[thPick];
+    $('thList').innerHTML=thCard(t,i,(t['a'+thPer]??0)>=0?'hot':'cold',`第 ${i+1}／${all.length} 名`);}
+  else $('thList').innerHTML=names.map((n,i)=>thCard(by[n],i,thSide)).join('')||'<p class="empty">沒有資料。</p>';
   $('thAll').innerHTML=`<table><thead><tr><th class="l">族群</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>量比</th><th>成員</th><th>今天漲／跌</th></tr></thead><tbody>${
-    all.map(t=>`<tr><td class="l"><b>${esc(t.name)}</b></td><td>${sg(t.a1)}</td><td>${sg(t.a3)}</td><td>${sg(t.a5)}</td><td>${sg(t.a10)}</td><td>${sg(t.a20)}</td><td>${t.vr==null?'—':num(t.vr,2)}</td><td>${t.n}／${t.total}</td><td>${t.up}／${t.dn}</td></tr>`).join('')}</tbody></table>`;
+    all.map(t=>`<tr><td class="l"><a href="#" class="thpick" data-n="${esc(t.name)}"><b>${esc(t.name)}</b></a></td><td>${sg(t.a1)}</td><td>${sg(t.a3)}</td><td>${sg(t.a5)}</td><td>${sg(t.a10)}</td><td>${sg(t.a20)}</td><td>${t.vr==null?'—':num(t.vr,2)}</td><td>${t.n}／${t.total}</td><td>${t.up}／${t.dn}</td></tr>`).join('')}</tbody></table>`;
   const L=(T.log||[]).slice().reverse();
   $('thLog').innerHTML=`族群對照表：${T.ntheme} 個族群，最近更新 ${esc(T.updated||'')}`+(L.length?'・'+L.map(x=>`${esc(x.date.slice(5).replace('-','/'))} ${esc(x.text)}`).join('；'):'');
 }
-$('thSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thSide=b.dataset.v;try{localStorage.setItem('dash_ths',thSide)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
+function thSetPick(n){thPick=n;try{localStorage.setItem('dash_thk',thPick)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)}
+$('thSel').addEventListener('change',e=>thSetPick(e.target.value));
+$('thAll').addEventListener('click',e=>{const a=e.target.closest('.thpick');if(!a)return;e.preventDefault();thSetPick(a.dataset.n);$('thList').scrollIntoView({behavior:'smooth',block:'start'})});
+$('thSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thSide=b.dataset.v;thPick='';try{localStorage.setItem('dash_thk','')}catch(x){}try{localStorage.setItem('dash_ths',thSide)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
 $('thPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thPer=b.dataset.v;try{localStorage.setItem('dash_thp',thPer)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
 function renderYield(){
   const Y=DATA.yield;
