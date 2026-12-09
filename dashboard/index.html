@@ -270,12 +270,19 @@ details.info .ibox p{margin:4px 0}
 <nav class="ptabs ptop" id="ptabsTop" role="tablist" aria-label="自選與多空分區">
   <button class="ptab" data-p="watch" data-g="top">自選股<em id="c_watch"></em></button>
   <button class="ptab" data-p="zone" data-g="top">多空分區<em id="c_zone"></em></button>
+  <button class="ptab" data-p="etf" data-g="top">00981A 持股<em id="c_etf"></em></button>
 </nav>
 <section class="panel" data-p="watch" data-g="top"><h2>自選股</h2>
   <p class="hint">輸入股票代號或名稱加入自選；點股票名稱看 K 線、點 ✕ 移除、按住左邊 ⠿ 上下拖曳可以調整順序。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
   <form class="wform" id="wform"><input class="q" id="wq" placeholder="代號或名稱，如 2330" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
   <div class="scroll" id="watchT"></div></section>
+<section class="panel" data-p="etf" data-g="top"><h2>00981A 持股名單</h2>
+  <p class="hint" id="etfAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">主動統一台股增長（00981A）每天公布的持股，依權重排序・「張數增減」跟前一份持股比・點欄位名稱可排序</p>
+  <p class="legend">資料來源：統一投信網站公布的每日投資組合（通常當天傍晚更新）。<b>權重</b>＝該股市值占基金淨資產的比例；<b>張數增減</b>＝跟前一個交易日公布的持股比，正數＝加碼、負數＝減碼；「新增」＝前一份沒有、這次新買進；最下面列出這次被刪除（全部賣出）的股票。主動式 ETF 由經理人自行選股，持股每天都可能變動。收盤、漲跌、月線乖離是資料日期當天的數字（可融資個股才有）。每個交易日晚上更新。僅供參考，非投資建議。</p>
+  <div class="scroll" id="etfT"></div>
+  <div id="etfRm"></div></section>
 <section class="panel" data-p="zone" data-g="top"><h2>偏多・持平・偏空</h2>
   <div class="hint">依當天上榜組合自動分類，僅供觀察，非投資建議。<ul>
   <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
@@ -785,7 +792,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderYield();
+  renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderYield(); renderEtf();
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
@@ -1036,7 +1043,7 @@ document.body.addEventListener('click',e=>{
 // 每個分頁的說明文字收進標題旁的「說明」小標籤（平時收起）
 document.querySelectorAll('.panel').forEach(pn=>{
   const h=pn.querySelector('h2'); if(!h)return;
-  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&x.id!=='thAsof'&&x.id!=='yAsof'&&!x.classList.contains('sqasof'));
+  const tips=[...pn.querySelectorAll(':scope > .hint, :scope > .legend')].filter(x=>x.id!=='whead2'&&x.id!=='nrange'&&!x.classList.contains('iasof')&&x.id!=='iwTot'&&x.id!=='bsAsof'&&x.id!=='thAsof'&&x.id!=='yAsof'&&x.id!=='etfAsof'&&!x.classList.contains('sqasof'));
   if(!tips.length)return;
   const row=document.createElement('div'); row.className='ttl'; h.before(row); row.appendChild(h);
   const d=document.createElement('details'); d.className='info';
@@ -1141,6 +1148,17 @@ function renderYield(){
   $('yT').innerHTML=`<table><thead><tr><th>#</th><th class="l">股票</th><th>殖利率%</th><th>股利<br>年度</th><th>收盤</th><th>5 日%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th>本益比</th><th>股價<br>淨值比</th><th>20日均量</th></tr></thead><tbody>${
     Y.rows.map((r,i)=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="mu">${i+1}</td><td class="l">${nameBtn(r)}${r.y>=10?'<span class="tg r" title="可能含一次性特別股利或股價大跌，未來不一定能維持">偏高</span>':''}</td><td><b>${num(r.y,2)}</b></td><td>${esc(r.yr||'')}</td><td>${num(r.close,2)}</td><td>${sg(r.p5)}</td><td>${bias(r.b20)}</td><td>${r.pe==null?'—':num(r.pe,2)}</td><td>${r.pb==null?'—':num(r.pb,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
 }
+function renderEtf(){
+  const E=DATA.etf981;
+  if(!E){$('etfAsof').textContent='';$('etfT').innerHTML='<p class="empty">還沒有 00981A 持股資料（每個交易日晚上更新）。</p>';$('etfRm').innerHTML='';$('c_etf').textContent='';return}
+  const f=fmt(E.date), pf=E.prev?fmt(E.prev):null;
+  $('c_etf').textContent=E.rows.length;
+  const oth=(E.other||[]).map(o=>`${esc(o.name)} ${num(o.w,2)}%`).join('、');
+  $('etfAsof').textContent=`資料日期：${f.md}（${f.wd}）・股票 ${E.rows.length} 檔、股票權重合計 ${num(E.stock_w,2)}%${oth?'・其他：'+oth:''}${pf?`・張數增減與 ${pf.md} 比`:'・明天起顯示與前一天的增減'}`;
+  $('etfT').innerHTML=`<table><thead><tr><th>#</th><th class="l">股票</th><th>權重%</th><th title="跟前一份比的權重變化（百分點）">權重<br>變化</th><th>持有張數</th><th title="跟前一份比：正數＝加碼、負數＝減碼">張數增減</th><th>收盤</th><th>漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th></tr></thead><tbody>${
+    E.rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="mu">${r.rank}</td><td class="l">${nameBtn(r)}${r.new?'<span class="tg r">新增</span>':''}</td><td><b>${num(r.w,2)}</b></td><td>${r.dw==null?'—':sg(r.dw,2)}</td><td>${num(r.lots,0)}</td><td>${r.dl==null?'—':r.dl===0?'<span class="mu">0</span>':`<b>${sg(r.dl,0)}</b>`}</td><td>${r.close==null?'—':num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${bias(r.b20)}</td></tr>`).join('')}</tbody></table>`;
+  $('etfRm').innerHTML=(E.removed||[]).length?`<h3 style="font-size:16px;margin:14px 0 6px" class="dn">這次刪除（全部賣出）</h3><table><thead><tr><th class="l">股票</th><th>原本權重%</th><th>原本張數</th></tr></thead><tbody>${E.removed.map(r=>`<tr><td class="l">${nameBtn(r)}</td><td>${num(r.w,2)}</td><td>${num(r.lots,0)}</td></tr>`).join('')}</tbody></table>`:'';
+}
 function renderBsel(day){
   const S=day.bsel, f=fmt(day.date);
   $('bsAsof').textContent=S?`資料日期：${f.md}（${f.wd}）收盤`:'';
@@ -1158,7 +1176,7 @@ const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['族群熱度',[['th','族群熱度','thcard',[]]]],
   ['高殖利率',[['yield','高殖利率','ycard',[]]]],
-  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']]]],
+  ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
