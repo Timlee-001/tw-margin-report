@@ -1,7 +1,9 @@
 """布林收斂後爆量突破（彙整頁「技術線型 → 收斂突破」）
 
-盤整期：突破日前 30 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%
-突破日：漲幅 ≥ 4%、收盤站上前一天的上軌、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張
+盤整期：突破日前至少 10 個交易日，布林通道寬度（(上軌 − 下軌) ÷ 月線）每天都 ≤ 15%
+        （另外算「盤整天數」＝突破前通道寬度連續 ≤ 15% 的天數，用來分辨長期或短期收斂）
+突破日：漲幅 ≥ 4%、收盤站上前一天的上軌或收漲停（漲幅 ≥ 9.5%）、成交量 ≥ 前 20 日均量 3 倍且 ≥ 1,000 張
+        連續好幾天都符合時，取第一天當突破日
 追蹤：突破發生在最近 25 個交易日內（突破日算第 1 天）
 分兩組：
   new  剛突破：第 1～5 天
@@ -13,7 +15,7 @@ import math
 
 import strong
 
-BW_MAX, PRE_DAYS, PCT_MIN, VOL_X, VOL_MIN, TRACK, NEW_DAYS = 15.0, 30, 4.0, 3.0, 1000, 25, 5
+BW_MAX, PRE_DAYS, PCT_MIN, VOL_X, VOL_MIN, TRACK, NEW_DAYS, LIMIT = 15.0, 10, 4.0, 3.0, 1000, 25, 5, 9.5
 
 
 def _bands(cl):
@@ -59,27 +61,33 @@ def groups(D, ad=None, live=None):
             continue
         bd = _bands(cl)
         hit = None
-        for k in range(n - 1, n - 1 - TRACK, -1):
-            if bd[k - 1] is None or k - 1 - PRE_DAYS < 19:
-                break
+        for k in range(n - TRACK, n):          # 由舊到新，取第一個符合的突破日
+            if k - PRE_DAYS < 19:
+                continue
             pre = [bd[j][2] for j in range(k - PRE_DAYS, k)]
             if any(w is None for w in pre) or max(pre) > BW_MAX:
                 continue
             a20 = sum(vo[k - 20:k]) / 20
             pct = (cl[k] / cl[k - 1] - 1) * 100 if cl[k - 1] else 0
-            if pct >= PCT_MIN and cl[k] > bd[k - 1][1] and a20 > 0 and vo[k] >= VOL_X * a20 and vo[k] >= VOL_MIN:
-                hit = (k, max(pre), vo[k] / a20, pct)
+            above = cl[k] > bd[k - 1][1]
+            if pct >= PCT_MIN and (above or pct >= LIMIT) and a20 > 0 and vo[k] >= VOL_X * a20 and vo[k] >= VOL_MIN:
+                sq = 0
+                j = k - 1
+                while j >= 19 and bd[j] and bd[j][2] is not None and bd[j][2] <= BW_MAX:
+                    sq += 1
+                    j -= 1
+                hit = (k, max(pre), vo[k] / a20, pct, sq, not above)
                 break
         if not hit:
             continue
-        k, bwmax, vx, bpct = hit
+        k, bwmax, vx, bpct, sqd, lim = hit
         day_n = n - k                       # 突破日算第 1 天
         m20, up, bw = bd[-1]
         c0 = cl[-1]
         all_dates = dates + ([D] if today is None else [])
         row = dict(code=c, name=name, mkt=mkt, close=round(c0, 2),
                    pct=round((c0 / cl[-2] - 1) * 100, 2) if cl[-2] else None,
-                   bdate=all_dates[k], day=day_n, bwmax=round(bwmax, 1), vx=round(vx, 1), bpct=round(bpct, 2),
+                   bdate=all_dates[k], day=day_n, sqd=sqd, lim=lim, bwmax=round(bwmax, 1), vx=round(vx, 1), bpct=round(bpct, 2),
                    bclose=round(cl[k], 2), since=round((c0 / cl[k] - 1) * 100, 2),
                    b20=round((c0 / m20 - 1) * 100, 2), bw=round(bw, 1), vol=round(vo[-1]))
         if day_n <= NEW_DAYS:
