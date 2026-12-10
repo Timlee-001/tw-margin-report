@@ -641,7 +641,7 @@ function biasT(rows){
 }
 let wkey='bull';
 function warrT(W){
-  if(!W)return '<p class="empty">這一天沒有權證籌碼資料（每個交易日約 16:40 更新）。</p>';
+  if(!W)return '<p class="empty">這一天沒有權證籌碼資料（每個交易日約 19:35 更新）。</p>';
   const rows=W[wkey]||[]; if(!rows.length)return '<p class="empty">沒有資料。</p>';
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th>避險買賣超<br>張</th><th>避險金額<br>百萬</th><th>佔成交量%</th><th>認購成交<br>百萬</th><th>認售成交<br>百萬</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${(r.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td>
