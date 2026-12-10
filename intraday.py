@@ -51,6 +51,8 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 API = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={}&json=1&delay=0&_={}"
 TOP = 20          # 權證熱度
 VOL_TOP = 30      # 均量比
+WARR_MAX = 6000   # 權證熱度只抓前一日成交金額前幾檔
+WARR_SECS = 300   # 權證報價最多花幾秒
 VOL_JUMP = 10     # 均量比（5日）名次一次往前幾名以上才提醒
 # 開盤後分鐘數 → 通常已完成全天量的比例（概略值，會自動校正）
 DEFAULT_CURVE = [(0, 0.0), (15, 0.15), (30, 0.25), (60, 0.35), (90, 0.43), (120, 0.50), (150, 0.56),
@@ -65,10 +67,14 @@ def fnum(x):
         return None
 
 
-def quotes(sess, chans):
-    """chans: [(代號, 'tse'|'otc')]；回傳 ({代號: dict(z, y, v)}, 資料日期)"""
+def quotes(sess, chans, deadline=None):
+    """chans: [(代號, 'tse'|'otc')]；回傳 ({代號: dict(z, y, v)}, 資料日期)。
+    deadline（time.time() 秒）：時間到就停止，只回傳已取得的部分。"""
     out, dates = {}, {}
     for i in range(0, len(chans), 100):   # 一次問 100 檔
+        if deadline and time.time() > deadline:
+            print(f"報價時間到，只取 {i}/{len(chans)} 檔", flush=True)
+            break
         ex = "|".join(f"{m}_{c}.tw" for c, m in chans[i:i + 100])
         j = {}
         for k in range(3):
@@ -212,10 +218,12 @@ def vol_alerts(vrows, old, D):
 
 def warrant_heat(sess, prev, stockq, names):
     ws = warrant.fetch_warrants(dt.datetime.strptime(prev, "%Y%m%d").date())
-    ws = [w for w in ws if w[3] and w[3] > 0]
+    # 只看前一交易日成交金額最大的 WARR_MAX 檔（其餘成交極小，對熱度幾乎沒影響），
+    # 並限制最多 WARR_SECS 秒，避免早盤證交所報價慢時整個盤中更新逾時
+    ws = sorted([w for w in ws if w[3] and w[3] > 0], key=lambda w: -w[3])[:WARR_MAX]
     # 上櫃權證代號 7 開頭，上市 0 開頭
     chans = [(w[0], "otc" if w[0].startswith("7") else "tse") for w in ws]
-    q, _ = quotes(sess, chans)
+    q, _ = quotes(sess, chans, deadline=time.time() + WARR_SECS)
     agg = {}
     for code, und, side, _amt in ws:
         x = q.get(code)
