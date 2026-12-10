@@ -22,6 +22,19 @@ button,input{font:inherit;color:inherit}
 .vtag{display:inline-block;font-size:11px;line-height:1;padding:2px 5px;border-radius:8px;background:#f59e0b;color:#fff;font-weight:700;vertical-align:middle}
 .thsel{margin-left:auto;font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;max-width:300px}
 .thpick{color:inherit;text-decoration:none;border-bottom:1px dashed #999}
+.kmode{margin:6px 0 10px}.kform label[hidden]{display:none}
+#kmBtn{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--blue);background:#fff;color:var(--ink);cursor:pointer}#kmBtn:hover{background:var(--pane)}
+.kbox td:first-child{text-align:left;color:var(--mute);font-weight:400}
+.kform{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px;margin-bottom:14px}
+.kform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.kform input,.kform select{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.kbox h3{margin:0 0 6px;font-size:15px}.kbox .big{font-size:22px;font-weight:800}
+.kbox.best{border:2px solid var(--blue);background:#F4F8F7}
+.kbox table{width:100%;font-size:13.5px}.kbox td{padding:3px 0}.kbox td:last-child{text-align:right;font-weight:600}
+.kwarn{color:var(--up);font-weight:700}
+.kinfo2{margin-top:12px}.kinfo2 summary{cursor:pointer;color:var(--blue);font-weight:600}
 </style></head><body>
 
 <style>
@@ -226,7 +239,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thcard">
@@ -269,6 +282,32 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
   <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
   <div class="scroll" id="yT"></div>
+</section>
+</div>
+<div class="bigcard folded" id="kellycard">
+<section class="panel on" data-g="kelly" style="padding-top:14px"><h2>凱利公式・部位計算</h2>
+  <p class="hint">輸入這筆交易的計畫，算出「最多可以虧多少」與「可以買幾張」。兩種算法並列，取較小的當上限。</p>
+  <div class="kmode" role="group" aria-label="輸入方式"><button type="button" id="kmBtn" title="點一下切換輸入方式">輸入方式：<b id="kmLab">進場／停利／停損價</b>（點一下切換）</button></div>
+  <div class="kform">
+    <label>總資金（萬元）<input id="kCap" type="number" min="0" step="1" inputmode="decimal"></label>
+    <label class="kp">進場價<input id="kEnt" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="kp">停利價<input id="kTgt" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="kp">停損價<input id="kStp" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="kq" hidden>股價（換算張數用）<input id="kPx" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="kq" hidden>平均獲利 %<input id="kG" type="number" min="0" step="0.1" inputmode="decimal"></label>
+    <label class="kq" hidden>平均虧損 %<input id="kL" type="number" min="0" step="0.1" inputmode="decimal"></label>
+    <label>勝率 %（凱利用）<input id="kP" type="number" min="1" max="99" step="1" inputmode="decimal"></label>
+    <label>凱利倍數<select id="kMul"><option value="1">全凱利</option><option value="0.5">半凱利（建議）</option><option value="0.25">¼ 凱利</option></select></label>
+    <label>每筆最多虧總資金 %（固定風險法）<input id="kR" type="number" min="0.1" max="20" step="0.1" inputmode="decimal"></label>
+    <label>交易成本 %（來回）<input id="kC" type="number" min="0" step="0.01" inputmode="decimal" title="手續費買賣各 0.1425%（未打折）＋證交稅 0.3%，約 0.585%；有折扣可自行調低"></label>
+  </div>
+  <div id="kOut"></div>
+  <details class="kinfo2"><summary>算法說明</summary>
+  <p class="legend"><b>盈虧比 b</b>＝（停利 − 進場）÷（進場 − 停損），再把交易成本扣進去（獲利少一點、虧損多一點）。<br>
+  <b>凱利比例 f</b>＝勝率 −（1 − 勝率）÷ b。這是「每筆最多可以虧掉總資金的比例」：例如 f＝10%、資金 100 萬，代表碰到停損時最多虧 10 萬。部位大小＝可虧金額 ÷ 每股虧損。實務上全凱利波動很大，多用半凱利或 ¼ 凱利。f 是負的代表這個計畫長期期望值為負，不建議下注。<br>
+  <b>固定風險法</b>＝每筆最多虧總資金的固定比例（常見 1～2%），不用估勝率，只看停損距離。<br>
+  <b>建議上限</b>＝兩種算法中較小的張數，而且不超過總資金買得起的數量（不含融資）。<br>
+  勝率最好用自己過去同類型進場的實際紀錄；跳空、跌停賣不掉時實際虧損會比停損價大。僅供資金分配參考，非投資建議。</p></details>
 </section>
 </div>
 <div class="bigcard" id="topcard">
@@ -1021,6 +1060,67 @@ async function showInfo(code,btn){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.qbtn');if(b)showInfo(b.dataset.q,b)});
 
+
+// ---- 凱利公式・部位計算 ----
+(()=>{
+  const ids=['kCap','kEnt','kTgt','kStp','kPx','kG','kL','kP','kMul','kR','kC'];
+  const DEF={kCap:100,kEnt:50,kTgt:56,kStp:47,kPx:50,kG:12,kL:6,kP:50,kMul:'0.5',kR:1,kC:0.585};
+  let mode='price', st={};
+  try{st=JSON.parse(localStorage.getItem('dash_kelly')||'{}');mode=st.mode||'price'}catch(e){}
+  ids.forEach(k=>{$(k).value=st[k]??DEF[k]});
+  const save=()=>{const o={mode};ids.forEach(k=>o[k]=$(k).value);try{localStorage.setItem('dash_kelly',JSON.stringify(o))}catch(e){}};
+  const v=k=>{const x=parseFloat($(k).value);return isFinite(x)?x:null};
+  const fmtW=x=>x==null?'—':x>=10000?num(x/10000,x>=1e6?0:1)+' 萬元':num(x,0)+' 元';
+  function setMode(){
+    document.querySelectorAll('.kform .kp').forEach(e=>e.hidden=mode!=='price');
+    document.querySelectorAll('.kform .kq').forEach(e=>e.hidden=mode==='price');
+    $('kmLab').textContent=mode==='price'?'進場／停利／停損價':'平均獲利／虧損 %';
+  }
+  function lots(risk,perShare,px,cap){ // 回傳股數（受資金上限限制）
+    if(!(risk>0)||!(perShare>0)||!(px>0))return 0;
+    return Math.max(0,Math.floor(Math.min(risk/perShare,cap/px)));
+  }
+  const shTxt=n=>n>=1000?`${Math.floor(n/1000)} 張${n%1000?`＋${n%1000} 股`:''}`:`${n} 股（零股）`;
+  function calc(){
+    save();
+    const cap=(v('kCap')||0)*10000, c=(v('kC')||0)/100, p=(v('kP')||0)/100, mul=parseFloat($('kMul').value)||0.5, R=(v('kR')||0)/100;
+    let px,G,L,err='';
+    if(mode==='price'){
+      const e=v('kEnt'),t=v('kTgt'),s2=v('kStp'); px=e;
+      if(!(e>0&&t>0&&s2>0))err='請輸入進場、停利、停損價。';
+      else if(!(t>e))err='停利價要高於進場價（目前只算做多）。';
+      else if(!(s2<e))err='停損價要低於進場價。';
+      else{G=(t-e)/e;L=(e-s2)/e}
+    }else{px=v('kPx');G=(v('kG')||0)/100;L=(v('kL')||0)/100;if(!(G>0&&L>0))err='請輸入平均獲利 % 與平均虧損 %。';else if(!(px>0))err='請輸入股價，才能換算張數。'}
+    if(!err&&!(cap>0))err='請輸入總資金。';
+    if(err){$('kOut').innerHTML=`<p class="empty">${err}</p>`;return}
+    const Gn=G-c, Ln=L+c;            // 扣成本後的獲利／虧損（占部位比例）
+    const b=Gn>0?Gn/Ln:0, q=1-p;
+    const f=b>0?p-q/b:-1, fu=f*mul;  // 凱利：每筆可承擔虧損占資金比例
+    const ev=p*Gn-q*Ln;              // 每 1 元部位的期望報酬
+    const perSh=px*Ln;               // 每股碰到停損的虧損（含成本）
+    const nK=f>0&&p>0?lots(cap*fu,perSh,px,cap):0, nR=lots(cap*R,perSh,px,cap);
+    const neg=p>0&&f<=0, nB=neg?0:f>0&&p>0?Math.min(nK,nR):nR;
+    const row=(a,b2)=>`<tr><td>${a}</td><td>${b2}</td></tr>`;
+    const mulTxt={1:'全凱利',0.5:'半凱利',0.25:'¼ 凱利'}[mul]||mul+' 倍';
+    const kBox=`<div class="kbox${f>0&&p>0&&nK<=nR?' best':''}"><h3>① 凱利公式（${mulTxt}）</h3>
+      ${!(p>0)?'<p class="kwarn">請輸入勝率。</p>':f<=0?`<p class="kwarn">f＝${num(f*100,1)}%：期望值為負，不建議下注。</p><p class="mu" style="font-size:13px">勝率至少要 ${num(100/(1+b),1)}% 才划算（盈虧比 ${num(b,2)}）。</p>`:
+      `<div class="big">${shTxt(nK)}</div><table>${row('全凱利 f',num(f*100,1)+'%')}${row(mulTxt+'（每筆最多虧）',num(fu*100,2)+'%＝'+fmtW(cap*fu))}${row('部位金額',fmtW(nK*px))}${row('部位占資金',num(nK*px/cap*100,1)+'%')}${row('碰到停損實際虧損',fmtW(nK*perSh))}</table>${cap*fu/perSh>cap/px?'<p class="mu" style="font-size:12.5px">凱利算出的部位超過總資金，已限制為全部資金（不含融資）。</p>':''}`}</div>`;
+    const rBox=`<div class="kbox${!neg&&(!(f>0&&p>0)||nR<nK)?' best':''}"><h3>② 固定風險法（每筆最多虧 ${num(R*100,1)}%）</h3>
+      <div class="big">${shTxt(nR)}</div><table>${row('每筆最多虧',fmtW(cap*R))}${row('部位金額',fmtW(nR*px))}${row('部位占資金',num(nR*px/cap*100,1)+'%')}${row('碰到停損實際虧損',fmtW(nR*perSh))}</table></div>`;
+    $('kOut').innerHTML=`<div class="kbox" style="margin-bottom:12px"><table>
+      ${row('獲利／虧損（扣成本）',`<span class="up">+${num(Gn*100,2)}%</span>／<span class="dn">−${num(Ln*100,2)}%</span>`)}
+      ${row('盈虧比 b',Gn>0?num(b,2):'<span class="kwarn">扣成本後沒有獲利空間</span>')}
+      ${row('每股碰到停損虧損',num(perSh,2)+' 元')}
+      ${p>0?row('每筆期望報酬（占部位）',sg(ev*100,2,'%')):''}</table></div>
+      <div class="kgrid">${kBox}${rBox}</div>
+      ${neg?'<p class="kwarn" style="margin-top:12px;font-size:15px">建議：不下注（依你填的勝率，這個計畫長期期望值為負）。</p>':`<p style="margin-top:12px;font-size:15px"><b>建議上限：${shTxt(nB)}</b>（${p>0?'兩種算法取較小':'未填勝率，只用固定風險法'}）　部位約 ${fmtW(nB*px)}，碰到停損約虧 ${fmtW(nB*perSh)}（總資金 ${num(nB*perSh/cap*100,2)}%）。</p>`}`;
+  }
+  $('kmBtn').addEventListener('click',()=>{mode=mode==='price'?'pct':'price';setMode();calc()});
+  ids.forEach(k=>$(k).addEventListener('input',calc));
+  setMode();calc();
+})();
+
 // ---- 近 60 日 K 線 ----
 let kMode='ma', kCode=null;
 const KC={ma:[['MA10',6,'#D9A21B'],['MA20',7,'#3F5F63'],['MA60',8,'#8E6AA8'],['MA120',9,'#9A7B5B']],
@@ -1269,7 +1369,8 @@ const SIDE=[
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
-  ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]]];
+  ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
+  ['工具',[['kelly','凱利公式','kellycard',[]]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}
 const setOpen=g=>{OPEN=g;try{localStorage.setItem('dash_open',g||'')}catch(e){}};
@@ -1284,7 +1385,7 @@ function sideState(){
 function drawSide(){
   const [act]=sideState();
   $('side').innerHTML=SIDE.map(([g,xs])=>{
-    const one=xs.length===1;
+    const one=xs.length===1&&xs[0][1]===g;
     if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"${Array.isArray(lb)?' title="再點一下切換"':''}><span class="lb">${esc(g)}</span></button>`}
     const fo=OPEN!==g, has=fo&&xs.some(x=>x[0]===act);
     return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
