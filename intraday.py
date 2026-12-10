@@ -332,11 +332,7 @@ def main():
             traceback.print_exc()
         cv, cinfo = curve()
         vrows, fr = vol_rank(ad, uni, q, m, cv)
-        try:
-            wh = warrant_heat(sess, last, q, names)
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
-            wh = {"error": f"{type(e).__name__}: {e}"[:200]}
+        wh = {"off": True}   # 盤中權證熱度已取消（使用者只看盤後權證籌碼）
         try:
             abn = abnmod.abnormal(ad, uni, q, frac_at(m, cv))
         except Exception:  # noqa: BLE001
@@ -387,7 +383,7 @@ def main():
             for p in sorted(SNAP.glob("2*.json"))[:-30]:
                 p.unlink()
         status = (f"OK {D2} {hm} {label}：均量比 {len(vrows)} 檔（已完成比例 {fr:.0%}）、"
-                  f"權證 {'失敗' if 'error' in wh else str(wh.get('n')) + ' 檔'}、處置股 {len(dsp or [])} 檔、"
+                  f"處置股 {len(dsp or [])} 檔、"
                   f"異動 漲 {len((abn or {}).get('up') or [])} 跌 {len((abn or {}).get('dn') or [])}")
     except SystemExit:
         status = f"HOLIDAY {D} 台股休市"
