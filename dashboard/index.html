@@ -290,13 +290,17 @@ details.info .ibox p{margin:4px 0}
   <div id="etfRm"></div></section>
 <section class="panel" data-p="zone" data-g="top"><h2>偏多・持平・偏空</h2>
   <div class="hint">依當天上榜組合自動分類，僅供觀察，非投資建議。<ul>
-  <li>對象：當天出現在兩張以上的榜（爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少）的股票。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
+  <li>對象：當天出現在兩張以上的榜的股票。榜包括：爆量上漲／下跌、融資增幅／減幅、正乖離／負乖離、當週集保大戶增加／減少、主力買超（1 日／5 日）、權證避險買超／賣超、強勢股、布林位置、布林選股（近上軌／近下軌）、收斂突破。月線乖離依股票實際數值給分，不看是否在乖離榜前 20。</li>
   <li>爆量上漲 +1；爆量下跌 −1。</li>
   <li>爆量上漲＋融資減少 +1（上漲較可能來自現股買盤）；爆量上漲＋融資大增（≥5%）−1（散戶借錢追價，留意隔日賣壓）。</li>
   <li>爆量下跌＋融資增加 −1（有人借錢接刀）；爆量下跌＋融資減少 +1（融資退場、籌碼較乾淨）。</li>
   <li id="calibLi"></li>
   <li>當週集保大戶增加 +2、減少 −2；同時是週報的偏多／偏空觀察再 ±1。</li>
-  <li>新聞不計分（只在個股 5 日紀錄裡註明「新聞摘要有提到」）。</li>
+  <li>主力買超 1 日 +1、5 日 +1（兩個都有 +2）。</li>
+  <li>權證避險買超 +1、避險賣超 −1。</li>
+  <li>技術線型（合計最多 ±2，因為這幾項常常同時出現）：強勢股 +1；收斂突破剛突破 +2、突破後整理 +1；布林位置站上上軌或月線→上軌 +1、上軌→月線回落 −1；布林選股近上軌 +1（已站上上軌不重複加）、近下軌 −1。</li>
+  <li>處置中、今天被公布注意、布林回月線只註明，不計分，也不算上榜。</li>
+  <li>新聞不計分（只在個股 5 日紀錄裡註明「新聞摘要有提到」）。新加入的這幾項還沒做回測校正，分數是經驗設定。</li>
   <li>合計 ≥ +2 列「偏多」、≤ −2 列「偏空」，其餘「持平」。</li></ul></div>
   <p class="mu" id="sub" style="margin:0 0 4px;font-size:14px"></p>
   <div class="zones" id="zones"></div></section>
@@ -566,15 +570,44 @@ function calibHTML(){const C=DATA.calib; if(!C)return '<li>月線乖離尚未校
 function weekOf(D){return (DATA.weeks||[]).find(w=>w.date<=D)}
 function dupsOf(day){
   const w=weekOf(day.date), m={};
-  const L=[['爆量漲',day.surge],['爆量跌',day.fall],['融資增',day.inc],['融資減',day.dec],['正乖離',day.bpos],['負乖離',day.bneg],['大戶增',w?.top],['大戶減',w?.bottom]];
-  for(const [k,rows] of L)for(const r of (rows||[])){const x=(m[r.code]=m[r.code]||{code:r.code,name:r.name,tags:new Set(),row:{}});x.tags.add(k);x.row[k]=r}
+  const S=day.strong, B=day.boll, BS=day.bsel, Q=day.sq, W=day.warrant, P=day.disp;
+  const L=[['爆量漲',day.surge],['爆量跌',day.fall],['融資增',day.inc],['融資減',day.dec],['正乖離',day.bpos],['負乖離',day.bneg],['大戶增',w?.top],['大戶減',w?.bottom],
+    ['主力1日',S?.mf?.d1],['主力5日',S?.mf?.d5],['權證偏多',W?.bull],['權證偏空',W?.bear],
+    ['強勢股',[...(S?.near||[]),...(S?.above||[]),...(S?.far||[])]],
+    ['布林站上上軌',B?.top],['布林上漲中',B?.up],['布林回落中',B?.down],['布林回月線',B?.near],
+    ['布林近上軌',BS?.upper],['布林近下軌',BS?.lower],['剛突破',Q?.new],['突破後整理',Q?.hold],
+    ['處置中',P?.disposing],['注意股',(P?.notice||[]).filter(r=>r.today)]];
+  for(const [k,rows] of L)for(const r of (rows||[])){const x=(m[r.code]=m[r.code]||{code:r.code,name:r.name,tags:new Set(),row:{}});x.tags.add(k);x.row[k]=x.row[k]||r}
+  const NOSC=new Set(['處置中','注意股','布林回月線']);   // 只註明、不計分，也不算「上榜」
   const out=[];
   for(const x of Object.values(m)){
-    if(x.tags.size<2)continue;
+    if([...x.tags].filter(k=>!NOSC.has(k)).length<2)continue;
     const t=x.tags, R=x.row, why=[]; let sc=0;
-    const any=R['爆量漲']||R['爆量跌']||R['融資增']||R['融資減']||R['正乖離']||R['負乖離']||{};
+    const any=R['爆量漲']||R['爆量跌']||R['融資增']||R['融資減']||R['正乖離']||R['負乖離']||Object.values(R).find(r=>r.mbal!=null)||{};
     const mbal=any.mbal;
     const add=(n,txt)=>{sc+=n;why.push(`${n>0?'+':'−'}${Math.abs(n)} ${txt}`)};
+    // 主力買超（前 15 大分點淨買超）
+    if(t.has('主力1日'))add(1,`主力買超 1 日 ${R['主力1日'].net.toLocaleString()} 張`);
+    if(t.has('主力5日'))add(1,`主力買超 5 日 ${R['主力5日'].net.toLocaleString()} 張`);
+    // 權證發行商避險
+    if(t.has('權證偏多')&&!t.has('權證偏空'))add(1,'權證避險買超');
+    if(t.has('權證偏空')&&!t.has('權證偏多'))add(-1,'權證避險賣超');
+    // 技術線型：各項先加總，合計最多 ±2（這幾項常同時出現，避免重複加分）
+    {let ts=0; const tw=[];
+      const ta=(n,txt)=>{ts+=n;tw.push(`${n>0?'+':'−'}${Math.abs(n)} ${txt}`)};
+      if(t.has('強勢股'))ta(1,'強勢股（均線多頭排列）');
+      if(t.has('剛突破'))ta(2,`收斂後爆量突破第 ${R['剛突破'].day} 天`);
+      else if(t.has('突破後整理'))ta(1,'突破後整理（仍在月線上）');
+      if(t.has('布林站上上軌'))ta(1,'布林站上上軌');
+      else if(t.has('布林上漲中'))ta(1,'布林月線→上軌');
+      else if(t.has('布林回落中'))ta(-1,'布林上軌→月線回落');
+      if(t.has('布林近上軌')&&!t.has('布林站上上軌'))ta(1,'布林選股近上軌');
+      if(t.has('布林近下軌'))ta(-1,'布林選股近下軌');
+      const cap=Math.max(-2,Math.min(2,ts));
+      if(tw.length){sc+=cap;why.push(...tw);if(cap!==ts)why.push(`（技術線型合計 ${ts>0?'+':''}${ts}，上限 ±2 → 以 ${cap>0?'+':''}${cap} 計）`)}}
+    if(t.has('布林回月線'))why.push('布林回月線（不計分）');
+    if(t.has('處置中'))why.push('處置中（不計分）');
+    else if(t.has('注意股'))why.push('今天被公布注意（不計分）');
     if(t.has('爆量漲')){add(1,'爆量上漲');
       if(t.has('融資減')||(mbal!=null&&mbal<0))add(1,'漲但融資減');
       else if(t.has('融資增')||(mbal!=null&&mbal>=5))add(-1,'漲且融資大增');}
@@ -586,7 +619,7 @@ function dupsOf(day){
       else if(b20>=20)why.push(`月線乖離 +${b20}%（過熱，回測未見回檔，不計分）`);}
     if(t.has('大戶增')){add(2,'大戶增加');if(R['大戶增'].watch==='偏多')add(1,'週報偏多觀察')}
     if(t.has('大戶減')){add(-2,'大戶減少');if(R['大戶減'].watch==='偏空')add(-1,'週報偏空觀察')}
-    if(!t.has('爆量漲')&&!t.has('爆量跌')&&t.has('融資增')&&!why.length)why.push('融資增幅榜');
+    if(!why.length&&t.has('融資增'))why.push('融資增幅榜');
     out.push({code:x.code,name:x.name,tags:[...t],row:R,score:sc,why,zone:sc>=2?'bull':sc<=-2?'bear':'flat'});
   }
   return out.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'zh-Hant'));
@@ -616,7 +649,10 @@ function warrT(W){
   <td>${sg(r.hedge_lots,0)}</td><td><b>${sg(r.hedge_m,1)}</b></td><td>${num(r.hedge_vol_pct,1)}</td><td>${num(r.call_m,1)}</td><td>${num(r.put_m,1)}</td></tr>`).join('')}</tbody></table>`;
 }
 // 黃底列：點一下展開「同時上榜」說明，再點收起；點股票名稱仍開 K 線視窗
-const HL_NAME={'爆量漲':'爆量上漲股','爆量跌':'爆量下跌股','融資增':'融資增幅榜','融資減':'融資減幅榜','正乖離':'正乖離','負乖離':'負乖離'};
+const HL_NAME={'爆量漲':'爆量上漲股','爆量跌':'爆量下跌股','融資增':'融資增幅榜','融資減':'融資減幅榜','正乖離':'正乖離','負乖離':'負乖離',
+  '主力1日':'主力買超 1 日','主力5日':'主力買超 5 日','權證偏多':'權證避險買超','權證偏空':'權證避險賣超','強勢股':'強勢股',
+  '布林站上上軌':'布林站上上軌','布林上漲中':'布林月線→上軌','布林回落中':'布林上軌→月線','布林回月線':'布林回月線',
+  '布林近上軌':'布林選股近上軌','布林近下軌':'布林選股近下軌','剛突破':'收斂剛突破','突破後整理':'突破後整理','處置中':'處置中','注意股':'注意股'};
 function hlText(code){
   const x=dupMap[code]; if(!x)return '';
   const day=DATA.days.find(d=>d.date===cur), w=day&&weekOf(day.date);
