@@ -860,6 +860,23 @@ function history(code){
       else if(k==='融資增')ch.push(chip(`融資增幅 ${sg(r.mbal,1)}%`,'u'));
       else if(k==='融資減')ch.push(chip(`融資減幅 ${sg(r.mbal,1)}%`,'d'));}}
     for(const [k,L,c] of [['正乖離',d.bpos,'u'],['負乖離',d.bneg,'d']]){const r=(L||[]).find(x=>x.code===code);if(r){name=r.name;ch.push(chip(`${k} ${sg(r.b20,1)}%`,c))}}
+    // 其他榜單：主力、權證、強勢股、布林、布林選股、收斂突破、盤中異動
+    {const S=d.strong, B=d.boll, BS=d.bsel, Q=d.sq, W=d.warrant, A=d.intra?.abn;
+     const hit=L=>{const r=(L||[]).find(x=>x.code===code); if(r&&r.name)name=r.name; return r};
+     const lots=v=>v==null?'':` ${sg(v,0)} 張`;
+     let r;
+     if(r=hit(S?.mf?.d1))ch.push(chip(`主力買超 1 日${lots(r.net)}`,'u'));
+     if(r=hit(S?.mf?.d5))ch.push(chip(`主力買超 5 日${lots(r.net)}`,'u'));
+     if(r=hit(W?.bull))ch.push(chip(`權證避險買超${r.hedge_m==null?'':` ${sg(r.hedge_m,1)} 百萬`}`,'u'));
+     if(r=hit(W?.bear))ch.push(chip(`權證避險賣超${r.hedge_m==null?'':` ${sg(r.hedge_m,1)} 百萬`}`,'d'));
+     for(const [k,t] of [['near','月線附近'],['above','站上月線'],['far','強勢遠離']])if(hit(S?.[k]))ch.push(chip(`強勢股・${t}`,'u'));
+     for(const [k,t,c] of [['top','布林站上上軌','u'],['up','布林月線→上軌','u'],['down','布林上軌→月線','d'],['near','布林回月線','']])
+       if(r=hit(B?.[k]))ch.push(chip(k==='near'&&r.k?`${t} 第 ${r.k} 次`:t,c));
+     for(const [k,t,c] of [['upper','布林選股・近上軌','u'],['mid','布林選股・近月線',''],['lower','布林選股・近下軌','d']])if(hit(BS?.[k]))ch.push(chip(t,c));
+     if(r=hit(Q?.new))ch.push(chip(`收斂剛突破 第 ${r.day} 天`,'u'));
+     if(r=hit(Q?.hold))ch.push(chip(`突破後整理 第 ${r.day} 天`,''));
+     if(r=hit(A?.up))ch.push(chip(`盤中突然上漲 ${sg(r.pct)}%`,'u'));
+     if(r=hit(A?.dn))ch.push(chip(`盤中突然下跌 ${sg(r.pct)}%`,'d'));}
     const nw=[];
     for(const s of (d.news?.sections||[]))for(const g of s.groups)for(const t of g.items)
       if(t.includes(code)||(name!==code&&name.length>=2&&t.includes(name)))nw.push({s:s.title,g:g.title,t});
