@@ -46,6 +46,11 @@ button,input{font:inherit;color:inherit}
 .bbrow .bs{font-weight:800;text-align:right}.bbrow .bx{font-size:13px;line-height:1.45}
 @media(max-width:699px){.bbrow{grid-template-columns:1fr 48px}.bbrow .bb2{display:none}.bbrow .bx{grid-column:1/-1;font-size:12.5px;color:var(--mute)}}
 .bbinfo{margin-top:6px}.bbinfo summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:13px}
+.ntabs{display:flex;max-width:100%;overflow-x:auto;margin:10px 0 12px;scrollbar-width:thin}
+.ntabs.seg2 button{white-space:nowrap!important;flex:0 0 auto!important;width:auto!important;font-size:15px;padding:6px 14px;writing-mode:horizontal-tb}
+.npane{padding:2px 4px}.npane h4{margin:12px 0 4px}.npane ul,.npane ol{margin:4px 0 8px}
+.ntp .bbcard{margin-top:0}.ntp .insbox{margin-top:0}
+@media(max-width:699px){.ntabs button{font-size:14px;padding:6px 11px}}
 </style></head><body>
 
 <style>
@@ -846,8 +851,9 @@ function bbHtml(B){
     <details class="bbinfo"><summary>怎麼算</summary><p class="legend">各項先換算成 −10（空）～ +10（多），再依權重平均：<b>昨晚美股 25%</b>（S&P 500、那斯達克、費半加倍權重；平均跌 3% 約 −10，VIX ≥ 25 再扣 1、≥ 30 扣 2）、<b>台積電 ADR 20%</b>（漲跌 4% 約 ±10）、<b>技術面 20%</b>（加權指數在 5 日線上下 ±2、月線 ±3、季線 ±3，加近 5 日漲跌最多 ±2）、<b>籌碼面 20%</b>（外資前一日買賣超 50 億約 ±10 占 6 成、近 5 日 150 億約 ±10 占 4 成）、<b>新聞 15%</b>（早上整理新聞時依【盤前重點】判讀利多利空）。≥ +6 強烈偏多、+2～+6 偏多、−2～+2 中性、−6～−2 偏空、≤ −6 強烈偏空。只反映開盤前的氣氛，不代表當天一定會漲或跌，僅供參考，非投資建議。</p></details></div>`;
 }
 
-function newsB(n){
-  if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
+let NT='多空指數';try{NT=localStorage.getItem('dash_nt')||'多空指數'}catch(e){}
+function newsB(n,BB){
+  if(!n||!n.sections||!n.sections.length)return (BB?newsTabs([['多空指數',bbHtml(BB)]]):'')+'<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
   const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
   const hits=[];
   const IR=(n.insider&&n.insider.rows)||[];
@@ -861,12 +867,26 @@ function newsB(n){
     (n.insider?`<p class="mu" style="margin:4px 0">公開資訊觀測站 ${md(n.insider.date)} 出表：沒有內部人申報轉讓。</p>`:'');
   const cnt=IR.length+hits.length;
   const box=(IR.length||hits.length)?`<details class="insbox" ${insOpen()?'open':''}><summary><h3>內部人申報／大股東買賣<em>${cnt}</em></h3><span class="mu insum">${IR.length?`申報轉讓 ${IR.length} 筆`:''}${IR.length&&hits.length?'・':''}${hits.length?`新聞 ${hits.length} 則`:''}・點一下${insOpen()?'收起':'展開'}</span></summary>${itab}${hits.length?`<p class="mu" style="margin:10px 0 4px">新聞中提到董監事、大股東、經理人申報轉讓、買進或增持的消息：</p><ul>${hits.map(t=>{const b=/買進|增持|加碼|買回|申報買/.test(t), x=/轉讓|賣出|處分|出售|減持|申讓/.test(t);return `<li>${b?'<span class="bs b">買</span>':''}${x?'<span class="bs s">賣</span>':''}${esc(t)}</li>`}).join('')}</ul>`:''}</details>`:'';
-  return box+n.sections.map((s,i)=>{
-    const ins=/內部人|大股東/.test(s.title);
-    const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(i===0?'<ol>':'<ul>')+g.items.map(li).join('')+(i===0?'</ol>':'</ul>')).join('');
-    return `<details ${i===0?'open class="key"':''}><summary><h3>${esc(s.title)}</h3>${s.groups.some(g=>g.items.some(insOf))&&!ins?'<span class="itg">含內部人消息</span>':''}</summary>${body}</details>`;
-  }).join('');
+  const tabs=[];
+  if(BB)tabs.push(['多空指數',bbHtml(BB)]);
+  n.sections.forEach((s,i)=>{
+    const ins=/內部人|大股東/.test(s.title), t=s.title.replace(/[【】]/g,'');
+    if(ins)return;
+    const ol=/盤前重點/.test(s.title);
+    const body=s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+(ol?'<ol>':'<ul>')+g.items.map(li).join('')+(ol?'</ol>':'</ul>')).join('');
+    tabs.push([t,`<div class="npane${ol?' key':''}">${body}</div>`]);
+  });
+  if(box)tabs.push(['內部人與大股東',box.replace('<details class="insbox" '+(insOpen()?'open':''),'<details class="insbox" open')]);
+  return newsTabs(tabs);
 }
+function newsTabs(tabs){
+  const names=tabs.map(t=>t[0]), cur=names.includes(NT)?NT:names[0];
+  return `<div class="ntabs seg2" role="tablist">${names.map(x=>`<button type="button" data-nt="${esc(x)}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('')}</div>`+
+    tabs.map(([x,h])=>`<div class="ntp" data-ntp="${esc(x)}"${x===cur?'':' hidden'}>${h}</div>`).join('');
+}
+$('newsB').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(!b)return;NT=b.dataset.nt;try{localStorage.setItem('dash_nt',NT)}catch(x){}
+  $('newsB').querySelectorAll('[data-nt]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('newsB').querySelectorAll('[data-ntp]').forEach(p=>p.hidden=p.dataset.ntp!==NT)});
 let curW=null;
 function weekT(rows){
   if(!rows||!rows.length)return '<p class="empty">沒有資料。</p>';
@@ -910,7 +930,7 @@ function render(D){
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
-  $('nrange').textContent=day.news?.range||''; $('bbBox').innerHTML=bbHtml(day.bb); $('newsB').innerHTML=newsB(day.news);
+  $('nrange').textContent=day.news?.range||''; $('bbBox').innerHTML=''; $('newsB').innerHTML=newsB(day.news,day.bb);
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
 }
 function history(code){
