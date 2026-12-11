@@ -611,7 +611,12 @@ def main():
     calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
     if calib:
         calib.pop("history", None)
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
+    try:
+        th_hist = themes.history(all_d[-1], all_d) if all_d else None
+    except Exception as e:  # noqa: BLE001
+        print("族群排名走勢計算失敗：", e)
+        th_hist = None
+    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(

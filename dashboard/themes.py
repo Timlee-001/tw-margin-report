@@ -85,6 +85,33 @@ def compute(D, ad=None):
                 ntheme=len(doc.get("themes", [])))
 
 
+HIST_DAYS = 60   # 族群排名走勢：近 3 個月（約 60 個交易日）
+
+
+def history(D, ad=None, days=HIST_DAYS):
+    """族群排名走勢：D 之前（含）最近 days 個交易日，每天各族群在各期間的名次與平均漲跌幅。
+    回傳 {"dates":[...], "n":{期間:[當天參與排名族群數]}, "themes":{名稱:{"r5":[名次或None], "a5":[漲跌%或None], ...}}}"""
+    ad = ad or strong.all_dates()
+    if D not in ad:
+        return None
+    i = ad.index(D)
+    dates = ad[max(26, i - days + 1):i + 1]
+    out = {"dates": dates, "n": {str(n): [] for n in PERIODS}, "themes": {}}
+    for k, d in enumerate(dates):
+        g = compute(d, ad)
+        ts = (g or {}).get("themes") or []
+        for n in PERIODS:
+            key = f"a{n}"
+            ok = sorted([t for t in ts if t[key] is not None], key=lambda t: -t[key])
+            out["n"][str(n)].append(len(ok))
+            rk = {t["name"]: j + 1 for j, t in enumerate(ok)}
+            for t in ts:
+                h = out["themes"].setdefault(t["name"], {f"{x}{m}": [None] * len(dates) for m in PERIODS for x in "ra"})
+                h[f"r{n}"][k] = rk.get(t["name"])
+                h[f"a{n}"][k] = t[key]
+    return out
+
+
 if __name__ == "__main__":
     import sys
     D = sys.argv[1] if len(sys.argv) > 1 else strong.all_dates()[-1]
