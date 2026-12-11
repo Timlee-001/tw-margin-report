@@ -1,2 +1,2 @@
-2026-12-10 13:35:53
-OK 20261210 13:35 收盤即時價：top18、down30、up23、near14（報價 1926 檔）
+2026-12-11 12:07:59
+ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
