@@ -270,6 +270,7 @@ details.info .ibox p{margin:4px 0}
 .seg2.sm button{font-size:14px;padding:4px 12px;min-height:32px}
 .thc{border:1px solid var(--line);border-radius:12px;padding:10px 12px 4px;margin:0 0 14px;background:var(--card)}
 .thc.hot{border-top:4px solid var(--up)}.thc.cold{border-top:4px solid var(--dn)}
+.thc>summary{list-style:none;cursor:pointer}.thc>summary::-webkit-details-marker{display:none}.thc>summary h3::after{content:"展開 ▾";margin-left:auto;font-size:12.5px;color:var(--blue);font-weight:600}.thc[open]>summary h3::after{content:"收起 ▴"}.thc:not([open]){padding-bottom:6px}.thc:not([open]) h3{margin-bottom:0}
 .thc h3{font-size:18px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .thc h3 .rk2{font-size:13px;color:var(--mute);font-weight:600}
 .thc .st{font-size:13.5px;font-weight:500;color:var(--mute)}.thc .st b{font-weight:700}
@@ -1338,16 +1339,17 @@ function renderSq(day){
 let thSide='hot', thPer='5', thPick='';
 try{thSide=localStorage.getItem('dash_ths')||'hot';thPer=localStorage.getItem('dash_thp')||'5';thPick=localStorage.getItem('dash_thk')||''}catch(e){}
 const TH_TH={1:3,3:5,5:8,10:10,20:15};
-function thCard(t,i,side,lab){
+let thOpen=null;   // 目前展開的族群名稱；null＝預設第 1 名，''＝全部收起
+function thCard(t,i,side,lab,open){
   const k='p'+thPer, av=t['a'+thPer], ms=[...t.members].sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9));
   const mx=Math.max(5,...ms.map(m=>Math.abs(m[k]||0)));
   const bar=v=>{if(v==null)return '<span class="mu">—</span>';const w=Math.min(45,Math.abs(v)/mx*45);
     return `<span class="bar2"><span class="z"><i style="${v>=0?`left:50%;width:${w}px;background:var(--up)`:`left:calc(50% - ${w}px);width:${w}px;background:var(--dn)`}"></i></span>${sg(v)}</span>`};
   const tag=m=>{const d=(m[k]??0)-(av??0);return d>=TH_TH[thPer]?'<span class="tg lead">領漲</span>':d<=-TH_TH[thPer]?'<span class="tg lag">落後</span>':''};
-  return `<div class="thc ${side}"><h3><span class="rk2">${lab||(side==='hot'?'熱':'冷')+' '+(i+1)}</span>${esc(t.name)}
-  <span class="st">${[['1','今天'],['3','3 日'],['5','5 日'],['10','10 日'],['20','20 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3>
+  return `<details class="thc ${side}" data-thn="${esc(t.name)}"${open?' open':''}><summary><h3><span class="rk2">${lab||(side==='hot'?'熱':'冷')+' '+(i+1)}</span>${esc(t.name)}
+  <span class="st">${[['1','今天'],['3','3 日'],['5','5 日'],['10','10 日'],['20','20 日']].map(([n,l])=>n===thPer?`<b style="font-size:15px">${l} ${sg(t['a'+n])}%</b>`:`${l} ${sg(t['a'+n])}%`).join('・')}・量比 <b>${t.vr==null?'—':num(t.vr,2)}</b>・成員 ${t.n}／${t.total} 檔・今天漲 ${t.up} 跌 ${t.dn}</span></h3></summary>
   <div class="scroll"><table><thead><tr><th class="l">股票</th><th>收盤</th><th style="text-align:center" title="橫條中線＝0，往右紅色＝漲、往左綠色＝跌，長度＝漲跌幅大小">${thPer==='1'?'今天':'近 '+thPer+' 日'}漲跌比較<br><span style="font-size:11.5px">← 跌｜漲 →</span></th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>5日均量</th><th title="近 5 日成交量 ÷ 前 20 日平均">量比</th></tr></thead><tbody>${
-  ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p10)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  ms.map(m=>`<tr class="${dupSet.has(m.code)?'hl':''}"><td class="l">${nameBtn(m)}${tag(m)}</td><td>${num(m.close,2)}</td><td>${bar(m[k])}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p10)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td>${m.vr==null?'—':num(m.vr,2)}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 function renderTh(day){
   const T=day.themes, f=fmt(day.date);
@@ -1364,13 +1366,17 @@ function renderTh(day){
   $('thSel').value=thPick;
   document.querySelectorAll('#thSide button').forEach(b=>b.setAttribute('aria-pressed',!thPick&&b.dataset.v===thSide));
   if(thPick){const i=all.findIndex(t=>t.name===thPick), t=by[thPick];
-    $('thList').innerHTML=thCard(t,i,(t['a'+thPer]??0)>=0?'hot':'cold',`第 ${i+1}／${all.length} 名`);}
-  else $('thList').innerHTML=names.map((n,i)=>thCard(by[n],i,thSide)).join('')||'<p class="empty">沒有資料。</p>';
+    $('thList').innerHTML=thCard(t,i,(t['a'+thPer]??0)>=0?'hot':'cold',`第 ${i+1}／${all.length} 名`,true);}
+  else{const op=thOpen===null||(thOpen&&!names.includes(thOpen))?names[0]:thOpen; $('thList').innerHTML=names.map((n,i)=>thCard(by[n],i,thSide,undefined,n===op)).join('')||'<p class="empty">沒有資料。</p>';}
   $('thAll').innerHTML=`<table><thead><tr><th class="l">族群</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>量比</th><th>成員</th><th>今天漲／跌</th></tr></thead><tbody>${
     all.map(t=>`<tr><td class="l"><a href="#" class="thpick" data-n="${esc(t.name)}"><b>${esc(t.name)}</b></a></td><td>${sg(t.a1)}</td><td>${sg(t.a3)}</td><td>${sg(t.a5)}</td><td>${sg(t.a10)}</td><td>${sg(t.a20)}</td><td>${t.vr==null?'—':num(t.vr,2)}</td><td>${t.n}／${t.total}</td><td>${t.up}／${t.dn}</td></tr>`).join('')}</tbody></table>`;
   const L=(T.log||[]).slice().reverse();
   $('thLog').innerHTML=`族群對照表：${T.ntheme} 個族群，最近更新 ${esc(T.updated||'')}`+(L.length?'・'+L.map(x=>`${esc(x.date.slice(5).replace('-','/'))} ${esc(x.text)}`).join('；'):'');
 }
+// 族群卡片：一次只展開一個
+$('thList').addEventListener('toggle',e=>{const d=e.target; if(!d.matches?.('details.thc'))return;
+  if(d.open){thOpen=d.dataset.thn; $('thList').querySelectorAll('details.thc[open]').forEach(x=>{if(x!==d)x.open=false})}
+  else if(!$('thList').querySelector('details.thc[open]'))thOpen='';},true);
 function thSetPick(n){thPick=n;try{localStorage.setItem('dash_thk',thPick)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)}
 $('thSel').addEventListener('change',e=>thSetPick(e.target.value));
 $('thAll').addEventListener('click',e=>{const a=e.target.closest('.thpick');if(!a)return;e.preventDefault();thSetPick(a.dataset.n);$('thList').scrollIntoView({behavior:'smooth',block:'start'})});
