@@ -328,7 +328,34 @@ def day(D):
         ins = sorted(p for p in (ROOT / "data" / "insider").glob("2*.json") if p.stem < D)
         if ins:
             out["news"]["insider"] = {"date": ins[-1].stem, "rows": json.loads(ins[-1].read_text(encoding="utf-8"))}
+    out["bb"] = bullbear(D)
     return out
+
+
+BB_W = {"us": 0.25, "adr": 0.20, "tech": 0.20, "chip": 0.20, "news": 0.15}
+BB_NAME = {"us": "昨晚美股", "adr": "台積電 ADR", "tech": "技術面", "chip": "籌碼面", "news": "新聞"}
+
+
+def bullbear(D):
+    """盤前多空指數：reports/news/D/bullbear.json（數字部分）＋ news_score.json（新聞，Claude 排程判讀）"""
+    base = REP / "news" / D
+    try:
+        bb = json.loads((base / "bullbear.json").read_text("utf-8"))
+    except Exception:  # noqa: BLE001
+        bb = {}
+    try:
+        ns = json.loads((base / "news_score.json").read_text("utf-8"))
+        bb["news"] = {"score": max(-10.0, min(10.0, float(ns["score"]))), "text": str(ns.get("reason", ""))[:200]}
+    except Exception:  # noqa: BLE001
+        pass
+    comps = [dict(key=k, name=BB_NAME[k], w=w, score=bb[k]["score"], text=bb[k].get("text", ""))
+             for k, w in BB_W.items() if isinstance(bb.get(k), dict) and bb[k].get("score") is not None]
+    if not comps:
+        return None
+    tw = sum(c["w"] for c in comps)
+    total = sum(c["score"] * c["w"] for c in comps) / tw
+    return {"score": round(total, 1), "comps": comps, "missing": [BB_NAME[k] for k in BB_W if k not in {c["key"] for c in comps}],
+            "made": bb.get("made")}
 
 
 def week(path):

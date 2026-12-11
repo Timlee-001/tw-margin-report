@@ -35,6 +35,17 @@ button,input{font:inherit;color:inherit}
 .kbox table{width:100%;font-size:13.5px}.kbox td{padding:3px 0}.kbox td:last-child{text-align:right;font-weight:600}
 .kwarn{color:var(--up);font-weight:700}
 .kinfo2{margin-top:12px}.kinfo2 summary{cursor:pointer;color:var(--blue);font-weight:600}
+.bbcard{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 14px;background:#fff}
+.bbtop{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.bbt{font-size:13px;color:var(--mute);font-weight:600}.bbv{font-size:34px;font-weight:800;line-height:1.1}.bbv span{font-size:15px;margin-left:8px;font-weight:700}
+.bbscale{flex:1;min-width:220px}.bbax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:3px}
+.bbbar{position:relative;background:#EDF1F0;border-radius:99px;overflow:hidden}.bbbar b{position:absolute;top:0;bottom:0}.bbbar .bbmid{position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:#9aa;z-index:1}
+.bbt2{margin-top:10px;font-size:13.5px}
+.bbrow{display:grid;grid-template-columns:128px 48px 120px 1fr;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.bbrow .bn{font-weight:600;white-space:nowrap}.bbrow .bn em{font-style:normal;color:var(--mute);font-weight:400;font-size:11.5px;margin-left:4px}
+.bbrow .bs{font-weight:800;text-align:right}.bbrow .bx{font-size:13px;line-height:1.45}
+@media(max-width:699px){.bbrow{grid-template-columns:1fr 48px}.bbrow .bb2{display:none}.bbrow .bx{grid-column:1/-1;font-size:12.5px;color:var(--mute)}}
+.bbinfo{margin-top:6px}.bbinfo summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:13px}
 </style></head><body>
 
 <style>
@@ -240,7 +251,7 @@ details.info .ibox p{margin:4px 0}
 </style>
 
 <nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
-<div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="newsB"></div></section></div>
+<div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="bbBox"></div><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thcard">
 <style>
@@ -820,6 +831,21 @@ $('iwsub').addEventListener('click',e=>{const b=e.target.closest('.wtab');if(!b)
 const insOpen=()=>{try{return localStorage.getItem('dash_ins')!=='0'}catch(e){return true}};
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('insbox'))return;
   try{localStorage.setItem('dash_ins',d.open?'1':'0')}catch(x){} const t=d.querySelector('.insum');if(t)t.textContent=t.textContent.replace(/點一下(收起|展開)$/,'點一下'+(d.open?'收起':'展開'))},true);
+
+// ---- 盤前多空指數（-10 空 ～ +10 多）----
+function bbLab(v){return v>=6?'強烈偏多':v>=2?'偏多':v>-2?'中性':v>-6?'偏空':'強烈偏空'}
+function bbCol(v){return v>=2?'var(--up,#c0392b)':v<=-2?'var(--dn,#2e7d4f)':'var(--mute,#777)'}
+function bbBar(v,h){const x=(v+10)/20*100;return `<div class="bbbar" style="height:${h}px"><i class="bbmid"></i><b style="left:${Math.min(x,50)}%;width:${Math.abs(x-50)}%;background:${bbCol(v)}"></b></div>`}
+function bbHtml(B){
+  if(!B)return '';
+  const v=B.score, sgn=x=>(x>0?'+':'')+x.toFixed(1);
+  return `<div class="bbcard"><div class="bbtop"><div><div class="bbt">盤前多空指數</div><div class="bbv" style="color:${bbCol(v)}">${sgn(v)}<span>${bbLab(v)}</span></div></div>
+    <div class="bbscale">${bbBar(v,14)}<div class="bbax"><span>−10 空</span><span>0</span><span>+10 多</span></div></div></div>
+    <div class="bbt2">${B.comps.map(c=>`<div class="bbrow"><div class="bn">${esc(c.name)}<em>${Math.round(c.w*100)}%</em></div><div class="bs" style="color:${bbCol(c.score)}">${sgn(c.score)}</div><div class="bb2">${bbBar(c.score,8)}</div><div class="bx">${esc(c.text)}</div></div>`).join('')}</div>
+    ${B.missing?.length?`<p class="mu" style="font-size:12.5px;margin:6px 0 0">缺：${B.missing.map(esc).join('、')}（不計入，其餘權重等比放大）</p>`:''}
+    <details class="bbinfo"><summary>怎麼算</summary><p class="legend">各項先換算成 −10（空）～ +10（多），再依權重平均：<b>昨晚美股 25%</b>（S&P 500、那斯達克、費半加倍權重；平均跌 3% 約 −10，VIX ≥ 25 再扣 1、≥ 30 扣 2）、<b>台積電 ADR 20%</b>（漲跌 4% 約 ±10）、<b>技術面 20%</b>（加權指數在 5 日線上下 ±2、月線 ±3、季線 ±3，加近 5 日漲跌最多 ±2）、<b>籌碼面 20%</b>（外資前一日買賣超 50 億約 ±10 占 6 成、近 5 日 150 億約 ±10 占 4 成）、<b>新聞 15%</b>（早上整理新聞時依【盤前重點】判讀利多利空）。≥ +6 強烈偏多、+2～+6 偏多、−2～+2 中性、−6～−2 偏空、≤ −6 強烈偏空。只反映開盤前的氣氛，不代表當天一定會漲或跌，僅供參考，非投資建議。</p></details></div>`;
+}
+
 function newsB(n){
   if(!n||!n.sections||!n.sections.length)return '<p class="empty">這一天沒有新聞摘要（每個交易日約 08:00 更新）。</p>';
   const li=t=>insOf(t)?`<li class="ins"><span class="itg">內部人</span>${esc(t)}</li>`:`<li>${esc(t)}</li>`;
@@ -884,7 +910,7 @@ function render(D){
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
   $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
-  $('nrange').textContent=day.news?.range||''; $('newsB').innerHTML=newsB(day.news);
+  $('nrange').textContent=day.news?.range||''; $('bbBox').innerHTML=bbHtml(day.bb); $('newsB').innerHTML=newsB(day.news);
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
 }
 function history(code){
