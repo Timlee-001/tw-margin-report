@@ -1,2 +1,2 @@
-2026-12-11 12:07:59
-ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-11 12:08:25
+OK 20261211 12:08 盤中暫定：top6、down26、up18、near23（報價 1908 檔）
