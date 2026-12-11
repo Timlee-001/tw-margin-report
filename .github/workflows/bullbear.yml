@@ -1,0 +1,38 @@
+name: 多空指數（單獨重算）
+
+# 平常跟著盤前新聞（news.yml）一起跑；這裡只在 bullbear_trigger/run.txt 變動時單獨重算。
+# run.txt 可寫一行「DATE=YYYYMMDD」指定日期。
+on:
+  push:
+    branches: [main]
+    paths: ["bullbear_trigger/**", "bullbear.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - name: 計算
+        run: |
+          D=$(grep -oP '^DATE=\K\d{8}' bullbear_trigger/run.txt 2>/dev/null || true)
+          python bullbear.py $D
+      - name: 存回 repository
+        run: |
+          git config user.name "news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/news
+          git diff --cached --quiet && exit 0
+          git commit -m "多空指數 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

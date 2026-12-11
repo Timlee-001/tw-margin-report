@@ -40,6 +40,11 @@ jobs:
           else
             python news.py ${{ github.event.inputs.date }}
           fi
+      - name: 多空指數（美股、ADR、技術面、籌碼面）
+        run: |
+          D=$(grep -oP '^DATE=\K\d{8}' news_trigger/run.txt 2>/dev/null || true)
+          [ "${{ github.event_name }}" = "push" ] || D="${{ github.event.inputs.date }}"
+          python bullbear.py $D || echo "多空指數計算失敗（不影響新聞）"
       - name: 內部人持股轉讓申報
         run: python insider.py || echo "內部人申報讀取失敗（不影響新聞）"
       - name: 存回 repository
