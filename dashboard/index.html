@@ -961,6 +961,7 @@ function openStock(q){
   <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
   ${h.wk?`<div class="hh" style="margin-top:14px"><span>週</span><span>最近 5 週的集保大戶週報</span><span></span></div><div class="hist">${h.wk}</div>`:''}</div>
   <div class="kc" id="kc"></div></div>`;
+  if(!$('dlg').classList.contains('on'))kMode='bb';   // 新開個股視窗時預設布林通道；用 ▲▼ 切換時保留目前選擇
   $('dlg').classList.add('on'); $('x').focus(); kOpen(code); renderWatch(); stkCur=code; stkNavUpd();
   $('card').querySelectorAll('button[data-hn]').forEach(b=>b.addEventListener('click',()=>{const x=$(b.dataset.hn),o=b.getAttribute('aria-expanded')==='true';x.hidden=o;b.setAttribute('aria-expanded',!o);b.textContent=b.textContent.replace(o?'▴':'▾',o?'▾':'▴')}));
 }
@@ -1122,7 +1123,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.qbtn');if(b)sho
 })();
 
 // ---- 近 60 日 K 線 ----
-let kMode='ma', kCode=null;
+let kMode='bb', kCode=null;
 const KC={ma:[['MA10',6,'#D9A21B'],['MA20',7,'#3F5F63'],['MA60',8,'#8E6AA8'],['MA120',9,'#9A7B5B']],
   bb:[['布林上',10,'#6B8F8C'],['MA20（中軌）',7,'#3F5F63'],['布林下',11,'#6B8F8C']]};
 function kOpen(code){kCode=code; const el=$('kc'), K=DATA.kline?.[code];
