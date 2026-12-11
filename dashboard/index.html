@@ -52,7 +52,8 @@ button,input{font:inherit;color:inherit}
 .ntp .bbcard{margin-top:0}.ntp .insbox{margin-top:0}
 @media(max-width:699px){.ntabs button{font-size:14px;padding:6px 11px}}
 .thhnow{font-size:15px;margin:2px 0 8px}
-.thhmh{font-size:16px;margin:18px 0 6px}.thhoff td{opacity:.6}
+.thhmh{font-size:16px;margin:18px 0 6px}
+#thhSel{max-width:230px}.thhturn{max-width:185px}.thhturn.up{border-color:#D9A3A1;color:#A33F3B}.thhturn.dn{border-color:#9CC7AE;color:#2E7D4F}.thhturn:disabled{opacity:.55}.thhoff td{opacity:.6}
 #thhPer{max-width:100%;overflow-x:auto}#thhPer button{white-space:nowrap!important;flex:0 0 auto!important;width:auto!important}
 .thhchart{position:relative;border:1px solid var(--line);border-radius:12px;padding:8px 6px 4px;background:#fff}
 .thhtip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.5;box-shadow:0 3px 12px rgba(0,0,0,.12);white-space:nowrap;z-index:5}
@@ -268,11 +269,12 @@ details.info .ibox p{margin:4px 0}
 <section class="panel on" data-g="thh" style="padding-top:14px"><h2>族群排名走勢</h2>
   <p class="hint" id="thhAsof"></p>
   <div class="thtop"><select id="thhSel" class="thsel" style="margin-left:0" aria-label="選擇族群"></select>
+  <select id="thhUp" class="thsel thhturn up" style="margin-left:0" aria-label="族群轉強"></select><select id="thhDn" class="thsel thhturn dn" style="margin-left:0" aria-label="族群轉弱"></select>
   <span class="seg2 sm" id="thhPer"><button type="button" data-v="1">今天</button><button type="button" data-v="3">近 3 日</button><button type="button" data-v="5">近 5 日</button><button type="button" data-v="10">近 10 日</button><button type="button" data-v="20">近 20 日</button></span></div>
   <div id="thhNow" class="thhnow"></div>
   <div id="thhChart" class="thhchart"></div>
   <h3 class="thhmh">族群組成</h3><div class="scroll" id="thhMem"></div>
-  <p class="legend">柱子＝當天這個族群在所有族群中的名次（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的平均漲跌幅（右軸）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）。股價未還原除權息。</p>
+  <p class="legend">「族群轉強」＝回看期間內（今天看近 5 日、3 日看近 10 日、5 日看近 15 日、10 日看近 20 日、20 日看近 30 日）曾排在最後 5 名，現在回到中間附近（排名正中間上下各約 1/4），且最近 3 天平均名次比再前 3 天好；「族群轉弱」相反：曾在前 5 名、現在掉回中間附近、最近 3 天平均名次變差。（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的平均漲跌幅（右軸）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）。股價未還原除權息。</p>
 </section>
 </div>
 <div class="bigcard folded" id="thcard">
@@ -1139,6 +1141,23 @@ function renderThh(){
   $('thhSel').innerHTML=names.map(n=>{const r=rk(n),a=H.themes[n]['a'+thhP][last];return `<option value="${esc(n)}">${r?r+'. ':''}${esc(n)}（${pl} ${a==null?'—':(a>0?'+':'')+a.toFixed(2)+'%'}）</option>`}).join('');
   $('thhSel').value=thhT;
   document.querySelectorAll('#thhPer button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===thhP));
+  // 族群轉強／轉弱：回看期間內曾在最後 5 名（前 5 名），現在逐漸回到中間附近
+  {const LB={'1':5,'3':10,'5':15,'10':20,'20':30}[thhP], N0=H.n[thhP], md=d=>`${+d.slice(4,6)}/${+d.slice(6)}`;
+   const avg=a=>{const v=a.filter(x=>x!=null);return v.length===a.length&&v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
+   const up=[],dn=[];
+   for(const nm of Object.keys(H.themes)){const R0=H.themes[nm]['r'+thhP], r=R0[last], n=N0[last]; if(r==null||last<6)continue;
+     const m=(n+1)/2, sc=(m-r)/Math.max(m-1,1); if(Math.abs(sc)>0.5)continue;
+     const a1=avg(R0.slice(last-2,last+1)), a0=avg(R0.slice(last-5,last-2)); if(a1==null||a0==null)continue;
+     let lo=null,hi=null;
+     for(let i=Math.max(0,last-LB+1);i<=last;i++){const x=R0[i];if(x==null)continue;
+       if(x>N0[i]-5&&(lo==null||N0[i]-x<N0[lo]-R0[lo]))lo=i;
+       if(x<=5&&(hi==null||x<R0[hi]))hi=i;}
+     if(lo!=null&&a1<a0)up.push({nm,sc,txt:`倒數第 ${N0[lo]-R0[lo]+1} 名（${md(H.dates[lo])}）→ 第 ${r} 名`});
+     if(hi!=null&&a1>a0)dn.push({nm,sc,txt:`第 ${R0[hi]} 名（${md(H.dates[hi])}）→ 第 ${r} 名`});}
+   up.sort((a,b)=>b.sc-a.sc); dn.sort((a,b)=>a.sc-b.sc);
+   const opt=(lab,xs)=>`<option value="">${lab}${xs.length?`（${Math.min(xs.length,10)}）`:'：目前沒有'}</option>`+xs.slice(0,10).map(x=>`<option value="${esc(x.nm)}">${esc(x.nm)}　${x.txt}</option>`).join('');
+   $('thhUp').innerHTML=opt('族群轉強',up); $('thhDn').innerHTML=opt('族群轉弱',dn);
+   $('thhUp').disabled=!up.length; $('thhDn').disabled=!dn.length;}
   const f0=fmt(H.dates[0]), f1=fmt(H.dates[last]);
   $('thhAsof').textContent=`資料期間：${f0.md}～${f1.md}・共 ${L} 個交易日・每天晚上隨收盤資料更新`;
   const R=H.themes[thhT]['r'+thhP], A=H.themes[thhT]['a'+thhP], N=H.n[thhP];
@@ -1184,6 +1203,7 @@ function thhTipAt(e){const h=document.elementFromPoint(e.clientX,e.clientY)?.clo
 $('thhChart')?.addEventListener('mousemove',thhTipAt);$('thhChart')?.addEventListener('click',thhTipAt);
 $('thhChart')?.addEventListener('mouseleave',()=>{const t=$('thhTip');if(t)t.hidden=true});
 $('thhSel').addEventListener('change',e=>{thhT=e.target.value;try{localStorage.setItem('dash_thh_t',thhT)}catch(x){}renderThh()});
+['thhUp','thhDn'].forEach(id=>$(id).addEventListener('change',e=>{if(!e.target.value)return;thhT=e.target.value;try{localStorage.setItem('dash_thh_t',thhT)}catch(x){}renderThh()}));
 $('thhPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thhP=b.dataset.v;try{localStorage.setItem('dash_thh_p',thhP)}catch(x){}renderThh()});
 window.addEventListener('resize',()=>{if(!$('thhcard').classList.contains('folded'))renderThh()});
 
