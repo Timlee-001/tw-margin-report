@@ -109,6 +109,40 @@ def history(D, ad=None, days=HIST_DAYS):
                 h = out["themes"].setdefault(t["name"], {f"{x}{m}": [None] * len(dates) for m in PERIODS for x in "ra"})
                 h[f"r{n}"][k] = rk.get(t["name"])
                 h[f"a{n}"][k] = t[key]
+    out["members"] = members_all(D, ad)
+    return out
+
+
+def members_all(D, ad):
+    """族群組成：對照表裡每個族群的全部成員（含 5 日均量未達門檻、未計入的）"""
+    doc = load()
+    if not doc:
+        return {}
+    i = ad.index(D)
+    rows = [strong.day_rows(x) for x in ad[max(0, i - 20):i + 1]]
+    today = rows[-1]
+    info = {}
+
+    def one(c):
+        r = today.get(c)
+        if not r:
+            return None
+        s = [x.get(c) for x in rows]
+        cl = [x["close"] if x else None for x in s]
+        pc = lambda n: round((cl[-1] / cl[-1 - n] - 1) * 100, 2) if len(cl) > n and cl[-1 - n] else None  # noqa: E731
+        vs = [x["vol"] for x in s[-5:] if x]
+        v5 = sum(vs) / len(vs) if vs else 0
+        return dict(code=c, name=r["name"], close=r["close"], p1=pc(1), p3=pc(3), p5=pc(5), p10=pc(10), p20=pc(20),
+                    vol5=round(v5), ok=len(vs) == 5 and v5 > VOL5_MIN)
+
+    out = {}
+    for t in doc.get("themes", []):
+        ms = []
+        for c in t["codes"]:
+            if c not in info:
+                info[c] = one(c)
+            ms.append(info[c] or dict(code=c, name="", missing=True))
+        out[t["name"]] = ms
     return out
 
 

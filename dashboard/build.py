@@ -602,6 +602,7 @@ def main():
         if d.get("themes") and d is days[0]:
             hot = {n for r in d["themes"]["rank"].values() for n in r["hot"] + r["cold"]}
             codes |= {m["code"] for t in d["themes"]["themes"] if t["name"] in hot for m in t["members"]}
+            codes |= {c for t in (themes.load() or {}).get("themes", []) for c in t["codes"]}   # 族群組成：全部成員可點開 K 線
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:

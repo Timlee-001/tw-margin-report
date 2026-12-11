@@ -52,6 +52,7 @@ button,input{font:inherit;color:inherit}
 .ntp .bbcard{margin-top:0}.ntp .insbox{margin-top:0}
 @media(max-width:699px){.ntabs button{font-size:14px;padding:6px 11px}}
 .thhnow{font-size:15px;margin:2px 0 8px}
+.thhmh{font-size:16px;margin:18px 0 6px}.thhoff td{opacity:.6}
 #thhPer{max-width:100%;overflow-x:auto}#thhPer button{white-space:nowrap!important;flex:0 0 auto!important;width:auto!important}
 .thhchart{position:relative;border:1px solid var(--line);border-radius:12px;padding:8px 6px 4px;background:#fff}
 .thhtip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.5;box-shadow:0 3px 12px rgba(0,0,0,.12);white-space:nowrap;z-index:5}
@@ -270,6 +271,7 @@ details.info .ibox p{margin:4px 0}
   <span class="seg2 sm" id="thhPer"><button type="button" data-v="1">今天</button><button type="button" data-v="3">近 3 日</button><button type="button" data-v="5">近 5 日</button><button type="button" data-v="10">近 10 日</button><button type="button" data-v="20">近 20 日</button></span></div>
   <div id="thhNow" class="thhnow"></div>
   <div id="thhChart" class="thhchart"></div>
+  <h3 class="thhmh">族群組成</h3><div class="scroll" id="thhMem"></div>
   <p class="legend">柱子＝當天這個族群在所有族群中的名次（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的平均漲跌幅（右軸）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）。股價未還原除權息。</p>
 </section>
 </div>
@@ -1144,6 +1146,12 @@ function renderThh(){
   const r0=R[last], a0=A[last];
   const best=R.reduce((m,v,i)=>v!=null&&(m==null||v<R[m])?i:m,null);
   $('thhNow').innerHTML=`最新 ${f1.md}：<b>第 ${r0??'—'}／${N[last]} 名</b>・${pl}平均 ${sg(a0)}%${best!=null?`　<span class="mu">期間最佳：${fmt(H.dates[best]).md} 第 ${R[best]} 名</span>`:''}`;
+  // 族群組成
+  {const M=((H.members||{})[thhT]||[]).slice(), k='p'+thhP;
+   M.sort((a,b)=>(b.ok?1:0)-(a.ok?1:0)||((b[k]??-1e9)-(a[k]??-1e9)));
+   const nOk=M.filter(m=>m.ok).length;
+   $('thhMem').innerHTML=M.length?`<p class="mu" style="margin:0 0 6px;font-size:13px">共 ${M.length} 檔，其中 ${nOk} 檔 5 日均量大於 2,000 張、計入族群平均；依${pl}漲跌幅排序。</p><table><thead><tr><th class="l">股票</th><th>收盤</th><th>今日%</th><th>3 日%</th><th>5 日%</th><th>10 日%</th><th>20 日%</th><th>5日均量</th><th class="l">計入</th></tr></thead><tbody>${
+     M.map(m=>m.missing?`<tr class="mu"><td class="l">${esc(m.code)}</td><td colspan="8" class="l">沒有資料</td></tr>`:`<tr class="${m.ok?'':'thhoff'}"><td class="l">${nameBtn(m)}</td><td>${num(m.close,2)}</td><td>${sg(m.p1)}</td><td>${sg(m.p3)}</td><td>${sg(m.p5)}</td><td>${sg(m.p10)}</td><td>${sg(m.p20)}</td><td>${num(m.vol5,0)}</td><td class="l">${m.ok?'✓':'<span class="mu">量小，未計入</span>'}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">沒有成員資料。</p>';}
   // SVG
   const W=Math.max(320,($('thhChart').clientWidth||900)), Ht=320, pl0=48, pr=50, pt=14, pb=30, pw=W-pl0-pr, ph=Ht-pt-pb, bw=pw/L;
   const y0=pt+ph/2, yR=(r,n)=>{const m=(n+1)/2;return y0-((m-r)/Math.max(m-1,1))*(ph/2)};   // 中間名次＝0：前半段往上、後半段往下
