@@ -27,12 +27,13 @@ jobs:
       - name: 計算
         run: |
           D=$(grep -oP '^DATE=\K\d{8}' bullbear_trigger/run.txt 2>/dev/null || true)
-          python bullbear.py $D
+          if grep -q '^TAIEX=1' bullbear_trigger/run.txt; then python bullbear.py --taiex; else python bullbear.py $D; fi
       - name: 存回 repository
         run: |
           git config user.name "news-bot"
           git config user.email "actions@users.noreply.github.com"
           git add reports/news
+          [ -f data/taiex.json ] && git add data/taiex.json
           git diff --cached --quiet && exit 0
           git commit -m "多空指數 $(TZ=Asia/Taipei date +'%F %H:%M')"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

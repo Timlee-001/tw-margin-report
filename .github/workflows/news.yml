@@ -53,6 +53,7 @@ jobs:
           git config user.name "news-bot"
           git config user.email "actions@users.noreply.github.com"
           git add reports/news
+          [ -f data/taiex.json ] && git add data/taiex.json
           [ -d data/insider ] && git add data/insider
           git diff --cached --quiet && exit 0
           git commit -m "盤前新聞 $(TZ=Asia/Taipei date +'%F %H:%M')"

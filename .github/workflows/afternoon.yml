@@ -29,6 +29,8 @@ jobs:
         run: pip install -q requests pillow
       - name: 存當天收盤行情
         run: python afternoon.py
+      - name: 加權指數歷史（族群排名走勢扣除大盤用）
+        run: python bullbear.py --taiex || echo "加權指數更新失敗（不影響其他）"
       - name: 存回 repository
         if: always()
         run: |

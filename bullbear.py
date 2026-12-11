@@ -54,11 +54,15 @@ def roc_date(s):
     return f"{int(y) + 1911}{int(m):02d}{int(d):02d}"
 
 
-def taiex(D):
-    """加權指數每日收盤（D 之前，最近約 4 個月），[(YYYYMMDD, close)] 由舊到新"""
+TAIEX_FILE = ROOT / "data" / "taiex.json"
+
+
+def taiex(D, months=4, include=False):
+    """加權指數每日收盤（D 之前；include=True 含 D），最近約 months 個月，[(YYYYMMDD, close)] 由舊到新。
+    抓到的資料同時併入 data/taiex.json（彙整頁「族群排名走勢」扣除大盤用）"""
     day = dt.datetime.strptime(D, "%Y%m%d").date()
     rows = {}
-    for k in range(4):
+    for k in range(months):
         y, m = day.year, day.month - k
         while m <= 0:
             y, m = y - 1, m + 12
@@ -69,8 +73,14 @@ def taiex(D):
             except Exception:  # noqa: BLE001
                 continue
             c = num(r[4])
-            if c and d8 < D:
+            if c and (d8 <= D if include else d8 < D):
                 rows[d8] = c
+    try:
+        old = json.loads(TAIEX_FILE.read_text("utf-8"))
+    except Exception:  # noqa: BLE001
+        old = {}
+    old.update(rows)
+    TAIEX_FILE.write_text(json.dumps(dict(sorted(old.items())), ensure_ascii=False, indent=0), "utf-8")
     return sorted(rows.items())
 
 
@@ -181,6 +191,11 @@ def comp_chip(dates):
 
 
 def main():
+    if "--taiex" in sys.argv:   # 只更新 data/taiex.json（收盤後跑，含今天）
+        D = dt.datetime.now(TZ).strftime("%Y%m%d")
+        r = taiex(D, months=6, include=True)
+        print(f"加權指數 {len(r)} 天，最新 {r[-1] if r else None}")
+        return
     D = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(TZ).strftime("%Y%m%d")
     out_dir = NEWS / D
     out_dir.mkdir(parents=True, exist_ok=True)
