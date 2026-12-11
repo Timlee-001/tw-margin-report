@@ -1,9 +1,9 @@
 {
- "date": "20261210",
+ "date": "20261211",
  "files": [
-  "reports/warrant/20261210/權證籌碼_偏多偏空_20261210.png",
-  "reports/warrant/20261210/權證籌碼_成交熱度_20261210.png"
+  "reports/warrant/20261211/權證籌碼_偏多偏空_20261211.png",
+  "reports/warrant/20261211/權證籌碼_成交熱度_20261211.png"
  ],
- "summary": "reports/warrant/20261210/summary.md",
- "analysis": "reports/warrant/20261210/analysis.json"
+ "summary": "reports/warrant/20261211/summary.md",
+ "analysis": "reports/warrant/20261211/analysis.json"
 }
