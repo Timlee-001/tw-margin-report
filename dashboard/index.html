@@ -274,7 +274,7 @@ details.info .ibox p{margin:4px 0}
   <div id="thhNow" class="thhnow"></div>
   <div id="thhChart" class="thhchart"></div>
   <h3 class="thhmh">族群組成</h3><div class="scroll" id="thhMem"></div>
-  <p class="legend">「族群轉強」＝回看期間內（今天看近 5 日、3 日看近 10 日、5 日看近 15 日、10 日看近 20 日、20 日看近 30 日）曾排在最後 5 名，現在回到中間附近（排名正中間上下各約 1/4），且最近 3 天平均名次比再前 3 天好；「族群轉弱」相反：曾在前 5 名、現在掉回中間附近、最近 3 天平均名次變差。（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的平均漲跌幅（右軸）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）。股價未還原除權息。</p>
+  <p class="legend">「族群轉強」＝回看期間內（今天看近 5 日、3 日看近 10 日、5 日看近 15 日、10 日看近 20 日、20 日看近 30 日）曾排在最後 5 名，現在回到中間附近（排名正中間上下各約 1/4），且最近 3 天平均名次比再前 3 天好；「族群轉弱」相反：曾在前 5 名、現在掉回中間附近、最近 3 天平均名次變差。（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的族群平均漲跌幅扣除同期加權指數漲跌幅（超額報酬，右軸；0 以上代表比大盤強）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）。股價未還原除權息。</p>
 </section>
 </div>
 <div class="bigcard folded" id="thcard">
@@ -1160,11 +1160,12 @@ function renderThh(){
    $('thhUp').disabled=!up.length; $('thhDn').disabled=!dn.length;}
   const f0=fmt(H.dates[0]), f1=fmt(H.dates[last]);
   $('thhAsof').textContent=`資料期間：${f0.md}～${f1.md}・共 ${L} 個交易日・每天晚上隨收盤資料更新`;
-  const R=H.themes[thhT]['r'+thhP], A=H.themes[thhT]['a'+thhP], N=H.n[thhP];
+  const R=H.themes[thhT]['r'+thhP], A0=H.themes[thhT]['a'+thhP], N=H.n[thhP], MK=(H.mkt||{})[thhP]||[];
+  const A=A0.map((v,i)=>v==null||MK[i]==null?null:+(v-MK[i]).toFixed(2));   // 扣除大盤後的超額漲跌
   const NM=Math.max(...N,1);
-  const r0=R[last], a0=A[last];
+  const r0=R[last], a0=A0[last];
   const best=R.reduce((m,v,i)=>v!=null&&(m==null||v<R[m])?i:m,null);
-  $('thhNow').innerHTML=`最新 ${f1.md}：<b>第 ${r0??'—'}／${N[last]} 名</b>・${pl}平均 ${sg(a0)}%${best!=null?`　<span class="mu">期間最佳：${fmt(H.dates[best]).md} 第 ${R[best]} 名</span>`:''}`;
+  $('thhNow').innerHTML=`最新 ${f1.md}：<b>第 ${r0??'—'}／${N[last]} 名</b>・${pl}平均 ${sg(a0)}%（大盤 ${sg(MK[last])}%，扣除大盤 ${sg(A[last])}%）${best!=null?`　<span class="mu">期間最佳：${fmt(H.dates[best]).md} 第 ${R[best]} 名</span>`:''}`;
   // 族群組成
   {const M=((H.members||{})[thhT]||[]).slice(), k='p'+thhP;
    M.sort((a,b)=>(b.ok?1:0)-(a.ok?1:0)||((b[k]??-1e9)-(a[k]??-1e9)));
@@ -1194,11 +1195,12 @@ function renderThh(){
   // 滑鼠區
   H.dates.forEach((dd,i)=>{g+=`<rect class="thhhit" data-i="${i}" x="${pl0+i*bw}" y="${pt}" width="${bw}" height="${ph}" fill="transparent"/>`});
   $('thhChart').innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" width="100%" height="${Ht}" style="display:block">${g}</svg><div class="thhtip" id="thhTip" hidden></div>
-   <div class="thhlg"><span>柱＝名次（左軸）：</span><span><i style="background:#C0504D"></i>前 5 名</span><span><i style="background:#9FB3AE"></i>中間</span><span><i style="background:#3E8E63"></i>後 5 名</span><span><i class="ln"></i>${pl}平均漲跌%</span></div>`;
+   <div class="thhlg"><span>柱＝名次（左軸）：</span><span><i style="background:#C0504D"></i>前 5 名</span><span><i style="background:#9FB3AE"></i>中間</span><span><i style="background:#3E8E63"></i>後 5 名</span><span><i class="ln"></i>${pl}平均漲跌%（扣除大盤，右軸）</span></div>`;
 }
 function thhTipAt(e){const h=document.elementFromPoint(e.clientX,e.clientY)?.closest('.thhhit'),tip=$('thhTip');if(!h||!tip){if(tip)tip.hidden=true;return}
-  const H=DATA.thhist,i=+h.dataset.i,r=H.themes[thhT]['r'+thhP][i],a=H.themes[thhT]['a'+thhP][i],f=fmt(H.dates[i]);
-  tip.innerHTML=`<b>${f.md}（${f.wd}）</b><br>名次：${r==null?'未排名':`第 ${r}／${H.n[thhP][i]} 名`}<br>${thhP==='1'?'今天':thhP+' 日'}平均：${a==null?'—':(a>0?'+':'')+a.toFixed(2)+'%'}`;
+  const H=DATA.thhist,i=+h.dataset.i,r=H.themes[thhT]['r'+thhP][i],a=H.themes[thhT]['a'+thhP][i],mk=((H.mkt||{})[thhP]||[])[i],f=fmt(H.dates[i]);
+  const pc=v=>v==null?'—':(v>0?'+':'')+v.toFixed(2)+'%';
+  tip.innerHTML=`<b>${f.md}（${f.wd}）</b><br>名次：${r==null?'未排名':`第 ${r}／${H.n[thhP][i]} 名`}<br>${thhP==='1'?'今天':thhP+' 日'}族群平均：${pc(a)}<br>同期大盤：${pc(mk)}<br><b>扣除大盤：${pc(a==null||mk==null?null:a-mk)}</b>`;
   const bx=$('thhChart').getBoundingClientRect();tip.hidden=false;tip.style.left=Math.min(e.clientX-bx.left+12,bx.width-170)+'px';tip.style.top=(e.clientY-bx.top-10)+'px'}
 $('thhChart')?.addEventListener('mousemove',thhTipAt);$('thhChart')?.addEventListener('click',thhTipAt);
 $('thhChart')?.addEventListener('mouseleave',()=>{const t=$('thhTip');if(t)t.hidden=true});

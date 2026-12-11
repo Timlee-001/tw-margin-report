@@ -110,6 +110,25 @@ def history(D, ad=None, days=HIST_DAYS):
                 h[f"r{n}"][k] = rk.get(t["name"])
                 h[f"a{n}"][k] = t[key]
     out["members"] = members_all(D, ad)
+    out["mkt"] = market(dates)
+    return out
+
+
+def market(dates):
+    """加權指數各期間漲跌%（data/taiex.json），對齊 dates；沒資料的放 None"""
+    try:
+        tx = json.loads((strong.ROOT / "data" / "taiex.json").read_text("utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    ks = sorted(tx)
+    pos = {d: i for i, d in enumerate(ks)}
+    out = {}
+    for n in PERIODS:
+        arr = []
+        for d in dates:
+            i = pos.get(d)
+            arr.append(round((tx[d] / tx[ks[i - n]] - 1) * 100, 2) if i is not None and i >= n else None)
+        out[str(n)] = arr
     return out
 
 
