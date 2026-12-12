@@ -1,12 +1,12 @@
 {
-  "date": "20261204",
-  "prev_date": "20261127",
+  "date": "20261211",
+  "prev_date": "20261204",
   "files": [
-    "reports/weekly/20261204/1_大戶增加前20_20261204.png",
-    "reports/weekly/20261204/2_大戶減少前20_20261204.png",
-    "reports/weekly/20261204/3_大戶增加_依融資減幅_20261204.png",
-    "reports/weekly/20261204/4_大戶減少_依融資增幅_20261204.png"
+    "reports/weekly/20261211/1_大戶增加前20_20261211.png",
+    "reports/weekly/20261211/2_大戶減少前20_20261211.png",
+    "reports/weekly/20261211/3_大戶增加_依融資減幅_20261211.png",
+    "reports/weekly/20261211/4_大戶減少_依融資增幅_20261211.png"
   ],
-  "summary": "reports/weekly/20261204/summary.md",
-  "analysis": "reports/weekly/20261204/analysis.json"
+  "summary": "reports/weekly/20261211/summary.md",
+  "analysis": "reports/weekly/20261211/analysis.json"
 }
