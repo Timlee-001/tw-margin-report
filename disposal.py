@@ -263,15 +263,11 @@ def compute(D, ad, notes, punish):
                     dn = max(base * 0.68, min(base * 0.75, base - 50))
                 pu, pdn = (up / now - 1) * 100, (dn / now - 1) * 100
                 parts = []
-                if pu <= 0:
-                    parts.append(f"≥ {up:.2f}（可跌 {-pu:.1f}%）")
-                elif pu <= 10:
-                    parts.append(f"≥ {up:.2f}（再漲 {pu:.1f}%）")
-                if pdn >= 0:
-                    parts.append(f"≤ {dn:.2f}（可漲 {pdn:.1f}%）")
-                elif pdn >= -10:
-                    parts.append(f"≤ {dn:.2f}（再跌 {-pdn:.1f}%）")
-                k1txt = ("第1款估計：明天收盤 " + "；或 ".join(parts)) if parts else "第1款估計：明天漲跌停都到不了"
+                if pu <= 10:
+                    parts.append(f"≥ {up:.2f}")
+                if pdn >= -10:
+                    parts.append(f"≤ {dn:.2f}")
+                k1txt = ("第1款估計：明天收盤 " + "；或 ".join(parts) + " 就會再被列") if parts else "第1款：明天不可能達到（其他款仍可能）"
         r = rows.get(c, {})
         base = (r.get("close") or 0) - (r.get("diff") or 0)
         notice.append(dict(code=c, name=info.get("name") or r.get("name", ""), mkt=info.get("mkt", ""),
