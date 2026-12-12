@@ -13,6 +13,7 @@ import strong
 
 FILE = strong.ROOT / "data" / "themes.json"
 VOL5_MIN, MIN_N, TOP = 2000, 3, 5
+SMALL_TOTAL, SMALL_MIN_N = 5, 1   # 成員不到 5 檔的小族群：只要 1 檔達標就排名
 PERIODS = (1, 3, 5, 10, 20)
 
 
@@ -62,7 +63,7 @@ def compute(D, ad=None):
                 cache[c] = member(c)
             if cache[c]:
                 ms.append(cache[c])
-        if len(ms) < MIN_N:
+        if len(ms) < (SMALL_MIN_N if len(t["codes"]) < SMALL_TOTAL else MIN_N):
             continue
         avg = {}
         for n in PERIODS:

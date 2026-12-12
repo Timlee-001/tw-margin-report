@@ -274,7 +274,7 @@ details.info .ibox p{margin:4px 0}
   <div id="thhNow" class="thhnow"></div>
   <div id="thhChart" class="thhchart"></div>
   <h3 class="thhmh">族群組成</h3><div class="scroll" id="thhMem"></div>
-  <p class="legend">「族群轉強」＝回看期間內（今天看近 5 日、3 日看近 10 日、5 日看近 15 日、10 日看近 20 日、20 日看近 30 日）曾排在最後 5 名，現在回到中間附近（排名正中間上下各約 1/4），且最近 3 天平均名次比再前 3 天好；「族群轉弱」相反：曾在前 5 名、現在掉回中間附近、最近 3 天平均名次變差。（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的族群平均漲跌幅扣除同期加權指數漲跌幅（超額報酬，右軸；0 以上代表比大盤強）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）。股價未還原除權息。</p>
+  <p class="legend">「族群轉強」＝回看期間內（今天看近 5 日、3 日看近 10 日、5 日看近 15 日、10 日看近 20 日、20 日看近 30 日）曾排在最後 5 名，現在回到中間附近（排名正中間上下各約 1/4），且最近 3 天平均名次比再前 3 天好；「族群轉弱」相反：曾在前 5 名、現在掉回中間附近、最近 3 天平均名次變差。（依所選期間的平均漲跌幅排名，左軸）：中間線是排名正中間，排在前半段往上畫、後半段往下畫，越長越極端；折線＝當天所選期間的族群平均漲跌幅扣除同期加權指數漲跌幅（超額報酬，右軸；0 以上代表比大盤強）。成員用目前的族群對照表回算，每天只算 5 日均量大於 2,000 張的成員，符合不到 3 檔的那天不排名（沒有柱子）；成員不到 5 檔的小族群，只要有 1 檔符合就排名。股價未還原除權息。</p>
 </section>
 </div>
 <div class="bigcard folded" id="thcard">
@@ -303,7 +303,7 @@ details.info .ibox p{margin:4px 0}
 <section class="panel on" data-g="th" style="padding-top:14px"><h2>族群熱度</h2>
   <p class="hint" id="thAsof" style="color:var(--blue);font-weight:600"></p>
   <p class="hint">依概念族群成員的平均漲跌幅，排出最熱、最冷各 5 個族群・成員只列最近 5 日均量 &gt; 2,000 張的股票・點欄位名稱可排序</p>
-  <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%、10 日 ±10%、20 日 ±15%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
+  <p class="legend"><b>族群漲跌</b>＝符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日，按上方按鈕切換）；符合門檻的成員不到 3 檔的族群不排名（成員不到 5 檔的小族群，只要 1 檔符合就排名）。<b>量比</b>＝近 5 日成交量 ÷ 前 20 日的平均水準（不含近 5 日），大於 1 代表資金湧入。成員表的<b>橫條</b>是該股在目前期間的漲跌幅（中線＝0）；比族群平均高出很多標「領漲」、低很多標「落後」（今天 ±3%、3 日 ±5%、5 日 ±8%、10 日 ±10%、20 日 ±15%）。族群對照表由 Claude 建立，一檔股票可屬於多個族群，每週依新聞自動增補。股價未還原除權息，資料範圍為可融資個股。每個交易日 14:47 收盤後更新。僅供參考，非投資建議。</p>
   <div class="thtop"><span class="seg2" id="thSide"><button type="button" data-v="hot" aria-pressed="true">最熱五族群</button><button type="button" data-v="cold" aria-pressed="false">最冷五族群</button></span>
   <span class="seg2 sm" id="thPer"><button type="button" data-v="1" aria-pressed="false">今天</button><button type="button" data-v="3" aria-pressed="false">近 3 日</button><button type="button" data-v="5" aria-pressed="true">近 5 日</button><button type="button" data-v="10" aria-pressed="false">近 10 日</button><button type="button" data-v="20" aria-pressed="false">近 20 日</button></span>
   <select id="thSel" class="thsel" aria-label="選擇族群"></select></div>
