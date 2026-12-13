@@ -263,7 +263,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="bbBox"></div><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thhcard">
@@ -1549,12 +1549,12 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 // ---- 電腦版左側選單 ----
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
-  ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
-  ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
-  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
+  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
+  ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
+  ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['CB 關鍵時間點',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','有 CB 且突然大漲','cbcard',['cbjump']]]],
   ['高殖利率',[['yield','高殖利率','ycard',[]]]],
   ['工具',[['kelly','凱利公式','kellycard',[]]]]];
