@@ -1,0 +1,143 @@
+[
+ {
+  "symbol": ".DJI",
+  "name": "道瓊工業",
+  "price": 48993.88,
+  "chg_pct": -0.31,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".SPX",
+  "name": "S&P 500",
+  "price": 7066.17,
+  "chg_pct": 0.28,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".IXIC",
+  "name": "那斯達克",
+  "price": 23587.962,
+  "chg_pct": 1.09,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".SOX",
+  "name": "費城半導體",
+  "price": 9167.838,
+  "chg_pct": 4.24,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "TSM",
+  "name": "台積電 ADR",
+  "price": 330.97,
+  "chg_pct": 2.07,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".VIX",
+  "name": "VIX 恐慌指數",
+  "price": 23.25,
+  "chg_pct": -11.36,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".STOXX50E",
+  "name": "歐洲 STOXX 50",
+  "price": 6075.43,
+  "chg_pct": -0.74,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".GDAXI",
+  "name": "德國 DAX",
+  "price": 25315.6,
+  "chg_pct": -1.13,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".FTSE",
+  "name": "英國 FTSE 100",
+  "price": 10790.92,
+  "chg_pct": -0.79,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".FCHI",
+  "name": "法國 CAC 40",
+  "price": 8230.29,
+  "chg_pct": -0.37,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".TWII",
+  "name": "台股加權指數",
+  "price": 36814.39,
+  "chg_pct": null,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".N225",
+  "name": "日經 225",
+  "price": 57564.61,
+  "chg_pct": null,
+  "as_of": "12/11（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "US10Y",
+  "name": "美 10 年期公債殖利率",
+  "price": 4.897,
+  "chg_pct": 0.2867,
+  "as_of": "12/13（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".DXY",
+  "name": "美元指數",
+  "error": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=10d&interv"
+ },
+ {
+  "symbol": "TWD=",
+  "name": "美元/新台幣",
+  "price": 33.045,
+  "chg_pct": 0.003,
+  "as_of": "12/13（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "@CL.1",
+  "name": "WTI 原油",
+  "price": 77.27,
+  "chg_pct": 0.09,
+  "as_of": "12/13（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "@GC.1",
+  "name": "黃金",
+  "price": 3756.7,
+  "chg_pct": 0.35,
+  "as_of": "12/13（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "BTC.CM=",
+  "name": "比特幣",
+  "price": 47637.23,
+  "chg_pct": -0.32,
+  "as_of": "12/13（當地）",
+  "source": "CNBC"
+ }
+]
