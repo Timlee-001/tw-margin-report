@@ -223,6 +223,14 @@ tr.wdragging td{background:var(--hi)!important;box-shadow:0 2px 8px rgba(0,0,0,.
 .cinfo ul{margin:4px 0 6px;padding-left:1.2em}.cinfo li{margin:3px 0}
 .cinfo .note{font-size:12px;color:var(--mute)}
 .wstar.on{background:var(--hi);border-color:var(--accent)}
+.wwrap{position:relative;display:inline-block;vertical-align:middle}
+.wstar.long{color:#B4574F;font-weight:700}.wstar.short{color:#3F7A5A;font-weight:700}
+.wmenu{position:absolute;top:calc(100% + 4px);left:10px;z-index:30;display:flex;gap:6px;padding:6px;background:var(--pane);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap}
+.wmenu[hidden]{display:none}
+.wmenu button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;min-height:34px;font-size:14px;font-weight:600;cursor:pointer}
+.wmenu button[data-wpick=long]{color:#B4574F}.wmenu button[data-wpick=short]{color:#3F7A5A}
+.wmenu button[aria-pressed=true]{background:var(--hi);border-color:var(--accent)}
+.wmenu button[data-wrm]{color:var(--mute);font-weight:400}
 .ptabs.ptop{position:static;border-bottom:2px solid var(--blue)}
 h2.lower{font-size:18px;font-weight:700;color:var(--ink);margin:28px 0 8px}
 h2.fold{margin-top:18px}
@@ -1037,7 +1045,7 @@ function openStock(q){
     const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
     else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
-  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><button class="wstar" data-c="${esc(code)}"></button><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
+  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button><button type="button" data-wrm>移除</button></span></span><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
   <div class="cinfo" id="cinfo" hidden></div>
   ${dispStatus(code)}
   <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
@@ -1078,7 +1086,8 @@ function wRow(code){
 }
 function renderWatch(){
   $('c_watch').textContent=WATCH.length||'';
-  document.querySelectorAll('.wstar').forEach(b=>{const on=WATCH.includes(b.dataset.c);b.classList.toggle('on',on);b.textContent=on?'★ 已在自選':'☆ 加入自選'});
+  document.querySelectorAll('.wstar').forEach(b=>{const c=b.dataset.c,on=WATCH.includes(c),k=on?catOf(c):'';b.className='wstar'+(on?' on '+k:'');b.textContent=on?'自選：'+WCL[k]:'加入自選';
+    const m=b.nextElementSibling;if(m){m.querySelectorAll('[data-wpick]').forEach(x=>x.setAttribute('aria-pressed',on&&x.dataset.wpick===k));const r=m.querySelector('[data-wrm]');if(r)r.hidden=!on}});
   if(!DATA)return;
   const cnt=k=>k==='all'?WATCH.length:WATCH.filter(c=>catOf(c)===k).length;
   $('wcat').innerHTML=[['long','多','u'],['short','空','d'],['obs','觀察',''],['all','全部','']].map(([k,l,c])=>`<button type="button" class="segb ${c}" data-wv="${k}" aria-pressed="${WV===k}">${l}（${cnt(k)}）</button>`).join('');
@@ -1115,7 +1124,14 @@ $('wform').addEventListener('submit',e=>{e.preventDefault();const c=findCode($('
 $('wcat').addEventListener('click',e=>{const b=e.target.closest('[data-wv]');if(!b)return;WV=b.dataset.wv;try{localStorage.setItem('dash_wcat',WV)}catch(e){}renderWatch()});
 $('watchT').addEventListener('change',e=>{const x=e.target.closest('[data-wcs]');if(x)wSetCat(x.dataset.wcs,x.value)});
 document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();wDel(d.dataset.del)}
-  const s=e.target.closest('.wstar');if(s){const c=s.dataset.c;WATCH.includes(c)?wDel(c):wAdd(c)}},true);
+  const s=e.target.closest('.wstar');
+  if(s){e.stopPropagation();const m=s.nextElementSibling,o=m.hidden;document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});m.hidden=!o;s.setAttribute('aria-expanded',o);return}
+  const pk=e.target.closest('[data-wpick]'),rm=e.target.closest('[data-wrm]');
+  if(pk||rm){e.stopPropagation();const w=e.target.closest('.wwrap'),c=w.querySelector('.wstar').dataset.c;
+    if(rm)wDel(c);else if(WATCH.includes(c))wSetCat(c,pk.dataset.wpick);else wAdd(c,pk.dataset.wpick);
+    w.querySelector('.wmenu').hidden=true;w.querySelector('.wstar').setAttribute('aria-expanded','false');return}
+  if(!e.target.closest('.wmenu'))document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});
+  },true);
 (async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
   if(db){wdoc=db.doc('watch/list');
     const t=setTimeout(()=>{$('wmsg').textContent='自選清單暫時讀不到，稍後再試'},10000);
