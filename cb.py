@@ -58,6 +58,38 @@ def fetch():
     return rows
 
 
+MIS = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={}&json=1&delay=0&_={}"
+
+
+def cb_quotes(codes):
+    """CB 收盤價（證交所基本市況報導網站，CB 在櫃買中心交易：otc_代號.tw）。
+    回傳 {債券代號: dict(px, chg, vol, traded)}；當天沒成交時 px 用前一日收盤、traded=False"""
+    sess = requests.Session()
+    sess.headers.update({**UA, "Referer": "https://mis.twse.com.tw/stock/index.jsp"})
+    try:
+        sess.get("https://mis.twse.com.tw/stock/index.jsp", timeout=30)
+    except Exception:  # noqa: BLE001
+        pass
+    out = {}
+    for i in range(0, len(codes), 80):
+        ex = "|".join(f"otc_{c}.tw" for c in codes[i:i + 80])
+        j = {}
+        for k in range(3):
+            try:
+                j = sess.get(MIS.format(ex, int(time.time() * 1000)), timeout=30).json()
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(3)
+        for m in j.get("msgArray", []):
+            z, y = num(m.get("z")) or num(m.get("pz")), num(m.get("y"))
+            px = z or y
+            if px:
+                out[m.get("c")] = dict(px=px, chg=round((px / y - 1) * 100, 2) if z and y else None,
+                                       vol=int(num(m.get("v"))), traded=bool(z), d=m.get("d"))
+        time.sleep(0.5)
+    return out
+
+
 def stock_names():
     files = sorted((ROOT / "data" / "margin").glob("2*.csv"))
     out = {}
@@ -91,11 +123,21 @@ def main():
                          amount=round(num(r.get("發行總額")) / 1e8, 2), balance=round(bal / 1e8, 2),
                          put=(r.get("賣回權日期") or "").strip()))
     keep.sort(key=lambda x: (x["code"], x["bond"]))
+    try:
+        q = cb_quotes([x["bond"] for x in keep if x["bond"]])
+    except Exception as e:  # noqa: BLE001
+        print("CB 價格抓取失敗：", e)
+        q = {}
+    for x in keep:
+        if x["bond"] in q:
+            x.update(cbpx=q[x["bond"]]["px"], cbchg=q[x["bond"]]["chg"], cbvol=q[x["bond"]]["vol"],
+                     cbtraded=q[x["bond"]]["traded"], cbdate=q[x["bond"]]["d"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"date": today, "made": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
                                "note": "轉換價為發行時轉換價格（未含除權息調整）", "rows": keep},
                               ensure_ascii=False, separators=(",", ":")), "utf-8")
-    print(f"CB {len(rows)} 筆 → 流通中、掛牌、標的上市櫃 {len(keep)} 檔（{len({x['code'] for x in keep})} 家）")
+    print(f"CB {len(rows)} 筆 → 流通中、掛牌、標的上市櫃 {len(keep)} 檔（{len({x['code'] for x in keep})} 家），"
+          f"取得 CB 價格 {sum(1 for x in keep if x.get('cbpx'))} 檔")
 
 
 if __name__ == "__main__":
