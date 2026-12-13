@@ -124,6 +124,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .side{display:none}
 .seg{display:none;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane);vertical-align:middle}
 .seg.wcat{display:inline-flex;margin:4px 0 10px}
+.seg.mper{display:inline-flex;margin:2px 0 8px}
 .wcat .segb{white-space:nowrap}
 @media (max-width:600px){.wcat .segb{padding:6px 11px;font-size:15px}}
 .wsel{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--pane)}
@@ -429,9 +430,11 @@ details.info .ibox p{margin:4px 0}
 <section class="panel" data-p="fall"><h2 class="dn"><span class="t0">爆量下跌股</span><span class="seg" role="group"><button type="button" class="segb u" data-to="surge" aria-pressed="false">爆量上漲股</button><button type="button" class="segb d" data-to="fall" aria-pressed="true">爆量下跌股</button></span></h2>
   <p class="hint">跌幅 &gt; 5%、成交 &gt; 5,000 張、成交量 ≥ 前 5 日均量 1.5 倍；收盤 &lt; 500 元（與爆量上漲股相同條件）・「跌但融資增」＝下跌時融資反而增加（有人借錢接刀）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="fallT"></div></section>
 <section class="panel" data-p="inc"><h2 class="up"><span class="t0">融資增幅前 20</span><span class="seg" role="group"><button type="button" class="segb u" data-to="inc" aria-pressed="true">融資增幅前 20</button><button type="button" class="segb d" data-to="dec" aria-pressed="false">融資減幅前 20</button></span></h2>
-  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="incT"></div></section>
+  <div class="seg mper" role="group" aria-label="期間"></div>
+  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 期間前的融資餘額；3 日、5 日＝今天融資餘額比 3／5 個交易日前的變化，漲跌% 也是同期間的漲跌）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="incT"></div></section>
 <section class="panel" data-p="dec"><h2 class="dn"><span class="t0">融資減幅前 20</span><span class="seg" role="group"><button type="button" class="segb u" data-to="inc" aria-pressed="false">融資增幅前 20</button><button type="button" class="segb d" data-to="dec" aria-pressed="true">融資減幅前 20</button></span></h2>
-  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 前日融資餘額）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="decT"></div></section>
+  <div class="seg mper" role="group" aria-label="期間"></div>
+  <p class="hint">成交量前 100、融資佔股本 &gt; 1%、收盤 &lt; 500 元；依融資增減幅排序（融資增減 ÷ 期間前的融資餘額；3 日、5 日＝今天融資餘額比 3／5 個交易日前的變化，漲跌% 也是同期間的漲跌）・點欄位名稱可排序</p><p class="legend">月線乖離＝(收盤 − 20 日均價) ÷ 20 日均價；季線乖離＝(收盤 − 60 日均價) ÷ 60 日均價。正數＝在均線之上、負數＝在均線之下；絕對值 ≥10% 以粗體標示（離均線很遠，漲多或跌深）。</p><div class="scroll" id="decT"></div></section>
 
 <style>
 .wtabs,.wsub{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
@@ -819,10 +822,19 @@ function surgeT(rows,fall){
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${(r.flags||[]).map(f=>`<span class="tg ${/增/.test(f)?'r':/減/.test(f)?'g':''}">${esc(f)}</span>`).join('')}</td>
   <td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${num(r.vol,0)}</td><td>${num(r.ratio,1)} 倍</td><td>${num(r.amt,2)}</td><td>${sg(r.mbal,1)}</td><td>${num(r.mpct,2)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td></tr>`).join('')}</tbody></table>`;
 }
-function marginT(rows){
+let MN='';try{MN=localStorage.getItem('dash_mn')||''}catch(e){}
+function renderMN(day){
+  if(day.inc!=null&&MN&&day['inc'+MN]==null)MN='';
+  document.querySelectorAll('.mper').forEach(g=>g.innerHTML=[['','當日'],['3','3 日'],['5','5 日']].map(([k,l])=>`<button type="button" class="segb" data-mn="${k}" aria-pressed="${MN===k}">${l}</button>`).join(''));
+  $('incT').innerHTML=marginT(day['inc'+MN]); $('decT').innerHTML=marginT(day['dec'+MN]);
+  document.querySelectorAll('[data-p="inc"] h2 .t0, [data-p="inc"] .segb[data-to="inc"], [data-p="dec"] .segb[data-to="inc"]').forEach(e=>e.textContent=`融資增幅前 20${MN?`（${MN} 日）`:''}`);
+  document.querySelectorAll('[data-p="dec"] h2 .t0, [data-p="inc"] .segb[data-to="dec"], [data-p="dec"] .segb[data-to="dec"]').forEach(e=>e.textContent=`融資減幅前 20${MN?`（${MN} 日）`:''}`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(!b)return;MN=b.dataset.mn;try{localStorage.setItem('dash_mn',MN)}catch(x){}const d=DATA?.days?.find(x=>x.date===cur);if(d)renderMN(d)});
+function marginT(rows){const P=MN?MN+'日':'';
   if(rows==null)return '<p class="empty">這一天的融資報表還沒產生（每天約 21:40 更新）。</p>';
   if(!rows.length)return '<p class="empty">沒有符合條件的股票。</p>';
-  return `<table><thead><tr><th class="l">股票</th><th>增減幅%</th><th>融資增減(張)</th><th>佔股本%</th><th>收盤</th><th>漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="(收盤 − 60 日均價) ÷ 60 日均價">季線<br>乖離%</th></tr></thead><tbody>${
+  return `<table><thead><tr><th class="l">股票</th><th>${P}增減幅%</th><th>${P}融資增減(張)</th><th>佔股本%</th><th>收盤</th><th>${P}漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="(收盤 − 60 日均價) ÷ 60 日均價">季線<br>乖離%</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td><b>${sg(r.mbal,1)}</b></td><td>${sg(r.md,0)}</td><td>${num(r.mpct,2)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td></tr>`).join('')}</tbody></table>`;
 }
 function strongT(rows){
@@ -985,7 +997,7 @@ function render(D){
   renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderThh(); renderCb(); renderYield(); renderEtf();
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
-  $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); $('incT').innerHTML=marginT(day.inc); $('decT').innerHTML=marginT(day.dec);
+  $('surgeT').innerHTML=surgeT(day.surge); $('fallT').innerHTML=surgeT(day.fall,true); renderMN(day);
   $('nrange').textContent=day.news?.range||''; $('bbBox').innerHTML=''; $('newsB').innerHTML=newsB(day.news,day.bb);
   $('title').textContent=`每日盤勢彙整 ${f.md}`;
 }

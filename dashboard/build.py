@@ -314,6 +314,40 @@ def parse_digest(text):
     return {"range": rng, "sections": secs}
 
 
+def margin_n(D, N, all_d):
+    """近 N 日融資增減幅前 20（條件同每日融資報表：當天成交量前 100、融資佔股本 > 1%、收盤 < 500、成交 > 5,000 張）。
+    N 日增減＝當天融資餘額 − N 日前（區間第一天的前日）融資餘額；增減幅＝增減 ÷ 區間前融資餘額。
+    回傳 (inc, dec)，漲跌% 為 N 日漲跌幅。資料不足 N 天回傳 (None, None)。"""
+    if D not in all_d or all_d.index(D) < N - 1:
+        return None, None
+    win = all_d[all_d.index(D) - N + 1: all_d.index(D) + 1]
+    today, first = csv_rows(D), csv_rows(win[0])
+    if not today or not first:
+        return None, None
+    rows = []
+    for c, r in today.items():
+        cl, vol, lots, bal = fnum(r.get("收盤")), fnum(r.get("成交張數")), fnum(r.get("發行張數")), fnum(r.get("融資餘額"))
+        f0 = first.get(c) or {}
+        p0, c0, ch0 = fnum(f0.get("前日融資餘額")), fnum(f0.get("收盤")), fnum(f0.get("漲跌"))
+        if None in (cl, vol) :
+            continue
+        rows.append((c, r, cl, vol, lots, bal, p0, (c0 - ch0) if c0 is not None and ch0 is not None else None))
+    top = sorted(rows, key=lambda x: -x[3])[:100]
+    pool = []
+    for c, r, cl, vol, lots, bal, p0, base in top:
+        if not (lots and bal is not None and p0):
+            continue
+        mpct = bal / lots * 100
+        if mpct > 1.0 and cl < 500 and vol > 5000:
+            d = int(bal - p0)
+            pool.append(dict(code=c, name=r["名稱"], mkt=r.get("市場", ""), close=cl,
+                             pct=round((cl / base - 1) * 100, 2) if base else None, vol=round(vol),
+                             mbal=round(d / p0 * 100, 1), md=d, mpct=round(mpct, 2)))
+    inc = sorted([x for x in pool if x["md"] > 0], key=lambda x: -x["mbal"])[:20]
+    dec = sorted([x for x in pool if x["md"] < 0], key=lambda x: x["mbal"])[:20]
+    return inc, dec
+
+
 def day(D):
     out = {"date": D, "surge": None, "fall": None, "inc": None, "dec": None, "news": None, "warrant": None}
     wp = REP / "warrant" / D / "analysis.json"
@@ -506,7 +540,10 @@ def main():
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
     # 月線（20 日）、季線（60 日）乖離率
     for d in days:
-        for k in ("surge", "fall", "inc", "dec"):
+        if d.get("inc") is not None:
+            for N in (3, 5):
+                d[f"inc{N}"], d[f"dec{N}"] = margin_n(d["date"], N, all_d)
+        for k in ("surge", "fall", "inc", "dec", "inc3", "dec3", "inc5", "dec5"):
             for x in d.get(k) or []:
                 x["b60"] = bias(x["code"], d["date"], 60, all_d)
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
@@ -599,7 +636,7 @@ def main():
     if e981:
         codes |= {r["code"] for r in e981["rows"]}
     for d in days:
-        for k in ("surge", "fall", "inc", "dec", "bpos", "bneg"):
+        for k in ("surge", "fall", "inc", "dec", "inc3", "dec3", "inc5", "dec5", "bpos", "bneg"):
             codes |= {x["code"] for x in d.get(k) or []}
         for k in ("near", "above", "far"):
             codes |= {x["code"] for x in (d.get("strong") or {}).get(k) or []}
