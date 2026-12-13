@@ -15,9 +15,9 @@ jobs:
         run: |
           mkdir -p cb_probe/out
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36"
-          curl -sSL -A "$UA" -m 60 -o cb_probe/out/ISSBD5_data.csv https://www.tpex.org.tw/storage/bond_publish/ISSBD5_data.csv || echo fail1
-          curl -sSL -A "$UA" -m 60 -o cb_probe/out/swagger.json https://www.tpex.org.tw/openapi/swagger.json || echo fail2
-          ls -la cb_probe/out; head -c 600 cb_probe/out/ISSBD5_data.csv | iconv -f big5 -t utf-8 -c || true
+          for i in 1 2 3; do curl -sSL -A "$UA" -m 180 --retry 2 -o cb_probe/out/ISSBD5_data.csv https://www.tpex.org.tw/storage/bond_publish/ISSBD5_data.csv && break; sleep 5; done
+          curl -sSL -A "$UA" -m 180 -H "Accept: application/json" -o cb_probe/out/issbd5.json https://www.tpex.org.tw/openapi/v1/bond_ISSBD5_data || echo fail2
+          wc -lc cb_probe/out/*
       - name: 存回
         run: |
           git config user.name "probe-bot"; git config user.email "actions@users.noreply.github.com"
