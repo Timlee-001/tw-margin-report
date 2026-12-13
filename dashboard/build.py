@@ -207,7 +207,11 @@ def kline(codes, all_d, live=None):
         for c, r in csv_rows(D).items():
             o, h, l, cl, v = (fnum(r.get(k)) for k in ("開盤", "最高", "最低", "收盤", "成交張數"))
             if cl:
-                full.setdefault(c, {"name": r["名稱"], "rows": {}})["rows"][D] = (o or cl, h or cl, l or cl, cl, v or 0)
+                x = full.setdefault(c, {"name": r["名稱"], "rows": {}, "mg": {}})
+                x["rows"][D] = (o or cl, h or cl, l or cl, cl, v or 0)
+                mg = fnum(r.get("融資增減"))
+                if mg is not None and r.get("融資餘額") not in (None, ""):
+                    x["mg"][D] = round(mg)
     live_d = None
     if live and live.get("kq") and live.get("date") and live["date"] > all_d[-1] and not live.get("test"):
         live_d = live["date"]
@@ -221,6 +225,15 @@ def kline(codes, all_d, live=None):
         vs = [x["rows"][d][4] for d in all_d[-5:] if d in x["rows"]]
         if len(vs) == 5 and sum(vs) / 5 > K_MIN_VOL:
             want.add(c)
+    # 主力買賣超（前 15 大分點：近 1 日買超合計 − 賣超合計），2026/12/4 起每天累積
+    mf = {}
+    for d in last:
+        p = ROOT / "data" / "mainforce" / f"{d}.json"
+        if p.exists():
+            try:
+                mf[d] = json.loads(p.read_text("utf-8"))
+            except ValueError:
+                pass
     out = {}
     for c in want:
         x = full.get(c)
@@ -269,6 +282,13 @@ def kline(codes, all_d, live=None):
                     dp.append([ii[0], ii[-1], p.get("measure", ""), p["start"], p["end"]])
             if dp:
                 out[c]["dp"] = dp
+            # 副圖：融資增減（張）、主力買賣超（張），與 k 逐日對齊；沒有資料為 null
+            mgs = [x.get("mg", {}).get(d) for d in ds]
+            if any(v is not None for v in mgs):
+                out[c]["mg"] = mgs
+            mfs = [(mf[d][c][0] - mf[d][c][1]) if d in mf and c in mf[d] else None for d in ds]
+            if any(v is not None for v in mfs):
+                out[c]["mf"] = mfs
     return out
 
 

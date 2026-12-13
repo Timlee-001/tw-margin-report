@@ -512,7 +512,7 @@ button.hc.nw{cursor:pointer;background:#E6ECEE;color:var(--blue);font-weight:600
 .kc .kbtn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .kc .kinfo{font-size:12.5px;color:var(--mute);min-height:2.6em;line-height:1.45;font-variant-numeric:tabular-nums}
 .kc .kinfo b{color:var(--ink)}
-.kc .kfig{position:relative;height:320px}.kc .kfig svg{position:absolute;inset:0;width:100%;height:100%}
+.kc .kfig{position:relative;height:440px}.kc .kfig svg{position:absolute;inset:0;width:100%;height:100%}
 .kc .klg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:4px}.kc .klg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
 @media(min-width:700px){.dlg{align-items:center}}
 footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid var(--line);margin-top:24px}
@@ -1379,13 +1379,14 @@ ${K.live?`<span class="klive" title="今天的 K 棒是盤中資料，交易日 
   <button class="kbtn" data-m="ma" aria-pressed="${kMode==='ma'}">均線 10/20/60/120</button><button class="kbtn" data-m="bb" aria-pressed="${kMode==='bb'}">布林通道</button></div>
   <div class="kinfo" id="kinfo"></div><div class="kfig" id="kfig"></div><div class="klg" id="klg"></div>`;
   kDraw();}
-function kInfo(r,p){const ch=p&&p[4]?(r[4]/p[4]-1)*100:null, cs=ch==null?'':`　<span style="color:${ch>0?'var(--up,#c0392b)':ch<0?'var(--dn,#2e7d4f)':'inherit'};font-weight:700">${ch>0?'+':''}${ch.toFixed(2)}%</span>`;
+function kInfo(r,p,i){const ch=p&&p[4]?(r[4]/p[4]-1)*100:null, cs=ch==null?'':`　<span style="color:${ch>0?'var(--up,#c0392b)':ch<0?'var(--dn,#2e7d4f)':'inherit'};font-weight:700">${ch>0?'+':''}${ch.toFixed(2)}%</span>`;
   const L=KC[kMode].map(([n,i,c])=>`<span style="color:${c}">${n} ${r[i]==null?'—':r[i]}</span>`).join('　');
   const bwf=x=>x&&x[10]!=null&&x[11]!=null&&x[7]?(x[10]-x[11])/x[7]*100:null, bw=bwf(r), bw0=bwf(p);
   const BW=kMode==='bb'&&bw!=null?`　<span style="color:#4a5a57" title="布林開口＝（布林上 − 布林下）÷ MA20">開口 <b>${bw.toFixed(2)}%</b>${bw0!=null?`（前日 ${bw0.toFixed(2)}%，${bw>=bw0?'擴大':'收斂'}）`:''}</span>`:'';
-  $('kinfo').innerHTML=`<b>${r[0].slice(0,2)}/${r[0].slice(2)}</b>　開 ${r[1]}　高 ${r[2]}　低 ${r[3]}　收 <b>${r[4]}</b>${cs}　量 ${r[5].toLocaleString()} 張<br>${L}${BW}`}
+  const KD=DATA.kline[kCode], sv=(a,nm)=>{if(!a)return '';const v=a[i];return `　<span>${nm} ${v==null?'<span class="mu">—</span>':`<b style="color:${v>0?'var(--up)':v<0?'var(--dn)':'inherit'}">${v>0?'+':''}${v.toLocaleString()}</b> 張`}</span>`};
+  $('kinfo').innerHTML=`<b>${r[0].slice(0,2)}/${r[0].slice(2)}</b>　開 ${r[1]}　高 ${r[2]}　低 ${r[3]}　收 <b>${r[4]}</b>${cs}　量 ${r[5].toLocaleString()} 張${sv(KD.mg,'融資')}${sv(KD.mf,'主力')}<br>${L}${BW}`}
 function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].k, n=K.length;
-  const W=fig.clientWidth, H=fig.clientHeight, padR=60, padB=18, vh=Math.round(H*.18), ph=H-padB-vh-16, pw=W-padR;
+  const W=fig.clientWidth, H=fig.clientHeight, padR=60, padB=18, SH=48, SG=18, HM=H-2*(SH+SG), vh=Math.round(HM*.18), ph=HM-padB-vh-16, pw=W-padR, VB=ph+16+vh;
   const lines=KC[kMode]; let lo=Infinity, hi=-Infinity;
   for(const r of K){lo=Math.min(lo,r[3]);hi=Math.max(hi,r[2]);for(const [,i] of lines)if(r[i]!=null){lo=Math.min(lo,r[i]);hi=Math.max(hi,r[i])}}
   const pad=(hi-lo)*.05||1; lo-=pad; hi+=pad;
@@ -1394,7 +1395,7 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
   if(DATA.kline[kCode].live){const x0=step*(n-1); g+=`<rect x="${x0}" y="0" width="${step}" height="${ph}" fill="#E9B949" opacity=".16"/><text x="${x0+step/2}" y="${ph-4}" font-size="10" fill="#8A6400" text-anchor="middle">盤中</text>`;}
   // 處置期間：淡紅底色＋上方標籤
   for(const [i0,i1,ms,st,en] of (DATA.kline[kCode].dp||[])){const x0=step*i0, x1=step*(i1+1);
-    g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${ph+16+vh}" fill="#C8453C" opacity=".09"><title>處置 ${st.slice(4,6)}/${st.slice(6)}～${en.slice(4,6)}/${en.slice(6)}・${ms}</title></rect>`;
+    g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${H-padB}" fill="#C8453C" opacity=".09"><title>處置 ${st.slice(4,6)}/${st.slice(6)}～${en.slice(4,6)}/${en.slice(6)}・${ms}</title></rect>`;
     g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="3" fill="#7A2E2A"/>`;
     if(x1-x0>=22)g+=`<text x="${(x0+x1)/2}" y="14" font-size="10.5" font-weight="700" fill="#7A2E2A" text-anchor="middle">處置</text>`;}
   for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4, yy=y(v); g+=`<line x1="0" x2="${pw}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pw+4}" y="${yy+4}" font-size="11" fill="var(--mute)">${v>=100?v.toFixed(0):v.toFixed(2)}</text>`}
@@ -1413,15 +1414,27 @@ function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].
     g+=`<line x1="0" x2="${pw}" y1="${ph+16}" y2="${ph+16}" stroke="var(--line)"/><text x="${pw+4}" y="${ph+16+9}" font-size="10.5" fill="var(--mute)">${fmtV(vmax)}</text>`;
     g+=`<line x1="0" x2="${pw}" y1="${ya}" y2="${ya}" stroke="#D9A21B" stroke-dasharray="4 3" stroke-width="1.2"/><text x="${pw+4}" y="${Math.min(vb-14,Math.max(ph+30,ya-2))}" font-size="10.5" fill="#B07F00"><tspan>5日均</tspan><tspan x="${pw+4}" dy="12">${fmtV(a5)}</tspan></text>`;
   }
-  g+=`<line id="kx" x1="0" x2="0" y1="0" y2="${ph+16+vh}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  { // 副圖：融資增減、主力買賣超（紅＝增加／買超往上，綠＝減少／賣超往下）
+    const KD=DATA.kline[kCode], fmtV=v=>Math.abs(v)>=10000?(v/10000).toFixed(1)+'萬':Math.round(v).toLocaleString();
+    [[KD.mg,'融資增減（張）','這檔沒有融資資料'],[KD.mf,'主力買賣超（張）','尚無主力資料（12/4 起累積；只收 10 日均量 ≥ 1,000 張、股價 ≥ 10 元）']].forEach(([a,nm,none],j)=>{
+      const top=VB+SG+j*(SH+SG), mid=top+SH/2;
+      g+=`<line x1="0" x2="${pw}" y1="${top-SG+3}" y2="${top-SG+3}" stroke="var(--line)"/><text x="2" y="${top-4}" font-size="11" font-weight="700" fill="#4a5a57">${nm}</text>`;
+      if(!a||!a.some(v=>v!=null)){g+=`<text x="${pw/2}" y="${mid+4}" font-size="11" fill="var(--mute)" text-anchor="middle">${none}</text>`;return}
+      const m=Math.max(1,...a.map(v=>v==null?0:Math.abs(v)));
+      g+=`<line x1="0" x2="${pw}" y1="${mid}" y2="${mid}" stroke="#C9D0CD"/><text x="${pw+4}" y="${top+9}" font-size="10.5" fill="var(--mute)">+${fmtV(m)}</text><text x="${pw+4}" y="${top+SH}" font-size="10.5" fill="var(--mute)">−${fmtV(m)}</text>`;
+      a.forEach((v,i)=>{if(v==null||i>=n)return;const hh=Math.max(v?1:0,Math.abs(v)/m*(SH/2-1)), x=cx(i);
+        g+=`<rect x="${x-bw/2}" y="${v>=0?mid-hh:mid}" width="${bw}" height="${hh}" fill="${v>=0?'var(--up)':'var(--dn)'}" opacity=".7"/>`});
+    });
+  }
+  g+=`<line id="kx" x1="0" x2="0" y1="0" y2="${H-padB}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
   fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近 60 日還原日 K 線">${g}<rect x="0" y="0" width="${pw}" height="${H}" fill="transparent" id="khit"/></svg>`;
   const hit=fig.querySelector('#khit'), kx=fig.querySelector('#kx');
   const mv=e=>{const bx=fig.getBoundingClientRect(), px=(e.touches?e.touches[0].clientX:e.clientX)-bx.left, i=Math.max(0,Math.min(n-1,Math.floor(px/step)));
-    kx.setAttribute('x1',cx(i));kx.setAttribute('x2',cx(i));kx.setAttribute('visibility','visible');kInfo(K[i],K[i-1])};
+    kx.setAttribute('x1',cx(i));kx.setAttribute('x2',cx(i));kx.setAttribute('visibility','visible');kInfo(K[i],K[i-1],i)};
   hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});
-  hit.addEventListener('mouseleave',()=>{kx.setAttribute('visibility','hidden');kInfo(K[n-1],K[n-2])});
-  kInfo(K[n-1],K[n-2]);
-  $('klg').innerHTML=lines.map(([nm,,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join('')+(DATA.kline[kCode].dp?'<span><i style="background:#E9C5C2;height:10px;width:14px;border-radius:2px"></i>處置期間</span>':'')+'<span class="mu">紅＝收漲、綠＝收跌；下方為成交量（張），右側標最高量，黃色虛線＝近 5 日均量</span>'+(K[n-1][9]==null&&kMode==='ma'?'<span class="mu">（MA120 歷史資料補齊中）</span>':'');}
+  hit.addEventListener('mouseleave',()=>{kx.setAttribute('visibility','hidden');kInfo(K[n-1],K[n-2],n-1)});
+  kInfo(K[n-1],K[n-2],n-1);
+  $('klg').innerHTML=lines.map(([nm,,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join('')+(DATA.kline[kCode].dp?'<span><i style="background:#E9C5C2;height:10px;width:14px;border-radius:2px"></i>處置期間</span>':'')+'<span class="mu">紅＝收漲、綠＝收跌；下方為成交量（張），右側標最高量，黃色虛線＝近 5 日均量；再下面是融資增減與主力買賣超（前 15 大分點買超 − 賣超），紅＝增加／買超、綠＝減少／賣超</span>'+(K[n-1][9]==null&&kMode==='ma'?'<span class="mu">（MA120 歷史資料補齊中）</span>':'');}
 $('card').addEventListener('click',e=>{const b=e.target.closest('.kbtn');if(!b)return;kMode=b.dataset.m;
   document.querySelectorAll('.kbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));kDraw()});
 const kro=new ResizeObserver(()=>{if($('dlg').classList.contains('on'))kDraw()}); kro.observe($('card'));
