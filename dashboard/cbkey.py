@@ -70,7 +70,8 @@ def compute(D, ad):
             continue
         c0, p1, _ = px(x["code"])
         lst.append(dict(code=x["code"], name=x["name"], short=x["short"], start=s, close=c0, p1=p1, conv=x["conv"],
-                        gap=pc(c0, x["conv"]), balance=x.get("balance")))
+                        gap=pc(c0, x["conv"]), balance=x.get("balance"),
+                        cbpx=x.get("cbpx"), cbchg=x.get("cbchg"), cbtraded=x.get("cbtraded")))
     up.sort(key=lambda r: r["start"])
     rec.sort(key=lambda r: r["start"], reverse=True)
 
@@ -99,7 +100,8 @@ def compute(D, ad):
             continue
         st, can = status(x["start"], D)
         jump.append(dict(code=c, name=x["name"], short=x["short"], close=c0, p1=p1, p5=p5, conv=x["conv"],
-                         gap=pc(c0, x["conv"]), status=st, can=can, n=cnt[c], why="、".join(why)))
+                         gap=pc(c0, x["conv"]), status=st, can=can, n=cnt[c], why="、".join(why),
+                         cbpx=x.get("cbpx"), cbchg=x.get("cbchg"), cbtraded=x.get("cbtraded")))
     jump.sort(key=lambda r: -(r["p1"] or -99))
     return {"date": D, "src": doc.get("date"), "up": up, "rec": rec, "jump": jump,
             "fut_end": fut[-1], "rec_from": ad[i - N_DAYS + 1] if i >= N_DAYS - 1 else ad[0],
