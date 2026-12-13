@@ -1311,7 +1311,9 @@ ${K.live?`<span class="klive" title="今天的 K 棒是盤中資料，交易日 
   kDraw();}
 function kInfo(r,p){const ch=p&&p[4]?(r[4]/p[4]-1)*100:null, cs=ch==null?'':`　<span style="color:${ch>0?'var(--up,#c0392b)':ch<0?'var(--dn,#2e7d4f)':'inherit'};font-weight:700">${ch>0?'+':''}${ch.toFixed(2)}%</span>`;
   const L=KC[kMode].map(([n,i,c])=>`<span style="color:${c}">${n} ${r[i]==null?'—':r[i]}</span>`).join('　');
-  $('kinfo').innerHTML=`<b>${r[0].slice(0,2)}/${r[0].slice(2)}</b>　開 ${r[1]}　高 ${r[2]}　低 ${r[3]}　收 <b>${r[4]}</b>${cs}　量 ${r[5].toLocaleString()} 張<br>${L}`}
+  const bwf=x=>x&&x[10]!=null&&x[11]!=null&&x[7]?(x[10]-x[11])/x[7]*100:null, bw=bwf(r), bw0=bwf(p);
+  const BW=kMode==='bb'&&bw!=null?`　<span style="color:#4a5a57" title="布林開口＝（布林上 − 布林下）÷ MA20">開口 <b>${bw.toFixed(2)}%</b>${bw0!=null?`（前日 ${bw0.toFixed(2)}%，${bw>=bw0?'擴大':'收斂'}）`:''}</span>`:'';
+  $('kinfo').innerHTML=`<b>${r[0].slice(0,2)}/${r[0].slice(2)}</b>　開 ${r[1]}　高 ${r[2]}　低 ${r[3]}　收 <b>${r[4]}</b>${cs}　量 ${r[5].toLocaleString()} 張<br>${L}${BW}`}
 function kDraw(){const fig=$('kfig'); if(!fig)return; const K=DATA.kline[kCode].k, n=K.length;
   const W=fig.clientWidth, H=fig.clientHeight, padR=60, padB=18, vh=Math.round(H*.18), ph=H-padB-vh-16, pw=W-padR;
   const lines=KC[kMode]; let lo=Infinity, hi=-Infinity;
