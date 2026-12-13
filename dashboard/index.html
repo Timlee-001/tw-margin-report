@@ -263,7 +263,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="bbBox"></div><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thhcard">
@@ -313,14 +313,6 @@ details.info .ibox p{margin:4px 0}
   <p class="mu" id="thLog" style="font-size:12.5px;margin-top:8px"></p>
 </section>
 </div>
-<div class="bigcard folded" id="ycard">
-<section class="panel on" data-g="yield" style="padding-top:14px"><h2>高殖利率前 30</h2>
-  <p class="hint" id="yAsof" style="color:var(--blue);font-weight:600"></p>
-  <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
-  <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
-  <div class="scroll" id="yT"></div>
-</section>
-</div>
 <div class="bigcard folded" id="cbcard">
 <section class="panel" data-p="cbup" data-g="cb"><h2><span class="t0">滿 3 個月可轉換・即將</span><span class="seg" role="group"><button type="button" class="segb" data-to="cbup" aria-pressed="true">即將可轉換</button><button type="button" class="segb" data-to="cbrec" aria-pressed="false">剛開始可轉換</button></span><button type="button" class="segb cbgo" data-to="cbjump">有 CB 且突然大漲</button></h2>
   <p class="hint" id="cbupH"></p><div class="scroll" id="cbupT"></div><p class="legend">資料：櫃買中心「轉(交)換債發行資料」（只列還在流通、公開發行掛牌、標的為上市櫃股票的 CB），每天收盤後更新。<b>轉換價是發行時的轉換價格</b>，資料來源沒有之後因除權息等調整後的轉換價；發行較久、除過權息的 CB，實際轉換價通常較低，差距%會比實際偏低。可轉換日＝轉換期間起日（一般為發行滿 3 個月）。<b>CB 價格</b>＝當天收盤價（每張面額 100 元的報價，旁邊小字為當天漲跌%）；標＊的是當天沒有成交、顯示前一日收盤。「未來 10 個交易日」以平日估算，不含國定假日。僅供參考，非投資建議。</p></section>
@@ -329,6 +321,14 @@ details.info .ibox p{margin:4px 0}
 <section class="panel" data-p="cbjump" data-g="cb"><h2><span class="t0">有 CB 且突然大漲</span><button type="button" class="segb cbgo" data-to="cbup">滿 3 個月可轉換</button></h2>
   <p class="hint" id="cbjumpH"></p><div class="scroll" id="cbjumpT"></div>
   <p class="legend">範圍：所有還有流通 CB 的股票（不限可轉換多久）。條件符合任一：<b>單日漲 ≥ 5%</b>、<b>5 日漲 ≥ 15%</b>、<b>剛突破轉換價</b>（今天收盤 ≥ 轉換價、昨天收盤 &lt; 轉換價）。同一家公司有多檔 CB 時，以最新發行的那檔為代表（轉換價、CB 狀態），股票名稱旁標出共幾檔。轉換價為發行時轉換價格，未含除權息調整。CB 價格為當天收盤（標＊表示當天沒成交，顯示前一日收盤）。僅供參考，非投資建議。</p></section>
+</div>
+<div class="bigcard folded" id="ycard">
+<section class="panel on" data-g="yield" style="padding-top:14px"><h2>高殖利率前 30</h2>
+  <p class="hint" id="yAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
+  <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
+  <div class="scroll" id="yT"></div>
+</section>
 </div>
 <div class="bigcard folded" id="kellycard">
 <section class="panel on" data-g="kelly" style="padding-top:14px"><h2>凱利公式・部位計算</h2>
@@ -1550,13 +1550,13 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
-  ['高殖利率',[['yield','高殖利率','ycard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['CB 關鍵時間點',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','有 CB 且突然大漲','cbcard',['cbjump']]]],
+  ['高殖利率',[['yield','高殖利率','ycard',[]]]],
   ['工具',[['kelly','凱利公式','kellycard',[]]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
 let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}
