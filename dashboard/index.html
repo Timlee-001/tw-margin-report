@@ -242,7 +242,7 @@ tr.wdragging td{background:var(--hi)!important;box-shadow:0 2px 8px rgba(0,0,0,.
 .wmenu button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;min-height:34px;font-size:14px;font-weight:600;cursor:pointer}
 .wmenu button[data-wpick=long]{color:#B4574F}.wmenu button[data-wpick=short]{color:#3F7A5A}
 .wmenu button[aria-pressed=true]{background:var(--hi);border-color:var(--accent)}
-.wmenu button[data-wrm]{color:var(--mute);font-weight:400}
+.wmenu button[data-wrm]{color:var(--mute);font-weight:400;margin-left:6px}.wmenu button[data-wrm][hidden]{display:none}.wmenu button[data-wrm].arm{color:#fff;background:var(--up);border-color:var(--up);font-weight:700}
 .ptabs.ptop{position:static;border-bottom:2px solid var(--blue)}
 h2.lower{font-size:18px;font-weight:700;color:var(--ink);margin:28px 0 8px}
 h2.fold{margin-top:18px}
@@ -1057,7 +1057,7 @@ function openStock(q){
     const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
     else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
-  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button></span></span><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
+  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button><button type="button" data-wrm hidden>移除</button></span></span><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
   <div class="cinfo" id="cinfo" hidden></div>
   ${dispStatus(code)}
   <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
@@ -1108,7 +1108,7 @@ function wRow(code){
 function renderWatch(){
   $('c_watch').textContent=WATCH.length||'';
   document.querySelectorAll('.wstar').forEach(b=>{const c=b.dataset.c,on=WATCH.includes(c),cs=on?catsOf(c):[];b.className='wstar'+(on?' on'+(cs.length===1?' '+cs[0]:''):'');b.textContent=on?'自選：'+catTxt(c):'加入自選';
-    const m=b.nextElementSibling;if(m){m.querySelectorAll('[data-wpick]').forEach(x=>x.setAttribute('aria-pressed',on&&cs.includes(x.dataset.wpick)));}});
+    const m=b.nextElementSibling;if(m){m.querySelectorAll('[data-wpick]').forEach(x=>x.setAttribute('aria-pressed',on&&cs.includes(x.dataset.wpick)));const r=m.querySelector('[data-wrm]');if(r){r.hidden=!on;r.classList.remove('arm');r.textContent='移除'}}});
   if(!DATA)return;
   const cnt=k=>k==='all'?WATCH.length:WATCH.filter(c=>inCat(c,k)).length;
   $('wcat').innerHTML=[['long','多','u'],['short','空','d'],['obs','觀察',''],['all','全部','']].map(([k,l,c])=>`<button type="button" class="segb ${c}" data-wv="${k}" aria-pressed="${WV===k}">${l}（${cnt(k)}）</button>`).join('');
@@ -1160,10 +1160,13 @@ $('watchT').addEventListener('click',e=>{
 },true);
 document.body.addEventListener('click',e=>{
   const s=e.target.closest('.wstar');
-  if(s){e.stopPropagation();const m=s.nextElementSibling,o=m.hidden;document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});m.hidden=!o;s.setAttribute('aria-expanded',o);return}
+  if(s){e.stopPropagation();const m=s.nextElementSibling,o=m.hidden;const r0=m.querySelector('[data-wrm]');if(r0){r0.classList.remove('arm');r0.textContent='移除'}document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});m.hidden=!o;s.setAttribute('aria-expanded',o);return}
   const pk=e.target.closest('[data-wpick]'),rm=e.target.closest('[data-wrm]');
   if(pk||rm){e.stopPropagation();const w=e.target.closest('.wwrap'),c=w.querySelector('.wstar').dataset.c;
-    if(pk)wToggle(c,pk.dataset.wpick);
+    if(pk){wToggle(c,pk.dataset.wpick);const r=w.querySelector('[data-wrm]');if(r){r.classList.remove('arm');r.textContent='移除'}}
+    // 移除要按兩次：第一次變「確定移除」，再按一次才真的移出自選（防誤觸）
+    else if(!rm.classList.contains('arm')){rm.classList.add('arm');rm.textContent='確定移除'}
+    else{wDel(c);w.querySelector('.wmenu').hidden=true;w.querySelector('.wstar').setAttribute('aria-expanded','false')}
     return}
   if(!e.target.closest('.wmenu'))document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});
   },true);
