@@ -388,7 +388,7 @@ details.info .ibox p{margin:4px 0}
   <button class="ptab" data-p="etf" data-g="top">00981A 持股<em id="c_etf"></em></button>
 </nav>
 <section class="panel" data-p="watch" data-g="top"><h2>自選股</h2>
-  <p class="hint">自選股分成「多」「空」「觀察」三類，用上方按鈕切換要看哪一類；同一檔可以同時放在好幾類，每列的「多／空／觀察」小按鈕點一下就加入或取消那一類；要刪除時點表格左上角的「刪除」，每列左邊會變成小圓圈，勾選後按「確定刪除」；再點一次「刪除」（沒勾選時）就離開。在某一類裡刪除只會移出那一類，在「全部」裡刪除則整檔移除。輸入股票代號或名稱加入自選（先選要放哪一類）；點股票名稱看 K 線、按住左邊 ⠿ 上下拖曳可以調整順序。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
+  <p class="hint">自選股分成「多」「空」「觀察」三類，用上方按鈕切換要看哪一類；同一檔可以同時放在好幾類，每列的「多／空／觀察」小按鈕點一下就加入或取消那一類（至少會留一類，最後一類點了不會取消）；要刪除時點表格左上角的「刪除」，每列左邊會變成小圓圈，勾選後按「確定刪除」；再點一次「刪除」（沒勾選時）就離開。在某一類裡刪除只會移出那一類，在「全部」裡刪除則整檔移除。輸入股票代號或名稱加入自選（先選要放哪一類）；點股票名稱看 K 線、按住左邊 ⠿ 上下拖曳可以調整順序。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
   <div class="seg wcat" role="group" aria-label="自選分類" id="wcat"></div>
   <form class="wform" id="wform"><select class="wsel" id="wnc" aria-label="加入到哪一類"><option value="long">多</option><option value="short">空</option><option value="obs" selected>觀察</option></select><input class="q" id="wq" placeholder="代號或名稱，如 2330" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
@@ -1057,7 +1057,7 @@ function openStock(q){
     const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
     else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
-  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button><button type="button" data-wrm>移除</button></span></span><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
+  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button></span></span><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
   <div class="cinfo" id="cinfo" hidden></div>
   ${dispStatus(code)}
   <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
@@ -1086,10 +1086,10 @@ function wAdd(code,cat){ if(!code)return; cat=WCL[cat]?cat:(WV!=='all'?WV:'obs')
   if(WATCH.includes(code)){ if(inCat(code,cat))return; WCAT={...WCAT,[code]:[...catsOf(code),cat]}; }
   else { WATCH=[...WATCH,code]; WCAT={...WCAT,[code]:[cat]}; }
   wSave(); renderWatch(); }
-// 切換某檔在某分類的有無；最後一個分類被取消時，整檔移出自選
+// 切換某檔在某分類的有無；至少保留一個分類（最後一個點了沒反應），要移除只能用表格的「刪除」
 function wToggle(code,cat){ if(!WCL[cat])return; if(!WATCH.includes(code))return wAdd(code,cat);
   const a=catsOf(code), b=a.includes(cat)?a.filter(k=>k!==cat):[...a,cat];
-  if(!b.length)return wDel(code); WCAT={...WCAT,[code]:b}; wSave(); renderWatch(); }
+  if(!b.length)return; WCAT={...WCAT,[code]:b}; wSave(); renderWatch(); }
 function wDel(code){ WATCH=WATCH.filter(c=>c!==code); const o={...WCAT}; delete o[code]; WCAT=o; wSave(); renderWatch(); }
 function wRow(code){
   const K=DATA?.kline?.[code]; const md=cur?cur.slice(4):null;
@@ -1108,7 +1108,7 @@ function wRow(code){
 function renderWatch(){
   $('c_watch').textContent=WATCH.length||'';
   document.querySelectorAll('.wstar').forEach(b=>{const c=b.dataset.c,on=WATCH.includes(c),cs=on?catsOf(c):[];b.className='wstar'+(on?' on'+(cs.length===1?' '+cs[0]:''):'');b.textContent=on?'自選：'+catTxt(c):'加入自選';
-    const m=b.nextElementSibling;if(m){m.querySelectorAll('[data-wpick]').forEach(x=>x.setAttribute('aria-pressed',on&&cs.includes(x.dataset.wpick)));const r=m.querySelector('[data-wrm]');if(r)r.hidden=!on}});
+    const m=b.nextElementSibling;if(m){m.querySelectorAll('[data-wpick]').forEach(x=>x.setAttribute('aria-pressed',on&&cs.includes(x.dataset.wpick)));}});
   if(!DATA)return;
   const cnt=k=>k==='all'?WATCH.length:WATCH.filter(c=>inCat(c,k)).length;
   $('wcat').innerHTML=[['long','多','u'],['short','空','d'],['obs','觀察',''],['all','全部','']].map(([k,l,c])=>`<button type="button" class="segb ${c}" data-wv="${k}" aria-pressed="${WV===k}">${l}（${cnt(k)}）</button>`).join('');
@@ -1158,12 +1158,12 @@ $('watchT').addEventListener('click',e=>{
   else{const o={...WCAT},gone=new Set();for(const c of del){const b=catsOf(c).filter(x=>x!==WV);if(b.length)o[c]=b;else{gone.add(c);delete o[c]}}WCAT=o;WATCH=WATCH.filter(c=>!gone.has(c))}
   $('wmsg').textContent=`已刪除 ${del.length} 檔`+(WV==='all'?'':`（移出「${WCL[WV]}」）`);wSave();renderWatch();
 },true);
-document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();const c=d.dataset.del;(WV!=='all'&&catsOf(c).length>1)?wToggle(c,WV):wDel(c)}
+document.body.addEventListener('click',e=>{
   const s=e.target.closest('.wstar');
   if(s){e.stopPropagation();const m=s.nextElementSibling,o=m.hidden;document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});m.hidden=!o;s.setAttribute('aria-expanded',o);return}
   const pk=e.target.closest('[data-wpick]'),rm=e.target.closest('[data-wrm]');
   if(pk||rm){e.stopPropagation();const w=e.target.closest('.wwrap'),c=w.querySelector('.wstar').dataset.c;
-    if(rm){wDel(c);w.querySelector('.wmenu').hidden=true;w.querySelector('.wstar').setAttribute('aria-expanded','false')}else wToggle(c,pk.dataset.wpick);
+    if(pk)wToggle(c,pk.dataset.wpick);
     return}
   if(!e.target.closest('.wmenu'))document.querySelectorAll('.wmenu').forEach(x=>{x.hidden=true;x.previousElementSibling?.setAttribute('aria-expanded','false')});
   },true);
