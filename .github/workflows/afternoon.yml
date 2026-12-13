@@ -29,6 +29,8 @@ jobs:
         run: pip install -q requests pillow
       - name: 存當天收盤行情
         run: python afternoon.py
+      - name: CB 發行資料（CB 關鍵時間點用）
+        run: python cb.py || echo "CB 資料更新失敗（不影響其他）"
       - name: 加權指數歷史（族群排名走勢扣除大盤用）
         run: python bullbear.py --taiex || echo "加權指數更新失敗（不影響其他）"
       - name: 存回 repository

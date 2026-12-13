@@ -603,6 +603,12 @@ def main():
             hot = {n for r in d["themes"]["rank"].values() for n in r["hot"] + r["cold"]}
             codes |= {m["code"] for t in d["themes"]["themes"] if t["name"] in hot for m in t["members"]}
             codes |= {c for t in (themes.load() or {}).get("themes", []) for c in t["codes"]}   # 族群組成：全部成員可點開 K 線
+            try:   # CB 關鍵時間點清單裡的股票可點開 K 線
+                import cbkey
+                _ck = cbkey.compute(all_d[-1], all_d) or {}
+                codes |= {r["code"] for k in ("up", "rec", "jump") for r in _ck.get(k, [])}
+            except Exception:  # noqa: BLE001
+                pass
         for k in ("bull", "bear", "hot_call", "hot_put"):
             codes |= {x["code"] for x in (d.get("warrant") or {}).get(k, [])}
     for w in wk:
@@ -613,11 +619,17 @@ def main():
     if calib:
         calib.pop("history", None)
     try:
+        import cbkey
+        cbk = cbkey.compute(all_d[-1], all_d) if all_d else None
+    except Exception as e:  # noqa: BLE001
+        print("CB 關鍵時間點計算失敗：", e)
+        cbk = None
+    try:
         th_hist = themes.history(all_d[-1], all_d) if all_d else None
     except Exception as e:  # noqa: BLE001
         print("族群排名走勢計算失敗：", e)
         th_hist = None
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
+    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(
