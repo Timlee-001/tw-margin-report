@@ -512,7 +512,7 @@ button.hc.nw{cursor:pointer;background:#E6ECEE;color:var(--blue);font-weight:600
 .kc .kbtn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .kc .kinfo{font-size:12.5px;color:var(--mute);min-height:2.6em;line-height:1.45;font-variant-numeric:tabular-nums}
 .kc .kinfo b{color:var(--ink)}
-.kc .kfig{position:relative;height:440px}@media (min-width:768px){.kc .kfig{height:560px}}.kc .kfig svg{position:absolute;inset:0;width:100%;height:100%}
+.kc .kfig{position:relative;height:440px}@media (min-width:768px){.kc .kfig{height:clamp(400px,calc(100vh - 290px),600px)}.card{max-height:calc(100vh - 20px)}}.kc .kfig svg{position:absolute;inset:0;width:100%;height:100%}
 .kc .klg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:4px}.kc .klg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
 @media(min-width:700px){.dlg{align-items:center}}
 footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid var(--line);margin-top:24px}
