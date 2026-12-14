@@ -464,7 +464,7 @@ details.info .ibox p{margin:4px 0}
     <li>同一天進場和出場單都被觸發時，假設先進場、後出場。</li>
     <li>手續費 0.1425%（買賣各一次）、證交稅 0.3%（賣出時）。融資：上市自備 40%、上櫃 50%，借款年利率 6.5% 按天數計。融券：保證金 90%，融券手續費 0.08%。</li>
     <li>報酬% 以自己出的錢為分母（現股＝全額、融資＝自備款、融券＝保證金）。勝率＝賺錢的出場筆數 ÷ 全部出場筆數。</li>
-    <li>零股：只能現股買賣（不能融資、融券），一次 1～999 股。成交判斷沿用整股的最高、最低價，實際零股成交價常和整股不同，結果僅供參考。零股和整股的同一檔現股會合併成同一個部位。</li>
+    <li>零股：只能現股買賣（不能融資、融券），輸入 1 股以上都可以；1,000 股以上會自動拆成整股 N 張＋零股餘數兩張單。成交判斷沿用整股的最高、最低價，實際零股成交價常和整股不同，結果僅供參考。零股和整股的同一檔現股會合併成同一個部位。</li>
     <li>每張單都要寫交易理由才能送出；平倉後可以在「績效統計」的已平倉紀錄寫檢討。</li>
     <li>未模擬：融資維持率與追繳、融券強制回補、處置股預收款限制、手續費最低收費。</li>
   </ul></details>
@@ -2037,14 +2037,14 @@ function simCost(){
   let extra='';
   if(mg)extra=`・融資：自備 ${Math.round(sr*100)}% 約 <b>${yy(amt*sr+fee)}</b> 元，借款 ${yy(amt*(1-sr))} 元（利息另按天數計）`;
   if(a==='short')extra=`・融券保證金 90% 約 <b>${yy(amt*SIMR.sm)}</b> 元`;
-  $('sCost').innerHTML=`成交金額 <b>${yy(amt)}</b> 元（${odd?sh+' 股':n+' 張＝'+sh.toLocaleString()+' 股'} × ${px}）<br>
+  $('sCost').innerHTML=`成交金額 <b>${yy(amt)}</b> 元（${odd?sh.toLocaleString()+' 股':n+' 張＝'+sh.toLocaleString()+' 股'} × ${px}）${odd&&sh>=1000?`・送出時自動拆成 <b>${Math.floor(sh/1000)} 張${sh%1000?'＋'+(sh%1000)+' 股':''}</b>`:''}<br>
     手續費 <b>${yy(fee)}</b>${sell?`・證交稅 <b>${yy(tax)}</b>`:''}${sf?`・融券手續費 <b>${yy(sf)}</b>`:''}・交易成本合計 <b>${yy(cost)}</b> 元<br>
     ${sell?`實際收到約 <b>${yy(net)}</b> 元・每股淨額 <b>${f2(net/sh)}</b>`:`實際付出約 <b>${yy(net)}</b> 元・含費用每股成本 <b>${f2(net/sh)}</b>`}${extra}
     <div class="mu">手續費 0.1425%（未打折、未計最低收費）${sell?'、證交稅 0.3%':''}${a==='short'?'、融券手續費 0.08%':''}</div>`}
 ['sPx','sQty','sCode'].forEach(id=>$(id)?.addEventListener('input',simCost));
 function simFormSync(){
   const a=$('sAct').value, out=a==='sell'||a==='cover';
-  const odd=$('sUnit').value==='odd'; $('sQtyLab').textContent=odd?'股數（1～999）':'張數';
+  const odd=$('sUnit').value==='odd'; $('sQtyLab').textContent=odd?'股數（1,000 股以上會自動拆成整股＋零股）':'張數';
   if(odd)$('sType').value='cash'; $('sType').querySelector('[value=mg]').disabled=odd;
   $('sTypeL').hidden=a==='short'||a==='cover';
   $('sCatL').hidden=out;
@@ -2067,16 +2067,20 @@ $('simForm')?.addEventListener('submit',e=>{e.preventDefault();
   $('sNote').classList.remove('need');
   const odd=$('sUnit').value==='odd';
   if(!(qty>=1)){$('sMsg').textContent=odd?'股數至少 1 股':'張數至少 1 張';return}
-  if(odd&&qty>999){$('sMsg').textContent='零股一次最多 999 股（1,000 股以上請用整股）';return}
   if(odd&&(a==='short'||a==='cover')){$('sMsg').textContent='零股不能信用交易，不能放空／回補';return}
   const out=a==='sell'||a==='cover', kind=$('sKind').value, type=a==='short'||a==='cover'?'ss':$('sType').value;
   let warn='';
   if(!out){const need=px*qty*(odd?1:1000)*(a==='short'?SIMR.sm:type==='mg'?selfRatio(c):1), S=simStats(SIMSTATE||simRun(),'all'), avail=SIMR.cap+S.pnl-S.self;
     if(need>avail)warn=`・提醒：這筆約需 ${Math.round(need).toLocaleString()} 元，可用資金只剩 ${Math.round(avail).toLocaleString()} 元`;
     const dt=dispTag?.[c]; if(dt&&(type==='mg'||type==='ss'))warn+='・提醒：處置／注意股實際上常被要求全額預收、不能信用交易';}
-  const o={id:sEdit||('o'+Date.now().toString(36)),code:c,name:nameOf(c),act:a,kind,type:odd?'cash':type,px:r2(px),qty,odd,note,cat:out?'':sCatSel,at:twToday(),st:'open'};
-  if(sEdit){const i=SIM.orders.findIndex(x=>x.id===sEdit);if(i>=0&&!SIM.orders[i].fill)SIM.orders[i]=o}else SIM.orders=[...(SIM.orders||[]),o];
-  $('sMsg').textContent=`${sEdit?'已修改':'已掛單'}：${nameOf(c)} ${SACT[a]}${kind==='stop'?'（觸價）':''} ${o.px} 元 ${qty} ${odd?'股（零股）':'張'}，下一個交易日開始判斷${warn}`;
+  // 零股 1,000 股以上：自動拆成「整股 N 張」＋「零股 餘數股」兩張單（餘數 0 就只有整股）
+  const base={code:c,name:nameOf(c),act:a,kind,type:odd?'cash':type,px:r2(px),note,cat:out?'':sCatSel,at:twToday(),st:'open'}, id0=sEdit||('o'+Date.now().toString(36));
+  const lots=odd?Math.floor(qty/1000):qty, rem=odd?qty%1000:0, parts=[];
+  if(lots>0)parts.push({...base,id:id0,qty:lots,odd:false});
+  if(rem>0)parts.push({...base,id:lots>0?id0+'z':id0,qty:rem,odd:true});
+  if(sEdit){const i=SIM.orders.findIndex(x=>x.id===sEdit);if(i>=0&&!SIM.orders[i].fill)SIM.orders.splice(i,1,...parts)}else SIM.orders=[...(SIM.orders||[]),...parts];
+  const qtxt=odd?(lots&&rem?`${qty.toLocaleString()} 股（拆成整股 ${lots} 張＋零股 ${rem} 股，共 2 張單）`:lots?`${qty.toLocaleString()} 股（＝整股 ${lots} 張）`:`${qty} 股（零股）`):`${qty} 張`;
+  $('sMsg').textContent=`${sEdit?'已修改':'已掛單'}：${nameOf(c)} ${SACT[a]}${kind==='stop'?'（觸價）':''} ${base.px} 元 ${qtxt}，下一個交易日開始判斷${warn}`;
   sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;$('sNote').value='';
   simSave();renderSim()});
 // 修改、取消（取消要按兩次）
