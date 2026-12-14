@@ -79,7 +79,7 @@ button,input{font:inherit;color:inherit}
 <header class="top"><div class="wrap">
   <div class="row"><div><h1 id="title">每日盤勢彙整</h1><p id="upd">讀取資料中…</p></div>
   <style>.blink{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(169,194,174,.22);color:#BFD6C4;font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}.blink:hover{background:rgba(169,194,174,.38);color:#fff}.blink:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
-  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><a class="blink" href="https://claude.ai/artifact/3o1VCZURjvxxEUp7jDYfJd" target="_blank" rel="noopener" title="布林回月線回測結果">回測</a></form></div>
+  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><a class="blink" href="https://claude.ai/artifact/3o1VCZURjvxxEUp7jDYfJd" target="_blank" rel="noopener" title="布林回月線回測結果">回測</a><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="交易日"></nav>
 </div></header>
 
@@ -141,6 +141,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .simtxt .lb{color:var(--mute);margin-right:4px}
 .srv textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-height:64px}
 .srv .row{display:flex;gap:6px;margin-top:4px}
+button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.blink[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
@@ -173,7 +174,7 @@ tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{backgr
   main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
   main.wrap>*:not(.side){grid-column:2}
   .side{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:12px;margin-top:16px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:8px 0 10px}
-  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp,#ptabsSq,#ptabsSim,#ptabsReal{display:none!important}
+  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp,#ptabsSq{display:none!important}
   .bigcard{margin-top:16px!important;padding-top:4px}
   .masub{display:flex}
   .seg{display:inline-flex}
@@ -317,7 +318,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="simcard">模擬交易</button><button type="button" role="tab" data-s="realcard">真實交易</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="bbBox"></div><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thhcard">
@@ -1638,9 +1639,16 @@ $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)
 document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showSec('topcard');showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
 function showSec(id){
   document.querySelectorAll('#secs button').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);$(b.dataset.s).classList.toggle('folded',!on)});
+  ['simcard','realcard'].forEach(c=>$(c)?.classList.toggle('folded',c!==id));   // 這兩個區段只從上方「模擬交易／真實交易」按鈕進入
+  document.querySelectorAll('[data-hgo]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hgo==='simo'?'simcard':'realcard')===id));
   try{localStorage.setItem('dash_sec',id)}catch(e){}
   if(id==='thhcard'&&typeof renderThh==='function'&&DATA)requestAnimationFrame(renderThh);
 }
+function goTrade(k,sub){const card=k==='simo'?'simcard':'realcard';showSec(card);
+  let p=sub; if(!p){try{p=localStorage.getItem(k==='simo'?'dash_psim':'dash_preal')}catch(e){} }
+  const ok=k==='simo'?['simo','sims','simu']:['realo','reals','realu']; showP(ok.includes(p)?p:k);
+  if(typeof drawSide==='function')drawSide(); window.scrollTo({top:0})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hgo]');if(!b)return;e.preventDefault();goTrade(b.dataset.hgo)});
 $('secs').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)showSec(b.dataset.s)});
 (()=>{let s0='topcard';try{s0=localStorage.getItem('dash_sec')||'topcard'}catch(e){} if(!$(s0))s0='topcard'; showSec(s0)})();
 $('ptabsTop').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
@@ -1771,8 +1779,6 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
-  ['模擬交易',[['simo','下單','simcard',['simo']],['sims','績效統計','simcard',['sims']],['simu','未實現損益','simcard',['simu']]]],
-  ['真實交易',[['realo','記錄成交','realcard',['realo']],['reals','績效統計','realcard',['reals']],['realu','未實現損益','realcard',['realu']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
@@ -2041,7 +2047,7 @@ $('simDone')?.addEventListener('click',e=>{
   if(cx)renderSim()});
 // K 線視窗「模擬交易」→ 跳到模擬交易頁、帶入股票
 document.addEventListener('click',e=>{const b=e.target.closest('[data-simgo]');if(!b)return;e.stopPropagation();
-  const c=b.dataset.simgo;close();goSide('simo');
+  const c=b.dataset.simgo;close();goTrade('simo','simo');
   sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;
   $('sCode').value=c;const K=DATA.kline?.[c];if(K)$('sPx').value=K.k[K.k.length-1][4];
   $('sAct').value='buy';sCatSel='long';$('sNote').value='';simFormSync();$('sMsg').textContent=`已帶入 ${nameOf(c)}（${c}），價格先放最新收盤價`;
