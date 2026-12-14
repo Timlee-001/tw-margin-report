@@ -158,6 +158,8 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 .kln{display:flex;gap:6px;align-items:stretch}.kln input{flex:1}
 .klbtn{border:1px solid var(--line);background:var(--pane);border-radius:8px;padding:0 12px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;color:var(--ink)}
 .klbtn:disabled{opacity:.4;cursor:not-allowed}.klname{font-size:13px;color:var(--mute);min-height:1.2em}
+tr.sdet td{background:#fafbfa;padding:6px 8px 10px;white-space:normal;text-align:left}tr.sdet .scost{margin:0}
+#simOrd .wdm[aria-expanded=true]{background:var(--hi);border-color:var(--accent);color:var(--ink)}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
@@ -2028,7 +2030,7 @@ function renderSim(){
   $('simOrd').innerHTML=O.length?`<table><thead><tr><th class="l">股票</th><th class="l">動作</th><th class="l">單別</th><th class="l">方式</th><th>價格</th><th>數量</th><th class="l">分類</th><th class="l">下單日</th><th class="l">狀態</th><th class="l">交易理由</th><th class="l"></th></tr></thead><tbody>${
     O.map(o=>{const pvx=T.pv[o.id], isOut=o.act==='sell'||o.act==='cover', has=!isOut||T.pos.some(p=>p.code===o.code&&p.dir===(o.act==='sell'?'L':'S'));
       const st=pvx!=null?`<b class="up">盤中已達價</b>（約 ${num(pvx,2)}）`:!has?'<span class="mu">等待持有部位</span>':o.at>=lastD?'<span class="mu">下一個交易日生效</span>':'等待成交';
-      return `<tr data-so="${o.id}"><td class="l">${nameBtn({code:o.code,name:nameOf(o.code)||o.name||o.code})}</td><td class="l"><b class="${o.act==='buy'||o.act==='cover'?'up':'dn'}">${SACT[o.act]}</b></td><td class="l">${o.kind==='stop'?'觸價':'限價'}</td><td class="l">${o.act==='short'||o.act==='cover'?'融券':o.type==='mg'?'融資':'現股'}</td><td>${num(o.px,2)}</td><td>${o.odd?o.qty+' 股':o.qty+' 張'}</td><td class="l">${isOut?'<span class="mu">沿用部位</span>':SCL[o.cat]||''}</td><td class="l">${md8s(o.at)}</td><td class="l">${st}</td><td class="simtxt">${esc(o.note||'')}</td><td class="l" style="white-space:nowrap"><button type="button" class="wdm" data-sedit="${o.id}">修改</button> <button type="button" class="wdm" data-scx="${o.id}">取消</button></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">沒有掛單。</p>';
+      return `<tr data-so="${o.id}"><td class="l">${nameBtn({code:o.code,name:nameOf(o.code)||o.name||o.code})}</td><td class="l"><b class="${o.act==='buy'||o.act==='cover'?'up':'dn'}">${SACT[o.act]}</b></td><td class="l">${o.kind==='stop'?'觸價':'限價'}</td><td class="l">${o.act==='short'||o.act==='cover'?'融券':o.type==='mg'?'融資':'現股'}</td><td>${num(o.px,2)}</td><td>${o.odd?o.qty+' 股':o.qty+' 張'}</td><td class="l">${isOut?'<span class="mu">沿用部位</span>':SCL[o.cat]||''}</td><td class="l">${md8s(o.at)}</td><td class="l">${st}</td><td class="simtxt">${esc(o.note||'')}</td><td class="l" style="white-space:nowrap"><button type="button" class="wdm" data-sdet="${o.id}" aria-expanded="${SDET.has(o.id)}">詳細</button> <button type="button" class="wdm" data-sedit="${o.id}">修改</button> <button type="button" class="wdm" data-scx="${o.id}">取消</button></td></tr>${SDET.has(o.id)?`<tr class="sdet"><td colspan="11"><div class="scost">${simOrdCost(o)}</div></td></tr>`:''}`}).join('')}</tbody></table>`:'<p class="empty">沒有掛單。</p>';
   const D=T.done.filter(x=>SV==='all'||x.cat===SV).slice().reverse();
   $('simDone').innerHTML=D.length?`<table><thead><tr><th class="l">出場日</th><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>數量</th><th>進場均價</th><th>出場價</th><th>損益(元)</th><th>報酬%</th><th>持有天數</th><th class="l">交易理由</th><th class="l">檢討</th></tr></thead><tbody>${
     D.map(x=>`<tr data-oid="${x.oid}"><td class="l">${md8s(x.d)}</td><td class="l">${nameBtn({code:x.code,name:nameOf(x.code)||x.code})}</td><td class="l">${SCL[x.cat]||''}</td><td class="l">${x.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(x.dir,x.type)}${x.stop?'・觸價':''}</td><td>${shTxt(x.sh)}</td><td>${num(x.ep,2)}</td><td>${num(x.xp,2)}</td><td>${yuan(x.pnl)}</td><td>${pctv(x.ret)}</td><td>${dDays(x.d0,x.d)}</td><td class="simtxt">${x.inNote?`<div><span class="lb">進</span>${esc(x.inNote)}</div>`:''}${x.outNote?`<div><span class="lb">出</span>${esc(x.outNote)}</div>`:''}</td><td class="simtxt srv">${x.review?`<div>${esc(x.review)}</div><button type="button" class="wdm" data-srv="${x.oid}">修改檢討</button>`:`<button type="button" class="wdm go" data-srv="${x.oid}">寫檢討</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">還沒有平倉紀錄。</p>';
@@ -2070,6 +2072,15 @@ $('sAmt')?.addEventListener('change',()=>{const v=+$('sAmt').value, px=+$('sPx')
   $('sAmt').value=real;
   $('sAmtNote').textContent=`換算 ${sh.toLocaleString()} 股${sh>=1000?`（${Math.floor(sh/1000)} 張${sh%1000?'＋'+(sh%1000)+' 股':''}）`:''}・最接近 ${v.toLocaleString()} 的金額是 ${real.toLocaleString()} 元${d?`（${d>0?'多':'少'} ${Math.abs(d).toLocaleString()} 元）`:''}${sh%1000&&$('sType').value==='mg'?'・有零股，改成現股':''}`;
   simFormSync()});
+// 掛單的費用明細（跟下單時的試算一樣，用設定價計算）
+const SDET=new Set();
+function simOrdCost(o){
+  const sh=o.odd?o.qty:o.qty*1000, amt=o.px*sh, fee=amt*SIMR.fee, sell=o.act==='sell'||o.act==='short', tax=sell?amt*SIMR.tax:0, sf=o.act==='short'?amt*SIMR.sf:0;
+  const cost=fee+tax+sf, net=sell?amt-cost:amt+cost, yy=v=>Math.round(v).toLocaleString(), mg=o.act==='buy'&&o.type==='mg', sr=mg?selfRatio(o.code):1;
+  return `成交金額 <b>${yy(amt)}</b> 元（${o.odd?sh.toLocaleString()+' 股':o.qty+' 張＝'+sh.toLocaleString()+' 股'} × ${o.px}）<br>
+    手續費 <b>${yy(fee)}</b>${sell?`・證交稅 <b>${yy(tax)}</b>`:''}${sf?`・融券手續費 <b>${yy(sf)}</b>`:''}・交易成本合計 <b>${yy(cost)}</b> 元<br>
+    ${sell?`實際收到約 <b>${yy(net)}</b> 元・每股淨額 <b>${(net/sh).toFixed(2)}</b>`:`實際付出約 <b>${yy(net)}</b> 元・含費用每股成本 <b>${(net/sh).toFixed(2)}</b>`}${mg?`・融資自備約 <b>${yy(amt*sr+fee)}</b> 元，借款 ${yy(amt*(1-sr))} 元`:''}${o.act==='short'?`・融券保證金約 <b>${yy(amt*SIMR.sm)}</b> 元`:''}
+    <div class="mu">以設定價計算；開盤跳空時實際成交價可能不同・手續費 0.1425%（未打折）</div>`}
 function simFormSync(){
   const a=$('sAct').value, out=a==='sell'||a==='cover';
   const odd=$('sUnit').value==='odd'; $('sQtyLab').textContent=odd?'股數（1,000 股以上會自動拆成整股＋零股）':'張數';
@@ -2113,6 +2124,7 @@ $('simForm')?.addEventListener('submit',e=>{e.preventDefault();
   simSave();renderSim()});
 // 修改、取消（取消要按兩次）
 $('simOrd')?.addEventListener('click',e=>{
+  const dt=e.target.closest('[data-sdet]'); if(dt){const id=dt.dataset.sdet;SDET.has(id)?SDET.delete(id):SDET.add(id);return renderSim()}
   const ed=e.target.closest('[data-sedit]'), cx=e.target.closest('[data-scx]');
   if(ed){const o=SIM.orders.find(x=>x.id===ed.dataset.sedit);if(!o)return;sEdit=o.id;
     $('sCode').value=o.code;klSync('sCode');$('sAct').value=o.act;$('sKind').value=o.kind;if(o.type!=='ss')$('sType').value=o.type;$('sPx').value=o.px;$('sQty').value=o.qty;$('sUnit').value=o.odd?'odd':'lot';$('sNote').value=o.note||'';if(o.cat)sCatSel=o.cat;
