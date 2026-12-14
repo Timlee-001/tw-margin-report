@@ -79,7 +79,7 @@ button,input{font:inherit;color:inherit}
 <header class="top"><div class="wrap">
   <div class="row"><div><h1 id="title">每日盤勢彙整</h1><p id="upd">讀取資料中…</p></div>
   <style>.blink{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(169,194,174,.22);color:#BFD6C4;font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}.blink:hover{background:rgba(169,194,174,.38);color:#fff}.blink:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
-  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><a class="blink" href="https://claude.ai/artifact/3o1VCZURjvxxEUp7jDYfJd" target="_blank" rel="noopener" title="布林回月線回測結果">回測</a><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
+  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><button type="button" class="blink" data-hgo="bt" title="布林回月線回測結果">回測</button><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="交易日"></nav>
 </div></header>
 
@@ -142,6 +142,19 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .srv textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-height:64px}
 .srv .row{display:flex;gap:6px;margin-top:4px}
 button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.blink[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+#btcard .btkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:560px){#btcard .btkpis{grid-template-columns:minmax(0,1fr)}}
+#btcard .kpi{background:#fff;border-radius:12px;padding:12px 16px;border-top:4px solid var(--teal,#6B8F8C);box-shadow:0 0 0 1px var(--line)}
+#btcard .kpi .l{font-size:14px;color:var(--mute)}#btcard .kpi .v{font-size:clamp(34px,6vw,44px);font-weight:700;line-height:1.1}#btcard .kpi .s{font-size:13px;color:var(--mute)}
+#btcard .kpi.k1{border-top-color:var(--dn)}#btcard .kpi.k2{border-top-color:var(--accent)}#btcard .kpi.k3{border-top-color:var(--up)}
+#btcard .bttake{margin:14px 0 0;padding:12px 16px;background:var(--hi);border-radius:12px;font-size:15px}#btcard .bttake ul{margin:4px 0;padding-left:1.2em}#btcard .bttake li{margin:4px 0}
+#btcard .btbars{display:grid;gap:12px;margin-top:6px}
+#btcard .br{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center}#btcard .br .lb{font-weight:600}#btcard .br .lb small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+#btcard .stk{display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--pane)}
+#btcard .stk i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+#btcard .stk .a{background:var(--up)}#btcard .stk .b{background:var(--dn)}#btcard .stk .c{background:#B7C0BD;color:var(--ink)}
+#btcard .btlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}#btcard .btlg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#btcard .btrules dt{font-weight:700;margin-top:10px}#btcard .btrules dd{margin:2px 0 0}#btcard .btrules ul{margin:2px 0;padding-left:1.2em}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
@@ -383,6 +396,40 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
   <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
   <div class="scroll" id="yT"></div>
+</section>
+</div>
+<div class="bigcard folded" id="btcard">
+<section class="panel on" data-p="bt" data-g="bt" style="padding-top:14px"><h2>回測・布林開口後回到月線 ±3%：再碰到上軌的機率</h2>
+  <p class="hint" style="display:block">台股上市＋上櫃 2,377 檔・2022 ～ 2026/12/4 日線回測（回測日期 2026/12/6）</p>
+  <div class="btkpis" id="btKpis"></div>
+  <div class="bttake"><b>一句話：</b>布林開口後第一次回到月線 ±3%，大約一半會再碰到上軌；第 2、3 次回月線（前一次已成功的條件下）機率升到 57～60%，但彈得越來越小。
+  <ul>
+  <li>第 2、3 次的機率是「前一次已經碰到上軌」才算的。從開口那天算起，連成功兩次約 <b id="btCum2"></b>，連成功三次約 <b id="btCum3"></b>。</li>
+  <li>成功的話很快：碰到上軌的天數中位數只有 2～3 天；回測後 20 天內最大漲幅中位數從約 12% 降到約 9%。</li>
+  <li>失敗幾乎都是跌破月線 3%，20 天都沒碰到上軌的只有 2～3%。</li>
+  </ul></div>
+  <h3 class="simh">每一次回月線之後，結果怎麼分</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">每條 100%：紅＝之後再碰到上軌（成功）、綠＝先收盤跌破月線 3%（失敗）、灰＝20 個交易日內都沒碰到上軌（失敗）</p>
+  <div class="btbars" id="btBars"></div>
+  <div class="btlg"><span><i style="background:var(--up)"></i>再碰到上軌</span><span><i style="background:var(--dn)"></i>跌破月線 3%</span><span><i style="background:#B7C0BD"></i>20 天沒碰到</span></div>
+  <h3 class="simh">完整結果</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">「天數」「漲幅」為中位數；樣本數＝回到月線 ±3% 的次數；漲幅＝回到月線那天收盤，到之後 20 個交易日內最高價的漲幅（只算成功的）</p>
+  <div class="scroll"><table id="btMain"></table></div>
+  <h3 class="simh">每年的成功率</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">依「回到月線那天」的年份分組。每年都落在差不多的範圍，不是某一年特別好造成的。括號內是樣本數。</p>
+  <div class="scroll"><table id="btYear"></table></div>
+  <h3 class="simh">換個條件會差多少</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">同一批資料，只改一個條件重算的成功率</p>
+  <div class="scroll"><table id="btAlt"></table></div>
+  <p class="smsg" style="color:var(--mute);font-weight:400;margin-top:8px">加上「創 60 日新高」的強勢股條件，第 1 次反而低一點（43%）。回月線定義改嚴（月線 +1%），機率明顯下降，因為要跌得更深才算回月線。跌破月線就算失敗，機率會降約 10 個百分點，停損設在哪裡影響很大。只看大量股，結果差不多。</p>
+  <details class="rules" style="margin-top:12px"><summary>條件怎麼算</summary><dl class="btrules">
+    <dt>布林開口（波段起點）</dt>
+    <dd>布林通道 20 日、2 個標準差。同一天要符合：<ul><li>收盤站上上軌</li><li>上軌往上、下軌往下（開口張開）</li><li>月線（20 日均價）往上</li><li>20 日均量 ≥ 1,000 張、股價 ≥ 10 元</li></ul>不要求創新高（與「布林位置」分頁相同）。</dd>
+    <dt>回到月線 ±3%</dt><dd>當天最低價進入月線 +3% 以內，就算一次回月線。第一次之後，要先成功碰到上軌，才會開始算下一次。</dd>
+    <dt>成功</dt><dd>回月線後 20 個交易日內，最高價碰到或超過布林上軌。</dd>
+    <dt>失敗（這一波結束）</dt><dd>先出現收盤低於月線 3%，或 20 個交易日內都沒碰到上軌。失敗就不再往下算；之後重新出現開口，才算新的一波。</dd>
+    <dt>資料</dt><dd>Yahoo Finance 日線，價格已還原除權息（避免除息缺口被誤判成跌破月線）。資料期間約 2021/12 ～ 2026/12/4，回月線事件從 2022 年開始。共 12,551 個波段。</dd>
+  </dl><p class="mu" style="font-size:13px">回測只描述過去的統計，沒有計入手續費、證交稅與滑價，也不代表未來一定如此。僅供參考，非投資建議。</p></details>
 </section>
 </div>
 <div class="bigcard folded" id="simcard">
@@ -1639,12 +1686,13 @@ $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)
 document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showSec('topcard');showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
 function showSec(id){
   document.querySelectorAll('#secs button').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);$(b.dataset.s).classList.toggle('folded',!on)});
-  ['simcard','realcard'].forEach(c=>$(c)?.classList.toggle('folded',c!==id));   // 這兩個區段只從上方「模擬交易／真實交易」按鈕進入
-  document.querySelectorAll('[data-hgo]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hgo==='simo'?'simcard':'realcard')===id));
+  ['btcard','simcard','realcard'].forEach(c=>$(c)?.classList.toggle('folded',c!==id));   // 這三個區段只從上方「回測／模擬交易／真實交易」按鈕進入
+  const HG={bt:'btcard',simo:'simcard',realo:'realcard'}; document.querySelectorAll('[data-hgo]').forEach(b=>b.setAttribute('aria-pressed',HG[b.dataset.hgo]===id));
   try{localStorage.setItem('dash_sec',id)}catch(e){}
   if(id==='thhcard'&&typeof renderThh==='function'&&DATA)requestAnimationFrame(renderThh);
 }
-function goTrade(k,sub){const card=k==='simo'?'simcard':'realcard';showSec(card);
+function goTrade(k,sub){if(k==='bt'){showSec('btcard');if(typeof drawSide==='function')drawSide();window.scrollTo({top:0});return}
+  const card=k==='simo'?'simcard':'realcard';showSec(card);
   let p=sub; if(!p){try{p=localStorage.getItem(k==='simo'?'dash_psim':'dash_preal')}catch(e){} }
   const ok=k==='simo'?['simo','sims','simu']:['realo','reals','realu']; showP(ok.includes(p)?p:k);
   if(typeof drawSide==='function')drawSide(); window.scrollTo({top:0})}
@@ -2211,6 +2259,24 @@ $('realDone')?.addEventListener('click',e=>{
   if(db){rdoc=db.doc('real/book');
     rdoc.onSnapshot(sn=>{const d=sn.exists?sn.data():null;REAL=d&&Array.isArray(d.trades)?d:{cap:1e6,disc:1,trades:[]};rLoaded=true;realRender()},()=>{$('rMsg')&&($('rMsg').textContent='真實交易資料讀取失敗')});
   } else {try{REAL=JSON.parse(localStorage.getItem('dash_real')||'null')||{cap:1e6,disc:1,trades:[]}}catch(e){}rLoaded=true}})();
+
+// ---- 回測（布林開口後回月線 ±3%）：原本是另一個頁面，改成本頁區段 ----
+{
+const R=[{k:1,n:12507,ok:6084,brk:6171,time:252,dd:3,mg:12.0},{k:2,n:6081,ok:3485,brk:2451,time:145,dd:2,mg:9.8},{k:3,n:3484,ok:2080,brk:1292,time:112,dd:2,mg:8.8},{k:4,n:2079,ok:1306,brk:710,time:63,dd:2,mg:8.1}];
+const Y={2022:[[1922,859],[843,429],[412,228]],2023:[[2680,1489],[1454,929],[926,611]],2024:[[2862,1402],[1425,835],[839,499]],2025:[[2336,1154],[1114,674],[657,402]],2026:[[2707,1180],[1245,618],[650,340]]};
+const ALT=[['主要條件（本頁）',R.map(r=>r.ok/r.n*100)],['只看強勢股（開口當天也創 60 日新高）',[42.5,55.2,56.5,61.8]],['回月線改成「月線 +1% 以內」（上一版定義）',[36.9,46.1,50.2,54.2]],['收盤跌破月線就算失敗（不給 3% 緩衝）',[37.8,41.8,43.2,46.6]],['只看 20 日均量 ≥ 5,000 張',[45.9,56.8,59.4,63.2]]];
+const pc=(a,b,d=1)=>(a/b*100).toFixed(d)+'%', nf=n=>n.toLocaleString('zh-TW'), cls=['k1','k2','k3'];
+$('btKpis').innerHTML=R.slice(0,3).map((r,i)=>`<div class="kpi ${cls[i]}"><div class="l">第 ${r.k} 次回月線</div><div class="v">${pc(r.ok,r.n,0)}</div><div class="s">再碰到上軌・樣本 ${nf(r.n)} 次・約 ${r.dd} 天碰到</div></div>`).join('');
+$('btCum2').textContent=pc(R[1].ok,R[0].n); $('btCum3').textContent=pc(R[2].ok,R[0].n);
+$('btBars').innerHTML=R.map(r=>{const a=r.ok/r.n*100,b=r.brk/r.n*100,c=r.time/r.n*100;
+  return `<div class="br"><div class="lb">第 ${r.k} 次<small>${nf(r.n)} 次</small></div><div class="stk" role="img" aria-label="成功 ${a.toFixed(0)}%，跌破 ${b.toFixed(0)}%，沒碰到 ${c.toFixed(0)}%"><i class="a" style="width:${a}%">${a.toFixed(0)}%</i><i class="b" style="width:${b}%">${b.toFixed(0)}%</i><i class="c" style="width:${c}%">${c>=6?c.toFixed(0)+'%':''}</i></div></div>`}).join('');
+$('btMain').innerHTML=`<thead><tr><th class="l">第幾次回月線</th><th>樣本數</th><th>再碰到上軌</th><th>跌破月線 3%</th><th>20 天沒碰到</th><th>碰到上軌<br>要幾天</th><th>之後最大漲幅</th></tr></thead><tbody>${
+  R.map(r=>`<tr><td class="l"><b>第 ${r.k} 次</b>${r.k===4?' <small class="mu">（參考）</small>':''}</td><td>${nf(r.n)}</td><td class="up"><b>${pc(r.ok,r.n)}</b></td><td class="dn">${pc(r.brk,r.n)}</td><td>${pc(r.time,r.n)}</td><td>${r.dd} 天</td><td>${r.mg}%</td></tr>`).join('')}</tbody>`;
+$('btYear').innerHTML=`<thead><tr><th class="l">年份</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th></tr></thead><tbody>${
+  Object.entries(Y).map(([y,a])=>`<tr><td class="l"><b>${y}</b>${y==='2022'?' <small class="mu">（資料從年初開始累積，樣本較少）</small>':''}</td>${a.map(([n,ok])=>`<td><b>${pc(ok,n,0)}</b> <small class="mu">(${nf(n)})</small></td>`).join('')}</tr>`).join('')}</tbody>`;
+$('btAlt').innerHTML=`<thead><tr><th class="l">條件</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>第 4 次</th></tr></thead><tbody>${
+  ALT.map(([t,a],i)=>`<tr class="${i===0?'hl':''}"><td class="l">${t}</td>${a.map(v=>`<td><b>${v.toFixed(1)}%</b></td>`).join('')}</tr>`).join('')}</tbody>`;
+}
 
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   DATA=j;
