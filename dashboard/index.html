@@ -134,7 +134,8 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 #simcard .sbg button:focus-visible{outline:2px solid var(--accent)}
 .smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
 #simUSum .kgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.snote{grid-column:1/-1}.snote textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;resize:vertical;color:var(--ink)}
+.snote{grid-column:1/-1}
+.scost{grid-column:1/-1;font-size:14px;background:#f6f8f7;border:1px solid var(--line);border-radius:10px;padding:8px 12px;line-height:1.8}.scost:empty{display:none}.scost b{color:var(--ink)}.scost .mu{font-size:13px}.snote textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;resize:vertical;color:var(--ink)}
 .snote textarea.need{border-color:var(--up);box-shadow:0 0 0 2px #f6d9d6}
 .simtxt{white-space:normal;min-width:12em;max-width:26em;font-size:13px;line-height:1.5;text-align:left}
 .simtxt .lb{color:var(--mute);margin-right:4px}
@@ -396,6 +397,7 @@ details.info .ibox p{margin:4px 0}
     <label>單位<select id="sUnit"><option value="lot">整股</option><option value="odd">零股</option></select></label>
     <label><span id="sQtyLab">張數</span><input id="sQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
     <div class="simcat" id="sCatL"><span>分類</span><span class="wcb" id="sCat" role="group" aria-label="分類"><button type="button" data-sc="disp">處置股</button><button type="button" data-sc="long">多</button><button type="button" data-sc="short">空</button></span></div>
+    <div class="scost" id="sCost" aria-live="polite"></div>
     <label class="snote">交易理由（必填，下單前請自己寫下為什麼要做這筆）<textarea id="sNote" rows="3" maxlength="600" placeholder="例如：處置第 3 天量縮、站回 5 日線，停損設在前低 140"></textarea></label>
     <div class="simbtns"><button type="submit" class="wadd" id="sGo">送出掛單</button><button type="button" class="wdm" id="sEditX" hidden>取消修改</button></div>
   </form>
@@ -1917,6 +1919,22 @@ document.querySelectorAll('#simForm select').forEach(sel=>{sel.classList.add('sb
   sel.after(g);
   g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));simFormSync()})});
 function sbSync(){document.querySelectorAll('#simForm .sbg').forEach(g=>{const sel=$(g.dataset.for);g.querySelectorAll('button').forEach(b=>{const o=sel.querySelector(`option[value="${b.dataset.v}"]`);b.disabled=!!o?.disabled;b.setAttribute('aria-pressed',sel.value===b.dataset.v)})})}
+// 輸入價格／數量時即時試算：成交金額、手續費、證交稅（賣出）、融券手續費（放空）、每股成本與實際付出／收到
+function simCost(){
+  const px=+$('sPx').value, n=Math.round(+$('sQty').value), a=$('sAct').value, odd=$('sUnit').value==='odd';
+  if(!(px>0)||!(n>=1)){$('sCost').innerHTML='';return}
+  const sh=odd?n:n*1000, amt=px*sh, fee=amt*SIMR.fee, sell=a==='sell'||a==='short', tax=sell?amt*SIMR.tax:0, sf=a==='short'?amt*SIMR.sf:0;
+  const c=findCode($('sCode').value||''), mg=a==='buy'&&$('sType').value==='mg', sr=mg?selfRatio(c):1;
+  const yy=v=>Math.round(v).toLocaleString(), f2=v=>v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const cost=fee+tax+sf, net=sell?amt-cost:amt+cost;
+  let extra='';
+  if(mg)extra=`・融資：自備 ${Math.round(sr*100)}% 約 <b>${yy(amt*sr+fee)}</b> 元，借款 ${yy(amt*(1-sr))} 元（利息另按天數計）`;
+  if(a==='short')extra=`・融券保證金 90% 約 <b>${yy(amt*SIMR.sm)}</b> 元`;
+  $('sCost').innerHTML=`成交金額 <b>${yy(amt)}</b> 元（${odd?sh+' 股':n+' 張＝'+sh.toLocaleString()+' 股'} × ${px}）<br>
+    手續費 <b>${yy(fee)}</b>${sell?`・證交稅 <b>${yy(tax)}</b>`:''}${sf?`・融券手續費 <b>${yy(sf)}</b>`:''}・交易成本合計 <b>${yy(cost)}</b> 元<br>
+    ${sell?`實際收到約 <b>${yy(net)}</b> 元・每股淨額 <b>${f2(net/sh)}</b>`:`實際付出約 <b>${yy(net)}</b> 元・含費用每股成本 <b>${f2(net/sh)}</b>`}${extra}
+    <div class="mu">手續費 0.1425%（未打折、未計最低收費）${sell?'、證交稅 0.3%':''}${a==='short'?'、融券手續費 0.08%':''}</div>`}
+['sPx','sQty','sCode'].forEach(id=>$(id)?.addEventListener('input',simCost));
 function simFormSync(){
   const a=$('sAct').value, out=a==='sell'||a==='cover';
   const odd=$('sUnit').value==='odd'; $('sQtyLab').textContent=odd?'股數（1～999）':'張數';
@@ -1924,7 +1942,7 @@ function simFormSync(){
   $('sTypeL').hidden=a==='short'||a==='cover';
   $('sCatL').hidden=out;
   $('sCat').querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sCatSel));
-  sbSync();
+  sbSync(); simCost();
 }
 $('sAct')?.addEventListener('change',()=>{const a=$('sAct').value;if(a==='buy')sCatSel=sCatSel==='disp'?'disp':'long';if(a==='short')sCatSel=sCatSel==='disp'?'disp':'short';
   if(a==='sell'||a==='cover'){const c=findCode($('sCode').value||''),p=SIMSTATE?.pos.find(x=>x.code===c&&x.dir===(a==='sell'?'L':'S'));if(p&&a==='sell')$('sType').value=p.type}
