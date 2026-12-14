@@ -446,6 +446,7 @@ details.info .ibox p{margin:4px 0}
     <label id="sKindL">單別<select id="sKind"><option value="lmt">限價</option><option value="stop">觸價</option></select></label>
     <label id="sTypeL">交易方式<select id="sType"><option value="cash">現股</option><option value="mg">融資</option></select></label>
     <label>價格<input id="sPx" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>成交金額（元，可直接改，會換算股數）<input id="sAmt" type="number" min="1" step="1" inputmode="numeric"><span class="klname" id="sAmtNote"></span></label>
     <label>單位<select id="sUnit"><option value="lot">整股</option><option value="odd">零股</option></select></label>
     <label><span id="sQtyLab">張數</span><input id="sQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
     <div class="simcat" id="sCatL"><span>分類</span><span class="wcb" id="sCat" role="group" aria-label="分類"><button type="button" data-sc="disp">處置股</button><button type="button" data-sc="long">多</button><button type="button" data-sc="short">空</button></span></div>
@@ -2042,6 +2043,18 @@ function simCost(){
     ${sell?`實際收到約 <b>${yy(net)}</b> 元・每股淨額 <b>${f2(net/sh)}</b>`:`實際付出約 <b>${yy(net)}</b> 元・含費用每股成本 <b>${f2(net/sh)}</b>`}${extra}
     <div class="mu">手續費 0.1425%（未打折、未計最低收費）${sell?'、證交稅 0.3%':''}${a==='short'?'、融券手續費 0.08%':''}</div>`}
 ['sPx','sQty','sCode'].forEach(id=>$(id)?.addEventListener('input',simCost));
+// 成交金額可直接改：換算成最接近的股數（可多可少），金額改成實際可成交的最接近值；不是整張就自動改成零股（送出時會拆成整股＋零股）
+function simAmtFill(){const px=+$('sPx').value,n=Math.round(+$('sQty').value); if(document.activeElement===$('sAmt'))return;
+  $('sAmt').value=px>0&&n>=1?Math.round(px*n*($('sUnit').value==='odd'?1:1000)):''}
+['sPx','sQty'].forEach(id=>$(id)?.addEventListener('input',()=>{$('sAmtNote').textContent='';simAmtFill()}));
+$('sAmt')?.addEventListener('change',()=>{const v=+$('sAmt').value, px=+$('sPx').value;
+  if(!(v>0)){$('sAmtNote').textContent='';return}
+  if(!(px>0)){$('sAmtNote').textContent='請先輸入價格，才能換算股數';return}
+  const sh=Math.max(1,Math.round(v/px)), real=Math.round(sh*px), d=real-v;
+  if(sh%1000===0){$('sUnit').value='lot';$('sQty').value=sh/1000}else{$('sUnit').value='odd';$('sQty').value=sh}
+  $('sAmt').value=real;
+  $('sAmtNote').textContent=`換算 ${sh.toLocaleString()} 股${sh>=1000?`（${Math.floor(sh/1000)} 張${sh%1000?'＋'+(sh%1000)+' 股':''}）`:''}・最接近 ${v.toLocaleString()} 的金額是 ${real.toLocaleString()} 元${d?`（${d>0?'多':'少'} ${Math.abs(d).toLocaleString()} 元）`:''}${sh%1000&&$('sType').value==='mg'?'・有零股，改成現股':''}`;
+  simFormSync()});
 function simFormSync(){
   const a=$('sAct').value, out=a==='sell'||a==='cover';
   const odd=$('sUnit').value==='odd'; $('sQtyLab').textContent=odd?'股數（1,000 股以上會自動拆成整股＋零股）':'張數';
@@ -2049,7 +2062,7 @@ function simFormSync(){
   $('sTypeL').hidden=a==='short'||a==='cover';
   $('sCatL').hidden=out;
   $('sCat').querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sCatSel));
-  sbSync(); simCost();
+  sbSync(); simCost(); simAmtFill();
 }
 $('sAct')?.addEventListener('change',()=>{const a=$('sAct').value;if(a==='buy')sCatSel=sCatSel==='disp'?'disp':'long';if(a==='short')sCatSel=sCatSel==='disp'?'disp':'short';
   if(a==='sell'||a==='cover'){const c=findCode($('sCode').value||''),p=SIMSTATE?.pos.find(x=>x.code===c&&x.dir===(a==='sell'?'L':'S'));if(p&&a==='sell')$('sType').value=p.type}
