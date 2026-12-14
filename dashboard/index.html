@@ -155,6 +155,9 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 #btcard .stk .a{background:var(--up)}#btcard .stk .b{background:var(--dn)}#btcard .stk .c{background:#B7C0BD;color:var(--ink)}
 #btcard .btlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}#btcard .btlg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 #btcard .btrules dt{font-weight:700;margin-top:10px}#btcard .btrules dd{margin:2px 0 0}#btcard .btrules ul{margin:2px 0;padding-left:1.2em}
+.kln{display:flex;gap:6px;align-items:stretch}.kln input{flex:1}
+.klbtn{border:1px solid var(--line);background:var(--pane);border-radius:8px;padding:0 12px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.klbtn:disabled{opacity:.4;cursor:not-allowed}.klname{font-size:13px;color:var(--mute);min-height:1.2em}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
@@ -438,7 +441,7 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">前一天先掛單，從下一個交易日開始用每天的最高、最低價判斷有沒有成交（盤中先標「盤中已達價」，收盤後正式成交）。本金 100 萬，含手續費、證交稅、融資利息、融券手續費。勝率與損益統計在「績效統計」。</p>
   
   <form class="kform simform" id="simForm" autocomplete="off">
-    <label>股票（代號或名稱）<input id="sCode" placeholder="例如 2330 或 台積電"></label>
+    <label>股票（代號或名稱）<span class="kln"><input id="sCode" placeholder="例如 2330 或 台積電"><button type="button" class="klbtn" data-kl="sCode" title="打開這檔的 K 線">看 K 線</button></span><span class="klname" id="sCodeName"></span></label>
     <label>動作<select id="sAct"><option value="buy">買進</option><option value="sell">賣出</option><option value="short">放空</option><option value="cover">回補</option></select></label>
     <label id="sKindL">單別<select id="sKind"><option value="lmt">限價</option><option value="stop">觸價</option></select></label>
     <label id="sTypeL">交易方式<select id="sType"><option value="cash">現股</option><option value="mg">融資</option></select></label>
@@ -488,7 +491,7 @@ details.info .ibox p{margin:4px 0}
   </div>
   <form class="kform simform" id="realForm" autocomplete="off">
     <label>成交日期<input id="rDate" type="date"></label>
-    <label>股票（代號或名稱）<input id="rCode" placeholder="例如 2330 或 台積電"></label>
+    <label>股票（代號或名稱）<span class="kln"><input id="rCode" placeholder="例如 2330 或 台積電"><button type="button" class="klbtn" data-kl="rCode" title="打開這檔的 K 線">看 K 線</button></span><span class="klname" id="rCodeName"></span></label>
     <label>動作<select id="rAct"><option value="buy">買進</option><option value="sell">賣出</option><option value="short">放空</option><option value="cover">回補</option></select></label>
     <label id="rTypeL">交易方式<select id="rType"><option value="cash">現股</option><option value="mg">融資</option></select></label>
     <label>成交價<input id="rPx" type="number" min="0" step="0.01" inputmode="decimal"></label>
@@ -2054,7 +2057,7 @@ $('sAct')?.addEventListener('change',()=>{const a=$('sAct').value;if(a==='buy')s
 $('sUnit')?.addEventListener('change',simFormSync);
 $('sCat')?.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;sCatSel=b.dataset.sc;simFormSync()});
 $('simTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;SV=b.dataset.sv;try{localStorage.setItem('dash_sv',SV)}catch(x){}renderSim()});
-$('sEditX')?.addEventListener('click',()=>{sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;$('simForm').reset();sCatSel='long';simFormSync()});
+$('sEditX')?.addEventListener('click',()=>{sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;$('simForm').reset();klSync('sCode');sCatSel='long';simFormSync()});
 $('simForm')?.addEventListener('submit',e=>{e.preventDefault();
   const c=findCode($('sCode').value||''), a=$('sAct').value, px=+$('sPx').value, qty=Math.round(+$('sQty').value);
   if(!c||!DATA?.kline?.[c]){$('sMsg').textContent='找不到這檔股票（目前只能選有 K 線資料的股票，例如自選股或各榜單上的股票）';return}
@@ -2080,7 +2083,7 @@ $('simForm')?.addEventListener('submit',e=>{e.preventDefault();
 $('simOrd')?.addEventListener('click',e=>{
   const ed=e.target.closest('[data-sedit]'), cx=e.target.closest('[data-scx]');
   if(ed){const o=SIM.orders.find(x=>x.id===ed.dataset.sedit);if(!o)return;sEdit=o.id;
-    $('sCode').value=o.code;$('sAct').value=o.act;$('sKind').value=o.kind;if(o.type!=='ss')$('sType').value=o.type;$('sPx').value=o.px;$('sQty').value=o.qty;$('sUnit').value=o.odd?'odd':'lot';$('sNote').value=o.note||'';if(o.cat)sCatSel=o.cat;
+    $('sCode').value=o.code;klSync('sCode');$('sAct').value=o.act;$('sKind').value=o.kind;if(o.type!=='ss')$('sType').value=o.type;$('sPx').value=o.px;$('sQty').value=o.qty;$('sUnit').value=o.odd?'odd':'lot';$('sNote').value=o.note||'';if(o.cat)sCatSel=o.cat;
     $('sGo').textContent='儲存修改';$('sEditX').hidden=false;simFormSync();$('simForm').scrollIntoView({block:'center'});return}
   if(cx){if(!cx.classList.contains('arm')){cx.classList.add('arm','go');cx.textContent='確定取消';return}
     const o=SIM.orders.find(x=>x.id===cx.dataset.scx);if(o&&!o.fill){o.st='cancel';o.cx=twToday()}
@@ -2097,7 +2100,7 @@ $('simDone')?.addEventListener('click',e=>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-simgo]');if(!b)return;e.stopPropagation();
   const c=b.dataset.simgo;close();goTrade('simo','simo');
   sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;
-  $('sCode').value=c;const K=DATA.kline?.[c];if(K)$('sPx').value=K.k[K.k.length-1][4];
+  $('sCode').value=c;klSync('sCode');const K=DATA.kline?.[c];if(K)$('sPx').value=K.k[K.k.length-1][4];
   $('sAct').value='buy';sCatSel='long';$('sNote').value='';simFormSync();$('sMsg').textContent=`已帶入 ${nameOf(c)}（${c}），價格先放最新收盤價`;
   setTimeout(()=>$('sPx').focus(),50)},true);
 function simTag(c){const p=SIMSTATE?.pos?.some(x=>x.code===c), o=(SIM.orders||[]).some(x=>x.code===c&&x.st==='open'&&!x.fill);return p?'（持有中）':o?'（掛單中）':''}
@@ -2220,7 +2223,7 @@ $('realTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-rv]'
 const rSetSave=()=>{const c=+$('rCap').value, d=+$('rDisc').value; if(!(c>0)||!(d>0&&d<=10)){$('rSetMsg').textContent='本金要大於 0，折扣在 0.1～10 之間';return}
   REAL.cap=c*1e4; REAL.disc=d/10; $('rSetMsg').textContent='已儲存設定'; realSave(); realRender()};
 $('rCap')?.addEventListener('change',rSetSave); $('rDisc')?.addEventListener('change',rSetSave);
-const rReset=()=>{rEdit=null;$('rGo').textContent='記錄成交';$('rEditX').hidden=true;$('realForm').reset();$('rDate').value=rToday();rCatSel='long';realFormSync()};
+const rReset=()=>{rEdit=null;$('rGo').textContent='記錄成交';$('rEditX').hidden=true;$('realForm').reset();klSync('rCode');$('rDate').value=rToday();rCatSel='long';realFormSync()};
 $('rEditX')?.addEventListener('click',rReset);
 $('realForm')?.addEventListener('submit',e=>{e.preventDefault();
   const c=findCode($('rCode').value||''), a=$('rAct').value, px=+$('rPx').value, qty=Math.round(+$('rQty').value), odd=$('rUnit').value==='odd';
@@ -2241,7 +2244,7 @@ $('realForm')?.addEventListener('submit',e=>{e.preventDefault();
 $('realList')?.addEventListener('click',e=>{
   const ed=e.target.closest('[data-redit]'), dl=e.target.closest('[data-rdel]');
   if(ed){const t=REAL.trades.find(x=>x.id===ed.dataset.redit);if(!t)return;rEdit=t.id;
-    $('rDate').value=`${t.d.slice(0,4)}-${t.d.slice(4,6)}-${t.d.slice(6)}`;$('rCode').value=t.code;$('rAct').value=t.act;if(t.type!=='ss')$('rType').value=t.type;
+    $('rDate').value=`${t.d.slice(0,4)}-${t.d.slice(4,6)}-${t.d.slice(6)}`;$('rCode').value=t.code;klSync('rCode');$('rAct').value=t.act;if(t.type!=='ss')$('rType').value=t.type;
     $('rPx').value=t.px;$('rUnit').value=t.odd?'odd':'lot';$('rQty').value=t.qty;$('rDt').value=t.dt?'1':'0';$('rFee').value=t.fee??'';$('rNote').value=t.note||'';if(t.cat)rCatSel=t.cat;
     $('rGo').textContent='儲存修改';$('rEditX').hidden=false;realFormSync();$('realForm').scrollIntoView({block:'center'});return}
   if(dl){if(!dl.classList.contains('arm')){dl.classList.add('arm','go');dl.textContent='確定刪除';return}
@@ -2278,13 +2281,19 @@ $('btAlt').innerHTML=`<thead><tr><th class="l">條件</th><th>第 1 次</th><th>
   ALT.map(([t,a],i)=>`<tr class="${i===0?'hl':''}"><td class="l">${t}</td>${a.map(v=>`<td><b>${v.toFixed(1)}%</b></td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 
+// 下單／記錄成交：輸入股票後顯示名稱，並可直接打開 K 線
+function klSync(id){const el=$(id);if(!el)return;const c=findCode(el.value||''), ok=!!(c&&DATA?.kline?.[c]);
+  $(id+'Name').textContent=el.value.trim()?(ok?`${nameOf(c)}（${c}）`:'找不到這檔股票（只能選有 K 線資料的股票）'):'';
+  document.querySelector(`[data-kl="${id}"]`).disabled=!ok}
+['sCode','rCode'].forEach(id=>{$(id)?.addEventListener('input',()=>klSync(id));$(id)?.addEventListener('change',()=>klSync(id))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kl]');if(!b)return;e.preventDefault();const c=findCode($(b.dataset.kl).value||'');if(c&&DATA?.kline?.[c])openStock(c)});
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   DATA=j;
   if(!DATA.days?.length){$('upd').textContent='還沒有資料';return}
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':d.partial?'・融資晚上更新':''}</small></button>`}).join('');
-  route(); renderW(); renderSim(); realRender(); $('calibLi').outerHTML=calibHTML(); drawSide();
+  route(); renderW(); renderSim(); realRender(); klSync('sCode'); klSync('rCode'); $('calibLi').outerHTML=calibHTML(); drawSide();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>
