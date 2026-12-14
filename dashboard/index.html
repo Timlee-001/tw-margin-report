@@ -1901,9 +1901,24 @@ function simBars(code){
     out.unshift({d:y+r[0],o:r[1],h:r[2],l:r[3],c:r[4],live:!!K.live&&i===K.k.length-1})}
   return out}
 function selfRatio(code){return (DATA?.kline?.[code]?.m==='櫃')?0.5:0.4}
+// 每一筆掛單／成交各存成一份文件（collection），只寫有變動的那幾筆：
+// 舊做法整本一起覆寫，若有較舊的寫入晚到（網路重送、另一個開著的視窗），新掛單會被蓋掉
+function bookCol(db,path,onList,onErr){
+  const col=db.collection(path); let server={}, ready=false;
+  const toArr=qs=>(qs?.docs||(Array.isArray(qs)?qs:[])).map(d=>{const v=typeof d.data==='function'?d.data():(d.data||d);return {...v,id:d.id||v.id}});
+  col.onSnapshot(qs=>{const a=toArr(qs);server=Object.fromEntries(a.map(x=>[x.id,JSON.stringify(x)]));ready=true;onList(a)},onErr);
+  return {get ready(){return ready}, has:id=>id in server,
+    add(x,errMsg){const j=JSON.stringify(x);server[x.id]=j;col.doc(x.id).set(x).catch(errMsg||(()=>{}))},
+    save(list,errMsg){for(const x of list){const j=JSON.stringify(x);if(server[x.id]!==j){server[x.id]=j;col.doc(x.id).set(x).catch(errMsg)}}
+      for(const id of Object.keys(server))if(!list.some(x=>x.id===id)){delete server[id];col.doc(id).delete().catch(errMsg)}}}}
+async function bookMigrate(db,legacyPath,key,col){ // 舊格式（整本陣列）搬到 collection，一次就好
+  try{for(let i=0;i<50&&!col.ready;i++)await new Promise(r=>setTimeout(r,200)); if(!col.ready)return null;
+    const d=db.doc(legacyPath), sn=await d.get(), v=sn?.exists?(typeof sn.data==='function'?sn.data():sn.data):null;
+    if(v&&Array.isArray(v[key])&&v[key].length){for(const x of v[key])if(x&&x.id&&!col.has(x.id))col.add(x);const rest={...v};delete rest[key];rest.migrated=new Date().toISOString();await d.set(rest)}
+    return v}catch(e){return null}}
 function simSave(){
   SIM.updated=new Date().toISOString();
-  if(sdoc)sdoc.set(SIM).catch(()=>{$('sMsg').textContent='模擬交易儲存失敗，稍後再試'});
+  if(sdoc)sdoc.save(SIM.orders||[],()=>{$('sMsg').textContent='模擬交易儲存失敗，稍後再試'});
   else try{localStorage.setItem('dash_sim',JSON.stringify(SIM))}catch(e){}
   if(typeof wSave==='function'&&wLoaded)wSave();
 }
@@ -2122,17 +2137,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-simgo]');i
   setTimeout(()=>$('sPx').focus(),50)},true);
 function simTag(c){const p=SIMSTATE?.pos?.some(x=>x.code===c), o=(SIM.orders||[]).some(x=>x.code===c&&x.st==='open'&&!x.fill);return p?'（持有中）':o?'（掛單中）':''}
 (async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
-  if(db){sdoc=db.doc('sim/book');
-    sdoc.onSnapshot(sn=>{const d=sn.exists?sn.data():null;SIM=d&&Array.isArray(d.orders)?d:{orders:[]};sLoaded=true;renderSim()},()=>{$('sMsg')&&($('sMsg').textContent='模擬交易資料讀取失敗')});
+  if(db){sdoc=bookCol(db,'sim/book/orders',a=>{SIM={...SIM,orders:a.sort((x,y)=>x.id<y.id?-1:1)};sLoaded=true;renderSim()},()=>{$('sMsg')&&($('sMsg').textContent='模擬交易資料讀取失敗')});
+    bookMigrate(db,'sim/book','orders',sdoc);
   } else {sLocal=true;try{SIM=JSON.parse(localStorage.getItem('dash_sim')||'{"orders":[]}')}catch(e){SIM={orders:[]}}sLoaded=true}})();
 
 // ---- 真實交易紀錄（存在 db real/book；每筆都是已成交的單，依先進先出結算） ----
 let REAL={cap:1e6,disc:1,trades:[]}, rdoc=null, rLoaded=false, RV='all', rEdit=null, rCatSel='long', REALSTATE=null;
 try{RV=localStorage.getItem('dash_rv')||'all'}catch(e){}
 function realCodes(){return [...new Set((REALSTATE?.pos||[]).map(p=>p.code))]}
+let rset=null;
 function realSave(){
   REAL.updated=new Date().toISOString();
-  if(rdoc)rdoc.set(REAL).catch(()=>{$('rMsg').textContent='真實交易儲存失敗，稍後再試'});
+  const em=()=>{$('rMsg').textContent='真實交易儲存失敗，稍後再試'};
+  if(rdoc){rdoc.save(REAL.trades||[],em); if(rset&&(REAL._cap!==REAL.cap||REAL._disc!==REAL.disc)){REAL._cap=REAL.cap;REAL._disc=REAL.disc;rset.set({cap:REAL.cap,disc:REAL.disc,updated:REAL.updated}).catch(em)}}
   else try{localStorage.setItem('dash_real',JSON.stringify(REAL))}catch(e){}
   if(typeof wSave==='function'&&wLoaded)wSave();
 }
@@ -2276,8 +2293,10 @@ $('realDone')?.addEventListener('click',e=>{
   if(sv){const t=REAL.trades.find(x=>x.id===sv.dataset.rrvsave);if(!t)return;t.review=(sv.closest('td').querySelector('textarea').value||'').trim();realSave();realRender();return}
   if(cx)realRender()});
 (async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
-  if(db){rdoc=db.doc('real/book');
-    rdoc.onSnapshot(sn=>{const d=sn.exists?sn.data():null;REAL=d&&Array.isArray(d.trades)?d:{cap:1e6,disc:1,trades:[]};rLoaded=true;realRender()},()=>{$('rMsg')&&($('rMsg').textContent='真實交易資料讀取失敗')});
+  if(db){rdoc=bookCol(db,'real/book/trades',a=>{REAL={...REAL,trades:a};rLoaded=true;realRender()},()=>{$('rMsg')&&($('rMsg').textContent='真實交易資料讀取失敗')});
+    rset=db.doc('real/book');
+    rset.onSnapshot(sn=>{const d=sn?.exists?(typeof sn.data==='function'?sn.data():sn.data):null;if(d){if(d.cap)REAL.cap=REAL._cap=d.cap;if(d.disc)REAL.disc=REAL._disc=d.disc}realRender()},()=>{});
+    bookMigrate(db,'real/book','trades',rdoc);
   } else {try{REAL=JSON.parse(localStorage.getItem('dash_real')||'null')||{cap:1e6,disc:1,trades:[]}}catch(e){}rLoaded=true}})();
 
 // ---- 回測（布林開口後回月線 ±3%）：原本是另一個頁面，改成本頁區段 ----
