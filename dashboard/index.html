@@ -125,13 +125,13 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .seg{display:none;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane);vertical-align:middle}
 .seg.wcat{display:inline-flex;margin:4px 0 10px}
 .seg.mper{display:inline-flex;margin:2px 0 8px}
-#simcard .wdm[hidden]{display:none}
-#simcard select.sbsel{display:none}
-#simcard .sbg{display:flex;flex-wrap:wrap;gap:6px}
-#simcard .sbg button{all:unset;cursor:pointer;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:#5f6b68;background:#fff;text-align:center}
-#simcard .sbg button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
-#simcard .sbg button:disabled{opacity:.35;cursor:not-allowed}
-#simcard .sbg button:focus-visible{outline:2px solid var(--accent)}
+:is(#simcard,#realcard) .wdm[hidden]{display:none}
+:is(#simcard,#realcard) select.sbsel{display:none}
+:is(#simcard,#realcard) .sbg{display:flex;flex-wrap:wrap;gap:6px}
+:is(#simcard,#realcard) .sbg button{all:unset;cursor:pointer;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:#5f6b68;background:#fff;text-align:center}
+:is(#simcard,#realcard) .sbg button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
+:is(#simcard,#realcard) .sbg button:disabled{opacity:.35;cursor:not-allowed}
+:is(#simcard,#realcard) .sbg button:focus-visible{outline:2px solid var(--accent)}
 .smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
 #simUSum .kgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .snote{grid-column:1/-1}
@@ -144,12 +144,13 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
+.rset{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:6px 0 12px}.rset label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.rset input{font:inherit;font-size:15px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;width:9em}
 .simform{align-items:start;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.simcat{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.simcat[hidden]{display:none}
 .simbtns{display:flex;gap:8px;align-items:center}
-#simcard .wcb button{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#7a8582;background:#fff}
-#simcard .wcb button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
-#simcard .wdm{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--pane)}
-#simcard .wdm.go{color:#fff;background:var(--up);border-color:var(--up)}
+:is(#simcard,#realcard) .wcb button{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#7a8582;background:#fff}
+:is(#simcard,#realcard) .wcb button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
+:is(#simcard,#realcard) .wdm{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--pane)}
+:is(#simcard,#realcard) .wdm.go{color:#fff;background:var(--up);border-color:var(--up)}
 .simgo{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:6px;vertical-align:middle}
 tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{background:#eceeed;color:#6b7774}
 .wcat .segb{white-space:nowrap}
@@ -172,7 +173,7 @@ tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{backgr
   main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
   main.wrap>*:not(.side){grid-column:2}
   .side{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:12px;margin-top:16px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:8px 0 10px}
-  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp,#ptabsSq,#ptabsSim{display:none!important}
+  #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp,#ptabsSq,#ptabsSim,#ptabsReal{display:none!important}
   .bigcard{margin-top:16px!important;padding-top:4px}
   .masub{display:flex}
   .seg{display:inline-flex}
@@ -316,7 +317,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="simcard">模擬交易</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="simcard">模擬交易</button><button type="button" role="tab" data-s="realcard">真實交易</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="bbBox"></div><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thhcard">
@@ -426,6 +427,52 @@ details.info .ibox p{margin:4px 0}
   <div class="seg wcat" role="group" aria-label="分類" id="simTabs"></div>
   <div class="simstats" id="simStats"></div>
   <h3 class="simh">已平倉</h3><div class="scroll" id="simDone"></div>
+</section>
+</div>
+<div class="bigcard folded" id="realcard">
+<nav class="ptabs" id="ptabsReal" role="tablist" aria-label="真實交易"><button class="ptab" data-p="realo">記錄成交</button><button class="ptab" data-p="reals">績效統計</button><button class="ptab" data-p="realu">未實現損益</button></nav>
+<section class="panel" data-p="realo" data-g="real" style="padding-top:14px"><h2>真實交易・記錄成交</h2>
+  <p class="smsg" style="color:var(--mute);font-weight:400">把券商已經成交的單記下來（跟模擬交易分開計算）。費用依下方設定估算，也可以每筆填實際手續費。</p>
+  <div class="rset" id="rSet">
+    <label>本金（萬元）<input id="rCap" type="number" min="1" step="1" inputmode="decimal"></label>
+    <label>手續費折扣（折，不打折填 10）<input id="rDisc" type="number" min="0.1" max="10" step="0.1" inputmode="decimal"></label>
+    <span class="mu" id="rSetMsg"></span>
+  </div>
+  <form class="kform simform" id="realForm" autocomplete="off">
+    <label>成交日期<input id="rDate" type="date"></label>
+    <label>股票（代號或名稱）<input id="rCode" placeholder="例如 2330 或 台積電"></label>
+    <label>動作<select id="rAct"><option value="buy">買進</option><option value="sell">賣出</option><option value="short">放空</option><option value="cover">回補</option></select></label>
+    <label id="rTypeL">交易方式<select id="rType"><option value="cash">現股</option><option value="mg">融資</option></select></label>
+    <label>成交價<input id="rPx" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>單位<select id="rUnit"><option value="lot">整股</option><option value="odd">零股</option></select></label>
+    <label><span id="rQtyLab">張數</span><input id="rQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+    <label>當沖<select id="rDt"><option value="0">否</option><option value="1">當沖</option></select></label>
+    <label>實際手續費（選填，元）<input id="rFee" type="number" min="0" step="1" inputmode="numeric" placeholder="空白＝依折扣估算"></label>
+    <div class="simcat" id="rCatL"><span>分類</span><span class="wcb" id="rCat" role="group" aria-label="分類"><button type="button" data-rc="disp">處置股</button><button type="button" data-rc="long">多</button><button type="button" data-rc="short">空</button></span></div>
+    <div class="scost" id="rCost" aria-live="polite"></div>
+    <label class="snote">交易理由（必填）<textarea id="rNote" rows="3" maxlength="600" placeholder="為什麼做這筆？進場依據、停損停利計畫"></textarea></label>
+    <div class="simbtns"><button type="submit" class="wadd" id="rGo">記錄成交</button><button type="button" class="wdm" id="rEditX" hidden>取消修改</button></div>
+  </form>
+  <p class="smsg" id="rMsg" aria-live="polite"></p>
+  <h3 class="simh">持有部位</h3><div class="scroll" id="realPos"></div>
+  <h3 class="simh">成交紀錄</h3><div class="scroll" id="realList"></div>
+  <details class="rules" style="margin-top:10px"><summary>費用怎麼算</summary><ul>
+    <li>手續費＝成交金額 × 0.1425% × 折扣，整股最低 20 元、零股最低 1 元；有填「實際手續費」就用你填的。</li>
+    <li>證交稅：賣出（含放空）0.3%；標記當沖的賣出 0.15%。融券另收 0.08% 融券手續費（當沖不收）。</li>
+    <li>融資：上市自備 40%、上櫃 50%，借款年利率 6.5% 按天數估算；融券保證金 90%。</li>
+    <li>賣出、回補會依先進先出對到之前的買進、放空紀錄；找不到持股時不能記錄，請先補記買進（成交日期可以改成以前）。</li>
+    <li>報酬% 以自己出的錢為分母。勝率＝賺錢的出場筆數 ÷ 全部出場筆數。</li>
+  </ul></details>
+</section>
+<section class="panel" data-p="realu" data-g="real" style="padding-top:14px"><h2>真實交易・未實現損益</h2>
+  <p class="smsg" style="color:var(--mute);font-weight:400">用網頁上的最新價格（盤中為盤中價）估算，已扣賣出時的手續費、證交稅與到今天為止的融資利息。</p>
+  <div class="simstats" id="realUSum"></div>
+  <div class="scroll" id="realHold"></div>
+</section>
+<section class="panel" data-p="reals" data-g="real" style="padding-top:14px"><h2>真實交易・績效統計</h2>
+  <div class="seg wcat" role="group" aria-label="分類" id="realTabs"></div>
+  <div class="simstats" id="realStats"></div>
+  <h3 class="simh">已平倉</h3><div class="scroll" id="realDone"></div>
 </section>
 </div>
 <div class="bigcard folded" id="kellycard">
@@ -1160,7 +1207,7 @@ const catsOf=c=>{const v=WCAT[c],a=(Array.isArray(v)?v:[v]).filter(k=>WCL[k]);re
 const inCat=(c,k)=>catsOf(c).includes(k);
 const catTxt=c=>catsOf(c).map(k=>WCL[k]).join('、');
 function wView(){return WATCH.filter(c=>WV==='all'||inCat(c,WV))}
-function wSave(){ if(wdoc){ if(!wLoaded)return; const sc=typeof simCodes==='function'?simCodes():[]; return wdoc.set({wl:WATCH, codes:[...new Set([...WATCH,...sc])], sim:sc, cat:WCAT, updated:new Date().toISOString()}).catch(e=>{$('wmsg').textContent='儲存失敗：'+(e?.code||'')});}
+function wSave(){ if(wdoc){ if(!wLoaded)return; const sc=[...new Set([...(typeof simCodes==='function'?simCodes():[]),...(typeof realCodes==='function'?realCodes():[])])]; return wdoc.set({wl:WATCH, codes:[...new Set([...WATCH,...sc])], sim:sc, cat:WCAT, updated:new Date().toISOString()}).catch(e=>{$('wmsg').textContent='儲存失敗：'+(e?.code||'')});}
   try{localStorage.setItem('dash_watch',JSON.stringify(WATCH));localStorage.setItem('dash_watchcat',JSON.stringify(WCAT))}catch(e){} }
 function nameOf(c){return DATA?.kline?.[c]?.n || ''}
 function findCode(q){q=q.trim().toUpperCase(); if(!q)return null;
@@ -1582,7 +1629,7 @@ function showP(p){
   const g=tgt.dataset.g||'main';
   document.querySelectorAll('.panel').forEach(x=>{if((x.dataset.g||'main')===g)x.classList.toggle('on',x===tgt)});
   document.querySelectorAll('.ptab.pair').forEach(x=>{if(x.dataset.a===p||x.dataset.b===p){x.dataset.p=p;x.classList.toggle('flip',x.dataset.b===p)}});
-  const nav={top:'#ptabsTop',strong:'#ptabsStrong',intra:'#ptabsIntra',disp:'#ptabsDisp',sq:'#ptabsSq',sim:'#ptabsSim'}[g]||'#ptabs', key={sim:'dash_psim',top:'dash_pt',strong:'dash_ps',intra:'dash_pi',disp:'dash_pd',sq:'dash_psq',cb:'dash_pcb'}[g]||'dash_p';
+  const nav={top:'#ptabsTop',strong:'#ptabsStrong',intra:'#ptabsIntra',disp:'#ptabsDisp',sq:'#ptabsSq',sim:'#ptabsSim',real:'#ptabsReal'}[g]||'#ptabs', key={sim:'dash_psim',real:'dash_preal',top:'dash_pt',strong:'dash_ps',intra:'dash_pi',disp:'dash_pd',sq:'dash_psq',cb:'dash_pcb'}[g]||'dash_p';
   document.querySelectorAll(nav+' .ptab').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===p));
   try{localStorage.setItem(key,p)}catch(e){}
 }
@@ -1609,6 +1656,8 @@ $('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');i
 $('ptabsSq').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 $('ptabsSim').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 {let pm='simo';try{pm=localStorage.getItem('dash_psim')||'simo'}catch(e){} showP(['sims','simu'].includes(pm)?pm:'simo')}
+$('ptabsReal').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
+{let pr='realo';try{pr=localStorage.getItem('dash_preal')||'realo'}catch(e){} showP(['reals','realu'].includes(pr)?pr:'realo')}
 {let pq='sqnew';try{pq=localStorage.getItem('dash_psq')||'sqnew'}catch(e){} if(pq!=='sqhold')pq='sqnew'; showP(pq)}
 $('ptabsDisp').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
@@ -1723,6 +1772,7 @@ const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
   ['模擬交易',[['simo','下單','simcard',['simo']],['sims','績效統計','simcard',['sims']],['simu','未實現損益','simcard',['simu']]]],
+  ['真實交易',[['realo','記錄成交','realcard',['realo']],['reals','績效統計','realcard',['reals']],['realu','未實現損益','realcard',['realu']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
@@ -2002,13 +2052,167 @@ function simTag(c){const p=SIMSTATE?.pos?.some(x=>x.code===c), o=(SIM.orders||[]
     sdoc.onSnapshot(sn=>{const d=sn.exists?sn.data():null;SIM=d&&Array.isArray(d.orders)?d:{orders:[]};sLoaded=true;renderSim()},()=>{$('sMsg')&&($('sMsg').textContent='模擬交易資料讀取失敗')});
   } else {sLocal=true;try{SIM=JSON.parse(localStorage.getItem('dash_sim')||'{"orders":[]}')}catch(e){SIM={orders:[]}}sLoaded=true}})();
 
+// ---- 真實交易紀錄（存在 db real/book；每筆都是已成交的單，依先進先出結算） ----
+let REAL={cap:1e6,disc:1,trades:[]}, rdoc=null, rLoaded=false, RV='all', rEdit=null, rCatSel='long', REALSTATE=null;
+try{RV=localStorage.getItem('dash_rv')||'all'}catch(e){}
+function realCodes(){return [...new Set((REALSTATE?.pos||[]).map(p=>p.code))]}
+function realSave(){
+  REAL.updated=new Date().toISOString();
+  if(rdoc)rdoc.set(REAL).catch(()=>{$('rMsg').textContent='真實交易儲存失敗，稍後再試'});
+  else try{localStorage.setItem('dash_real',JSON.stringify(REAL))}catch(e){}
+  if(typeof wSave==='function'&&wLoaded)wSave();
+}
+// 單筆費用：手續費（折扣、最低收費、或實際值）、證交稅（當沖 0.15%）、融券手續費
+function realFees(t,disc){
+  const sh=t.odd?t.qty:t.qty*1000, amt=t.px*sh, sell=t.act==='sell'||t.act==='short';
+  const fee=t.fee!=null&&t.fee!==''?+t.fee:Math.max(t.odd?1:20,Math.floor(amt*SIMR.fee*(disc||1)));
+  const tax=sell?Math.round(amt*(t.dt?0.0015:SIMR.tax)):0, sf=t.act==='short'&&!t.dt?Math.round(amt*SIMR.sf):0;
+  return {sh,amt,fee,tax,sf}}
+function realRun(trades){
+  const T=(trades||REAL.trades||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.ts||0)-(b.ts||0));
+  const pos={}, done=[], err=[]; const key=(c,dir,t)=>c+'|'+dir+'|'+t;
+  for(const t of T){
+    const F=realFees(t,REAL.disc), isIn=t.act==='buy'||t.act==='short';
+    if(isIn){const dir=t.act==='buy'?'L':'S', ty=t.act==='short'?'ss':t.type, k=key(t.code,dir,ty);
+      const P=pos[k]||(pos[k]={code:t.code,dir,type:ty,cat:t.cat,lots:[],d0:t.d,notes:[]});
+      if(t.note&&!P.notes.includes(t.note))P.notes.push(t.note);
+      if(dir==='L'){const sr=ty==='mg'?selfRatio(t.code):1;P.lots.push({sh:F.sh,px:t.px,d:t.d,cost:F.amt+F.fee,self:F.amt*sr+F.fee,loan:F.amt*(1-sr)})}
+      else P.lots.push({sh:F.sh,px:t.px,d:t.d,amt:F.amt,costs:F.fee+F.tax+F.sf,self:t.dt?F.amt:F.amt*SIMR.sm});
+      continue}
+    const dir=t.act==='sell'?'L':'S', ty=t.act==='cover'?'ss':t.type, P=pos[key(t.code,dir,ty)];
+    const have=P?P.lots.reduce((a,l)=>a+l.sh,0):0;
+    if(have<F.sh){err.push(t.id);if(!have)continue}
+    let left=Math.min(F.sh,have), pnl=0,self=0,ent=0,n=0; const ratio=left/F.sh;
+    // 這筆出場的費用依實際對到的股數分攤
+    const outCost=(F.fee+F.tax+F.sf)*ratio;
+    while(left>0&&P.lots.length){const l=P.lots[0], s=Math.min(left,l.sh), f=s/l.sh, w=s/(F.sh*ratio);
+      if(dir==='L'){const intr=l.loan*f*SIMR.mi*dDays(l.d,t.d)/365; pnl+=t.px*s-outCost*w-l.cost*f-intr}
+      else pnl+=l.amt*f-l.costs*f-(t.px*s+outCost*w);
+      self+=l.self*f; ent+=l.px*s; n+=s;
+      if(s===l.sh)P.lots.shift(); else{for(const k of ['cost','self','loan','amt','costs'])if(l[k]!=null)l[k]*=1-f; l.sh-=s}
+      left-=s}
+    done.push({oid:t.id,inNote:P.notes.join('／'),outNote:t.note||'',review:t.review||'',code:t.code,dir,type:ty,cat:P.cat,d:t.d,d0:P.d0,sh:n,ep:ent/n,xp:t.px,pnl,ret:self?pnl/self*100:0,dt:!!t.dt});
+    if(!P.lots.length)delete pos[key(t.code,dir,ty)]}
+  const P=Object.values(pos).map(p=>{const bs=simBars(p.code), last=bs[bs.length-1], cur=last?.c, sh=p.lots.reduce((a,l)=>a+l.sh,0);
+    let un=null; const self=p.lots.reduce((a,l)=>a+l.self,0), avg=p.lots.reduce((a,l)=>a+l.px*l.sh,0)/sh;
+    if(cur!=null){const today=last.d;
+      un=p.dir==='L'?p.lots.reduce((a,l)=>a+cur*l.sh*(1-SIMR.fee*(REAL.disc||1)-SIMR.tax)-l.cost-l.loan*SIMR.mi*dDays(l.d,today)/365,0)
+                    :p.lots.reduce((a,l)=>a+l.amt-l.costs-cur*l.sh*(1+SIMR.fee*(REAL.disc||1)),0)}
+    return {...p,sh,avg,cur,un,self,ret:un!=null&&self?un/self*100:null,days:last?dDays(p.d0,last.d):0}});
+  return {pos:P,done,err}}
+function realRender(){
+  if(!DATA||!$('realStats'))return;
+  const T=REALSTATE=realRun();
+  $('rCap').value=Math.round((REAL.cap||1e6)/1e4); $('rDisc').value=+((REAL.disc||1)*10).toFixed(2);
+  const cap=REAL.cap||1e6;
+  // 績效統計
+  $('realTabs').innerHTML=[['all','全部'],['disp','處置股'],['long','多'],['short','空']].map(([k,l])=>`<button type="button" class="segb${k==='long'?' u':k==='short'?' d':''}" data-rv="${k}" aria-pressed="${RV===k}">${l}</button>`).join('');
+  const st=cat=>{const D=T.done.filter(x=>cat==='all'||x.cat===cat), P=T.pos.filter(x=>cat==='all'||x.cat===cat), w=D.filter(x=>x.pnl>0), l=D.filter(x=>x.pnl<=0), avg=a=>a.length?a.reduce((s,x)=>s+x.ret,0)/a.length:null;
+    return {D,n:D.length,win:w.length,wr:D.length?w.length/D.length*100:null,aw:avg(w),al:avg(l),pnl:D.reduce((s,x)=>s+x.pnl,0),un:P.reduce((s,x)=>s+(x.un||0),0),self:P.reduce((s,x)=>s+x.self,0)}};
+  const S=st(RV), A=st('all'), sub=(a,nm)=>{const w=a.filter(x=>x.pnl>0).length;return a.length?`${nm} ${w}/${a.length}（${(w/a.length*100).toFixed(0)}%）`:`${nm} —`};
+  $('realStats').innerHTML=`<div class="kgrid">
+    <div class="kbox"><div class="mu">勝率</div><div class="sbig">${S.wr==null?'—':S.wr.toFixed(1)+'%'}</div><div class="mu">${S.win} 勝 / ${S.n} 筆・${sub(S.D.filter(x=>x.dir==='L'),'多單')}・${sub(S.D.filter(x=>x.dir==='S'),'空單')}・${sub(S.D.filter(x=>x.dt),'當沖')}</div></div>
+    <div class="kbox"><div class="mu">平均獲利／平均虧損</div><div class="sbig">${pctv(S.aw)} ／ ${pctv(S.al)}</div><div class="mu">以自己出的錢計算</div></div>
+    <div class="kbox"><div class="mu">已實現損益</div><div class="sbig">${yuan(S.pnl)} 元</div><div class="mu">持股未實現 ${yuan(S.un)} 元</div></div>
+    ${RV==='all'?`<div class="kbox"><div class="mu">總報酬率（本金 ${Math.round(cap/1e4).toLocaleString()} 萬）</div><div class="sbig">${pctv(S.pnl/cap*100)}</div><div class="mu">含未實現 ${pctv((S.pnl+S.un)/cap*100)}・可用資金 ${Math.round(cap+A.pnl-A.self).toLocaleString()} 元</div></div>`:''}
+  </div>`;
+  const D=S.D.slice().reverse();
+  $('realDone').innerHTML=D.length?`<table><thead><tr><th class="l">出場日</th><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>數量</th><th>進場均價</th><th>出場價</th><th>損益(元)</th><th>報酬%</th><th>持有天數</th><th class="l">交易理由</th><th class="l">檢討</th></tr></thead><tbody>${
+    D.map(x=>`<tr><td class="l">${md8s(x.d)}</td><td class="l">${nameBtn({code:x.code,name:nameOf(x.code)||x.code})}</td><td class="l">${SCL[x.cat]||''}</td><td class="l">${x.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(x.dir,x.type)}${x.dt?'・當沖':''}</td><td>${shTxt(x.sh)}</td><td>${num(x.ep,2)}</td><td>${num(x.xp,2)}</td><td>${yuan(x.pnl)}</td><td>${pctv(x.ret)}</td><td>${dDays(x.d0,x.d)}</td><td class="simtxt">${x.inNote?`<div><span class="lb">進</span>${esc(x.inNote)}</div>`:''}${x.outNote?`<div><span class="lb">出</span>${esc(x.outNote)}</div>`:''}</td><td class="simtxt srv">${x.review?`<div>${esc(x.review)}</div><button type="button" class="wdm" data-rrv="${x.oid}">修改檢討</button>`:`<button type="button" class="wdm go" data-rrv="${x.oid}">寫檢討</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">還沒有平倉紀錄。</p>';
+  // 持股（記錄頁全部；未實現頁全部＋分類小計）
+  const posT=P=>{if(!P.length)return '<p class="empty">目前沒有持有部位。</p>';
+    const un=P.reduce((a,x)=>a+(x.un||0),0), sf=P.reduce((a,x)=>a+x.self,0);
+    return `<table><thead><tr><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>數量</th><th>成本均價</th><th>現價</th><th>未實現損益(元)</th><th>報酬%</th><th>自備款</th><th>持有天數</th><th class="l">進場理由</th></tr></thead><tbody>${
+      P.map(p=>`<tr><td class="l">${nameBtn({code:p.code,name:nameOf(p.code)||p.code})}</td><td class="l">${SCL[p.cat]||''}</td><td class="l">${p.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(p.dir,p.type)}</td><td>${shTxt(p.sh)}</td><td>${num(p.avg,2)}</td><td>${num(p.cur,2)}</td><td>${yuan(p.un)}</td><td>${pctv(p.ret)}</td><td>${Math.round(p.self).toLocaleString()}</td><td>${p.days}</td><td class="simtxt">${esc((p.notes||[]).join('／'))}</td></tr>`).join('')}
+      <tr class="simsum"><td class="l" colspan="6"><b>合計 ${P.length} 檔</b></td><td>${yuan(un)}</td><td>${pctv(sf?un/sf*100:null)}</td><td>${Math.round(sf).toLocaleString()}</td><td></td><td></td></tr></tbody></table>`};
+  $('realPos').innerHTML=posT(T.pos); $('realHold').innerHTML=posT(T.pos);
+  { const g=k=>T.pos.filter(x=>k==='all'||x.cat===k), u=a=>a.reduce((s,x)=>s+(x.un||0),0), f=a=>a.reduce((s,x)=>s+x.self,0);
+    $('realUSum').innerHTML=`<div class="kgrid">${[['all','全部'],['disp','處置股'],['long','多'],['short','空']].map(([k,l])=>{const a=g(k),un=u(a),sf=f(a);
+      return `<div class="kbox"><div class="mu">${l}（${a.length} 檔）</div><div class="sbig">${yuan(un)} 元</div><div class="mu">報酬 ${pctv(sf?un/sf*100:null)}・自備款 ${Math.round(sf).toLocaleString()}</div></div>`}).join('')}</div>`; }
+  // 成交紀錄
+  const L=(REAL.trades||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.ts||0)-(a.ts||0));
+  $('realList').innerHTML=L.length?`<table><thead><tr><th class="l">成交日</th><th class="l">股票</th><th class="l">動作</th><th class="l">方式</th><th>成交價</th><th>數量</th><th>成交金額</th><th>手續費</th><th>證交稅</th><th class="l">分類</th><th class="l">交易理由</th><th class="l"></th></tr></thead><tbody>${
+    L.map(t=>{const F=realFees(t,REAL.disc);return `<tr><td class="l">${md8s(t.d)}</td><td class="l">${nameBtn({code:t.code,name:nameOf(t.code)||t.name||t.code})}</td><td class="l"><b class="${t.act==='buy'||t.act==='cover'?'up':'dn'}">${SACT[t.act]}</b>${t.dt?'・當沖':''}</td><td class="l">${t.act==='short'||t.act==='cover'?'融券':t.type==='mg'?'融資':'現股'}</td><td>${num(t.px,2)}</td><td>${t.odd?t.qty+' 股':t.qty+' 張'}</td><td>${Math.round(F.amt).toLocaleString()}</td><td>${F.fee.toLocaleString()}${t.fee!=null&&t.fee!==''?'<span class="mu">（實際）</span>':''}</td><td>${(F.tax+F.sf).toLocaleString()}</td><td class="l">${t.act==='buy'||t.act==='short'?SCL[t.cat]||'':'<span class="mu">沿用部位</span>'}</td><td class="simtxt">${esc(t.note||'')}</td><td class="l" style="white-space:nowrap"><button type="button" class="wdm" data-redit="${t.id}">修改</button> <button type="button" class="wdm" data-rdel="${t.id}">刪除</button></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">還沒有成交紀錄。</p>';
+  realFormSync();
+}
+function realCost(){
+  const px=+$('rPx').value, n=Math.round(+$('rQty').value); if(!(px>0)||!(n>=1)){$('rCost').innerHTML='';return}
+  const a=$('rAct').value, t={act:a,odd:$('rUnit').value==='odd',qty:n,px,dt:$('rDt').value==='1',fee:$('rFee').value===''?null:+$('rFee').value};
+  const F=realFees(t,REAL.disc), sell=a==='sell'||a==='short', cost=F.fee+F.tax+F.sf, net=sell?F.amt-cost:F.amt+cost, yy=v=>Math.round(v).toLocaleString();
+  const c=findCode($('rCode').value||''), mg=a==='buy'&&$('rType').value==='mg', sr=mg?selfRatio(c):1;
+  $('rCost').innerHTML=`成交金額 <b>${yy(F.amt)}</b> 元（${t.odd?F.sh+' 股':n+' 張＝'+F.sh.toLocaleString()+' 股'} × ${px}）<br>
+    手續費 <b>${yy(F.fee)}</b>${t.fee!=null?'（實際）':`（${+((REAL.disc||1)*10).toFixed(2)} 折）`}${sell?`・證交稅 <b>${yy(F.tax)}</b>${t.dt?'（當沖 0.15%）':''}`:''}${F.sf?`・融券手續費 <b>${yy(F.sf)}</b>`:''}・交易成本合計 <b>${yy(cost)}</b> 元<br>
+    ${sell?`實際收到約 <b>${yy(net)}</b> 元・每股淨額 <b>${(net/F.sh).toFixed(2)}</b>`:`實際付出約 <b>${yy(net)}</b> 元・含費用每股成本 <b>${(net/F.sh).toFixed(2)}</b>`}${mg?`・融資自備約 <b>${yy(F.amt*sr+F.fee)}</b> 元`:''}`}
+function realFormSync(){
+  const a=$('rAct').value, out=a==='sell'||a==='cover', odd=$('rUnit').value==='odd';
+  $('rQtyLab').textContent=odd?'股數（1～999）':'張數';
+  if(odd)$('rType').value='cash'; $('rType').querySelector('[value=mg]').disabled=odd;
+  $('rTypeL').hidden=a==='short'||a==='cover'; $('rCatL').hidden=out;
+  $('rCat').querySelectorAll('[data-rc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rc===rCatSel));
+  document.querySelectorAll('#realForm .sbg').forEach(g=>{const sel=$(g.dataset.for);g.querySelectorAll('button').forEach(b=>{const o=sel.querySelector(`option[value="${b.dataset.v}"]`);b.disabled=!!o?.disabled;b.setAttribute('aria-pressed',sel.value===b.dataset.v)})});
+  realCost()}
+document.querySelectorAll('#realForm select').forEach(sel=>{sel.classList.add('sbsel');
+  const g=document.createElement('span');g.className='sbg';g.setAttribute('role','group');g.dataset.for=sel.id;
+  g.innerHTML=[...sel.options].map(o=>`<button type="button" data-v="${o.value}">${o.textContent}</button>`).join('');
+  sel.after(g);
+  g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;sel.value=b.dataset.v;
+    if(sel.id==='rAct'){if(b.dataset.v==='buy'&&rCatSel==='short')rCatSel='long';if(b.dataset.v==='short'&&rCatSel==='long')rCatSel='short'}
+    realFormSync()})});
+['rPx','rQty','rCode','rFee'].forEach(id=>$(id)?.addEventListener('input',realCost));
+const rToday=()=>{const d=twToday();return `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`};
+if($('rDate'))$('rDate').value=rToday();
+$('rCat')?.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;rCatSel=b.dataset.rc;realFormSync()});
+$('realTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;RV=b.dataset.rv;try{localStorage.setItem('dash_rv',RV)}catch(x){}realRender()});
+const rSetSave=()=>{const c=+$('rCap').value, d=+$('rDisc').value; if(!(c>0)||!(d>0&&d<=10)){$('rSetMsg').textContent='本金要大於 0，折扣在 0.1～10 之間';return}
+  REAL.cap=c*1e4; REAL.disc=d/10; $('rSetMsg').textContent='已儲存設定'; realSave(); realRender()};
+$('rCap')?.addEventListener('change',rSetSave); $('rDisc')?.addEventListener('change',rSetSave);
+const rReset=()=>{rEdit=null;$('rGo').textContent='記錄成交';$('rEditX').hidden=true;$('realForm').reset();$('rDate').value=rToday();rCatSel='long';realFormSync()};
+$('rEditX')?.addEventListener('click',rReset);
+$('realForm')?.addEventListener('submit',e=>{e.preventDefault();
+  const c=findCode($('rCode').value||''), a=$('rAct').value, px=+$('rPx').value, qty=Math.round(+$('rQty').value), odd=$('rUnit').value==='odd';
+  const d=($('rDate').value||'').replace(/-/g,''), note=($('rNote').value||'').trim(), fee=$('rFee').value===''?null:Math.round(+$('rFee').value);
+  if(!c||!DATA?.kline?.[c]){$('rMsg').textContent='找不到這檔股票（目前只能選有 K 線資料的股票）';return}
+  if(!/^\d{8}$/.test(d)||d>twToday()){$('rMsg').textContent='請選成交日期（不能是未來）';return}
+  if(!(px>0)){$('rMsg').textContent='請輸入成交價';return}
+  if(!(qty>=1)||(odd&&qty>999)){$('rMsg').textContent=odd?'零股 1～999 股':'張數至少 1 張';return}
+  if(odd&&(a==='short'||a==='cover')){$('rMsg').textContent='零股不能信用交易，不能放空／回補';return}
+  if(!note){$('rNote').classList.add('need');$('rMsg').textContent='請先寫下交易理由才能記錄';$('rNote').focus();return}
+  $('rNote').classList.remove('need');
+  const old=rEdit?REAL.trades.find(x=>x.id===rEdit):null;
+  const t={id:rEdit||('r'+Date.now().toString(36)),ts:old?.ts||Date.now(),d,code:c,name:nameOf(c),act:a,type:a==='short'||a==='cover'?'ss':(odd?'cash':$('rType').value),odd,px:Math.round(px*100)/100,qty,cat:a==='buy'||a==='short'?rCatSel:'',dt:$('rDt').value==='1',fee,note,review:old?.review||''};
+  const next=rEdit?REAL.trades.map(x=>x.id===rEdit?t:x):[...(REAL.trades||[]),t];
+  const chk=realRun(next); if(chk.err.length){$('rMsg').textContent='賣出／回補的數量超過當時的持股（或找不到對應的買進、放空紀錄），請先補記進場紀錄';return}
+  REAL.trades=next; $('rMsg').textContent=`${rEdit?'已修改':'已記錄'}：${md8s(d)} ${nameOf(c)} ${SACT[a]}${t.dt?'（當沖）':''} ${t.px} 元 ${qty} ${odd?'股':'張'}`;
+  rReset(); $('rNote').value=''; realSave(); realRender()});
+$('realList')?.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-redit]'), dl=e.target.closest('[data-rdel]');
+  if(ed){const t=REAL.trades.find(x=>x.id===ed.dataset.redit);if(!t)return;rEdit=t.id;
+    $('rDate').value=`${t.d.slice(0,4)}-${t.d.slice(4,6)}-${t.d.slice(6)}`;$('rCode').value=t.code;$('rAct').value=t.act;if(t.type!=='ss')$('rType').value=t.type;
+    $('rPx').value=t.px;$('rUnit').value=t.odd?'odd':'lot';$('rQty').value=t.qty;$('rDt').value=t.dt?'1':'0';$('rFee').value=t.fee??'';$('rNote').value=t.note||'';if(t.cat)rCatSel=t.cat;
+    $('rGo').textContent='儲存修改';$('rEditX').hidden=false;realFormSync();$('realForm').scrollIntoView({block:'center'});return}
+  if(dl){if(!dl.classList.contains('arm')){dl.classList.add('arm','go');dl.textContent='確定刪除';return}
+    const next=REAL.trades.filter(x=>x.id!==dl.dataset.rdel), chk=realRun(next);
+    if(chk.err.length){$('rMsg').textContent='刪掉這筆後，後面的賣出／回補會對不到持股，請先刪除或修改後面的出場紀錄';realRender();return}
+    REAL.trades=next;$('rMsg').textContent='已刪除一筆成交紀錄';realSave();realRender()}});
+$('realDone')?.addEventListener('click',e=>{
+  const w=e.target.closest('[data-rrv]'), sv=e.target.closest('[data-rrvsave]'), cx=e.target.closest('[data-rrvx]');
+  if(w){const t=REAL.trades.find(x=>x.id===w.dataset.rrv);if(!t)return;const td=w.closest('td');
+    td.innerHTML=`<textarea maxlength="1000" placeholder="結果跟預期一樣嗎？進出場時機、停損、部位大小有沒有要改的？">${esc(t.review||'')}</textarea><div class="row"><button type="button" class="wdm go" data-rrvsave="${t.id}">儲存</button><button type="button" class="wdm" data-rrvx>取消</button></div>`;
+    td.querySelector('textarea').focus();return}
+  if(sv){const t=REAL.trades.find(x=>x.id===sv.dataset.rrvsave);if(!t)return;t.review=(sv.closest('td').querySelector('textarea').value||'').trim();realSave();realRender();return}
+  if(cx)realRender()});
+(async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(db){rdoc=db.doc('real/book');
+    rdoc.onSnapshot(sn=>{const d=sn.exists?sn.data():null;REAL=d&&Array.isArray(d.trades)?d:{cap:1e6,disc:1,trades:[]};rLoaded=true;realRender()},()=>{$('rMsg')&&($('rMsg').textContent='真實交易資料讀取失敗')});
+  } else {try{REAL=JSON.parse(localStorage.getItem('dash_real')||'null')||{cap:1e6,disc:1,trades:[]}}catch(e){}rLoaded=true}})();
+
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   DATA=j;
   if(!DATA.days?.length){$('upd').textContent='還沒有資料';return}
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':d.partial?'・融資晚上更新':''}</small></button>`}).join('');
-  route(); renderW(); renderSim(); $('calibLi').outerHTML=calibHTML(); drawSide();
+  route(); renderW(); renderSim(); realRender(); $('calibLi').outerHTML=calibHTML(); drawSide();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>
