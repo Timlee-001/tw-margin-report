@@ -133,6 +133,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 #simcard .sbg button:disabled{opacity:.35;cursor:not-allowed}
 #simcard .sbg button:focus-visible{outline:2px solid var(--accent)}
 .smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
+#simUSum .kgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
@@ -376,7 +377,7 @@ details.info .ibox p{margin:4px 0}
 </section>
 </div>
 <div class="bigcard folded" id="simcard">
-<nav class="ptabs" id="ptabsSim" role="tablist" aria-label="模擬交易"><button class="ptab" data-p="simo">下單</button><button class="ptab" data-p="sims">績效統計</button></nav>
+<nav class="ptabs" id="ptabsSim" role="tablist" aria-label="模擬交易"><button class="ptab" data-p="simo">下單</button><button class="ptab" data-p="sims">績效統計</button><button class="ptab" data-p="simu">未實現損益</button></nav>
 <section class="panel" data-p="simo" data-g="sim" style="padding-top:14px"><h2>模擬交易・下單</h2>
   <p class="hint">前一天先掛單，從下一個交易日開始用每天的最高、最低價判斷有沒有成交（盤中先標「盤中已達價」，收盤後正式成交）。本金 100 萬，含手續費、證交稅、融資利息、融券手續費。勝率與損益統計在「績效統計」。</p>
   
@@ -406,10 +407,14 @@ details.info .ibox p{margin:4px 0}
     <li>未模擬：融資維持率與追繳、融券強制回補、處置股預收款限制、手續費最低收費。</li>
   </ul></details>
 </section>
+<section class="panel" data-p="simu" data-g="sim" style="padding-top:14px"><h2>模擬交易・未實現損益</h2>
+  <p class="smsg" style="color:var(--mute);font-weight:400">假設用現價全部賣出（空單全部回補），已扣賣出時的手續費、證交稅與到今天為止的融資利息。</p>
+  <div class="simstats" id="simUSum"></div>
+  <div class="scroll" id="simHold"></div>
+</section>
 <section class="panel" data-p="sims" data-g="sim" style="padding-top:14px"><h2>模擬交易・績效統計</h2>
   <div class="seg wcat" role="group" aria-label="分類" id="simTabs"></div>
   <div class="simstats" id="simStats"></div>
-  <h3 class="simh">持股中・未實現損益</h3><div class="scroll" id="simHold"></div>
   <h3 class="simh">已平倉</h3><div class="scroll" id="simDone"></div>
 </section>
 </div>
@@ -1593,7 +1598,7 @@ $('ptabsIntra').addEventListener('click',e=>{const b=e.target.closest('.ptab');i
 {let pi='ivol';try{pi=localStorage.getItem('dash_pi')||'ivol'}catch(e){} showP(pi)}
 $('ptabsSq').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
 $('ptabsSim').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b)showP(b.dataset.p)});
-{let pm='simo';try{pm=localStorage.getItem('dash_psim')||'simo'}catch(e){} showP(pm==='sims'?'sims':'simo')}
+{let pm='simo';try{pm=localStorage.getItem('dash_psim')||'simo'}catch(e){} showP(['sims','simu'].includes(pm)?pm:'simo')}
 {let pq='sqnew';try{pq=localStorage.getItem('dash_psq')||'sqnew'}catch(e){} if(pq!=='sqhold')pq='sqnew'; showP(pq)}
 $('ptabsDisp').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;
   if(b.classList.contains('pair')&&b.getAttribute('aria-selected')==='true')showP(b.dataset.p===b.dataset.a?b.dataset.b:b.dataset.a); else showP(b.dataset.p)});
@@ -1707,7 +1712,7 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
-  ['模擬交易',[['simo','下單','simcard',['simo']],['sims','績效統計','simcard',['sims']]]],
+  ['模擬交易',[['simo','下單','simcard',['simo']],['sims','績效統計','simcard',['sims']],['simu','未實現損益','simcard',['simu']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
@@ -1880,7 +1885,10 @@ function renderSim(){
     P.map(p=>`<tr><td class="l">${nameBtn({code:p.code,name:nameOf(p.code)||p.code})}</td><td class="l">${SCL[p.cat]||''}</td><td class="l">${p.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(p.dir,p.type)}</td><td>${shTxt(p.sh)}</td><td>${num(p.avg,2)}</td><td>${num(p.cur,2)}</td><td>${yuan(p.un)}</td><td>${pctv(p.ret)}</td><td>${Math.round(p.self).toLocaleString()}</td><td>${p.days}</td></tr>`).join('')}
     <tr class="simsum"><td class="l" colspan="6"><b>合計 ${P.length} 檔</b><span class="mu">（已扣賣出時的手續費、證交稅與融資利息）</span></td><td>${yuan(un)}</td><td>${pctv(sf?un/sf*100:null)}</td><td>${Math.round(sf).toLocaleString()}</td><td></td></tr></tbody></table>`};
   $('simPos').innerHTML=posT(T.pos);
-  $('simHold').innerHTML=posT(T.pos.filter(x=>SV==='all'||x.cat===SV));
+  $('simHold').innerHTML=posT(T.pos);
+  { const g=k=>T.pos.filter(x=>k==='all'||x.cat===k), u=a=>a.reduce((s,x)=>s+(x.un||0),0), f=a=>a.reduce((s,x)=>s+x.self,0);
+    $('simUSum').innerHTML=`<div class="kgrid">${[['all','全部'],['disp','處置股'],['long','多'],['short','空']].map(([k,l])=>{const a=g(k),un=u(a),sf=f(a);
+      return `<div class="kbox"><div class="mu">${l}（${a.length} 檔）</div><div class="sbig">${yuan(un)} 元</div><div class="mu">報酬 ${pctv(sf?un/sf*100:null)}・自備款 ${Math.round(sf).toLocaleString()}</div></div>`}).join('')}</div>`; }
   const O=(SIM.orders||[]).filter(o=>o.st==='open'&&!o.fill);
   const lastD=DATA.days?.[0]?.date||'';
   $('simOrd').innerHTML=O.length?`<table><thead><tr><th class="l">股票</th><th class="l">動作</th><th class="l">單別</th><th class="l">方式</th><th>價格</th><th>數量</th><th class="l">分類</th><th class="l">下單日</th><th class="l">狀態</th><th class="l"></th></tr></thead><tbody>${
