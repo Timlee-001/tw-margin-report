@@ -125,6 +125,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .seg{display:none;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane);vertical-align:middle}
 .seg.wcat{display:inline-flex;margin:4px 0 10px}
 .seg.mper{display:inline-flex;margin:2px 0 8px}
+tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{background:#eceeed;color:#6b7774}
 .wcat .segb{white-space:nowrap}
 @media (max-width:600px){.wcat .segb{padding:6px 11px;font-size:15px}}
 .wsel{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--pane)}
@@ -569,12 +570,12 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <h3 id="iwHead" class="up" style="margin:6px 0">認購熱度前 20 名</h3><div class="scroll" id="iwT"></div></section>
 <section class="panel" data-p="iabup" data-g="intra"><h2 class="up"><span class="t0">盤中異動・突然上漲</span><span class="seg" role="group"><button type="button" class="segb u" data-to="iabup" aria-pressed="true">突然上漲</button><button type="button" class="segb d" data-to="iabdn" aria-pressed="false">突然下跌</button></span></h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
-  <p class="hint">今天漲得比平常激烈很多、衝出前 5 日高點、而且有量的股票・點欄位名稱可排序</p>
+  <p class="hint">今天漲得比平常激烈很多、衝出前 5 日高點、而且有量的股票・今天出現過的都會留著，之後不再符合的標「已不符合」、排在後面・點欄位名稱可排序</p>
   <p class="legend">三個條件都要符合：① <b>波動倍數</b>＝|今日漲跌%| ÷ 前 10 日平均真實波幅（ATR%，每天最高最低或與前一天收盤的最大差距 ÷ 前一天收盤，取 10 天平均）≥ 2 倍；②上漲要<b>突破前 5 日最高價</b>、下跌要<b>跌破前 5 日最低價</b>（同時突破前 10 日的打 ✓）；③<b>均量比</b>＝預估全日量 ÷ 前 5 日均量 ≥ 1.5 倍。範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元。依波動倍數排序，各列前 30 名。<b>連續上榜</b>＝今天算第 1 天，往前每個交易日收盤時也符合同一邊條件就加 1（用收盤資料重算）。最近大盤波動大時，個股的 ATR 也大，符合的股票會變少。更新：交易日 09:10、10:00、11:00、12:00、13:00、13:35。</p>
   <div class="scroll" id="iabT_up"></div></section>
 <section class="panel" data-p="iabdn" data-g="intra"><h2 class="dn"><span class="t0">盤中異動・突然下跌</span><span class="seg" role="group"><button type="button" class="segb u" data-to="iabup" aria-pressed="false">突然上漲</button><button type="button" class="segb d" data-to="iabdn" aria-pressed="true">突然下跌</button></span></h2>
   <p class="hint iasof" style="color:var(--blue);font-weight:600"></p>
-  <p class="hint">今天跌得比平常激烈很多、跌破前 5 日低點、而且有量的股票・點欄位名稱可排序</p>
+  <p class="hint">今天跌得比平常激烈很多、跌破前 5 日低點、而且有量的股票・今天出現過的都會留著，之後不再符合的標「已不符合」、排在後面・點欄位名稱可排序</p>
   <p class="legend">三個條件都要符合：① <b>波動倍數</b>＝|今日漲跌%| ÷ 前 10 日平均真實波幅（ATR%，每天最高最低或與前一天收盤的最大差距 ÷ 前一天收盤，取 10 天平均）≥ 2 倍；②上漲要<b>突破前 5 日最高價</b>、下跌要<b>跌破前 5 日最低價</b>（同時突破前 10 日的打 ✓）；③<b>均量比</b>＝預估全日量 ÷ 前 5 日均量 ≥ 1.5 倍。範圍：10 日均量 ≥ 1,000 張、昨收 ≥ 10 元。依波動倍數排序，各列前 30 名。<b>連續上榜</b>＝今天算第 1 天，往前每個交易日收盤時也符合同一邊條件就加 1（用收盤資料重算）。最近大盤波動大時，個股的 ATR 也大，符合的股票會變少。更新：交易日 09:10、10:00、11:00、12:00、13:00、13:35。</p>
   <div class="scroll" id="iabT_dn"></div></section>
 <section class="panel" data-p="idisp" data-g="intra"><h2>處置股累積漲跌</h2>
@@ -877,12 +878,12 @@ function idT(I){
   return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>今日<br>漲跌%</th><th title="現價 ÷ 處置開始前一個交易日收盤 − 1">累積<br>漲跌%</th><th>處置前<br>收盤</th><th>處置起</th><th>處置迄</th><th>第幾天</th><th>剩餘</th><th class="l">次別</th><th class="l">處置原因</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r,1)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.cum)}</b></td><td>${num(r.base,2)}<br><span class="mu" style="font-size:12px">${md8(r.bd)}</span></td><td>${md8(r.start)}</td><td>${md8(r.end)}</td><td>${r.day}</td><td>${r.left}</td><td class="l">${esc(r.measure||'')}</td><td class="l" style="white-space:normal;min-width:10em">${esc(r.cond||'')}</td></tr>`).join('')}</tbody></table>`;
 }
-function iabT(I,side){
+function iabT(I,side){ /* 當日出現過的都保留；已不符合的排在後面、顏色變淡 */
   if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 09:10 起更新）。</p>';
   if(!I.abn)return '<p class="empty">這次更新還沒有盤中異動資料（下一次盤中更新後出現）。</p>';
   const rows=I.abn[side]||[]; if(!rows.length)return `<p class="empty">目前沒有符合條件的突然${side==='up'?'上漲':'下跌'}股票。</p>`;
-  return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th title="|今日漲跌%| ÷ 前 10 日 ATR%">波動倍數<br>(10日)</th><th title="|今日漲跌%| ÷ 前 5 日 ATR%">波動倍數<br>(5日)</th><th title="前 10 日平均真實波幅">ATR%<br>(10日)</th><th title="${side==='up'?'也突破前 10 日最高價':'也跌破前 10 日最低價'}">${side==='up'?'突破':'跌破'}<br>10日</th><th title="預估全日量 ÷ 前 5 日均量">均量比<br>(5日)</th><th>累計量</th><th title="今天算第 1 天">連續<br>上榜</th></tr></thead><tbody>${
-  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${r.lim?`<span class="tg ${side==='up'?'r':'g'}">${side==='up'?'漲停':'跌停'}</span>`:''}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pct)}</b></td><td><b>${num(r.x10,2)}×</b></td><td>${r.x5==null?'—':num(r.x5,2)+'×'}</td><td>${num(r.atr,2)}</td><td>${r.b10?'✓':''}</td><td>${num(r.vr,2)}×</td><td>${num(r.vol,0)}</td><td>${r.st==null?'—':r.st>=3?`<b class="${side==='up'?'up':'dn'}">${r.st}</b>`:r.st}</td></tr>`).join('')}</tbody></table>`;
+  return `<table><thead><tr><th class="l">股票</th><th>現價</th><th>漲跌%</th><th title="|今日漲跌%| ÷ 前 10 日 ATR%">波動倍數<br>(10日)</th><th title="|今日漲跌%| ÷ 前 5 日 ATR%">波動倍數<br>(5日)</th><th title="前 10 日平均真實波幅">ATR%<br>(10日)</th><th title="${side==='up'?'也突破前 10 日最高價':'也跌破前 10 日最低價'}">${side==='up'?'突破':'跌破'}<br>10日</th><th title="預估全日量 ÷ 前 5 日均量">均量比<br>(5日)</th><th>累計量</th><th title="今天算第 1 天">連續<br>上榜</th><th title="今天第一次出現在名單的更新時間">首次<br>出現</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}${r.now===false?' abgone':''}"><td class="l">${nameBtn(r)}${r.now===false?`<span class="tg" title="${r.t1?r.t1+' 之後':'這次'}不再符合條件，保留顯示">已不符合</span>`:''}${r.lim?`<span class="tg ${side==='up'?'r':'g'}">${side==='up'?'漲停':'跌停'}</span>`:''}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pct)}</b></td><td><b>${num(r.x10,2)}×</b></td><td>${r.x5==null?'—':num(r.x5,2)+'×'}</td><td>${num(r.atr,2)}</td><td>${r.b10?'✓':''}</td><td>${num(r.vr,2)}×</td><td>${num(r.vol,0)}</td><td>${r.st==null?'—':r.st>=3?`<b class="${side==='up'?'up':'dn'}">${r.st}</b>`:r.st}</td><td>${r.t0||'—'}</td></tr>`).join('')}</tbody></table>`;
 }
 function renderIntra(day){
   {const I=day.intra; for(const k of ['up','dn']){$('iabT_'+k).innerHTML=iabT(I,k)} $('c_iabup').textContent=I?.abn?I.abn.up.length:''; $('c_iabdn').textContent=I?.abn?I.abn.dn.length:'';}

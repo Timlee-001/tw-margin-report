@@ -253,6 +253,41 @@ def warrant_heat(sess, prev, stockq, names):
                 total_call=tc, total_put=tp, n=len(q))
 
 
+def abn_keep(abn, old, q, hm, uni=None):
+    """把今天前幾次更新出現過、這次已不符合的異動股留在名單後面。
+    每檔加 t0＝第一次出現時間、t1＝最後一次符合時間、now＝這次是否仍符合。"""
+    if abn is None:
+        return None
+    prev = old.get("abn") or {}
+    out = {}
+    for k in ("up", "dn"):
+        po = {r["code"]: r for r in prev.get(k) or []}
+        # 舊版只記代號（abn_seen）的也補回來（只有名稱與最新價）
+        for c in (old.get("abn_seen") or {}).get(k) or []:
+            if c not in po and uni and c in uni:
+                po[c] = dict(code=c, name=uni[c]["name"], mkt=uni[c].get("mkt", ""))
+        cur = []
+        for r in abn.get(k) or []:
+            o = po.get(r["code"]) or {}
+            cur.append(dict(r, t0=o.get("t0") or hm, t1=hm, now=True))
+        have = {r["code"] for r in cur}
+        gone = []
+        for c, o in po.items():
+            if c in have:
+                continue
+            o = dict(o, now=False)
+            x = q.get(c)
+            if x and x.get("z") and x.get("y"):
+                o["close"], o["pct"] = round(x["z"], 2), round((x["z"] / x["y"] - 1) * 100, 2)
+                o["lim"] = abs(o["pct"]) >= 9.5
+                if x.get("v"):
+                    o["vol"] = round(x["v"])
+            gone.append(o)
+        gone.sort(key=lambda r: r.get("t0") or "")
+        out[k] = cur + gone
+    return out
+
+
 def disp_track(sess, D, ad, q):
     """處置中股票：從處置開始算的累積漲跌幅（基準＝處置開始前一個交易日收盤）"""
     files = sorted(p for p in (ROOT / "data" / "disposal").glob("2*.json") if p.stem < D)
@@ -367,6 +402,11 @@ def main():
         except Exception:  # noqa: BLE001
             old2 = {}
         vrank, vseen, valert = vol_alerts(vrows, old2, D2)
+        # 盤中異動當日累積：今天出現過的股票都保留在表上（不再符合的標 now=False，價格更新成最新）
+        try:
+            abn = abn_keep(abn, old2 if old2.get("date") == D2 else {}, q, hm, uni)
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
         abn_new = {k: [dict(code=r["code"], name=r["name"], pct=r["pct"], x10=r["x10"])
                        for r in ((abn or {}).get(k) or []) if r["code"] not in seen[k]] for k in ("up", "dn")}
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
