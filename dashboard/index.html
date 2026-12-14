@@ -125,6 +125,17 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .seg{display:none;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane);vertical-align:middle}
 .seg.wcat{display:inline-flex;margin:4px 0 10px}
 .seg.mper{display:inline-flex;margin:2px 0 8px}
+#simcard .wdm[hidden]{display:none}
+.smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
+.simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+.simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
+.simform{align-items:end}.simcat{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.simcat[hidden]{display:none}
+.simbtns{display:flex;gap:8px;align-items:center}
+#simcard .wcb button{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#7a8582;background:#fff}
+#simcard .wcb button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
+#simcard .wdm{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--pane)}
+#simcard .wdm.go{color:#fff;background:var(--up);border-color:var(--up)}
+.simgo{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:6px;vertical-align:middle}
 tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{background:#eceeed;color:#6b7774}
 .wcat .segb{white-space:nowrap}
 @media (max-width:600px){.wcat .segb{padding:6px 11px;font-size:15px}}
@@ -290,7 +301,7 @@ details.info .ibox p{margin:4px 0}
 #ivsub .wtab span,#iwsub .wtab span{font-weight:700}#ivsub .wtab[aria-selected=true] span.up,#iwsub .wtab[aria-selected=true] span.up{color:#FFD9D3}#ivsub .wtab[aria-selected=true] span.dn,#iwsub .wtab[aria-selected=true] span.dn{color:#CFF3DC}
 </style>
 
-<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
+<nav class="secs" id="secs" role="tablist" aria-label="區段"><button type="button" role="tab" data-s="newscard">新聞</button><button type="button" role="tab" data-s="topcard">選股</button><button type="button" role="tab" data-s="simcard">模擬交易</button><button type="button" role="tab" data-s="dispcard">處置</button><button type="button" role="tab" data-s="intracard">盤中</button><button type="button" role="tab" data-s="strongcard">強勢股</button><button type="button" role="tab" data-s="bselcard">布林選股</button><button type="button" role="tab" data-s="sqcard">收斂突破</button><button type="button" role="tab" data-s="thcard">族群熱度</button><button type="button" role="tab" data-s="thhcard">族群排名走勢</button><button type="button" role="tab" data-s="maincard">每日榜單與資料</button><button type="button" role="tab" data-s="cbcard">CB 關鍵時間點</button><button type="button" role="tab" data-s="ycard">高殖利率</button><button type="button" role="tab" data-s="kellycard">凱利公式</button></nav>
 <div class="bigcard" id="newscard"><section class="news" style="padding:12px 0 6px"><h2 style="font-size:19px;font-weight:600;margin:0">盤前新聞摘要</h2><p class="hint" id="nrange"></p><div id="bbBox"></div><div id="newsB"></div></section></div>
 
 <div class="bigcard folded" id="thhcard">
@@ -355,6 +366,37 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
   <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
   <div class="scroll" id="yT"></div>
+</section>
+</div>
+<div class="bigcard folded" id="simcard">
+<section class="panel on" data-g="sim" style="padding-top:14px"><h2>模擬交易</h2>
+  <p class="hint">前一天先掛單，從下一個交易日開始用每天的最高、最低價判斷有沒有成交（盤中先標「盤中已達價」，收盤後正式成交）。本金 100 萬，含手續費、證交稅、融資利息、融券手續費。</p>
+  <div class="seg wcat" role="group" aria-label="分類" id="simTabs"></div>
+  <div class="simstats" id="simStats"></div>
+  <h3 class="simh">下單</h3>
+  <form class="kform simform" id="simForm" autocomplete="off">
+    <label>股票（代號或名稱）<input id="sCode" placeholder="例如 2330 或 台積電"></label>
+    <label>動作<select id="sAct"><option value="buy">買進（做多）</option><option value="sell">賣出（多單出場）</option><option value="short">放空（融券賣出）</option><option value="cover">回補（融券買回）</option></select></label>
+    <label id="sKindL">單別<select id="sKind"><option value="lmt">限價</option><option value="stop">停損</option></select></label>
+    <label id="sTypeL">交易方式<select id="sType"><option value="cash">現股</option><option value="mg">融資</option></select></label>
+    <label>價格<input id="sPx" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>張數<input id="sQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+    <div class="simcat" id="sCatL"><span>分類</span><span class="wcb" id="sCat" role="group" aria-label="分類"><button type="button" data-sc="disp">處置股</button><button type="button" data-sc="long">多</button><button type="button" data-sc="short">空</button></span></div>
+    <div class="simbtns"><button type="submit" class="wadd" id="sGo">送出掛單</button><button type="button" class="wdm" id="sEditX" hidden>取消修改</button></div>
+  </form>
+  <p class="smsg" id="sMsg" aria-live="polite"></p>
+  <h3 class="simh">持有部位</h3><div class="scroll" id="simPos"></div>
+  <h3 class="simh">掛單中</h3><div class="scroll" id="simOrd"></div>
+  <h3 class="simh">已平倉</h3><div class="scroll" id="simDone"></div>
+  <details class="rules" style="margin-top:10px"><summary>成交與費用怎麼算</summary><ul>
+    <li>掛單一直有效，直到成交或取消；從下單後的下一個交易日開始判斷。</li>
+    <li>限價買進／回補：當天最低價要比設定價再低一檔才成交；限價賣出／放空：最高價要比設定價再高一檔才成交。開盤價已經更好時，用開盤價成交。</li>
+    <li>停損賣出：當天最低價 ≤ 停損價就成交；停損回補：最高價 ≥ 停損價就成交。開盤就跳過停損價時，用開盤價（比較差的價格）成交。</li>
+    <li>同一天進場和出場單都被觸發時，假設先進場、後出場（比較保守）。</li>
+    <li>手續費 0.1425%（買賣各一次）、證交稅 0.3%（賣出時）。融資：上市自備 40%、上櫃 50%，借款年利率 6.5% 按天數計。融券：保證金 90%，融券手續費 0.08%。</li>
+    <li>報酬% 以自己出的錢為分母（現股＝全額、融資＝自備款、融券＝保證金）。勝率＝賺錢的出場筆數 ÷ 全部出場筆數。</li>
+    <li>未模擬：融資維持率與追繳、融券強制回補、處置股預收款限制。</li>
+  </ul></details>
 </section>
 </div>
 <div class="bigcard folded" id="kellycard">
@@ -1070,7 +1112,7 @@ function openStock(q){
     const hit=all.find(r=>r.name.includes(q)); if(hit)code=hit.code;
     else{const k=Object.entries(DATA.kline||{}).find(([,v])=>v.n.includes(q)); if(k)code=k[0]}}
   const h=history(code);
-  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button><button type="button" data-wrm hidden>移除</button></span></span><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
+  $('card').innerHTML=`<button class="x" id="x" aria-label="關閉">✕</button><h3>${esc(h.name)} <span class="mu" style="font-size:16px">${esc(code)}</span><span class="wwrap"><button class="wstar" data-c="${esc(code)}" aria-haspopup="true" aria-expanded="false"></button><span class="wmenu" hidden role="group" aria-label="加入自選分類"><button type="button" data-wpick="long">多</button><button type="button" data-wpick="short">空</button><button type="button" data-wpick="obs">觀察</button><button type="button" data-wrm hidden>移除</button></span></span><button class="simgo" data-simgo="${esc(code)}">模擬交易${simTag(code)}</button><button class="qbtn" data-q="${esc(code)}" aria-label="公司簡介" aria-expanded="false">?</button></h3>
   <div class="cinfo" id="cinfo" hidden></div>
   ${dispStatus(code)}
   <div class="sgrid"><div><div class="hh"><span>日期</span><span>最近 5 個交易日的榜單</span><span>處置</span></div><div class="hist">${h.html}</div>
@@ -1081,7 +1123,7 @@ function openStock(q){
   $('card').querySelectorAll('button[data-hn]').forEach(b=>b.addEventListener('click',()=>{const x=$(b.dataset.hn),o=b.getAttribute('aria-expanded')==='true';x.hidden=o;b.setAttribute('aria-expanded',!o);b.textContent=b.textContent.replace(o?'▴':'▾',o?'▾':'▴')}));
 }
 // ---- 自選股（存在 artifact 資料庫 watch/list；無法使用時改存本機） ----
-let WATCH=[], WCAT={}, wdoc=null, wLocal=false, WDM=false, WSEL=new Set();
+let wLoaded=false, WATCH=[], WCAT={}, wdoc=null, wLocal=false, WDM=false, WSEL=new Set();
 const WCL={long:'多',short:'空',obs:'觀察'};
 let WV='all';try{WV=localStorage.getItem('dash_wcat')||'all'}catch(e){}
 // 一檔股票可以同時在多個分類（舊資料是單一字串，自動轉成陣列）
@@ -1089,7 +1131,7 @@ const catsOf=c=>{const v=WCAT[c],a=(Array.isArray(v)?v:[v]).filter(k=>WCL[k]);re
 const inCat=(c,k)=>catsOf(c).includes(k);
 const catTxt=c=>catsOf(c).map(k=>WCL[k]).join('、');
 function wView(){return WATCH.filter(c=>WV==='all'||inCat(c,WV))}
-function wSave(){ if(wdoc) return wdoc.set({codes:WATCH, cat:WCAT, updated:new Date().toISOString()}).catch(e=>{$('wmsg').textContent='儲存失敗：'+(e?.code||'')});
+function wSave(){ if(wdoc){ if(!wLoaded)return; const sc=typeof simCodes==='function'?simCodes():[]; return wdoc.set({wl:WATCH, codes:[...new Set([...WATCH,...sc])], sim:sc, cat:WCAT, updated:new Date().toISOString()}).catch(e=>{$('wmsg').textContent='儲存失敗：'+(e?.code||'')});}
   try{localStorage.setItem('dash_watch',JSON.stringify(WATCH));localStorage.setItem('dash_watchcat',JSON.stringify(WCAT))}catch(e){} }
 function nameOf(c){return DATA?.kline?.[c]?.n || ''}
 function findCode(q){q=q.trim().toUpperCase(); if(!q)return null;
@@ -1186,9 +1228,9 @@ document.body.addEventListener('click',e=>{
 (async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
   if(db){wdoc=db.doc('watch/list');
     const t=setTimeout(()=>{$('wmsg').textContent='自選清單暫時讀不到，稍後再試'},10000);
-    wdoc.onSnapshot(sn=>{clearTimeout(t);const c=sn.exists?sn.data()?.codes:null;WATCH=Array.isArray(c)?c.filter(x=>typeof x==='string').slice(0,200):[];const k=sn.exists?sn.data()?.cat:null;WCAT=k&&typeof k==='object'?k:{};renderWatch()},
+    wdoc.onSnapshot(sn=>{clearTimeout(t);wLoaded=true;const c=sn.exists?(sn.data()?.wl||sn.data()?.codes):null;WATCH=Array.isArray(c)?c.filter(x=>typeof x==='string').slice(0,200):[];const k=sn.exists?sn.data()?.cat:null;WCAT=k&&typeof k==='object'?k:{};renderWatch()},
       ()=>{clearTimeout(t);$('wmsg').textContent='自選清單讀取失敗'});
-  } else {wLocal=true;try{WATCH=JSON.parse(localStorage.getItem('dash_watch')||'[]');WCAT=JSON.parse(localStorage.getItem('dash_watchcat')||'{}')}catch(e){WATCH=[]}
+  } else {wLocal=true;wLoaded=true;try{WATCH=JSON.parse(localStorage.getItem('dash_watch')||'[]');WCAT=JSON.parse(localStorage.getItem('dash_watchcat')||'{}')}catch(e){WATCH=[]}
     $('wmsg').textContent='（目前只存在這台裝置）';renderWatch()}})();
 
 // ---- 公司簡介（Claude 整理，存在 info/<代號>，14 天內直接顯示，超過 14 天點擊時重新整理） ----
@@ -1649,6 +1691,7 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
+  ['模擬交易',[['sim','模擬交易','simcard',[]]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
@@ -1699,13 +1742,190 @@ syncMa(); drawSide();
 const route=()=>{const h=location.hash.replace('#d','');render(h);drawSide();syncMa()};
 window.addEventListener('hashchange',route);
 
+// ---- 模擬交易（掛單存在 db sim/book；成交用每日最高／最低價判斷，正式成交寫回 db） ----
+const SIMR={cap:1e6,fee:0.001425,tax:0.003,mi:0.065,sf:0.0008,sm:0.9};
+const SCL={disp:'處置股',long:'多',short:'空'};
+const SACT={buy:'買進',sell:'賣出',short:'放空',cover:'回補'};
+let SIM={orders:[]}, sdoc=null, sLocal=false, sLoaded=false, SV='all', sEdit=null, sCatSel='long', SIMSTATE=null;
+try{SV=localStorage.getItem('dash_sv')||'all'}catch(e){}
+const tick=p=>p<10?0.01:p<50?0.05:p<100?0.1:p<500?0.5:p<1000?1:5;
+const r2=x=>Math.round(x*100)/100;
+const twToday=()=>{const t=new Date(Date.now()+8*3600e3);return t.toISOString().slice(0,10).replace(/-/g,'')};
+const dDays=(a,b)=>Math.max(0,Math.round((Date.UTC(+b.slice(0,4),+b.slice(4,6)-1,+b.slice(6))-Date.UTC(+a.slice(0,4),+a.slice(4,6)-1,+a.slice(6)))/864e5));
+const md8s=d=>d?`${+d.slice(4,6)}/${+d.slice(6)}`:'';
+function simCodes(){const s=new Set();for(const o of SIM.orders||[])if(o.st==='open'&&!o.fill)s.add(o.code);for(const p of SIMSTATE?.pos||[])s.add(p.code);return [...s]}
+// K 線日期是 MMDD，往回推出完整年份
+function simBars(code){
+  const K=DATA?.kline?.[code]; if(!K)return [];
+  let y=+(DATA.days?.[0]?.date||twToday()).slice(0,4), prev=null; const out=[];
+  for(let i=K.k.length-1;i>=0;i--){const r=K.k[i]; if(prev!=null&&r[0]>prev)y--; prev=r[0];
+    out.unshift({d:y+r[0],o:r[1],h:r[2],l:r[3],c:r[4],live:!!K.live&&i===K.k.length-1})}
+  return out}
+function selfRatio(code){return (DATA?.kline?.[code]?.m==='櫃')?0.5:0.4}
+function simSave(){
+  SIM.updated=new Date().toISOString();
+  if(sdoc)sdoc.set(SIM).catch(()=>{$('sMsg').textContent='模擬交易儲存失敗，稍後再試'});
+  else try{localStorage.setItem('dash_sim',JSON.stringify(SIM))}catch(e){}
+  if(typeof wSave==='function'&&wLoaded)wSave();
+}
+// 重播所有掛單 → 部位、已平倉、掛單狀態
+function simRun(){
+  const orders=(SIM.orders||[]).filter(o=>o.st!=='cancel');
+  const bars={}; for(const c of new Set(orders.map(o=>o.code)))bars[c]=simBars(c);
+  const dates=new Set(); for(const o of orders){if(o.fill)dates.add(o.fill.d); for(const b of bars[o.code])if(b.d>o.at)dates.add(b.d)}
+  const pos={}, done=[], newFill=[], pv={};
+  const key=(c,dir,t)=>c+'|'+dir+'|'+t;
+  const apply=(o,d,px,q)=>{ // 回傳實際成交張數
+    const sh=q*1000;
+    if(o.act==='buy'||o.act==='short'){
+      const dir=o.act==='buy'?'L':'S', t=o.act==='short'?'ss':o.type, k=key(o.code,dir,t);
+      const P=pos[k]||(pos[k]={code:o.code,dir,type:t,cat:o.cat,lots:[],d0:d});
+      if(dir==='L'){const amt=px*sh, fee=amt*SIMR.fee, sr=t==='mg'?selfRatio(o.code):1;
+        P.lots.push({sh,px,d,cost:amt+fee,self:amt*sr+fee,loan:amt*(1-sr)})}
+      else{const amt=px*sh; P.lots.push({sh,px,d,amt,costs:amt*(SIMR.fee+SIMR.tax+SIMR.sf),self:amt*SIMR.sm})}
+      return q}
+    const dir=o.act==='sell'?'L':'S', t=o.act==='cover'?'ss':o.type, P=pos[key(o.code,dir,t)];
+    if(!P||!P.lots.length)return 0;
+    let left=Math.min(sh,P.lots.reduce((a,l)=>a+l.sh,0)); const got=left/1000;
+    let pnl=0,self=0,ent=0,n=0;
+    while(left>0&&P.lots.length){const l=P.lots[0], s=Math.min(left,l.sh), f=s/l.sh;
+      if(dir==='L'){const proc=px*s, cost=proc*(SIMR.fee+SIMR.tax), intr=l.loan*f*SIMR.mi*dDays(l.d,d)/365;
+        pnl+=proc-cost-l.cost*f-intr; self+=l.self*f}
+      else{const buy=px*s+px*s*SIMR.fee; pnl+=l.amt*f-l.costs*f-buy; self+=l.self*f}
+      ent+=l.px*s; n+=s;
+      if(s===l.sh)P.lots.shift(); else{for(const k of ['cost','self','loan','amt','costs'])if(l[k]!=null)l[k]*=1-f; l.sh-=s}
+      left-=s}
+    done.push({code:o.code,dir,type:t,cat:P.cat,d,d0:P.d0,q:got,ep:ent/n,xp:px,pnl,ret:self?pnl/self*100:0,stop:o.kind==='stop'});
+    if(!P.lots.length)delete pos[key(o.code,dir,t)];
+    return got};
+  // same＝部位是當天才進場：開盤價發生在進場之前，不能拿來成交；停利（限價出場）當天不成交，停損照算（保守）
+  const hit=(o,b,same)=>{const T=tick(o.px);
+    if(o.kind==='stop'){
+      if(o.act==='sell'&&b.l<=o.px)return same?o.px:Math.min(o.px,b.o);
+      if(o.act==='cover'&&b.h>=o.px)return same?o.px:Math.max(o.px,b.o);
+      return null}
+    if(same)return null;
+    if(o.act==='buy'||o.act==='cover'){if(b.l<=o.px-T+1e-9)return b.o<=o.px-T+1e-9?b.o:o.px}
+    else if(b.h>=o.px+T-1e-9)return b.o>=o.px+T-1e-9?b.o:o.px;
+    return null};
+  const hasPos=o=>{const dir=o.act==='sell'?'L':'S',t=o.act==='cover'?'ss':o.type;return !!pos[key(o.code,dir,t)]};
+  for(const d of [...dates].sort()){
+    for(const phase of ['in','out']){
+      for(const o of orders){
+        const isIn=o.act==='buy'||o.act==='short'; if((phase==='in')!==isIn)continue;
+        if(o.fill){if(o.fill.d===d&&o.fill.q>0)apply(o,d,o.fill.px,o.fill.q);continue}
+        if(o._done||d<=o.at)continue;
+        const b=bars[o.code].find(x=>x.d===d); if(!b)continue;
+        if(!isIn&&!hasPos(o))continue;
+        let same=false; if(!isIn){const P0=pos[key(o.code,o.act==='sell'?'L':'S',o.act==='cover'?'ss':o.type)];same=P0.lots.every(l=>l.d===d)}
+        const px=hit(o,b,same); if(px==null)continue;
+        if(b.live){pv[o.id]=px;continue}
+        const q=apply(o,d,r2(px),o.qty); if(q>0){o._done=true;newFill.push([o.id,{d,px:r2(px),q}])}
+      }}}
+  for(const o of orders)delete o._done;
+  // 目前價格與帳面損益
+  const P=Object.values(pos).map(p=>{const bs=bars[p.code]||simBars(p.code), last=bs[bs.length-1], cur=last?.c, sh=p.lots.reduce((a,l)=>a+l.sh,0);
+    let un=null,self=p.lots.reduce((a,l)=>a+l.self,0), avg=p.lots.reduce((a,l)=>a+l.px*l.sh,0)/sh;
+    if(cur!=null){const today=last.d;
+      if(p.dir==='L'){un=p.lots.reduce((a,l)=>a+cur*l.sh*(1-SIMR.fee-SIMR.tax)-l.cost-l.loan*SIMR.mi*dDays(l.d,today)/365,0)}
+      else un=p.lots.reduce((a,l)=>a+l.amt-l.costs-cur*l.sh*(1+SIMR.fee),0)}
+    return {...p,sh,q:sh/1000,avg,cur,un,self,ret:un!=null&&self?un/self*100:null,days:last?dDays(p.d0,last.d):0}});
+  return {pos:P,done,newFill,pv}}
+function simStats(T,cat){
+  const D=T.done.filter(x=>cat==='all'||x.cat===cat), P=T.pos.filter(x=>cat==='all'||x.cat===cat);
+  const w=D.filter(x=>x.pnl>0), l=D.filter(x=>x.pnl<=0), avg=a=>a.length?a.reduce((s,x)=>s+x.ret,0)/a.length:null;
+  return {n:D.length,win:w.length,wr:D.length?w.length/D.length*100:null,aw:avg(w),al:avg(l),pnl:D.reduce((s,x)=>s+x.pnl,0),
+    un:P.reduce((s,x)=>s+(x.un||0),0),self:P.reduce((s,x)=>s+x.self,0),
+    L:D.filter(x=>x.dir==='L'),S:D.filter(x=>x.dir==='S')}}
+const yuan=v=>v==null?'—':`<b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${Math.round(v).toLocaleString()}</b>`;
+const pctv=v=>v==null?'—':`<b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v.toFixed(2)}%</b>`;
+const tyName=(dir,t)=>t==='ss'?'融券':t==='mg'?'融資':'現股';
+function renderSim(){
+  if(!DATA||!$('simStats'))return;
+  const T=SIMSTATE=simRun();
+  // 正式成交寫回
+  if(T.newFill.length&&(sdoc?sLoaded:true)){for(const [id,f] of T.newFill){const o=SIM.orders.find(x=>x.id===id);if(o&&!o.fill)o.fill=f} simSave(); return renderSim()}
+  const cnt=k=>(k==='all'?T.done:T.done.filter(x=>x.cat===k)).length+(k==='all'?T.pos:T.pos.filter(x=>x.cat===k)).length;
+  $('simTabs').innerHTML=[['all','全部'],['disp','處置股'],['long','多'],['short','空']].map(([k,l])=>`<button type="button" class="segb${k==='long'?' u':k==='short'?' d':''}" data-sv="${k}" aria-pressed="${SV===k}">${l}</button>`).join('');
+  const S=simStats(T,SV), sub=(a,nm)=>{const w=a.filter(x=>x.pnl>0).length;return a.length?`${nm} ${w}/${a.length}（${(w/a.length*100).toFixed(0)}%）`:`${nm} —`};
+  const avail=SIMR.cap+simStats(T,'all').pnl-simStats(T,'all').self;
+  $('simStats').innerHTML=`<div class="kgrid">
+    <div class="kbox"><div class="mu">勝率</div><div class="sbig">${S.wr==null?'—':S.wr.toFixed(1)+'%'}</div><div class="mu">${S.win} 勝 / ${S.n} 筆・${sub(S.L,'多單')}・${sub(S.S,'空單')}</div></div>
+    <div class="kbox"><div class="mu">平均獲利／平均虧損</div><div class="sbig">${pctv(S.aw)} ／ ${pctv(S.al)}</div><div class="mu">以自己出的錢計算</div></div>
+    <div class="kbox"><div class="mu">已實現損益</div><div class="sbig">${yuan(S.pnl)} 元</div><div class="mu">帳面（持有中）${yuan(S.un)} 元</div></div>
+    ${SV==='all'?`<div class="kbox"><div class="mu">總報酬率（本金 100 萬）</div><div class="sbig">${pctv(S.pnl/SIMR.cap*100)}</div><div class="mu">含帳面 ${pctv((S.pnl+S.un)/SIMR.cap*100)}・可用資金 ${Math.round(avail).toLocaleString()} 元</div></div>`:''}
+  </div>`;
+  const P=T.pos.filter(x=>SV==='all'||x.cat===SV);
+  $('simPos').innerHTML=P.length?`<table><thead><tr><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>張數</th><th>成本均價</th><th>現價</th><th>帳面損益(元)</th><th>報酬%</th><th>自備款</th><th>持有天數</th></tr></thead><tbody>${
+    P.map(p=>`<tr><td class="l">${nameBtn({code:p.code,name:nameOf(p.code)||p.code})}</td><td class="l">${SCL[p.cat]||''}</td><td class="l">${p.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(p.dir,p.type)}</td><td>${p.q}</td><td>${num(p.avg,2)}</td><td>${num(p.cur,2)}</td><td>${yuan(p.un)}</td><td>${pctv(p.ret)}</td><td>${Math.round(p.self).toLocaleString()}</td><td>${p.days}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">目前沒有持有部位。</p>';
+  const O=(SIM.orders||[]).filter(o=>o.st==='open'&&!o.fill&&(SV==='all'||o.cat===SV||((o.act==='sell'||o.act==='cover')&&T.pos.some(p=>p.code===o.code&&(SV===p.cat)))));
+  const lastD=DATA.days?.[0]?.date||'';
+  $('simOrd').innerHTML=O.length?`<table><thead><tr><th class="l">股票</th><th class="l">動作</th><th class="l">單別</th><th class="l">方式</th><th>價格</th><th>張數</th><th class="l">分類</th><th class="l">下單日</th><th class="l">狀態</th><th class="l"></th></tr></thead><tbody>${
+    O.map(o=>{const pvx=T.pv[o.id], isOut=o.act==='sell'||o.act==='cover', has=!isOut||T.pos.some(p=>p.code===o.code&&p.dir===(o.act==='sell'?'L':'S'));
+      const st=pvx!=null?`<b class="up">盤中已達價</b>（約 ${num(pvx,2)}）`:!has?'<span class="mu">等待持有部位</span>':o.at>=lastD?'<span class="mu">下一個交易日生效</span>':'等待成交';
+      return `<tr data-so="${o.id}"><td class="l">${nameBtn({code:o.code,name:nameOf(o.code)||o.name||o.code})}</td><td class="l"><b class="${o.act==='buy'||o.act==='cover'?'up':'dn'}">${SACT[o.act]}</b></td><td class="l">${o.kind==='stop'?'停損':'限價'}</td><td class="l">${o.act==='short'||o.act==='cover'?'融券':o.type==='mg'?'融資':'現股'}</td><td>${num(o.px,2)}</td><td>${o.qty}</td><td class="l">${isOut?'<span class="mu">沿用部位</span>':SCL[o.cat]||''}</td><td class="l">${md8s(o.at)}</td><td class="l">${st}</td><td class="l" style="white-space:nowrap"><button type="button" class="wdm" data-sedit="${o.id}">修改</button> <button type="button" class="wdm" data-scx="${o.id}">取消</button></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">沒有掛單。</p>';
+  const D=T.done.filter(x=>SV==='all'||x.cat===SV).slice().reverse();
+  $('simDone').innerHTML=D.length?`<table><thead><tr><th class="l">出場日</th><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>張數</th><th>進場均價</th><th>出場價</th><th>損益(元)</th><th>報酬%</th><th>持有天數</th></tr></thead><tbody>${
+    D.map(x=>`<tr><td class="l">${md8s(x.d)}</td><td class="l">${nameBtn({code:x.code,name:nameOf(x.code)||x.code})}</td><td class="l">${SCL[x.cat]||''}</td><td class="l">${x.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(x.dir,x.type)}${x.stop?'・停損':''}</td><td>${x.q}</td><td>${num(x.ep,2)}</td><td>${num(x.xp,2)}</td><td>${yuan(x.pnl)}</td><td>${pctv(x.ret)}</td><td>${dDays(x.d0,x.d)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">還沒有平倉紀錄。</p>';
+  simFormSync();
+}
+function simFormSync(){
+  const a=$('sAct').value, out=a==='sell'||a==='cover';
+  $('sKindL').hidden=!out; if(!out)$('sKind').value='lmt';
+  $('sTypeL').hidden=a==='short'||a==='cover';
+  $('sCatL').hidden=out;
+  $('sCat').querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sCatSel));
+}
+$('sAct')?.addEventListener('change',()=>{const a=$('sAct').value;if(a==='buy')sCatSel=sCatSel==='disp'?'disp':'long';if(a==='short')sCatSel=sCatSel==='disp'?'disp':'short';
+  if(a==='sell'||a==='cover'){const c=findCode($('sCode').value||''),p=SIMSTATE?.pos.find(x=>x.code===c&&x.dir===(a==='sell'?'L':'S'));if(p&&a==='sell')$('sType').value=p.type}
+  simFormSync()});
+$('sCat')?.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;sCatSel=b.dataset.sc;simFormSync()});
+$('simTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;SV=b.dataset.sv;try{localStorage.setItem('dash_sv',SV)}catch(x){}renderSim()});
+$('sEditX')?.addEventListener('click',()=>{sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;$('simForm').reset();sCatSel='long';simFormSync()});
+$('simForm')?.addEventListener('submit',e=>{e.preventDefault();
+  const c=findCode($('sCode').value||''), a=$('sAct').value, px=+$('sPx').value, qty=Math.round(+$('sQty').value);
+  if(!c||!DATA?.kline?.[c]){$('sMsg').textContent='找不到這檔股票（目前只能選有 K 線資料的股票，例如自選股或各榜單上的股票）';return}
+  if(!(px>0)){$('sMsg').textContent='請輸入價格';return}
+  if(!(qty>=1)){$('sMsg').textContent='張數至少 1 張';return}
+  const out=a==='sell'||a==='cover', kind=out?$('sKind').value:'lmt', type=a==='short'||a==='cover'?'ss':$('sType').value;
+  let warn='';
+  if(!out){const need=px*qty*1000*(a==='short'?SIMR.sm:type==='mg'?selfRatio(c):1), S=simStats(SIMSTATE||simRun(),'all'), avail=SIMR.cap+S.pnl-S.self;
+    if(need>avail)warn=`・提醒：這筆約需 ${Math.round(need).toLocaleString()} 元，可用資金只剩 ${Math.round(avail).toLocaleString()} 元`;
+    const dt=dispTag?.[c]; if(dt&&(type==='mg'||type==='ss'))warn+='・提醒：處置／注意股實際上常被要求全額預收、不能信用交易';}
+  const o={id:sEdit||('o'+Date.now().toString(36)),code:c,name:nameOf(c),act:a,kind,type,px:r2(px),qty,cat:out?'':sCatSel,at:twToday(),st:'open'};
+  if(sEdit){const i=SIM.orders.findIndex(x=>x.id===sEdit);if(i>=0&&!SIM.orders[i].fill)SIM.orders[i]=o}else SIM.orders=[...(SIM.orders||[]),o];
+  $('sMsg').textContent=`${sEdit?'已修改':'已掛單'}：${nameOf(c)} ${SACT[a]}${kind==='stop'?'（停損）':''} ${o.px} 元 ${qty} 張，下一個交易日開始判斷${warn}`;
+  sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;
+  simSave();renderSim()});
+// 修改、取消（取消要按兩次）
+$('simOrd')?.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-sedit]'), cx=e.target.closest('[data-scx]');
+  if(ed){const o=SIM.orders.find(x=>x.id===ed.dataset.sedit);if(!o)return;sEdit=o.id;
+    $('sCode').value=o.code;$('sAct').value=o.act;$('sKind').value=o.kind;if(o.type!=='ss')$('sType').value=o.type;$('sPx').value=o.px;$('sQty').value=o.qty;if(o.cat)sCatSel=o.cat;
+    $('sGo').textContent='儲存修改';$('sEditX').hidden=false;simFormSync();$('simForm').scrollIntoView({block:'center'});return}
+  if(cx){if(!cx.classList.contains('arm')){cx.classList.add('arm','go');cx.textContent='確定取消';return}
+    const o=SIM.orders.find(x=>x.id===cx.dataset.scx);if(o&&!o.fill){o.st='cancel';o.cx=twToday()}
+    $('sMsg').textContent='已取消掛單';simSave();renderSim()}});
+// K 線視窗「模擬交易」→ 跳到模擬交易頁、帶入股票
+document.addEventListener('click',e=>{const b=e.target.closest('[data-simgo]');if(!b)return;e.stopPropagation();
+  const c=b.dataset.simgo;close();goSide('sim');
+  sEdit=null;$('sGo').textContent='送出掛單';$('sEditX').hidden=true;
+  $('sCode').value=c;const K=DATA.kline?.[c];if(K)$('sPx').value=K.k[K.k.length-1][4];
+  $('sAct').value='buy';sCatSel='long';simFormSync();$('sMsg').textContent=`已帶入 ${nameOf(c)}（${c}），價格先放最新收盤價`;
+  setTimeout(()=>$('sPx').focus(),50)},true);
+function simTag(c){const p=SIMSTATE?.pos?.some(x=>x.code===c), o=(SIM.orders||[]).some(x=>x.code===c&&x.st==='open'&&!x.fill);return p?'（持有中）':o?'（掛單中）':''}
+(async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(db){sdoc=db.doc('sim/book');
+    sdoc.onSnapshot(sn=>{const d=sn.exists?sn.data():null;SIM=d&&Array.isArray(d.orders)?d:{orders:[]};sLoaded=true;renderSim()},()=>{$('sMsg')&&($('sMsg').textContent='模擬交易資料讀取失敗')});
+  } else {sLocal=true;try{SIM=JSON.parse(localStorage.getItem('dash_sim')||'{"orders":[]}')}catch(e){SIM={orders:[]}}sLoaded=true}})();
+
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   DATA=j;
   if(!DATA.days?.length){$('upd').textContent='還沒有資料';return}
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':d.partial?'・融資晚上更新':''}</small></button>`}).join('');
-  route(); renderW(); $('calibLi').outerHTML=calibHTML(); drawSide();
+  route(); renderW(); renderSim(); $('calibLi').outerHTML=calibHTML(); drawSide();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>

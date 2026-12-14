@@ -208,6 +208,7 @@ def kline(codes, all_d, live=None):
             o, h, l, cl, v = (fnum(r.get(k)) for k in ("開盤", "最高", "最低", "收盤", "成交張數"))
             if cl:
                 x = full.setdefault(c, {"name": r["名稱"], "rows": {}, "mg": {}})
+                x["m"] = r.get("市場", "") or x.get("m", "")
                 x["rows"][D] = (o or cl, h or cl, l or cl, cl, v or 0)
                 mg = fnum(r.get("融資增減"))
                 if mg is not None and r.get("融資餘額") not in (None, ""):
@@ -270,7 +271,7 @@ def kline(codes, all_d, live=None):
                 bu = bl = None
             rows.append([d[4:], o, h, l, cl, round(v), ma(i, 10), m20, ma(i, 60), ma(i, 120), bu, bl])
         if rows:
-            out[c] = {"n": x["name"], "k": rows}
+            out[c] = {"n": x["name"], "k": rows, "m": x.get("m", "")}
             if live_d and live_d in idx:
                 out[c]["live"] = "收盤（暫定）" if live.get("label") == "收盤" else f"盤中 {live.get('time', '')}"
             # 處置期間（標在 K 線上）：[起始索引, 結束索引, 處置措施]
