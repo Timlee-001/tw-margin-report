@@ -55,7 +55,7 @@ def quotes(D):
     return out
 
 
-SURGE_PCT, SURGE_VOL, SURGE_RATIO, PRICE_MAX = 5.0, 5000, 1.5, 500  # 與 report.py 爆量上漲股相同條件
+SURGE_PCT, SURGE_VOL, SURGE_RATIO, PRICE_MAX = 5.0, 3000, 1.5, 500  # 與 report.py 爆量上漲股相同條件
 STOCK = re.compile(r"^[1-9]\d{3}$")
 
 
@@ -85,7 +85,7 @@ def rises(D):
 
 
 def falls(D, up=False):
-    """爆量下跌股：跌幅 > 5%、成交 > 5,000 張、成交量 ≥ 前 5 個交易日均量 1.5 倍、收盤 < 500 元（由 data/margin 的 CSV 計算）"""
+    """爆量下跌股：跌幅 > 5%、成交 > 3,000 張、成交量 ≥ 前 5 個交易日均量 1.5 倍、收盤 < 500 元（由 data/margin 的 CSV 計算）"""
     all_d = sorted(p.stem for p in (ROOT / "data" / "margin").glob("2*.csv"))
     if D not in all_d:
         return None
@@ -362,6 +362,18 @@ def day(D):
                              pct=r1(s.get("pct")), vol=round(s.get("vol") or 0), ratio=r1(s.get("ratio"), 1),
                              amt=r1(s.get("amt")), md=s.get("d"), mbal=r1(s.get("bal"), 1), mpct=r1(s.get("mpct")),
                              flags=s.get("flags", [])) for s in j.get("surge", [])]
+        # 舊的 analysis.json 用舊門檻（5,000 張）算的：用收盤 CSV 補上新門檻才符合的股票
+        have = {x["code"] for x in out["surge"]}
+        extra = [x for x in (rises(D) or []) if x["code"] not in have]
+        if extra:
+            for x in extra:
+                fl = []
+                if x.get("mbal") is not None and x["mbal"] >= 5:
+                    fl.append("融資大增")
+                if x.get("md") is not None and x["md"] < 0:
+                    fl.append("漲但融資減")
+                x["flags"] = fl
+            out["surge"] = sorted(out["surge"] + extra, key=lambda x: -(x.get("ratio") or 0))
         vol = (j.get("margin") or {}).get("vol") or {}
         for k in ("inc", "dec"):
             rows = []
