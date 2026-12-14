@@ -126,10 +126,16 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .seg.wcat{display:inline-flex;margin:4px 0 10px}
 .seg.mper{display:inline-flex;margin:2px 0 8px}
 #simcard .wdm[hidden]{display:none}
+#simcard select.sbsel{display:none}
+#simcard .sbg{display:flex;flex-wrap:wrap;gap:6px}
+#simcard .sbg button{all:unset;cursor:pointer;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:#5f6b68;background:#fff;text-align:center}
+#simcard .sbg button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
+#simcard .sbg button:disabled{opacity:.35;cursor:not-allowed}
+#simcard .sbg button:focus-visible{outline:2px solid var(--accent)}
 .smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
-.simform{align-items:end}.simcat{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.simcat[hidden]{display:none}
+.simform{align-items:start;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.simcat{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.simcat[hidden]{display:none}
 .simbtns{display:flex;gap:8px;align-items:center}
 #simcard .wcb button{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#7a8582;background:#fff}
 #simcard .wcb button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
@@ -376,11 +382,11 @@ details.info .ibox p{margin:4px 0}
   <h3 class="simh">下單</h3>
   <form class="kform simform" id="simForm" autocomplete="off">
     <label>股票（代號或名稱）<input id="sCode" placeholder="例如 2330 或 台積電"></label>
-    <label>動作<select id="sAct"><option value="buy">買進（做多）</option><option value="sell">賣出（多單出場）</option><option value="short">放空（融券賣出）</option><option value="cover">回補（融券買回）</option></select></label>
+    <label>動作<select id="sAct"><option value="buy">買進</option><option value="sell">賣出</option><option value="short">放空</option><option value="cover">回補</option></select></label>
     <label id="sKindL">單別<select id="sKind"><option value="lmt">限價</option><option value="stop">觸價</option></select></label>
     <label id="sTypeL">交易方式<select id="sType"><option value="cash">現股</option><option value="mg">融資</option></select></label>
     <label>價格<input id="sPx" type="number" min="0" step="0.01" inputmode="decimal"></label>
-    <label>單位<select id="sUnit"><option value="lot">整股（張）</option><option value="odd">零股（股）</option></select></label>
+    <label>單位<select id="sUnit"><option value="lot">整股</option><option value="odd">零股</option></select></label>
     <label><span id="sQtyLab">張數</span><input id="sQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
     <div class="simcat" id="sCatL"><span>分類</span><span class="wcb" id="sCat" role="group" aria-label="分類"><button type="button" data-sc="disp">處置股</button><button type="button" data-sc="long">多</button><button type="button" data-sc="short">空</button></span></div>
     <div class="simbtns"><button type="submit" class="wadd" id="sGo">送出掛單</button><button type="button" class="wdm" id="sEditX" hidden>取消修改</button></div>
@@ -1874,6 +1880,14 @@ function renderSim(){
     D.map(x=>`<tr><td class="l">${md8s(x.d)}</td><td class="l">${nameBtn({code:x.code,name:nameOf(x.code)||x.code})}</td><td class="l">${SCL[x.cat]||''}</td><td class="l">${x.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(x.dir,x.type)}${x.stop?'・觸價':''}</td><td>${shTxt(x.sh)}</td><td>${num(x.ep,2)}</td><td>${num(x.xp,2)}</td><td>${yuan(x.pnl)}</td><td>${pctv(x.ret)}</td><td>${dDays(x.d0,x.d)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">還沒有平倉紀錄。</p>';
   simFormSync();
 }
+// 下拉選單改成按鈕：select 保留當作狀態（隱藏），旁邊放一排按鈕
+const SBTIP={buy:'買進做多（或現股／融資）',sell:'多單出場',short:'融券賣出（做空）',cover:'融券買回（空單出場）',lmt:'跌破／漲過設定價一檔才成交',stop:'碰到設定價就成交（突破追價、停損）'};
+document.querySelectorAll('#simForm select').forEach(sel=>{sel.classList.add('sbsel');
+  const g=document.createElement('span');g.className='sbg';g.setAttribute('role','group');g.dataset.for=sel.id;
+  g.innerHTML=[...sel.options].map(o=>`<button type="button" data-v="${o.value}"${SBTIP[o.value]?` title="${SBTIP[o.value]}"`:''}>${o.textContent}</button>`).join('');
+  sel.after(g);
+  g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));simFormSync()})});
+function sbSync(){document.querySelectorAll('#simForm .sbg').forEach(g=>{const sel=$(g.dataset.for);g.querySelectorAll('button').forEach(b=>{const o=sel.querySelector(`option[value="${b.dataset.v}"]`);b.disabled=!!o?.disabled;b.setAttribute('aria-pressed',sel.value===b.dataset.v)})})}
 function simFormSync(){
   const a=$('sAct').value, out=a==='sell'||a==='cover';
   const odd=$('sUnit').value==='odd'; $('sQtyLab').textContent=odd?'股數（1～999）':'張數';
@@ -1881,6 +1895,7 @@ function simFormSync(){
   $('sTypeL').hidden=a==='short'||a==='cover';
   $('sCatL').hidden=out;
   $('sCat').querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sCatSel));
+  sbSync();
 }
 $('sAct')?.addEventListener('change',()=>{const a=$('sAct').value;if(a==='buy')sCatSel=sCatSel==='disp'?'disp':'long';if(a==='short')sCatSel=sCatSel==='disp'?'disp':'short';
   if(a==='sell'||a==='cover'){const c=findCode($('sCode').value||''),p=SIMSTATE?.pos.find(x=>x.code===c&&x.dir===(a==='sell'?'L':'S'));if(p&&a==='sell')$('sType').value=p.type}
