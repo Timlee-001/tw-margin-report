@@ -133,6 +133,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 #simcard .sbg button:disabled{opacity:.35;cursor:not-allowed}
 #simcard .sbg button:focus-visible{outline:2px solid var(--accent)}
 .smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
+tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .simh{font-size:15px;margin:18px 0 6px;color:var(--ink)}
 .simstats{margin:6px 0 4px}.sbig{font-size:22px;font-weight:700;margin:4px 0}
 .simform{align-items:start;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.simcat{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.simcat[hidden]{display:none}
@@ -408,6 +409,7 @@ details.info .ibox p{margin:4px 0}
 <section class="panel" data-p="sims" data-g="sim" style="padding-top:14px"><h2>模擬交易・績效統計</h2>
   <div class="seg wcat" role="group" aria-label="分類" id="simTabs"></div>
   <div class="simstats" id="simStats"></div>
+  <h3 class="simh">持股中・未實現損益</h3><div class="scroll" id="simHold"></div>
   <h3 class="simh">已平倉</h3><div class="scroll" id="simDone"></div>
 </section>
 </div>
@@ -1868,12 +1870,17 @@ function renderSim(){
   $('simStats').innerHTML=`<div class="kgrid">
     <div class="kbox"><div class="mu">勝率</div><div class="sbig">${S.wr==null?'—':S.wr.toFixed(1)+'%'}</div><div class="mu">${S.win} 勝 / ${S.n} 筆・${sub(S.L,'多單')}・${sub(S.S,'空單')}</div></div>
     <div class="kbox"><div class="mu">平均獲利／平均虧損</div><div class="sbig">${pctv(S.aw)} ／ ${pctv(S.al)}</div><div class="mu">以自己出的錢計算</div></div>
-    <div class="kbox"><div class="mu">已實現損益</div><div class="sbig">${yuan(S.pnl)} 元</div><div class="mu">帳面（持有中）${yuan(S.un)} 元</div></div>
-    ${SV==='all'?`<div class="kbox"><div class="mu">總報酬率（本金 100 萬）</div><div class="sbig">${pctv(S.pnl/SIMR.cap*100)}</div><div class="mu">含帳面 ${pctv((S.pnl+S.un)/SIMR.cap*100)}・可用資金 ${Math.round(avail).toLocaleString()} 元</div></div>`:''}
+    <div class="kbox"><div class="mu">已實現損益</div><div class="sbig">${yuan(S.pnl)} 元</div><div class="mu">持股未實現 ${yuan(S.un)} 元</div></div>
+    ${SV==='all'?`<div class="kbox"><div class="mu">總報酬率（本金 100 萬）</div><div class="sbig">${pctv(S.pnl/SIMR.cap*100)}</div><div class="mu">含未實現 ${pctv((S.pnl+S.un)/SIMR.cap*100)}・可用資金 ${Math.round(avail).toLocaleString()} 元</div></div>`:''}
   </div>`;
-  const P=T.pos;
-  $('simPos').innerHTML=P.length?`<table><thead><tr><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>數量</th><th>成本均價</th><th>現價</th><th>帳面損益(元)</th><th>報酬%</th><th>自備款</th><th>持有天數</th></tr></thead><tbody>${
-    P.map(p=>`<tr><td class="l">${nameBtn({code:p.code,name:nameOf(p.code)||p.code})}</td><td class="l">${SCL[p.cat]||''}</td><td class="l">${p.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(p.dir,p.type)}</td><td>${shTxt(p.sh)}</td><td>${num(p.avg,2)}</td><td>${num(p.cur,2)}</td><td>${yuan(p.un)}</td><td>${pctv(p.ret)}</td><td>${Math.round(p.self).toLocaleString()}</td><td>${p.days}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">目前沒有持有部位。</p>';
+  // 持股表（下單頁列全部；績效統計頁依分類），最後一列是未實現損益合計
+  const posT=P=>{if(!P.length)return '<p class="empty">目前沒有持有部位。</p>';
+    const un=P.reduce((a,x)=>a+(x.un||0),0), sf=P.reduce((a,x)=>a+x.self,0);
+    return `<table><thead><tr><th class="l">股票</th><th class="l">分類</th><th class="l">方向</th><th>數量</th><th>成本均價</th><th>現價</th><th>未實現損益(元)</th><th>報酬%</th><th>自備款</th><th>持有天數</th></tr></thead><tbody>${
+    P.map(p=>`<tr><td class="l">${nameBtn({code:p.code,name:nameOf(p.code)||p.code})}</td><td class="l">${SCL[p.cat]||''}</td><td class="l">${p.dir==='L'?'<b class="up">多</b>':'<b class="dn">空</b>'}・${tyName(p.dir,p.type)}</td><td>${shTxt(p.sh)}</td><td>${num(p.avg,2)}</td><td>${num(p.cur,2)}</td><td>${yuan(p.un)}</td><td>${pctv(p.ret)}</td><td>${Math.round(p.self).toLocaleString()}</td><td>${p.days}</td></tr>`).join('')}
+    <tr class="simsum"><td class="l" colspan="6"><b>合計 ${P.length} 檔</b><span class="mu">（已扣賣出時的手續費、證交稅與融資利息）</span></td><td>${yuan(un)}</td><td>${pctv(sf?un/sf*100:null)}</td><td>${Math.round(sf).toLocaleString()}</td><td></td></tr></tbody></table>`};
+  $('simPos').innerHTML=posT(T.pos);
+  $('simHold').innerHTML=posT(T.pos.filter(x=>SV==='all'||x.cat===SV));
   const O=(SIM.orders||[]).filter(o=>o.st==='open'&&!o.fill);
   const lastD=DATA.days?.[0]?.date||'';
   $('simOrd').innerHTML=O.length?`<table><thead><tr><th class="l">股票</th><th class="l">動作</th><th class="l">單別</th><th class="l">方式</th><th>價格</th><th>數量</th><th class="l">分類</th><th class="l">下單日</th><th class="l">狀態</th><th class="l"></th></tr></thead><tbody>${
