@@ -175,6 +175,7 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 .slres{font-size:13.5px;margin-top:6px;line-height:1.6}.slres .bad{color:var(--up);font-weight:600}
 .lk{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:999px;margin-top:2px}.lk.sl{background:#E3F1E8;color:var(--dn)}.lk.tp{background:#FBEDEB;color:var(--up)}
 .sblk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}.sblk .sbh{font-size:14px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sblk .scost{margin:0}
+#side hr.sdiv{border:0;border-top:1px dashed var(--line);margin:6px 14px 6px 28px}
 tr.sdet td{background:#fafbfa;padding:6px 8px 10px;white-space:normal;text-align:left}tr.sdet .scost{margin:0}
 #simOrd .wdm[aria-expanded=true]{background:var(--hi);border-color:var(--accent);color:var(--ink)}
 tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
@@ -1867,13 +1868,12 @@ const SIDE=[
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot','dpost']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
-  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
+  ['技術籌碼',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']],['—'],['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
-  ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['CB 關鍵時間點',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','有 CB 且突然大漲','cbcard',['cbjump']]]],
   ['高殖利率',[['yield','高殖利率','ycard',[]]]],
   ['工具',[['kelly','凱利公式','kellycard',[]]]]];
-const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
+const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.filter(x=>x[0]!=='—').map(x=>[x[0],x])));
 let OPEN=null;try{OPEN=localStorage.getItem('dash_open')}catch(e){}
 const setOpen=g=>{OPEN=g;try{localStorage.setItem('dash_open',g||'')}catch(e){}};
 const cntOf=p=>{const e=$('c_'+p);return e?e.innerHTML:''};
@@ -1891,7 +1891,7 @@ function drawSide(){
     if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"${Array.isArray(lb)?' title="再點一下切換"':''}><span class="lb">${esc(g)}</span></button>`}
     const fo=OPEN!==g, has=fo&&xs.some(x=>x[0]===act);
     return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
-      xs.map(([k,lb])=>{const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('');
+      xs.map(([k,lb])=>{if(k==='—')return '<hr class="sdiv" aria-hidden="true">';const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('');
 }
 function goSide(k){
   const x=SIDX[k]; if(!x)return; const [act,p]=sideState();
