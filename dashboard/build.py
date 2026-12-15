@@ -742,7 +742,16 @@ def main():
         th_hist = None
     data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 瀏覽器的 JSON.parse 不接受 NaN／Infinity（例如某檔沒有前日收盤時漲跌% 會是 NaN）：一律換成 null
+    def clean(v):
+        if isinstance(v, float) and (v != v or v in (float("inf"), float("-inf"))):
+            return None
+        if isinstance(v, dict):
+            return {k: clean(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [clean(x) for x in v]
+        return v
+    dest.write_text(json.dumps(clean(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(
         f"{d['date']}({'融' if d['inc'] is not None else '-'}{'新' if d['news'] else '-'}跌{len(d['fall'] or [])})" for d in days) + "；集保週報：" + "、".join(w["date"] for w in wk))
 
