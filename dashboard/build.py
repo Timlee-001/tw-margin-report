@@ -632,6 +632,20 @@ def main():
                 print("均量比連續上榜計算失敗：", e)
         dp = ROOT / "data" / "disposal" / f"{d['date']}.json"
         d["disp"] = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else None
+        # 盤中高低價快照（只放自選／模擬交易用到的股票）：{代號: [[HHMM, 高, 低, 現價], ...]}
+        hp = ROOT / "data" / "intraday" / "hl" / f"{d['date']}.json"
+        if hp.exists() and watch:
+            try:
+                hl = json.loads(hp.read_text("utf-8"))
+                snap = {}
+                for t in sorted(hl):
+                    for c in watch:
+                        v = hl[t].get(c)
+                        if v:
+                            snap.setdefault(c, []).append([t] + v)
+                d["snap"] = snap
+            except ValueError:
+                pass
         if d["disp"] is not None:
             try:
                 d["disp"]["after"] = disp_after(d["date"], all_d, {x["code"] for x in d["disp"].get("notice") or [] if x.get("today")})

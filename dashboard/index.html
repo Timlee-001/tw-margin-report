@@ -485,7 +485,7 @@ details.info .ibox p{margin:4px 0}
   <h3 class="simh">掛單中</h3><div class="scroll" id="simOrd"></div>
   <h3 class="simh">持有部位</h3><div class="scroll" id="simPos"></div>
   <details class="rules" style="margin-top:10px"><summary>成交與費用怎麼算</summary><ul>
-    <li>掛單一直有效，直到成交或取消；從下單後的下一個交易日開始判斷。</li>
+    <li>掛單一直有效，直到成交或取消。收盤（13:30）後下的單從下一個交易日開始判斷；盤中下的單當天就判斷，但只用下單後的盤中價格（下單後第一次盤中更新的現價、之後的現價，以及之後才出現的新高／新低），比較保守。</li>
     <li>限價買進／回補：當天最低價要比設定價再低一檔才成交；限價賣出／放空：最高價要比設定價再高一檔才成交。開盤價已經更好時，用開盤價成交。</li>
     <li>觸價單（四種動作都能用）：買進／回補＝當天最高價 ≥ 設定價就成交（例如突破追買、空單停損）；賣出／放空＝最低價 ≤ 設定價就成交（例如多單停損、跌破放空）。開盤就跳過設定價時，用開盤價（比較差的價格）成交。</li>
     <li>部位進場當天：限價出場（停利）不成交，觸價出場（停損）照算，而且用設定價、不用開盤價（保守）。</li>
@@ -1969,7 +1969,18 @@ function simSave(){
 function simRun(){
   const orders=(SIM.orders||[]).filter(o=>o.st!=='cancel');
   const bars={}; for(const c of new Set(orders.map(o=>o.code)))bars[c]=simBars(c);
-  const dates=new Set(); for(const o of orders){if(o.fill)dates.add(o.fill.d); for(const b of bars[o.code])if(b.d>o.at)dates.add(b.d)}
+  // 盤中（13:30 前）下的單：當天就判斷，但只用「下單後」的盤中快照（下單後的現價、之後才出現的新高／新低），較保守
+  const byId=Object.fromEntries((SIM.orders||[]).map(o=>[o.id,o]));
+  const tsOf=o=>{if(o.ts)return o.ts;let b=o.grp||(o.link?(byId[o.link]?.grp||o.link):o.id);if(!o.grp&&!o.link&&/z$/.test(o.id)&&byId[o.id.slice(0,-1)])b=o.id.slice(0,-1);
+    const t=parseInt(String(b).slice(1),36);return t>1.6e12&&t<2.2e12?t:0};
+  const hmOf=o=>{const t=tsOf(o);if(!t)return '';const x=new Date(t+8*3600e3).toISOString();return x.slice(0,10).replace(/-/g,'')===o.at?x.slice(11,13)+x.slice(14,16):''};
+  const sameBar=(o,d)=>{const t0=hmOf(o);if(!t0||t0>='1330')return null;
+    const S=(DATA.days||[]).find(x=>x.date===d)?.snap?.[o.code];if(!S||!S.length)return null;
+    const a=S.findIndex(x=>x[0]>=t0);if(a<0)return null;
+    const b=bars[o.code].find(x=>x.d===d), last=S[S.length-1], Lf=b&&!b.live?b.l:last[2], Hf=b&&!b.live?b.h:last[1];
+    const zs=S.slice(a).map(x=>x[3]); if(b&&!b.live)zs.push(b.c);
+    return {d,o:zs[0],h:Math.max(...zs,Hf>S[a][1]?Hf:-Infinity),l:Math.min(...zs,Lf<S[a][2]?Lf:Infinity),c:zs[zs.length-1],live:!b||b.live,pc:b?.pc,after:S[a][0]}};
+  const dates=new Set(); for(const o of orders){if(o.fill)dates.add(o.fill.d); for(const b of bars[o.code])if(b.d>o.at||(b.d===o.at&&!o.link&&hmOf(o)&&hmOf(o)<'1330'))dates.add(b.d)}
   const pos={}, done=[], newFill=[], pv={}, efill={}, cpx={}, ocoX=new Set(), newCancel=[];
   const key=(c,dir,t)=>c+'|'+dir+'|'+t;
   const apply=(o,d,px,q)=>{ // q＝張數（零股單 o.odd 時是股數）；回傳實際成交的同單位數量
@@ -2018,14 +2029,15 @@ function simRun(){
       for(const o of orders){
         const isIn=o.act==='buy'||o.act==='short'; if((phase==='in')!==isIn)continue;
         if(o.fill){if(o.fill.d===d&&o.fill.q>0){apply(o,d,o.fill.px,o.fill.q);if(o.link&&!hasPos(o))ocoX.add(o.link+(o.role==='sl'?'p':'s'))}continue}
-        if(o._done||d<=o.at)continue;
-        let oo=o;
+        if(o._done||d<o.at)continue;
+        let oo=o, sb=null;
+        if(d===o.at&&!o.link){sb=sameBar(o,d);if(!sb)continue}
         if(o.link){ // 連動停損停利：等進場單成交後才判斷；% 設定依實際成交價計算
           if(ocoX.has(o.id))continue;
           const ef=efill[o.link]; if(!ef||d<ef.d)continue;
           if(o.mode==='pct'){const up=(o.role==='tp')===(o.act==='sell');const p=r2(ef.px*(1+(up?1:-1)*o.val/100));cpx[o.id]=p;oo={...o,px:p}}
         }
-        const b=bars[o.code].find(x=>x.d===d); if(!b)continue;
+        const b=sb||bars[o.code].find(x=>x.d===d); if(!b)continue;
         if(!isIn&&!hasPos(o))continue;
         let same=false; if(!isIn){const P0=pos[key(o.code,o.act==='sell'?'L':'S',o.act==='cover'?'ss':o.type)];same=P0.lots.every(l=>l.d===d)}
         const px=hit(oo,b,same); if(px==null)continue;
@@ -2041,7 +2053,8 @@ function simRun(){
       if(p.dir==='L'){un=p.lots.reduce((a,l)=>a+cur*l.sh*(1-SIMR.fee-SIMR.tax)-l.cost-l.loan*SIMR.mi*dDays(l.d,today)/365,0)}
       else un=p.lots.reduce((a,l)=>a+l.amt-l.costs-cur*l.sh*(1+SIMR.fee),0)}
     return {...p,sh,q:sh/1000,avg,cur,un,self,ret:un!=null&&self?un/self*100:null,days:last?dDays(p.d0,last.d):0}});
-  return {pos:P,done,newFill,pv,cpx,efill,newCancel}}
+  const sameOK={}; for(const o of orders)if(!o.link&&o.at)sameOK[o.id]=!!(hmOf(o)&&hmOf(o)<'1330');
+  return {pos:P,done,newFill,pv,cpx,efill,newCancel,sameOK}}
 function simStats(T,cat){
   const D=T.done.filter(x=>cat==='all'||x.cat===cat), P=T.pos.filter(x=>cat==='all'||x.cat===cat);
   const w=D.filter(x=>x.pnl>0), l=D.filter(x=>x.pnl<=0), avg=a=>a.length?a.reduce((s,x)=>s+x.ret,0)/a.length:null;
@@ -2089,7 +2102,7 @@ function renderSim(){
     return `${k.mode==='pct'&&!ef?`約 ${num(p,2)}<br><small class="mu">${role==='sl'?'−':'+'}${k.val}% 依成交價</small>`:`<b>${num(p,2)}</b>`}<br><small class="mu">${k.kind==='stop'?'觸價':'限價'}${sh<tot?`・${shTxt(sh)}`:''}</small>${st?'<br>'+st:''}`};
   const grpState=g=>{const E=g.entries, open=E.filter(o=>!o.fill&&o.st==='open'), pv=open.find(o=>T.pv[o.id]!=null);
     if(open.length===E.length){const o=E[0], isOut=o.act==='sell'||o.act==='cover', has=!isOut||T.pos.some(p=>p.code===o.code&&p.dir===(o.act==='sell'?'L':'S'));
-      return pv?`<b class="up">盤中已達價</b>（約 ${num(T.pv[pv.id],2)}）`:!has?'<span class="mu">等待持有部位</span>':o.at>=lastD?'<span class="mu">下一個交易日生效</span>':'等待成交'}
+      return pv?`<b class="up">盤中已達價</b>（約 ${num(T.pv[pv.id],2)}）`:!has?'<span class="mu">等待持有部位</span>':o.at>=lastD?(T.sameOK?.[o.id]?'等待成交<br><small class="mu">盤中下單：用下單後的盤中價判斷</small>':'<span class="mu">下一個交易日生效</span>'):'等待成交'}
     if(open.length)return `部分成交（${shTxt(E.filter(o=>o.fill).reduce((a,o)=>a+(o.odd?o.fill.q:o.fill.q*1000),0))}）`;
     const ks=[...g.sl,...g.tp].filter(x=>x.st==='open'&&!x.fill), done=[...g.sl,...g.tp].filter(x=>x.fill);
     const pk=ks.find(x=>T.pv[x.id]!=null);
@@ -2247,7 +2260,7 @@ $('simForm')?.addEventListener('submit',e=>{e.preventDefault();
   for(const k of ['sl','tp']){const r=SLR[k];if(!r)continue;
     if(r.down?r.px>=px:r.px<=px){$('sMsg').textContent=`${k==='sl'?'停損':'停利'}價應該${r.down?'低':'高'}於進場價，請調整`;return}}
   const id0=sEdit||('o'+Date.now().toString(36)), g0=sEdit?(simGroups(SIM.orders).find(g=>g.all.some(x=>x.id===sEdit))?.id||id0):id0;
-  const base={code:c,name:nameOf(c),act:a,kind,type:odd?'cash':type,px:r2(px),note,cat:out?'':sCatSel,at:twToday(),st:'open',grp:g0};
+  const base={code:c,name:nameOf(c),act:a,kind,type:odd?'cash':type,px:r2(px),note,cat:out?'':sCatSel,at:twToday(),st:'open',grp:g0,ts:Date.now()};
   const lots=odd?Math.floor(qty/1000):qty, rem=odd?qty%1000:0, parts=[];
   if(lots>0)parts.push({...base,id:id0,qty:lots,odd:false});
   if(rem>0)parts.push({...base,id:lots>0?id0+'z':id0,qty:rem,odd:true});

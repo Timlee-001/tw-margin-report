@@ -422,6 +422,15 @@ def main():
             sp.write_text(json.dumps(snap, separators=(",", ":")), "utf-8")
             for p in sorted(SNAP.glob("2*.json"))[:-30]:
                 p.unlink()
+            # 盤中高低價快照（模擬交易：盤中下的單只用「下單後」的價格判斷當天有沒有成交）
+            hd = SNAP / "hl"
+            hd.mkdir(parents=True, exist_ok=True)
+            hp = hd / f"{D}.json"
+            hl = json.loads(hp.read_text("utf-8")) if hp.exists() else {}
+            hl[now.strftime("%H%M")] = {c: v[1:4] for c, v in kq.items()}
+            hp.write_text(json.dumps(hl, separators=(",", ":")), "utf-8")
+            for p in sorted(hd.glob("2*.json"))[:-7]:
+                p.unlink()
         status = (f"OK {D2} {hm} {label}：均量比 {len(vrows)} 檔（已完成比例 {fr:.0%}）、"
                   f"處置股 {len(dsp or [])} 檔、"
                   f"異動 漲 {len((abn or {}).get('up') or [])} 跌 {len((abn or {}).get('dn') or [])}")
