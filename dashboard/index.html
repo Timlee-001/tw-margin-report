@@ -170,6 +170,7 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 .slbox.sl{border-left:4px solid var(--dn)}.slbox.tp{border-left:4px solid var(--up)}
 .slh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.slh b{font-size:15px}
 .slin{display:flex;align-items:center;gap:8px;margin-top:8px}.slin[hidden]{display:none}.slin input{font:inherit;font-size:15px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;width:9em}
+.slq{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}.slq[hidden]{display:none}.slq input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;width:6.5em}
 .slres{font-size:13.5px;margin-top:6px;line-height:1.6}.slres .bad{color:var(--up);font-weight:600}
 .lk{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:999px;margin-top:2px}.lk.sl{background:#E3F1E8;color:var(--dn)}.lk.tp{background:#FBEDEB;color:var(--up)}
 tr.sdet td{background:#fafbfa;padding:6px 8px 10px;white-space:normal;text-align:left}tr.sdet .scost{margin:0}
@@ -467,8 +468,8 @@ details.info .ibox p{margin:4px 0}
     <label><span id="sQtyLab">張數</span><input id="sQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
     <div class="simcat" id="sCatL"><span>分類</span><span class="wcb" id="sCat" role="group" aria-label="分類"><button type="button" data-sc="disp">處置股</button><button type="button" data-sc="long">多</button><button type="button" data-sc="short">空</button></span></div>
     <div class="slwrap" id="slWrap"><div class="slbox sl" id="slBox"><div class="slh"><b>停損</b><span class="sbg slm" data-slk="sl"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">%</button><button type="button" data-m="px">價格</button><button type="button" data-m="amt">金額</button></span></div>
-      <div class="slin" id="slIn" hidden><input id="slVal" type="number" step="0.01" inputmode="decimal"><span class="mu" id="slUnit"></span></div><div class="slres" id="slRes"></div></div><div class="slbox tp" id="tpBox"><div class="slh"><b>停利</b><span class="sbg slm" data-slk="tp"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">%</button><button type="button" data-m="px">價格</button><button type="button" data-m="amt">金額</button></span></div>
-      <div class="slin" id="tpIn" hidden><input id="tpVal" type="number" step="0.01" inputmode="decimal"><span class="mu" id="tpUnit"></span></div><div class="slres" id="tpRes"></div></div></div>
+      <div class="slin" id="slIn" hidden><input id="slVal" type="number" step="0.01" inputmode="decimal"><span class="mu" id="slUnit"></span></div><div class="slq" id="slQ" hidden><span class="mu">出場數量</span><input id="slPct" type="number" min="1" max="100" step="1" value="100" inputmode="numeric"><span class="mu">%</span><span class="mu">＝</span><input id="slSh" type="number" min="1" step="1" inputmode="numeric"><span class="mu">股</span></div><div class="slres" id="slRes"></div></div><div class="slbox tp" id="tpBox"><div class="slh"><b>停利</b><span class="sbg slm" data-slk="tp"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">%</button><button type="button" data-m="px">價格</button><button type="button" data-m="amt">金額</button></span></div>
+      <div class="slin" id="tpIn" hidden><input id="tpVal" type="number" step="0.01" inputmode="decimal"><span class="mu" id="tpUnit"></span></div><div class="slq" id="tpQ" hidden><span class="mu">出場數量</span><input id="tpPct" type="number" min="1" max="100" step="1" value="100" inputmode="numeric"><span class="mu">%</span><span class="mu">＝</span><input id="tpSh" type="number" min="1" step="1" inputmode="numeric"><span class="mu">股</span></div><div class="slres" id="tpRes"></div></div></div>
     <div class="scost" id="sCost" aria-live="polite"></div>
     <label class="snote">交易理由（必填，下單前請自己寫下為什麼要做這筆）<textarea id="sNote" rows="3" maxlength="600" placeholder="例如：處置第 3 天量縮、站回 5 日線，停損設在前低 140"></textarea></label>
     <div class="simbtns"><button type="submit" class="wadd" id="sGo">送出掛單</button><button type="button" class="wdm" id="sEditX" hidden>取消修改</button></div>
@@ -481,7 +482,7 @@ details.info .ibox p{margin:4px 0}
     <li>限價買進／回補：當天最低價要比設定價再低一檔才成交；限價賣出／放空：最高價要比設定價再高一檔才成交。開盤價已經更好時，用開盤價成交。</li>
     <li>觸價單（四種動作都能用）：買進／回補＝當天最高價 ≥ 設定價就成交（例如突破追買、空單停損）；賣出／放空＝最低價 ≤ 設定價就成交（例如多單停損、跌破放空）。開盤就跳過設定價時，用開盤價（比較差的價格）成交。</li>
     <li>部位進場當天：限價出場（停利）不成交，觸價出場（停損）照算，而且用設定價、不用開盤價（保守）。</li>
-    <li>停損／停利（下新單時可設）：可用 %、價格或金額設定；用 % 的會依實際成交價重算。進場單成交後才開始判斷，停損用觸價、停利用限價，二擇一：一張成交另一張自動取消；取消進場單時連動單一起取消。</li>
+    <li>停損／停利（下新單時可設）：可設定只出場部分數量（% 或股數，預設 100%）；部分出場成交後，另一張仍保留，等部位全部出清才取消。可用 %、價格或金額設定；用 % 的會依實際成交價重算。進場單成交後才開始判斷，停損用觸價、停利用限價，二擇一：一張成交另一張自動取消；取消進場單時連動單一起取消。</li>
     <li>一字鎖死（開＝高＝低＝收且到漲跌停）：跌停鎖死賣不掉、漲停鎖死買不到，留到隔天；盤中有打開就照常判斷。</li>
     <li>同一天進場和出場單都被觸發時，假設先進場、後出場。</li>
     <li>手續費 0.1425%（買賣各一次）、證交稅 0.3%（賣出時）。融資：上市自備 40%、上櫃 50%，借款年利率 6.5% 按天數計。融券：保證金 90%，融券手續費 0.08%。</li>
@@ -2006,7 +2007,7 @@ function simRun(){
     for(const phase of ['in','out']){
       for(const o of orders){
         const isIn=o.act==='buy'||o.act==='short'; if((phase==='in')!==isIn)continue;
-        if(o.fill){if(o.fill.d===d&&o.fill.q>0){apply(o,d,o.fill.px,o.fill.q);if(o.link)ocoX.add(o.link+(o.role==='sl'?'p':'s'))}continue}
+        if(o.fill){if(o.fill.d===d&&o.fill.q>0){apply(o,d,o.fill.px,o.fill.q);if(o.link&&!hasPos(o))ocoX.add(o.link+(o.role==='sl'?'p':'s'))}continue}
         if(o._done||d<=o.at)continue;
         let oo=o;
         if(o.link){ // 連動停損停利：等進場單成交後才判斷；% 設定依實際成交價計算
@@ -2020,7 +2021,7 @@ function simRun(){
         const px=hit(oo,b,same); if(px==null)continue;
         if(b.live){pv[o.id]=px;continue}
         const q=apply(o,d,r2(px),o.qty); if(q>0){o._done=true;newFill.push([o.id,{d,px:r2(px),q}]);
-          if(o.link){const sib=o.link+(o.role==='sl'?'p':'s');ocoX.add(sib);if(orders.some(x=>x.id===sib&&!x.fill))newCancel.push(sib)}}
+          if(o.link&&!hasPos(o)){const sib=o.link+(o.role==='sl'?'p':'s');ocoX.add(sib);if(orders.some(x=>x.id===sib&&!x.fill))newCancel.push(sib)}}
       }}}
   for(const o of orders)delete o._done;
   // 目前價格與帳面損益
@@ -2129,11 +2130,17 @@ function simOrdCost(o){
 const SLM={sl:'off',tp:'off'};
 document.querySelectorAll('.slm').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;SLM[g.dataset.slk]=b.dataset.m;$(g.dataset.slk+'Val').value='';slCalc()}));
 ['slVal','tpVal'].forEach(id=>$(id)?.addEventListener('input',slCalc));
+const slTot=()=>{const n=Math.round(+$('sQty').value);return n>=1?($('sUnit').value==='odd'?n:n*1000):0};
+// 出場數量：輸入 % 或股數，互相換算（預設 100%）
+['sl','tp'].forEach(k=>{
+  $(k+'Pct')?.addEventListener('input',()=>{const t=slTot(),p=Math.min(100,Math.max(0,+$(k+'Pct').value||0));$(k+'Sh').value=t&&p?Math.max(1,Math.round(t*p/100)):'';slCalc(true)});
+  $(k+'Sh')?.addEventListener('input',()=>{const t=slTot(),v=Math.round(+$(k+'Sh').value||0);if(t&&v)$(k+'Pct').value=+(Math.min(v,t)/t*100).toFixed(1);slCalc(true)})});
+function slShares(k){const t=slTot();if(!t)return 0;const v=Math.round(+$(k+'Sh').value||0);return v>0?Math.min(v,t):t}
 // 回傳 {px,pct,pnl}：px＝出場價、pct＝相對進場價 %、pnl＝預估損益（元，含手續費與稅）
 function slCalcOne(k){
   const m=SLM[k], v=+$(k+'Val').value, px=+$('sPx').value, n=Math.round(+$('sQty').value), a=$('sAct').value;
   if(m==='off'||!(v>0)||!(px>0)||!(n>=1)||!(a==='buy'||a==='short'))return null;
-  const sh=$('sUnit').value==='odd'?n:n*1000, L=a==='buy', f=SIMR.fee, t=SIMR.tax;
+  const shAll=$('sUnit').value==='odd'?n:n*1000, sh=slShares(k)||shAll, L=a==='buy', f=SIMR.fee, t=SIMR.tax;
   const cost=px*sh*(1+f), net=px*sh*(1-f-t-SIMR.sf);                // 多：買進成本；空：放空淨收
   const pnlAt=P=>L?P*sh*(1-f-t)-cost:net-P*sh*(1+f);
   const down=(k==='sl')===L;                                         // 多單停損、空單停利在下方
@@ -2142,20 +2149,21 @@ function slCalcOne(k){
   else if(m==='px')P=v;
   else P=L?(cost+(k==='sl'?-v:v))/(sh*(1-f-t)):(net+(k==='sl'?v:-v))/(sh*(1+f));
   P=r2(P);
-  return {px:P,pct:(P/px-1)*100,pnl:pnlAt(P),down,m,v}}
-function slCalc(){
+  return {px:P,pct:(P/px-1)*100,pnl:pnlAt(P),down,m,v,sh,ratio:sh/shAll}}
+function slCalc(keepQ){
   const a=$('sAct').value, isIn=(a==='buy'||a==='short')&&!sEdit;
   $('slWrap').hidden=!isIn;
   for(const k of ['sl','tp']){
     const g=document.querySelector(`.slm[data-slk="${k}"]`); g.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===SLM[k]));
-    const m=SLM[k]; $(k+'In').hidden=m==='off';
+    const m=SLM[k]; $(k+'In').hidden=m==='off'; $(k+'Q').hidden=m==='off';
+    if(!keepQ){const t=slTot(),p=Math.min(100,Math.max(1,+$(k+'Pct').value||100));$(k+'Pct').value=p;$(k+'Sh').value=t?Math.max(1,Math.round(t*p/100)):''}
     $(k+'Unit').textContent=m==='pct'?(k==='sl'?'%（虧損幅度）':'%（獲利幅度）'):m==='px'?'元（出場價）':m==='amt'?(k==='sl'?'元（最多虧多少）':'元（想賺多少）'):'';
     const r=slCalcOne(k), el=$(k+'Res');
     if(m==='off'){el.innerHTML='<span class="mu">不設定</span>';continue}
     if(!r){el.innerHTML='<span class="mu">先填價格、數量和這裡的數值</span>';continue}
     const wrong=r.down?r.px>=+$('sPx').value:r.px<=+$('sPx').value;
     el.innerHTML=(wrong?`<span class="bad">${k==='sl'?'停損':'停利'}價應該${r.down?'低':'高'}於進場價</span><br>`:'')+
-      `${k==='sl'?'停損':'停利'}價 <b>${r.px}</b>・<b class="${r.pct>=0?'up':'dn'}">${r.pct>=0?'+':''}${r.pct.toFixed(2)}%</b>・預估${r.pnl>=0?'獲利':'虧損'} ${yuan(r.pnl)} 元`+
+      `${r.ratio<1?`出場 <b>${r.sh.toLocaleString()} 股</b>（${+(r.ratio*100).toFixed(1)}%）・`:''}${k==='sl'?'停損':'停利'}價 <b>${r.px}</b>・<b class="${r.pct>=0?'up':'dn'}">${r.pct>=0?'+':''}${r.pct.toFixed(2)}%</b>・預估${r.pnl>=0?'獲利':'虧損'} ${yuan(r.pnl)} 元`+
       (m==='pct'?'<div class="mu">成交後會依實際成交價重算出場價</div>':'')+
       `<div class="mu">${k==='sl'?'觸價單：碰到就出場':'限價單：要再穿過一檔才成交'}・和${k==='sl'?'停利':'停損'}二擇一</div>`}}
 function simFormSync(){
@@ -2200,9 +2208,10 @@ $('simForm')?.addEventListener('submit',e=>{e.preventDefault();
   if(rem>0)parts.push({...base,id:lots>0?id0+'z':id0,qty:rem,odd:true});
   const kids=[];
   for(const pt of parts)for(const k of ['sl','tp']){const r=SLR[k];if(!r)continue;
+    const psh=pt.odd?pt.qty:pt.qty*1000, ksh=Math.max(1,Math.round(psh*r.ratio)), kodd=pt.odd||ksh%1000!==0;
     const desc=r.m==='pct'?`${k==='sl'?'−':'+'}${r.v}%（依成交價）`:r.m==='amt'?`${k==='sl'?'最多虧':'目標賺'} ${(+r.v).toLocaleString()} 元`:`${r.px} 元`;
     kids.push({id:pt.id+(k==='sl'?'s':'p'),link:pt.id,role:k,mode:r.m,val:r.m==='pct'?r.v:null,code:c,name:nameOf(c),act:a==='buy'?'sell':'cover',kind:k==='sl'?'stop':'lmt',
-      type:a==='short'?'ss':pt.type,qty:pt.qty,odd:pt.odd,px:r.px,note:`${k==='sl'?'停損':'停利'}（連動）：${desc}`,cat:'',at:pt.at,st:'open'})}
+      type:a==='short'?'ss':pt.type,qty:kodd?ksh:ksh/1000,odd:kodd,px:r.px,note:`${k==='sl'?'停損':'停利'}（連動）：${desc}${r.ratio<1?`・出場 ${ksh.toLocaleString()} 股（${+(r.ratio*100).toFixed(1)}%）`:''}`,cat:'',at:pt.at,st:'open'})}
   if(sEdit){const i=SIM.orders.findIndex(x=>x.id===sEdit);if(i>=0&&!SIM.orders[i].fill)SIM.orders.splice(i,1,...parts)}else SIM.orders=[...(SIM.orders||[]),...parts,...kids];
   const qtxt=odd?(lots&&rem?`${qty.toLocaleString()} 股（拆成整股 ${lots} 張＋零股 ${rem} 股，共 2 張單）`:lots?`${qty.toLocaleString()} 股（＝整股 ${lots} 張）`:`${qty} 股（零股）`):`${qty} 張`;
   const kt=[SLR.sl?`停損 ${SLR.sl.px}`:'',SLR.tp?`停利 ${SLR.tp.px}`:''].filter(Boolean).join('、');
