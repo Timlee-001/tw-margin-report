@@ -1,13 +1,13 @@
 {
-  "date": "20261214",
+  "date": "20261215",
   "files": [
-    "reports/20261214/1_成交量前100_融資增幅_20261214.png",
-    "reports/20261214/2_成交量前100_融資減幅_20261214.png",
-    "reports/20261214/3_爆量上漲股_20261214.png",
-    "reports/20261214/4_昨日爆量股今日表現_20261214.png",
-    "reports/20261214/5_訊號回測追蹤_20261214.png",
-    "reports/20261214/6_今日訊號股_20261214.png"
+    "reports/20261215/1_成交量前100_融資增幅_20261215.png",
+    "reports/20261215/2_成交量前100_融資減幅_20261215.png",
+    "reports/20261215/3_爆量上漲股_20261215.png",
+    "reports/20261215/4_昨日爆量股今日表現_20261215.png",
+    "reports/20261215/5_訊號回測追蹤_20261215.png",
+    "reports/20261215/6_今日訊號股_20261215.png"
   ],
-  "summary": "reports/20261214/summary.md",
-  "analysis": "reports/20261214/analysis.json"
+  "summary": "reports/20261215/summary.md",
+  "analysis": "reports/20261215/analysis.json"
 }
