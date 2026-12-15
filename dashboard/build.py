@@ -349,6 +349,42 @@ def margin_n(D, N, all_d):
     return inc, dec
 
 
+def disp_after(D, all_d, notice_codes=()):
+    """處置結束後 1～5 個交易日的股票（出關後觀察）。
+    day＝出關後第幾個交易日；after＝處置最後一天收盤到今天的漲跌%；during＝處置前一天到處置最後一天的漲跌%。"""
+    pf = ROOT / "data" / "punish.json"
+    if not pf.exists() or D not in all_d:
+        return None
+    P = json.loads(pf.read_text(encoding="utf-8"))
+    i = all_d.index(D)
+    now = {p["code"] for p in P if p.get("start", "") <= D <= p.get("end", "")}
+    last = {}
+    for p in P:
+        e = p.get("end", "")
+        if not e or e >= D or p["code"] in now:
+            continue
+        k = sum(1 for x in all_d[max(0, i - 10):i + 1] if e < x <= D)
+        if 1 <= k <= 5 and (p["code"] not in last or last[p["code"]]["end"] < e):
+            last[p["code"]] = dict(p, day=k)
+    today = csv_rows(D)
+    out = []
+    for c, p in last.items():
+        r = today.get(c) or {}
+        cl, diff, vol = fnum(r.get("收盤")), fnum(r.get("漲跌")), fnum(r.get("成交張數"))
+        ed = max((x for x in all_d if x <= p["end"]), default=None)
+        st = [x for x in all_d if x < p.get("start", "")]
+        ce = fnum((csv_rows(ed).get(c) or {}).get("收盤")) if ed else None
+        cp = fnum((csv_rows(st[-1]).get(c) or {}).get("收盤")) if st else None
+        out.append(dict(code=c, name=p.get("name") or r.get("名稱", ""), mkt=p.get("mkt", ""), start=p.get("start"), end=p["end"],
+                        measure=p.get("measure", ""), cond=p.get("cond", ""), day=p["day"], close=cl,
+                        pct=round(diff / (cl - diff) * 100, 2) if cl and diff is not None and cl != diff else None,
+                        vol=round(vol) if vol else None,
+                        after=round((cl / ce - 1) * 100, 2) if cl and ce else None,
+                        during=round((ce / cp - 1) * 100, 2) if ce and cp else None,
+                        renote=c in notice_codes))
+    return sorted(out, key=lambda x: (x["day"], x["code"]))
+
+
 def day(D):
     out = {"date": D, "surge": None, "fall": None, "inc": None, "dec": None, "news": None, "warrant": None}
     wp = REP / "warrant" / D / "analysis.json"
@@ -596,6 +632,11 @@ def main():
                 print("均量比連續上榜計算失敗：", e)
         dp = ROOT / "data" / "disposal" / f"{d['date']}.json"
         d["disp"] = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else None
+        if d["disp"] is not None:
+            try:
+                d["disp"]["after"] = disp_after(d["date"], all_d, {x["code"] for x in d["disp"].get("notice") or [] if x.get("today")})
+            except Exception as e:  # noqa: BLE001
+                print("處置後清單計算失敗：", e)
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}

@@ -778,8 +778,9 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <div class="bigcard folded" id="dispcard">
 <nav class="ptabs" id="ptabsDisp" role="tablist" aria-label="處置">
   <button class="ptab pair" data-p="dact" data-a="dact" data-b="dnot" title="再點一下切換處置中／注意股"><span class="sa">處置中<em id="c_dact"></em></span><span class="sb">注意股<em id="c_dnot"></em></span></button>
+  <button class="ptab" data-p="dpost">處置後<em id="c_dpost"></em></button>
 </nav>
-<section class="panel" data-p="dact" data-g="disp"><h2><span class="t0">處置中</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="true">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="false">注意股</button></span></h2>
+<section class="panel" data-p="dact" data-g="disp"><h2><span class="t0">處置中</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="true">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="false">注意股</button><button type="button" class="segb " data-to="dpost" aria-pressed="false">處置後</button></span></h2>
   <p class="hint">目前正在處置（或已公布、即將開始處置）的個股與 ETF・再點一次分頁切換「注意股」・剩餘天數以平日估算</p>
   <div class="legend rules" style="max-width:76ch;line-height:1.75;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)">
   <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
@@ -800,7 +801,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
   </div>
   <div class="scroll" id="dactT"></div></section>
-<section class="panel" data-p="dnot" data-g="disp"><h2><span class="t0">注意股與處置風險</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="false">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="true">注意股</button></span></h2>
+<section class="panel" data-p="dnot" data-g="disp"><h2><span class="t0">注意股與處置風險</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="false">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="true">注意股</button><button type="button" class="segb " data-to="dpost" aria-pressed="false">處置後</button></span></h2>
   <p class="hint">今天被公布注意的股票，加上近期注意次數多、接近處置的股票・依風險排序・再點一次分頁切換「處置中」</p>
   <div class="legend rules" style="max-width:76ch;line-height:1.75;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)">
   <h3 style="margin:10px 0 4px">什麼情況會被處置</h3>
@@ -821,6 +822,9 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="mu" style="margin-top:8px">次數由本頁依官方公告自行計算，不是官方預測，僅供參考。資料：臺灣證券交易所「公布注意股票」「處置股票」、證券櫃檯買賣中心「注意股」「處置股」。每天約 21:40 隨融資日報更新。</p>
   </div>
   <div class="scroll" id="dnotT"></div></section>
+<section class="panel" data-p="dpost" data-g="disp"><h2><span class="t0">處置後（出關 5 天內）</span><span class="seg" role="group"><button type="button" class="segb " data-to="dact" aria-pressed="false">處置中</button><button type="button" class="segb " data-to="dnot" aria-pressed="false">注意股</button><button type="button" class="segb " data-to="dpost" aria-pressed="true">處置後</button></span></h2>
+  <p class="hint">處置期間結束後第 1～5 個交易日的股票（又被處置的不列）・「出關後」＝處置最後一天收盤到今天的漲跌、「處置期間」＝處置前一天收盤到處置最後一天的漲跌・點欄位名稱可排序</p>
+  <div class="scroll" id="dpostT"></div></section>
 
 </div>
 <div class="bigcard folded" id="sqcard">
@@ -1002,8 +1006,14 @@ function dnotT(P){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th class="l">處置風險</th><th class="l">今日款別</th><th title="連續被公布注意（第 1～8 款）的營業日數">連續<br>注意天數</th><th title="連續因第 1 款被公布注意的營業日數">連續<br>第1款</th><th>近10日<br>次數</th><th>近30日<br>次數</th><th title="最近 6 個營業日（含當日）累積漲跌幅，第 1 款看這個">近6日<br>漲跌%</th><th class="l">達標／接近的原因</th><th class="l">備註：什麼情況會進處置</th></tr></thead><tbody>${
   rows.map(r=>{const k=RISK[r.risk];return `<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l dnm">${nameBtn(r,1)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td class="l">${r.disposing?'<span class="dtag" style="margin-left:0;margin-right:4px">處置中</span>':''}${k?`<span class="rk ${k[1]}">${k[0]}</span>`:''}</td><td class="l" style="white-space:normal;max-width:7em" title="${esc(r.text)}">${r.today?(r.kuan.length?'第 '+r.kuan.join('、')+' 款':'其他'):'<span class="mu">今天未列</span>'}</td><td>${r.consec||'—'}</td><td>${r.consec1||'—'}</td><td>${r.n10}</td><td>${r.n30}</td><td>${r.c6==null?'—':sg(r.c6)}</td><td class="l" style="white-space:normal;min-width:7em;max-width:10em">${esc(r.why||'')}</td><td class="l" style="white-space:normal;min-width:15em;max-width:22em">${r.need?`<b class="${r.risk>=2?'up':''}">${esc(r.need)}</b>`:''}${r.k1?`<br><span class="mu" style="font-size:12px">${esc(r.k1)}</span>`:''}</td></tr>`}).join('')}</tbody></table>`;
 }
+function dpostT(P){
+  if(!P||!P.after)return '<p class="empty">這一天沒有處置後資料（每天約 21:40 更新）。</p>';
+  const rows=P.after; if(!rows.length)return '<p class="empty">最近 5 個交易日沒有出關的處置股。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th title="處置結束後第幾個交易日">出關<br>第幾天</th><th>收盤</th><th>漲跌%</th><th title="處置最後一天收盤到今天">出關後<br>漲跌%</th><th title="處置前一天收盤到處置最後一天">處置期間<br>漲跌%</th><th>成交量</th><th class="l">處置期間</th><th class="l">次別</th><th class="l">備註</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td><b>${r.day}</b></td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${sg(r.after)}</td><td>${sg(r.during)}</td><td>${r.vol!=null?r.vol.toLocaleString():'—'}</td><td class="l">${md8(r.start)}～${md8(r.end)}</td><td class="l">${esc(r.measure||'')}</td><td class="l">${r.renote?'<span class="rk r2">今天又被列注意</span>':''}</td></tr>`).join('')}</tbody></table>`;
+}
 function renderDisp(day){
-  const P=day.disp; $('dactT').innerHTML=dactT(P); $('dnotT').innerHTML=dnotT(P);
+  const P=day.disp; $('dactT').innerHTML=dactT(P); $('dnotT').innerHTML=dnotT(P); $('dpostT').innerHTML=dpostT(P); $('c_dpost').textContent=P&&P.after?P.after.length:'';
   $('c_dact').textContent=P?(P.disposing||[]).length:''; $('c_dnot').textContent=P?(P.notice||[]).filter(x=>x.today).length:'';
 }
 
@@ -1852,7 +1862,7 @@ $('bsub').addEventListener('click',e=>{const t=e.target.closest('.wtab');if(t)sh
 const SIDE=[
   ['新聞',[['news','新聞','newscard',[]]]],
   ['我的觀察',[['watch','自選股','topcard',['watch']],['zone','多空分區','topcard',['zone']],['etf','00981A 持股','topcard',['etf']]]],
-  ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot']]]],
+  ['處置',[['disp',['處置中・注意股','處置中・注意股'],'dispcard',['dact','dnot']],['dpost','處置後','dispcard',['dpost']]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
   ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
