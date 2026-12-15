@@ -175,7 +175,6 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 .slres{font-size:13.5px;margin-top:6px;line-height:1.6}.slres .bad{color:var(--up);font-weight:600}
 .lk{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:999px;margin-top:2px}.lk.sl{background:#E3F1E8;color:var(--dn)}.lk.tp{background:#FBEDEB;color:var(--up)}
 .sblk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}.sblk .sbh{font-size:14px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sblk .scost{margin:0}
-#side .sgap{height:10px;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px}
 #side hr.sdiv{border:0;border-top:1px dashed var(--line);margin:6px 14px 6px 28px}
 tr.sdet td{background:#fafbfa;padding:6px 8px 10px;white-space:normal;text-align:left}tr.sdet .scost{margin:0}
 #simOrd .wdm[aria-expanded=true]{background:var(--hi);border-color:var(--accent);color:var(--ink)}
@@ -210,7 +209,10 @@ tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{backgr
 @media(min-width:1000px){
   main.wrap{max-width:1480px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:start}
   main.wrap>*:not(.side){grid-column:2}
-  .side{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:12px;margin-top:16px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:8px 0 10px}
+  .side{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:12px;margin-top:16px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;padding:1px}
+  .side .sblock{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;padding:4px 0}
+  .side .sblock+.sblock{margin-top:12px}
+  .side .sblock>:first-child{border-top:0!important;margin-top:0!important}
   #secs,#ptabsTop,#ptabs,#ptabsStrong,#ptabsIntra,#ptabsDisp,#ptabsSq{display:none!important}
   .bigcard{margin-top:16px!important;padding-top:4px}
   .masub{display:flex}
@@ -1889,13 +1891,13 @@ function sideState(){
 }
 function drawSide(){
   const [act]=sideState();
-  $('side').innerHTML=SIDE.map(([g,xs])=>{
-    if(g==='§')return '<div class="sgap" aria-hidden="true"></div>';
+  $('side').innerHTML='<div class="sblock">'+SIDE.map(([g,xs])=>{
+    if(g==='§')return '</div><div class="sblock">';
     const one=xs.length===1&&xs[0][1]===g;
     if(one){const [k,lb]=xs[0];return `<button type="button" data-side="${k}" class="top" aria-current="${k===act}"${Array.isArray(lb)?' title="再點一下切換"':''}><span class="lb">${esc(g)}</span></button>`}
     const fo=OPEN!==g, has=fo&&xs.some(x=>x[0]===act);
     return `<h3><button type="button" class="grp" data-grp="${g}" aria-expanded="${!fo}"><span class="lb">${g}${has?'<span class="dot" title="目前看的表在這一類">●</span>':''}</span></button></h3><div class="gbody"${fo?' hidden':''}>`+
-      xs.map(([k,lb])=>{if(k==='—')return '<hr class="sdiv" aria-hidden="true">';const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('');
+      xs.map(([k,lb])=>{if(k==='—')return '<hr class="sdiv" aria-hidden="true">';const pair=Array.isArray(lb);return `<button type="button" data-side="${k}" aria-current="${k===act}"${pair?` title="再點一下切換"`:''}><span class="lb">${esc(pair?lb[0]:lb)}</span></button>`}).join('')+'</div>'}).join('')+'</div>';
 }
 function goSide(k){
   const x=SIDX[k]; if(!x)return; const [act,p]=sideState();
