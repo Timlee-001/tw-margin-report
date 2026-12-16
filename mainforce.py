@@ -52,7 +52,7 @@ def universe():
 def page(sess, code, suf):
     for k in range(3):
         try:
-            r = sess.get(BASE.format(code, suf), headers=H, timeout=25)
+            r = sess.get(BASE.format(code, suf), headers=H, timeout=15)
             if r.status_code == 200:
                 t = r.text
                 b, s, d = RB.search(t), RS.search(t), RD.search(t)
@@ -84,7 +84,12 @@ def main():
         return
     want = day
     res, bad = {}, 0
+    t0 = time.time()
+    LIMIT = 70 * 60   # 網站變慢時最多抓 70 分鐘，時間到就先存已抓到的（workflow 上限 90 分鐘）
     for n, c in enumerate(codes):
+        if time.time() - t0 > LIMIT:
+            print(f"時間到，先存 {len(res)}/{len(codes)} 檔", flush=True)
+            break
         b1, s1, d1 = page(sess, c, "")
         time.sleep(0.6)
         b5, s5, _ = page(sess, c, "_2")
@@ -93,8 +98,8 @@ def main():
             bad += 1
             continue
         res[c] = [b1, s1, b5, s5]
-        if n % 100 == 0:
-            print(f"{n}/{len(codes)}")
+        if n % 50 == 0:
+            print(f"{n}/{len(codes)}  {time.time() - t0:.0f} 秒", flush=True)
     if len(res) < len(codes) * 0.5:
         status(f"ERROR 只抓到 {len(res)}/{len(codes)} 檔")
         sys.exit(1)
