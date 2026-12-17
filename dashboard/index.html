@@ -1405,17 +1405,29 @@ function wImages(){
       while(nm.length>1&&g.measureText(nm).width>mw)nm=nm.slice(0,-1);
       g.fillText(nm,nx,cy)});
     g.fillStyle='#9AA3A0';g.font=`400 30px ${F}`;g.textAlign='right';g.fillText('每日盤勢彙整',W-60,H-45);g.textAlign='left';
-    out.push({url:cv.toDataURL('image/png'),name:`自選股_${cat}_${cur||''}${pages>1?'_'+(pg+1):''}.png`});
+    out.push({cv,url:cv.toDataURL('image/png'),name:`自選股_${cat}_${cur||''}${pages>1?'_'+(pg+1):''}.png`});
   }
   return out;
 }
-$('wdl').addEventListener('click',()=>{
+$('wdl').addEventListener('click',async()=>{
   if(!wView().length){$('wmsg').textContent='這一類沒有股票，沒有東西可以下載';return}
   const imgs=wImages();
-  imgs.forEach((m,i)=>setTimeout(()=>{try{const a=document.createElement('a');a.href=m.url;a.download=m.name;document.body.appendChild(a);a.click();a.remove()}catch(e){}},i*400));
-  $('wdlimgs').innerHTML=imgs.map(m=>`<a href="${m.url}" download="${esc(m.name)}"><img src="${m.url}" alt="${esc(m.name)}"></a>`).join('');
-  $('wdlmsg').textContent=`共 ${imgs.length} 張。如果沒有自動下載，手機請長按圖片儲存，電腦請點圖片下載。`;
+  $('wdlimgs').innerHTML=imgs.map(m=>`<img src="${m.url}" alt="${esc(m.name)}">`).join('');
   $('wdlbox').hidden=false;
+  const msg=t=>{$('wdlmsg').textContent=t};
+  let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+  if(!dl){msg(`共 ${imgs.length} 張。這裡不能直接下載，手機請長按圖片儲存。`);return}
+  let ok=0;
+  for(const m of imgs){
+    const blob=await new Promise(r=>m.cv.toBlob(r,'image/png'));
+    msg(`下載第 ${ok+1}/${imgs.length} 張…`);
+    try{await dl.save({filename:m.name,data:blob});ok++}
+    catch(e){const c=e?.code;
+      if(c==='declined'){msg(`已取消（下載了 ${ok}/${imgs.length} 張）。也可以長按圖片儲存。`);return}
+      if(c==='rate_limited'){await new Promise(r=>setTimeout(r,1500));try{await dl.save({filename:m.name,data:blob});ok++;continue}catch(e2){}}
+      msg(`下載沒有成功（${ok}/${imgs.length} 張），可以長按圖片儲存。`);return}
+  }
+  msg(`已下載 ${ok} 張。`);
 });
 $('wdlx').addEventListener('click',()=>{$('wdlbox').hidden=true});
 $('wdlbox').addEventListener('click',e=>{if(e.target.id==='wdlbox')$('wdlbox').hidden=true});
