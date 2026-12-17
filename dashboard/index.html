@@ -191,6 +191,13 @@ tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 :is(#simcard,#realcard) .wdm.go{color:#fff;background:var(--up);border-color:var(--up)}
 .simgo{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:6px;vertical-align:middle}
 tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{background:#eceeed;color:#6b7774}
+.wdlb{all:unset;cursor:pointer;display:inline-block;vertical-align:top;margin:4px 0 10px 8px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;color:var(--ink)}
+.wdlb:hover{border-color:var(--accent)}.wdlb:focus-visible{outline:2px solid var(--accent)}
+.wdlbox{position:fixed;inset:0;z-index:60;background:rgba(20,28,27,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.wdlbox[hidden]{display:none}
+.wdlin{background:var(--card);border-radius:14px;padding:14px;max-width:760px;width:100%}
+.wdlhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.wdlhd button{all:unset;cursor:pointer;margin-left:auto;padding:5px 12px;border:1px solid var(--line);border-radius:8px}
+#wdlimgs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}#wdlimgs img{width:min(320px,100%);border:1px solid var(--line);border-radius:10px}
 .wcat .segb{white-space:nowrap}
 @media (max-width:600px){.wcat .segb{padding:6px 11px;font-size:15px}}
 .wsel{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--pane)}
@@ -591,7 +598,8 @@ details.info .ibox p{margin:4px 0}
 <section class="panel" data-p="watch" data-g="top"><h2>自選股</h2>
   <p class="hint">自選股分成「多」「空」「觀察」三類，用上方按鈕切換要看哪一類；同一檔可以同時放在好幾類，每列的「多／空／觀察」小按鈕點一下就加入或取消那一類（至少會留一類，最後一類點了不會取消）；要刪除時點表格左上角的「刪除」，每列左邊會變成小圓圈，勾選後按「確定刪除」；再點一次「刪除」（沒勾選時）就離開。在某一類裡刪除只會移出那一類，在「全部」裡刪除則整檔移除。輸入股票代號或名稱加入自選（先選要放哪一類）；點股票名稱看 K 線、按住左邊 ⠿ 上下拖曳可以調整順序。也可以在任何股票的視窗裡按「☆ 加入自選」。數字跟著上方選的日期變動。點欄位名稱可排序。</p>
   <p class="hint">自選清單存在這份頁面的資料庫裡，Mac、手機開同一個頁面看到的是同一份。只收錄有 K 線資料的股票；剛加入、還沒有資料的，會在下一次排程更新（盤前新聞或收盤）後出現數字。</p>
-  <div class="seg wcat" role="group" aria-label="自選分類" id="wcat"></div>
+  <div class="seg wcat" role="group" aria-label="自選分類" id="wcat"></div><button type="button" class="wdlb" id="wdl" title="把目前這一類的股票存成手機尺寸的圖片">⬇ 下載圖片</button>
+  <div class="wdlbox" id="wdlbox" hidden><div class="wdlin"><div class="wdlhd"><b>自選股圖片</b><span class="mu" id="wdlmsg"></span><button type="button" id="wdlx">關閉</button></div><div id="wdlimgs"></div></div></div>
   <form class="wform" id="wform"><select class="wsel" id="wnc" aria-label="加入到哪一類"><option value="long">多</option><option value="short">空</option><option value="obs" selected>觀察</option></select><input class="q" id="wq" placeholder="代號或名稱，如 2330" autocomplete="off" aria-label="加入自選股"><button class="wadd" type="submit">加入</button><span class="mu" id="wmsg" style="font-size:13px"></span></form>
   <div class="scroll" id="watchT"></div></section>
 <section class="panel" data-p="etf" data-g="top"><h2>00981A 持股名單</h2>
@@ -1366,6 +1374,51 @@ function renderWatch(){
 $('wform').addEventListener('submit',e=>{e.preventDefault();const c=findCode($('wq').value);
   if(!c){$('wmsg').textContent='找不到這檔股票，請改用代號';return}
   $('wmsg').textContent=WATCH.includes(c)?(inCat(c,$('wnc').value)?`已經在「${WCL[$('wnc').value]}」裡了`:`已加到「${WCL[$('wnc').value]}」（現在：${catTxt(c)}、${WCL[$('wnc').value]}）`):`已加入 ${nameOf(c)||c}（${WCL[$('wnc').value]}）`; wAdd(c,$('wnc').value); $('wq').value='';});
+
+// 自選股下載：目前分類的股票畫成手機尺寸圖片（1170×2532），分 3 欄、每欄 20 檔，超過 60 檔自動分成多張
+function wImages(){
+  const list=wView(), W=1170, H=2532, PER=60, cat=WV==='all'?'全部':WCL[WV];
+  const d=cur?`${cur.slice(0,4)}/${cur.slice(4,6)}/${cur.slice(6)}`:'';
+  const pages=Math.max(1,Math.ceil(list.length/PER)), out=[];
+  const F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  for(let pg=0;pg<pages;pg++){
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+    g.fillStyle='#F3F4F1';g.fillRect(0,0,W,H);
+    // 標題＋分類標記
+    g.textBaseline='middle';g.fillStyle='#25302F';g.font=`700 64px ${F}`;g.fillText('自選股',60,170);
+    let x=60+g.measureText('自選股').width+24;
+    const tc=WV==='long'?['#FBEDEB','#B4574F']:WV==='short'?['#EAF4EE','#3F7A5A']:['#F7EBC2','#25302F'];
+    g.font=`700 44px ${F}`;const tw=g.measureText(cat).width+44;
+    g.fillStyle=tc[0];g.beginPath();g.roundRect(x,138,tw,66,14);g.fill();g.fillStyle=tc[1];g.fillText(cat,x+22,172);
+    g.fillStyle='#6A7573';g.font=`400 40px ${F}`;
+    const sub=`${d}　共 ${list.length} 檔`+(pages>1?`　第 ${pg+1}/${pages} 張`:'');g.fillText(sub,60,250);
+    g.fillStyle='#25302F';g.fillRect(60,300,W-120,4);
+    // 3 欄 × 20 列
+    const top=340, rowH=(H-top-90)/20, colW=(W-120)/3, part=list.slice(pg*PER,(pg+1)*PER);
+    for(let c=1;c<3;c++){g.fillStyle='#DCE2DD';g.fillRect(60+colW*c,top,2,rowH*20)}
+    part.forEach((code,i)=>{const col=Math.floor(i/20),row=i%20,cx=60+colW*col+22,cy=top+rowH*row+rowH/2;
+      if(row%2===0){g.fillStyle='#E8EEE9';g.fillRect(60+colW*col+(col?2:0),top+rowH*row,colW-(col?2:0),rowH)}
+      g.fillStyle='#6A7573';g.font=`600 40px ${F}`;g.fillText(code,cx,cy);
+      const nx=cx+g.measureText('0000').width+16, mw=60+colW*(col+1)-14-nx;
+      let fs=44,nm=nameOf(code)||'';g.fillStyle='#25302F';
+      do{g.font=`700 ${fs}px ${F}`;if(g.measureText(nm).width<=mw||fs<=30)break;fs-=2}while(1);
+      while(nm.length>1&&g.measureText(nm).width>mw)nm=nm.slice(0,-1);
+      g.fillText(nm,nx,cy)});
+    g.fillStyle='#9AA3A0';g.font=`400 30px ${F}`;g.textAlign='right';g.fillText('每日盤勢彙整',W-60,H-45);g.textAlign='left';
+    out.push({url:cv.toDataURL('image/png'),name:`自選股_${cat}_${cur||''}${pages>1?'_'+(pg+1):''}.png`});
+  }
+  return out;
+}
+$('wdl').addEventListener('click',()=>{
+  if(!wView().length){$('wmsg').textContent='這一類沒有股票，沒有東西可以下載';return}
+  const imgs=wImages();
+  imgs.forEach((m,i)=>setTimeout(()=>{try{const a=document.createElement('a');a.href=m.url;a.download=m.name;document.body.appendChild(a);a.click();a.remove()}catch(e){}},i*400));
+  $('wdlimgs').innerHTML=imgs.map(m=>`<a href="${m.url}" download="${esc(m.name)}"><img src="${m.url}" alt="${esc(m.name)}"></a>`).join('');
+  $('wdlmsg').textContent=`共 ${imgs.length} 張。如果沒有自動下載，手機請長按圖片儲存，電腦請點圖片下載。`;
+  $('wdlbox').hidden=false;
+});
+$('wdlx').addEventListener('click',()=>{$('wdlbox').hidden=true});
+$('wdlbox').addEventListener('click',e=>{if(e.target.id==='wdlbox')$('wdlbox').hidden=true});
 $('wcat').addEventListener('click',e=>{const b=e.target.closest('[data-wv]');if(!b)return;WV=b.dataset.wv;WSEL.clear();try{localStorage.setItem('dash_wcat',WV)}catch(e){}renderWatch()});
 $('watchT').addEventListener('click',e=>{const x=e.target.closest('[data-wtc]');if(x)wToggle(x.dataset.wtc,x.dataset.wt)});
 // 刪除模式：表頭「刪除」→ 每列變成可勾選的小圓圈；有勾選時按鈕變「確定刪除」
