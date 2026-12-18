@@ -1,2 +1,2 @@
-2026-12-17 14:49:02 台北時間
-OK 20261217 收盤行情 1962 檔（融資晚上補上）
+2026-12-18 14:49:02 台北時間
+ERROR 20261218 HTTPSConnectionPool(host='www.tpex.org.tw', port=443): Read timed out.
