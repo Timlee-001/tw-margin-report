@@ -73,8 +73,8 @@ def load_yahoo(stocks):
             f = (d["Adj Close"] / d["Close"]).values
             data[c] = dict(
                 d=[x.strftime("%Y%m%d") for x in d.index],
-                o=list(d["Open"].values * f), h=list(d["High"].values * f), l=list(d["Low"].values * f),
-                c=list(d["Adj Close"].values), raw=list(d["Close"].values), v=list(d["Volume"].values / 1000.0))
+                o=(d["Open"].values * f).tolist(), h=(d["High"].values * f).tolist(), l=(d["Low"].values * f).tolist(),
+                c=d["Adj Close"].values.tolist(), raw=d["Close"].values.tolist(), v=(d["Volume"].values / 1000.0).tolist())
         print(f"downloaded {min(k + 150, len(codes))}/{len(codes)}  ok={len(data)}", flush=True)
         time.sleep(1)
     return data
@@ -240,7 +240,7 @@ def main():
         for th in range(10, 55, 5):
             s = summarize(run(data, stocks, lambda x, i, sh, th=th: sig_strong(x, i, th / 100), ex_next_open))
             res["thresholds"].append(dict(th=th, n=s.get("n"), ev=s.get("ev"), win=s.get("win")))
-        (OUT / "result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        (OUT / "result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
         lines = [f"# 長期策略回測 {res['updated']}", f"資料：{res['source']}，{res['stocks']} 檔，{res['from_']}～{res['to']}（交易從 {TRADE_FROM}）", ""]
         for k, s in S.items():
             lines.append(f"- {k}: n={s.get('n')} 勝率{s.get('win')}% 期望{s.get('ev')}% 中位{s.get('median')}% 連虧{s.get('max_lose_streak')} 正月{s.get('months_pos')}/{s.get('months')} 最賺5天占{s.get('top5_share')}%")
