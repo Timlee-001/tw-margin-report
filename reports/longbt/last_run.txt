@@ -1,0 +1,2 @@
+2026-12-20 00:48
+ERROR TypeError: Object of type int64 is not JSON serializable
