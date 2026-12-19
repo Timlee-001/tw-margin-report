@@ -614,6 +614,18 @@ def main():
         d["intra"] = intra if intra and intra.get("date") == d["date"] else None
         try:
             if d["date"] in all_d:
+                d["lu"] = strong.limitup(d["date"], all_d)
+            elif d["intra"] and d["intra"].get("kq"):
+                d["lu"] = strong.limitup(d["date"], all_d, live=d["intra"]["kq"])
+                if d["lu"]:
+                    d["lu"]["asof"] = d["intra"].get("time")
+            else:
+                d["lu"] = None
+        except Exception as e:  # noqa: BLE001
+            print("強勢漲停計算失敗：", e)
+            d["lu"] = None
+        try:
+            if d["date"] in all_d:
                 d["sq"] = squeeze.groups(d["date"], all_d)
             elif d["intra"] and d["intra"].get("kq"):
                 d["sq"] = squeeze.groups(d["date"], all_d, live=d["intra"]["kq"])

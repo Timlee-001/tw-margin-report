@@ -49,7 +49,8 @@ def day_rows(D):
                         out[c] = dict(name=r.get("名稱", ""), mkt=r.get("市場", ""), close=cl,
                                       diff=_f(r.get("漲跌")), vol=_f(r.get("成交張數")) or 0,
                                       hi=_f(r.get("最高")), lo=_f(r.get("最低")),
-                                      mbal=_f(r.get("融資增減幅%")), mpct=_f(r.get("融資佔股本%")))
+                                      mbal=_f(r.get("融資增減幅%")), mpct=_f(r.get("融資佔股本%")),
+                                      sh=_f(r.get("發行張數")))
         _C[D] = out
     return _C[D]
 
@@ -172,3 +173,59 @@ def mainforce(D, ad=None, top=TOP):
         out[k] = lst[:top]
         out["n" + k[1]] = len(lst)
     return out
+
+
+# ---- 強勢漲停（隔日沖觀察名單）----
+# 條件：前 20 日漲幅 ≥ 20%（漲停前一天收盤 ÷ 21 個交易日前收盤）、當天漲停（漲幅 ≥ 9.5%）、
+#       20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。依前 20 日漲幅排序。
+# 回測（2022～2026，見彙整頁「回測」）：漲停當天收盤買、隔天開盤賣，每筆期望值為正；股價未還原除權息。
+LU_TH, LU_VOL = 20.0, 1000
+
+
+def limitup(D, ad=None, live=None):
+    """D 在 data/margin 裡 → 用正式收盤資料；否則用 live（盤中 kq：{代號: [開, 高, 低, 現價, 量]}）。
+    回傳 {"list": [...], "n": 檔數, "src": "close"|"live"}；歷史不足回傳 None"""
+    ad = ad or all_dates()
+    if D in ad:
+        i = ad.index(D); hist = ad[:i]
+        today = {c: (r["close"], r["vol"], r["name"], r["mkt"], r["diff"]) for c, r in day_rows(D).items()}
+        src = "close"
+    elif live:
+        hist = [x for x in ad if x < D]
+        last = day_rows(hist[-1]) if hist else {}
+        today = {}
+        for c, q in live.items():
+            try:
+                cl, v = float(q[3]), float(q[4])
+            except (TypeError, ValueError, IndexError):
+                continue
+            if c in last and cl:
+                today[c] = (cl, v, last[c]["name"], last[c]["mkt"], None)
+        src = "live"
+    else:
+        return None
+    if len(hist) < 21:
+        return None
+    prev, base20 = day_rows(hist[-1]), day_rows(hist[-21])
+    w19, w5 = hist[-19:], hist[-5:]
+    out = []
+    for c, (cl, v, name, mkt, diff) in today.items():
+        if not STOCK.match(c) or cl < PRICE_MIN or c not in prev or c not in base20:
+            continue
+        pc = (cl - diff) if diff is not None else prev[c]["close"]
+        if not pc or cl / pc - 1 < 0.095:
+            continue
+        r20 = (prev[c]["close"] / base20[c]["close"] - 1) * 100
+        if r20 < LU_TH:
+            continue
+        vs = [day_rows(x)[c]["vol"] for x in w19 if c in day_rows(x)]
+        if len(vs) < 19 or (sum(vs) + v) / 20 < LU_VOL:
+            continue
+        v5 = [day_rows(x)[c]["vol"] for x in w5 if c in day_rows(x)]
+        sh = next((day_rows(x)[c].get("sh") for x in [D] + hist[::-1][:5] if c in day_rows(x) and day_rows(x)[c].get("sh")), None)
+        out.append(dict(code=c, name=name, mkt=mkt, close=cl, pct=round((cl / pc - 1) * 100, 2),
+                        r20=round(r20, 1), vol=round(v), vr=round(v / (sum(v5) / len(v5)), 2) if v5 and sum(v5) else None,
+                        cap=round(cl * sh / 1e5, 1) if sh else None,
+                        mpct=None if prev[c]["mpct"] is None else round(prev[c]["mpct"], 2)))
+    out.sort(key=lambda x: -x["r20"])
+    return {"list": out, "n": len(out), "src": src}

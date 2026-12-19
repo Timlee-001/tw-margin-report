@@ -79,7 +79,7 @@ button,input{font:inherit;color:inherit}
 <header class="top"><div class="wrap">
   <div class="row"><div><h1 id="title">每日盤勢彙整</h1><p id="upd">讀取資料中…</p></div>
   <style>.blink{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(169,194,174,.22);color:#BFD6C4;font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}.blink:hover{background:rgba(169,194,174,.38);color:#fff}.blink:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
-  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><button type="button" class="blink" data-hgo="bt" title="布林回月線回測結果">回測</button><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
+  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><button type="button" class="blink" data-hgo="bt" title="策略回測">回測</button><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="交易日"></nav>
 </div></header>
 
@@ -155,6 +155,14 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 #btcard .stk i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
 #btcard .stk .a{background:var(--up)}#btcard .stk .b{background:var(--dn)}#btcard .stk .c{background:#B7C0BD;color:var(--ink)}
 #btcard .btlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}#btcard .btlg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#btcard .lbk{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:820px){#btcard .lbk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#btcard .kpi.k4{border-top-color:var(--blue)}#btcard .lbk .kpi .v{font-size:clamp(28px,4.5vw,38px)}
+#btcard .lbbars{display:grid;gap:10px;margin:8px 0 4px}#btcard .lbr{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:10px;align-items:center}
+#btcard .lbr .lb{font-size:14px;line-height:1.3}#btcard .lbr .tr{position:relative;height:26px}#btcard .lbr .bar{height:26px;background:var(--blue);border-radius:0 4px 4px 0}
+#btcard .lbr .vl{position:absolute;top:3px;font-size:14px;white-space:nowrap}#btcard .lbr .vl b{font-size:15px}#btcard .lbr .vl small{color:var(--mute);margin-left:6px}
+#btcard .lbax{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:10px;font-size:12px;color:var(--mute)}#btcard .lbax .tk{position:relative;height:30px;border-top:1px solid var(--line)}#btcard .lbax .tk span{position:absolute;transform:translateX(-50%);top:3px}#btcard .lbax .at{text-align:center;margin-top:-6px}
+#btcard .lbnote ul{margin:6px 0;padding-left:1.2em}#btcard .lbnote li{margin:6px 0}#btcard details.rules{margin-top:10px}
+#btcard tr.sub td{color:var(--mute);font-size:13px}#btcard #lbTh svg{width:100%;max-width:760px;height:auto;display:block}
 #btcard .btrules dt{font-weight:700;margin-top:10px}#btcard .btrules dd{margin:2px 0 0}#btcard .btrules ul{margin:2px 0;padding-left:1.2em}
 .amtq{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.amtq .klbtn{padding:5px 12px}
 .kln{display:flex;gap:6px;align-items:stretch}.kln input{flex:1}
@@ -433,7 +441,57 @@ details.info .ibox p{margin:4px 0}
 </section>
 </div>
 <div class="bigcard folded" id="btcard">
-<section class="panel on" data-p="bt" data-g="bt" style="padding-top:14px"><h2>回測・布林開口後回到月線 ±3%：再碰到上軌的機率</h2>
+<section class="panel on" data-p="bt" data-g="bt" style="padding-top:14px"><h2>策略回測・期望值較高的交易方式</h2>
+  <p class="hint" style="display:block" id="lbMeta"></p>
+  <div class="bttake"><b>一句話：</b>買強勢、不買回檔。最穩定的是「<b>強勢漲停隔日沖</b>」：前 20 日已漲 ≥ 20% 的股票收漲停，當天收盤買、隔天開盤賣，5 年來每筆平均賺約 2%，60 個月有 59 個月是賺的。
+  <ul>
+  <li><b>每筆期望值</b>＝平均每做一筆交易賺幾 %，已扣手續費＋證交稅約 0.585%。例如 +2.13% 代表做 100 筆、每筆投入 10 萬，平均每筆賺約 2,130 元。</li>
+  <li>最大的問題是<b>買不買得到</b>：最強的漲停常鎖死、收盤排不到，實際結果會比回測差。</li>
+  </ul></div>
+  <div class="btkpis lbk" id="lbKpis"></div>
+  <h3 class="simh">圖一・各策略的每筆期望值（2022～2026，扣成本後）</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">橫軸＝每筆平均報酬（%）；括號＝交易筆數、勝率。數字越大越好，但也要看下面的勝率和連虧次數。</p>
+  <div class="lbbars" id="lbBars" role="img" aria-label="各策略每筆期望值長條圖"></div>
+  <h3 class="simh">各策略的規則與結果</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">全部都在訊號當天收盤買進；同一檔股票賣掉之後才找下一次訊號。最長連虧＝依日期排列，連續虧損的最多筆數。</p>
+  <div class="scroll"><table id="lbMain"></table></div>
+  <h3 class="simh">每一年的每筆期望值</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">每一年都是正的，代表不是靠某一段行情撐起來的。括號＝那一年的交易筆數。2026 年到 12/18 為止。</p>
+  <div class="scroll"><table id="lbYear"></table></div>
+  <h3 class="simh">圖二・策略①：「前 20 日漲幅」門檻 vs 每筆期望值</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">橫軸＝漲停前 20 日至少漲了幾 %（例如 20 代表只挑前 20 日漲 ≥ 20% 的）；縱軸＝每筆期望值（%，扣成本後）。門檻越高，期望值越高但筆數越少；頁面「強勢漲停」名單用 20%。</p>
+  <div id="lbTh"></div>
+  <details class="rules" style="margin-top:14px"><summary>近 7 個月資料的補充結果（融資條件、處置股、進出場細節）</summary><div class="lbnote">
+    <p>以下用 repo 內 2026/05～12 的資料（158 個交易日、股價未還原除權息）測，樣本較少，僅供參考：</p>
+    <ul>
+    <li><b>加上「前一天融資佔股本 ≥ 3%」</b>（融資資料只有近 7 個月）：策略②每筆 +2.11%（124 筆）、策略③ +1.84%（122 筆）。</li>
+    <li><b>融資條件要看「前一天」的</b>：融資晚上才公布，若改成隔天開盤才買，每筆變成 −1.40%，每個月都虧。</li>
+    <li><b>策略①隔天的賣法</b>：開盤賣（+2.08%）和「盤中 +5% 賣、沒到就收盤賣」（+2.08%，勝率 70%）差不多；「漲停才賣」較差（+1.74%）。</li>
+    <li><b>處置股回落（觀察中）</b>：公布處置前 20 日漲 ≥ 30%，處置期間跌到「處置前一天收盤 −15%」買、+30% 賣、−10% 停損：每筆 +6.98%，但只有 22 筆，樣本太少。</li>
+    <li><b>不能只看爆量開口</b>：沒有加「漲停、小型股」等條件時，每筆 −0.71%。</li>
+    </ul></div></details>
+  <details class="rules"><summary>回測後不建議的做法（近 7 個月資料）</summary><div class="scroll"><table class="lbbad">
+    <thead><tr><th class="l">做法</th><th>結果</th><th class="l">原因</th></tr></thead><tbody>
+    <tr><td class="l">爆量開口，隔天開盤才買</td><td class="dn">每筆 −1.40%</td><td class="l">隔天常開高，優勢被吃掉</td></tr>
+    <tr><td class="l">多頭排列，跌回月線買</td><td class="dn">每筆 −1.3%～−4.3%</td><td class="l">跌回月線常是轉弱，不是回檔買點；上軌太遠</td></tr>
+    <tr><td class="l">跌深反彈（大跌、月線乖離 &lt; −20%）</td><td>看似 +4～7%</td><td class="l">獲利幾乎都來自 5 天大盤急反彈，其他日子合起來是虧的</td></tr>
+    <tr><td class="l">布林收斂突破、創 60 日新高、跳空開低</td><td>約 0% 或負</td><td class="l">沒有優勢</td></tr>
+    <tr><td class="l">出場等頂部爆量黑 K／長上影、移動停利</td><td>期望值變低</td><td class="l">太早被洗出場；最高點通常 2 天內出現</td></tr>
+    <tr><td class="l">漲了再加碼（隔天收紅、創新高再買）</td><td class="dn">每筆 −0.1%～−1.6%</td><td class="l">加碼價位高，一回檔就虧</td></tr>
+    <tr><td class="l">加「族群漲幅前五」條件</td><td>沒有變好</td><td class="l">族群表只涵蓋 240 檔，小型股多半沒分類</td></tr>
+    </tbody></table></div></details>
+  <details class="rules"><summary>條件怎麼算、限制</summary><dl class="btrules">
+    <dt>漲停</dt><dd>當天漲幅 ≥ 9.5%（用還原權息後的價格算，等於對參考價的漲幅）。</dd>
+    <dt>前 20 日漲幅</dt><dd>漲停前一天收盤 ÷ 21 個交易日前收盤 − 1。</dd>
+    <dt>爆量開口（策略②③④）</dt><dd>同一天：漲幅 &gt; 5%、成交量 ≥ 前 5 日均量 1.5 倍、最高價碰到布林上軌（20 日、2 個標準差）、上軌往上、下軌往下、月線往上；再加上收漲停、市值 &lt; 100 億。</dd>
+    <dt>共同門檻</dt><dd>20 日均量 ≥ 1,000 張、收盤 ≥ 10 元（原始價格）。</dd>
+    <dt>停利停損</dt><dd>盤中碰到就出場；開盤就跳空超過的用開盤價；同一天兩邊都碰到，保守算停損；30 個交易日內都沒碰到就第 30 天收盤賣。</dd>
+    <dt>資料</dt><dd>Yahoo Finance 日線（還原權息），目前上市櫃 1,991 檔，2021/10 ～ 2026/12/18，交易從 2022 年起算。</dd>
+    <dt>限制</dt><dd><ul><li>只包含現在還上市櫃的股票，已下市的不在裡面，結果可能略為偏好。</li><li>市值用「目前發行張數 × 當時股價」估算。</li><li>假設漲停收盤都買得到；日線看不出盤中先後順序；跌停賣不掉沒有算進去。</li></ul></dd>
+  </dl></details>
+  <details class="rules" id="oldbt"><summary>舊的回測：布林開口後回到月線 ±3%，再碰到上軌的機率（2022～2026）</summary>
+  <p class="smsg" style="color:var(--mute);font-weight:400;margin-top:8px"><b>結論：</b>第 1 次回月線約 49% 會再碰到上軌，越後面機率略升但彈得越小；跟上面的策略比，沒有明顯的交易優勢。</p>
+  
   <p class="hint" style="display:block">台股上市＋上櫃 2,377 檔・2022 ～ 2026/12/4 日線回測（回測日期 2026/12/6）</p>
   <div class="btkpis" id="btKpis"></div>
   <div class="bttake"><b>一句話：</b>布林開口後第一次回到月線 ±3%，大約一半會再碰到上軌；第 2、3 次回月線（前一次已成功的條件下）機率升到 57～60%，但彈得越來越小。
@@ -456,7 +514,7 @@ details.info .ibox p{margin:4px 0}
   <p class="smsg" style="color:var(--mute);font-weight:400">同一批資料，只改一個條件重算的成功率</p>
   <div class="scroll"><table id="btAlt"></table></div>
   <p class="smsg" style="color:var(--mute);font-weight:400;margin-top:8px">加上「創 60 日新高」的強勢股條件，第 1 次反而低一點（43%）。回月線定義改嚴（月線 +1%），機率明顯下降，因為要跌得更深才算回月線。跌破月線就算失敗，機率會降約 10 個百分點，停損設在哪裡影響很大。只看大量股，結果差不多。</p>
-  <details class="rules" style="margin-top:12px"><summary>條件怎麼算</summary><dl class="btrules">
+  <details class="rules" style="margin-top:12px"><summary>布林回月線：條件怎麼算</summary><dl class="btrules">
     <dt>布林開口（波段起點）</dt>
     <dd>布林通道 20 日、2 個標準差。同一天要符合：<ul><li>收盤站上上軌</li><li>上軌往上、下軌往下（開口張開）</li><li>月線（20 日均價）往上</li><li>20 日均量 ≥ 1,000 張、股價 ≥ 10 元</li></ul>不要求創新高（與「布林位置」分頁相同）。</dd>
     <dt>回到月線 ±3%</dt><dd>當天最低價進入月線 +3% 以內，就算一次回月線。第一次之後，要先成功碰到上軌，才會開始算下一次。</dd>
@@ -464,7 +522,10 @@ details.info .ibox p{margin:4px 0}
     <dt>失敗（這一波結束）</dt><dd>先出現收盤低於月線 3%，或 20 個交易日內都沒碰到上軌。失敗就不再往下算；之後重新出現開口，才算新的一波。</dd>
     <dt>資料</dt><dd>Yahoo Finance 日線，價格已還原除權息（避免除息缺口被誤判成跌破月線）。資料期間約 2021/12 ～ 2026/12/4，回月線事件從 2022 年開始。共 12,551 個波段。</dd>
   </dl><p class="mu" style="font-size:13px">回測只描述過去的統計，沒有計入手續費、證交稅與滑價，也不代表未來一定如此。僅供參考，非投資建議。</p></details>
+
+  </details>
 </section>
+<script>const LB={"updated":"2026-12-20 00:49","stocks":1991,"from_":"20211001","to":"20261218","strategies":{"s1":{"n":5534,"win":71.1,"ev":2.13,"median":1.72,"avg_win":3.76,"avg_loss":-1.86,"hold":1,"max_lose_streak":12,"months_pos":59,"months":60,"top5_share":6,"by_year":{"2022":{"n":486,"ev":1.81,"win":68},"2023":{"n":775,"ev":1.8,"win":70},"2024":{"n":1187,"ev":2.15,"win":74},"2025":{"n":838,"ev":1.73,"win":71},"2026":{"n":2248,"ev":2.45,"win":71}},"first":"20220103","last":"20261217"},"s1_lock":{"n":5434,"win":70.9,"ev":2.42,"median":1.69,"avg_win":4.17,"avg_loss":-1.85,"hold":1.1,"max_lose_streak":12,"months_pos":59,"months":60,"top5_share":6,"by_year":{"2022":{"n":483,"ev":1.97,"win":68},"2023":{"n":769,"ev":1.97,"win":70},"2024":{"n":1169,"ev":2.37,"win":74},"2025":{"n":831,"ev":1.84,"win":70},"2026":{"n":2182,"ev":2.93,"win":71}},"first":"20220103","last":"20261217"},"s2":{"n":2528,"win":33.9,"ev":1.64,"median":-3.59,"avg_win":12.07,"avg_loss":-3.71,"hold":2.4,"max_lose_streak":25,"months_pos":53,"months":59,"top5_share":9,"by_year":{"2022":{"n":373,"ev":0.75,"win":28},"2023":{"n":558,"ev":1.56,"win":35},"2024":{"n":660,"ev":1.68,"win":33},"2025":{"n":422,"ev":1.47,"win":33},"2026":{"n":515,"ev":2.48,"win":39}},"first":"20220103","last":"20261106"},"s3":{"n":2469,"win":35.5,"ev":1.76,"median":-5.58,"avg_win":15.39,"avg_loss":-5.73,"hold":4.1,"max_lose_streak":15,"months_pos":54,"months":59,"top5_share":10,"by_year":{"2022":{"n":366,"ev":1.04,"win":31},"2023":{"n":546,"ev":1.6,"win":35},"2024":{"n":643,"ev":2.07,"win":37},"2025":{"n":413,"ev":1.59,"win":35},"2026":{"n":501,"ev":2.22,"win":37}},"first":"20220103","last":"20261106"},"s4":{"n":2651,"win":47.5,"ev":1.34,"median":-3.58,"avg_win":6.91,"avg_loss":-3.7,"hold":1.3,"max_lose_streak":15,"months_pos":57,"months":59,"top5_share":7,"by_year":{"2022":{"n":388,"ev":0.81,"win":43},"2023":{"n":583,"ev":1.34,"win":48},"2024":{"n":693,"ev":1.12,"win":45},"2025":{"n":446,"ev":1.29,"win":48},"2026":{"n":541,"ev":2.04,"win":53}},"first":"20220103","last":"20261106"}},"thresholds":[{"th":10,"n":8096,"ev":1.97,"win":70.4},{"th":15,"n":6715,"ev":2.04,"win":70.9},{"th":20,"n":5534,"ev":2.13,"win":71.1},{"th":25,"n":4563,"ev":2.19,"win":71.5},{"th":30,"n":3712,"ev":2.29,"win":72.2},{"th":35,"n":2989,"ev":2.35,"win":72.3},{"th":40,"n":2374,"ev":2.4,"win":71.5},{"th":45,"n":1931,"ev":2.38,"win":70.6},{"th":50,"n":1575,"ev":2.46,"win":71.7}]};</script>
 </div>
 <div class="bigcard folded" id="simcard">
 <nav class="ptabs" id="ptabsSim" role="tablist" aria-label="模擬交易"><button class="ptab" data-p="simo">下單</button><button class="ptab" data-p="sims">績效統計</button><button class="ptab" data-p="simu">未實現損益</button></nav>
@@ -735,6 +796,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab u" data-p="sabove" hidden>站上月線<em id="c_sabove"></em></button>
   <button class="ptab u" data-p="sfar" hidden>強勢遠離<em id="c_sfar"></em></button>
   <button class="ptab pair" data-p="smf1" data-a="smf1" data-b="smf5" title="再點一下切換近一日／近五日"><span class="sa u">主力買超 1日<em id="c_smf1"></em></span><span class="sb u">主力買超 5日<em id="c_smf5"></em></span></button>
+  <button class="ptab u" data-p="slu">強勢漲停<em id="c_slu"></em></button>
   <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
 <section class="panel" data-p="snear" data-g="strong"><h2 class="up">月線附近（乖離 −3% ～ +3%）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
@@ -747,6 +809,12 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔・再點一次分頁切換近五日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
 <section class="panel" data-p="smf5" data-g="strong"><h2 class="up"><span class="t0">主力買超（近五日）</span><span class="seg" role="group"><button type="button" class="segb " data-to="smf1" aria-pressed="false">主力買超（近一日）</button><button type="button" class="segb " data-to="smf5" aria-pressed="true">主力買超（近五日）</button></span></h2>
   <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔・再點一次分頁切換近一日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
+<section class="panel" data-p="slu" data-g="strong"><h2 class="up">強勢漲停：前 20 日漲 ≥ 20% 又收漲停</h2>
+  <p class="hint">已經漲一段的強勢股，今天又漲停・依前 20 日漲幅排序（越強越前面）・點欄位名稱可排序</p>
+  <p class="hint" id="luAsof" style="color:var(--blue);font-weight:600"></p>
+  <p class="legend"><b>條件</b>：當天漲停（漲幅 ≥ 9.5%）、前 20 日漲幅 ≥ 20%、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。<b>前 20 日漲幅</b>＝漲停前一天收盤 ÷ 21 個交易日前收盤 − 1，例如 100 元漲到 125 元就是 +25%。<b>量／5日均</b>＝今天成交量 ÷ 前 5 日平均量。<b>融資佔股本</b>用前一天的數字（融資每天晚上才公布，收盤前看得到的是前一天的）。盤中（12:00 前後、13:35）先用即時報價算，收盤後改用正式資料。股價未還原除權息。</p>
+  <p class="legend"><b>回測怎麼做</b>（2022～2026，詳見上方「回測」）：漲停當天收盤買、隔天開盤賣，每筆期望值為正；隔天開盤就鎖漲停的，繼續抱著、一打開就賣。<b>要注意</b>：最強的漲停常常鎖死、收盤排不到，實際買得到的多半是盤中打開過的，結果會比回測差。只是觀察名單，非投資建議。</p>
+  <div class="scroll" id="luT"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
   <p class="hint" id="bAsof" style="color:var(--blue);font-weight:600"></p>
@@ -1055,6 +1123,13 @@ function marginT(rows){const P=MN?MN+'日':'';
   return `<table><thead><tr><th class="l">股票</th><th>${P}增減幅%</th><th>${P}融資增減(張)</th><th>佔股本%</th><th>收盤</th><th>${P}漲跌%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th title="(收盤 − 60 日均價) ÷ 60 日均價">季線<br>乖離%</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}</td><td><b>${sg(r.mbal,1)}</b></td><td>${sg(r.md,0)}</td><td>${num(r.mpct,2)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td>${bias(r.b20)}</td><td>${bias(r.b60)}</td></tr>`).join('')}</tbody></table>`;
 }
+function luT(L){
+  if(L==null)return '<p class="empty">這一天還沒有資料（盤中約 12:00、13:35 用即時報價先算，收盤後改用正式資料），或歷史資料不足 21 天。</p>';
+  const rows=L.list||[];
+  if(!rows.length)return '<p class="empty">這一天沒有符合條件的股票。</p>';
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="漲停前一天收盤 ÷ 21 個交易日前收盤 − 1">前20日<br>漲幅%</th><th>成交量<br>(張)</th><th title="今天成交量 ÷ 前 5 日平均量">量／<br>5日均</th><th title="收盤價 × 發行張數">市值<br>(億)</th><th title="前一天的融資餘額 ÷ 股本">融資佔股本%<br>(前一天)</th></tr></thead><tbody>${
+  rows.map(r=>`<tr class="${dupSet.has(r.code)?'hl':''}"><td class="l">${nameBtn(r)}${r.cap!=null&&r.cap<100?'<span class="tg r" title="市值小於 100 億">小型股</span>':''}${r.mpct!=null&&r.mpct>=3?'<span class="tg r" title="融資佔股本 ≥ 3%">融資 ≥ 3%</span>':''}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.r20,1)}</b></td><td>${num(r.vol,0)}</td><td>${r.vr==null?'—':num(r.vr,2)+'×'}</td><td>${num(r.cap,1)}</td><td>${num(r.mpct,2)}</td></tr>`).join('')}</tbody></table>`;
+}
 function strongT(rows){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足 65 天。</p>';
   if(!rows.length)return '<p class="empty">這一天沒有符合條件的股票。</p>';
@@ -1213,6 +1288,8 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
+  {const L=day.lu; $('luT').innerHTML=luT(L); $('c_slu').textContent=L?L.n:'';
+   $('luAsof').textContent=!L?'':L.src==='live'?`盤中暫定（${L.asof||''} 即時報價）・收盤後改用正式資料`:'正式收盤資料'}
   renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderThh(); renderCb(); renderYield(); renderEtf();
   $('warrT').innerHTML=warrT(day.warrant); renderWatch();
   $('whead2').textContent=day.warrant?`全市場權證成交：認購 ${(day.warrant.total_call_m/100).toFixed(1)} 億、認售 ${(day.warrant.total_put_m/100).toFixed(1)} 億（上市＋上櫃個股）`:'';
@@ -1241,6 +1318,7 @@ function history(code){
      if(r=hit(W?.bull))ch.push(chip(`權證避險買超${r.hedge_m==null?'':` ${sg(r.hedge_m,1)} 百萬`}`,'u'));
      if(r=hit(W?.bear))ch.push(chip(`權證避險賣超${r.hedge_m==null?'':` ${sg(r.hedge_m,1)} 百萬`}`,'d'));
      for(const [k,t] of [['near','月線附近'],['above','站上月線'],['far','強勢遠離']])if(hit(S?.[k]))ch.push(chip(`強勢股・${t}`,'u'));
+     if(r=hit(d.lu?.list))ch.push(chip(`強勢漲停・前 20 日 ${sg(r.r20,1)}%`,'u'));
      for(const [k,t,c] of [['top','布林站上上軌','u'],['up','布林月線→上軌','u'],['down','布林上軌→月線','d'],['near','布林回月線','']])
        if(r=hit(B?.[k]))ch.push(chip(k==='near'&&r.k?`${t} 第 ${r.k} 次`:t,c));
      for(const [k,t,c] of [['upper','布林選股・近上軌','u'],['mid','布林選股・近月線',''],['lower','布林選股・近下軌','d']])if(hit(BS?.[k]))ch.push(chip(t,c));
@@ -1940,7 +2018,7 @@ const SIDE=[
   ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot','dpost']]]],
-  ['技術籌碼',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']],['—'],['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
+  ['技術籌碼',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['slu','強勢漲停','strongcard',['slu']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']],['—'],['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
   ['§',[]],
   ['CB 關鍵時間點',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','有 CB 且突然大漲','cbcard',['cbjump']]]],
   ['高殖利率',[['yield','高殖利率','ycard',[]]]],
@@ -2537,6 +2615,39 @@ $('realDone')?.addEventListener('click',e=>{
     rset.onSnapshot(sn=>{const d=sn?.exists?(typeof sn.data==='function'?sn.data():sn.data):null;if(d){if(d.cap)REAL.cap=REAL._cap=d.cap;if(d.disc)REAL.disc=REAL._disc=d.disc}realRender()},()=>{});
     bookMigrate(db,'real/book','trades',rdoc);
   } else {try{REAL=JSON.parse(localStorage.getItem('dash_real')||'null')||{cap:1e6,disc:1,trades:[]}}catch(e){}rLoaded=true}})();
+
+// ---- 策略回測（2022～2026，資料在 LB，來源 reports/longbt/result.json）----
+{
+const S=LB.strategies, f2=v=>(v>0?'+':'')+v.toFixed(2)+'%', nf=n=>n.toLocaleString('zh-TW'), ymd=d=>`${d.slice(0,4)}/${d.slice(4,6)}/${d.slice(6)}`;
+const ST=[
+ {k:'s1_lock',name:'① 強勢漲停隔日沖・鎖住就抱',short:'① 鎖住就抱',sel:'前 20 日漲 ≥ 20%＋當天漲停',ent:'漲停當天收盤買',ex:'隔天開盤賣；開盤鎖漲停就續抱，沒鎖住那天用開盤價賣',cls:'k4'},
+ {k:'s1',name:'① 強勢漲停隔日沖',short:'① 隔天開盤賣',sel:'前 20 日漲 ≥ 20%＋當天漲停',ent:'漲停當天收盤買',ex:'隔天開盤賣',cls:'k1'},
+ {k:'s3',name:'③ 爆量開口＋漲停＋小型股・+15%／−5%',short:'③ +15%／−5%',sel:'爆量開口＋漲停＋市值 < 100 億',ent:'當天收盤買',ex:'+15% 全賣；−5% 停損',cls:'k2'},
+ {k:'s2',name:'② 爆量開口＋漲停＋小型股・分批出場',short:'② 分批出場',sel:'爆量開口＋漲停＋市值 < 100 億',ent:'當天收盤買',ex:'−3% 停損；+10% 先賣一半，剩下 +20% 賣、跌回 +7% 也賣',cls:'k3'},
+ {k:'s4',name:'④ 爆量開口＋漲停＋小型股・+7%／−3%',short:'④ +7%／−3%',sel:'爆量開口＋漲停＋市值 < 100 億',ent:'當天收盤買',ex:'+7% 全賣；−3% 停損',cls:''}];
+$('lbMeta').textContent=`台股上市＋上櫃 ${nf(LB.stocks)} 檔・${ymd(LB.from_)} ～ ${ymd(LB.to)} 日線（Yahoo 還原權息），交易從 2022 年起算・回測日期 ${LB.updated.slice(0,10).replace(/-/g,'/')}・每筆已扣成本 0.585%`;
+$('lbKpis').innerHTML=ST.slice(0,4).map(t=>{const x=S[t.k];return `<div class="kpi ${t.cls}"><div class="l">${t.short}</div><div class="v">${f2(x.ev)}</div><div class="s">每筆期望值・勝率 ${x.win.toFixed(0)}%・${nf(x.n)} 筆</div></div>`}).join('');
+// 圖一：橫條
+{const mx=4; const w=v=>Math.max(0,v)/mx*100;
+ $('lbBars').innerHTML=ST.map(t=>{const x=S[t.k];return `<div class="lbr"><div class="lb">${esc(t.name)}</div><div class="tr"><div class="bar" style="width:${w(x.ev)}%"></div><span class="vl" style="left:calc(${w(x.ev)}% + 6px)"><b>${f2(x.ev)}</b><small>（${nf(x.n)} 筆、勝率 ${x.win.toFixed(0)}%）</small></span></div></div>`}).join('')+
+ `<div class="lbax"><div></div><div class="tk">${[0,1,2,3,4].map(v=>`<span style="left:${v/mx*100}%">${v===0?'0%':'+'+v+'%'}</span>`).join('')}</div></div><div class="lbax"><div></div><div class="at">每筆期望值（%，扣成本後）</div></div>`}
+$('lbMain').innerHTML=`<thead><tr><th class="l">策略</th><th class="l">選股</th><th class="l">出場</th><th>筆數</th><th>勝率</th><th>每筆<br>期望值</th><th title="賺錢的交易平均賺幾 %／虧錢的交易平均虧幾 %">平均賺／賠</th><th>平均<br>持有</th><th>最長<br>連虧</th><th title="60 個月裡，平均報酬為正的月數">賺錢的<br>月份</th></tr></thead><tbody>${
+ ST.map(t=>{const x=S[t.k];return `<tr class="${t.k==='s1_lock'?'hl':''}"><td class="l"><b>${esc(t.name)}</b></td><td class="l">${esc(t.sel)}</td><td class="l">${esc(t.ex)}</td><td>${nf(x.n)}</td><td>${x.win.toFixed(0)}%</td><td class="up"><b>${f2(x.ev)}</b></td><td>${f2(x.avg_win)}／${f2(x.avg_loss)}</td><td>${x.hold} 天</td><td>${x.max_lose_streak} 筆</td><td>${x.months_pos}／${x.months}</td></tr>`}).join('')}</tbody>`;
+{const ys=Object.keys(S.s1.by_year);
+ $('lbYear').innerHTML=`<thead><tr><th class="l">策略</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${
+  ST.map(t=>`<tr><td class="l">${esc(t.short)}</td>${ys.map(y=>{const b=S[t.k].by_year[y];return b?`<td><b class="${b.ev>0?'up':'dn'}">${f2(b.ev)}</b> <small class="mu">(${nf(b.n)})</small></td>`:'<td>—</td>'}).join('')}</tr>`).join('')}</tbody>`}
+// 圖二：門檻折線（SVG）
+{const T=LB.thresholds, W=720,H=300,L=64,R=24,Tp=24,B=58, x0=10,x1=50,y0=0,y1=3;
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>Tp+(1-(v-y0)/(y1-y0))*(H-Tp-B);
+ let g='';
+ for(let v=0;v<=3;v+=1)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v===0?'0%':'+'+v+'%'}</text>`;
+ T.forEach(t=>g+=`<text x="${X(t.th)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${t.th}%</text>`);
+ g+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2" points="${T.map(t=>X(t.th)+','+Y(t.ev)).join(' ')}"/>`;
+ T.forEach(t=>g+=`<circle cx="${X(t.th)}" cy="${Y(t.ev)}" r="5" fill="var(--blue)" stroke="#fff" stroke-width="2"><title>前 20 日漲 ≥ ${t.th}%：每筆 ${f2(t.ev)}，${nf(t.n)} 筆，勝率 ${t.win}%</title></circle>`);
+ [T[0],T.find(t=>t.th===20),T[T.length-1]].forEach((t,i)=>g+=`<text x="${X(t.th)+(i===0?-4:i===2?4:0)}" y="${Y(t.ev)-14}" text-anchor="${i===0?'start':i===2?'end':'middle'}" font-size="12" fill="var(--ink)"><tspan font-weight="700">${f2(t.ev)}</tspan><tspan fill="var(--mute)"> ${nf(t.n)} 筆</tspan></text>`);
+ g+=`<text x="${(L+W-R)/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="var(--mute)">漲停前 20 日至少漲了幾 %（門檻）</text><text transform="translate(16 ${(Tp+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="var(--mute)">每筆期望值（%，扣成本後）</text>`;
+ $('lbTh').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="前 20 日漲幅門檻與每筆期望值折線圖">${g}</svg>`}
+}
 
 // ---- 回測（布林開口後回月線 ±3%）：原本是另一個頁面，改成本頁區段 ----
 {

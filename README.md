@@ -104,3 +104,16 @@
 `dashboard/bsel.py`，由 `dashboard/build.py` 每次產生頁面資料時一起計算。
 - 條件：收盤價 10～150 元、最近 10 日平均成交量 > 2,000 張；布林通道＝20 日均價 ± 2 個標準差（未還原除權息，可融資個股）。
 - 分三類：上軌 −1%～+5%（收盤 ÷ 上軌 − 1）、月線 ±5%（收盤 ÷ 月線 − 1）、下軌 +1%～−5%（收盤 ÷ 下軌 − 1）；通道窄時可能同時屬於兩類。
+
+# 強勢漲停（彙整頁「強勢股 → 強勢漲停」分頁）
+
+`dashboard/strong.py` 的 `limitup()`，由 `dashboard/build.py` 產生頁面資料時一起計算。
+- 條件：當天漲停（漲幅 ≥ 9.5%）、前 20 日漲幅 ≥ 20%（漲停前一天收盤 ÷ 21 個交易日前收盤）、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元；依前 20 日漲幅排序。
+- 當天還沒有收盤資料時，用盤中均量比的即時報價（reports/intraday/latest.json 的 kq）先算，標「盤中暫定」；收盤後改用 data/margin 正式資料。
+- 融資佔股本用前一天的數字（融資晚上才公布）。
+
+# 長期策略回測（一次性）
+
+`longbt.py`＋`.github/workflows/longbt.yml`：用 Yahoo Finance 日線（還原權息，2021/10～）重跑彙整頁「回測」上的策略，
+結果存到 `reports/longbt/result.json`、`summary.md`。寫入 `longbt_trigger/run.txt` 或手動 Run workflow 觸發（約 5 分鐘）。
+頁面上的回測數字是 2026/12/20 這次的結果，直接寫在 `dashboard/index.html` 裡（不會自動更新）。
