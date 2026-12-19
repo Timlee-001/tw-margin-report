@@ -1,0 +1,39 @@
+name: 長期策略回測（2022～2026）
+
+# 一次性：用 Yahoo Finance 日線（還原權息）重跑「每日盤勢彙整 → 回測」頁面上的策略。
+# 寫入 longbt_trigger/run.txt 或手動 Run workflow 觸發。結果存到 reports/longbt/。
+on:
+  push:
+    branches: [main]
+    paths: ["longbt_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: longbt
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q yfinance pandas
+      - name: 回測
+        run: python longbt.py
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "longbt-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/longbt
+          git diff --cached --quiet && exit 0
+          git commit -m "長期策略回測 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
