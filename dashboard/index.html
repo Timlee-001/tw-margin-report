@@ -74,12 +74,12 @@ button,input{font:inherit;color:inherit}
 .tab:focus-visible,.chip:focus-visible,.q:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .find{display:flex;gap:8px;align-items:center}
 .q{width:min(240px,60vw);height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
-.top .q{background:#2F4A4D;border-color:#2F4A4D;color:#fff;width:min(180px,46vw);height:34px;font-size:14px;border-radius:8px;padding:0 10px}.top .q::placeholder{color:#A9BDB9}
+.top .q{background:#2F4A4D;border-color:#2F4A4D;color:#fff;width:min(140px,34vw);height:34px;font-size:14px;border-radius:8px;padding:0 10px}.top .q::placeholder{color:#A9BDB9}
 </style>
 <header class="top"><div class="wrap">
   <div class="row"><div><h1 id="title">每日盤勢彙整</h1><p id="upd">讀取資料中…</p></div>
   <style>.blink{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(169,194,174,.22);color:#BFD6C4;font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}.blink:hover{background:rgba(169,194,174,.38);color:#fff}.blink:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
-  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><button type="button" class="blink" data-hgo="bt" title="策略回測">回測</button><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
+  <form class="find" id="findf"><input class="q" id="q" placeholder="找股票：代號或名稱" autocomplete="off" aria-label="找股票"><button type="button" class="blink" data-hgo="calc" title="快速算停損停利價">損利工具</button><button type="button" class="blink" data-hgo="bt" title="策略回測">回測</button><button type="button" class="blink" data-hgo="simo">模擬交易</button><button type="button" class="blink" data-hgo="realo">真實交易</button></form></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="交易日"></nav>
 </div></header>
 
@@ -126,13 +126,13 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .seg{display:none;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pane);vertical-align:middle}
 .seg.wcat{display:inline-flex;margin:4px 0 10px}
 .seg.mper{display:inline-flex;margin:2px 0 8px}
-:is(#simcard,#realcard) .wdm[hidden]{display:none}
-:is(#simcard,#realcard) select.sbsel{display:none}
-:is(#simcard,#realcard) .sbg{display:flex;flex-wrap:wrap;gap:6px}
-:is(#simcard,#realcard) .sbg button{all:unset;cursor:pointer;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:#5f6b68;background:#fff;text-align:center}
-:is(#simcard,#realcard) .sbg button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
-:is(#simcard,#realcard) .sbg button:disabled{opacity:.35;cursor:not-allowed}
-:is(#simcard,#realcard) .sbg button:focus-visible{outline:2px solid var(--accent)}
+:is(#simcard,#realcard,#calccard) .wdm[hidden]{display:none}
+:is(#simcard,#realcard,#calccard) select.sbsel{display:none}
+:is(#simcard,#realcard,#calccard) .sbg{display:flex;flex-wrap:wrap;gap:6px}
+:is(#simcard,#realcard,#calccard) .sbg button{all:unset;cursor:pointer;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:#5f6b68;background:#fff;text-align:center}
+:is(#simcard,#realcard,#calccard) .sbg button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
+:is(#simcard,#realcard,#calccard) .sbg button:disabled{opacity:.35;cursor:not-allowed}
+:is(#simcard,#realcard,#calccard) .sbg button:focus-visible{outline:2px solid var(--accent)}
 .smsg{font-size:14px;color:var(--blue);font-weight:600;margin:4px 0 0;min-height:1.2em}
 #simUSum .kgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .snote{grid-column:1/-1}
@@ -142,7 +142,7 @@ button.kpi:focus-visible{outline:3px solid var(--blue)}
 .simtxt .lb{color:var(--mute);margin-right:4px}
 .srv textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-height:64px}
 .srv .row{display:flex;gap:6px;margin-top:4px}
-button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.blink[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}@media (max-width:600px){button.blink{margin-left:3px;padding:0 7px}.find{gap:4px}}button.blink[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
 #btcard .btkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 @media(max-width:560px){#btcard .btkpis{grid-template-columns:minmax(0,1fr)}}
 #btcard .kpi{background:#fff;border-radius:12px;padding:12px 16px;border-top:4px solid var(--teal,#6B8F8C);box-shadow:0 0 0 1px var(--line)}
@@ -175,6 +175,23 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}button.
 #simOrd td,#simOrd th{padding-left:5px;padding-right:5px}
 #simOrd td:nth-child(10){white-space:normal;min-width:7em}#simOrd td:nth-child(6),#simOrd td:nth-child(7){white-space:nowrap}
 @media(max-width:1200px){#simOrd table{font-size:13.5px}}
+#calccard .cgrid{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:8px 0 14px}
+#calccard .cf{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--mute)}
+#calccard .cf input{font:inherit;font-size:16px;color:var(--ink);padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:8em;background:#fff}
+#calccard .cf .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#calccard .cname{font-size:15px;color:var(--ink);font-weight:700;min-height:1.4em}
+#calccard .cmini{all:unset;cursor:pointer;font-size:13px;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#5f6b68}
+#calccard .cmini:hover{border-color:var(--accent)}
+#calccard .cbig{font-size:22px;font-weight:700;margin-top:8px}
+#calccard .csave{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+#calccard .csave input{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:12em}
+#calccard .cbtn{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700}
+#calccard .cbtn:focus-visible,#calccard .cmini:focus-visible{outline:2px solid var(--accent)}
+#calccard table.clist{border-collapse:collapse;width:100%;font-size:14.5px}
+#calccard table.clist td,#calccard table.clist th{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#calccard table.clist .l{text-align:left}
+#calccard table.clist tr.cl{cursor:pointer}#calccard table.clist tr.cl:hover{background:var(--hi)}
+#calccard .cdel.arm{border-color:var(--up);color:var(--up);font-weight:700}
 .slwrap{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.slwrap[hidden]{display:none}
 .slbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
 .slbox.sl{border-left:4px solid var(--dn)}.slbox.tp{border-left:4px solid var(--up)}
@@ -193,10 +210,10 @@ tr.simsum td{border-top:2px solid var(--line);background:#f7f8f7}
 .rset{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:6px 0 12px}.rset label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.rset input{font:inherit;font-size:15px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;width:9em}
 .simform{align-items:start;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.simcat{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.simcat[hidden]{display:none}
 .simbtns{display:flex;gap:8px;align-items:center}
-:is(#simcard,#realcard) .wcb button{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#7a8582;background:#fff}
-:is(#simcard,#realcard) .wcb button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
-:is(#simcard,#realcard) .wdm{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--pane)}
-:is(#simcard,#realcard) .wdm.go{color:#fff;background:var(--up);border-color:var(--up)}
+:is(#simcard,#realcard,#calccard) .wcb button{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#7a8582;background:#fff}
+:is(#simcard,#realcard,#calccard) .wcb button[aria-pressed=true]{font-weight:700;border-color:var(--accent);background:var(--hi);color:var(--ink)}
+:is(#simcard,#realcard,#calccard) .wdm{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--pane)}
+:is(#simcard,#realcard,#calccard) .wdm.go{color:#fff;background:var(--up);border-color:var(--up)}
 .simgo{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13.5px;margin-left:6px;vertical-align:middle}
 tr.abgone td{opacity:.55}tr.abgone td:first-child{opacity:1}tr.abgone .tg{background:#eceeed;color:#6b7774}
 .wdlb{all:unset;cursor:pointer;display:inline-block;vertical-align:top;margin:4px 0 10px 8px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;color:var(--ink)}
@@ -438,6 +455,25 @@ details.info .ibox p{margin:4px 0}
   <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
   <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
   <div class="scroll" id="yT"></div>
+</section>
+</div>
+<div class="bigcard folded" id="calccard">
+<section class="panel on" data-p="calc" data-g="calc" style="padding-top:14px"><h2>損利工具</h2>
+  <p class="hint" style="display:block">輸入股號、進場價和數量，選做多或做空，馬上算出停損價和停利價（已對到台股跳動單位）。停損停利可以用 % 或固定金額；金額只算股價差，不含手續費和證交稅，下面小字是含成本的實際數字。常用的條件按「儲存條件」存起來，點一下就套用。</p>
+  <div class="cgrid">
+    <label class="cf">股票<input id="cCode" placeholder="代號或名稱" autocomplete="off"></label>
+    <div class="cf">　<span class="cname" id="cName"></span></div>
+    <label class="cf">進場價<span class="row"><input id="cPx" type="number" min="0" step="0.01" inputmode="decimal"><button type="button" class="cmini" id="cPxR" title="帶入最新收盤價">最新價</button></span></label>
+    <div class="cf">方向<span class="sbg" id="cDir"><button type="button" data-d="L">做多</button><button type="button" data-d="S">做空</button></span></div>
+    <div class="cf">數量<span class="row"><input id="cQty" type="number" min="1" step="1" inputmode="numeric" value="1" style="width:5.5em"><span class="sbg" id="cUnit"><button type="button" data-u="lot">張</button><button type="button" data-u="sh">股</button></span></span>
+      <span class="row"><button type="button" class="cmini" data-cq="1">1 張</button><button type="button" class="cmini" data-cq="2">2 張</button><button type="button" class="cmini" data-cq="5">5 張</button><button type="button" class="cmini" data-cq="10">10 張</button></span></div>
+  </div>
+  <div class="slwrap"><div class="slbox sl"><div class="slh"><b>停損</b><span class="sbg" data-cm="sl"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">以 %</button><button type="button" data-m="amt">以金額</button></span></div>
+      <div class="slin" id="c_slIn" hidden><span class="mu">虧</span><input id="c_slVal" type="number" min="0" step="0.1" inputmode="decimal"><span class="mu" id="c_slUnit"></span></div><div class="slres" id="c_slRes"></div></div><div class="slbox tp"><div class="slh"><b>停利</b><span class="sbg" data-cm="tp"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">以 %</button><button type="button" data-m="amt">以金額</button></span></div>
+      <div class="slin" id="c_tpIn" hidden><span class="mu">賺</span><input id="c_tpVal" type="number" min="0" step="0.1" inputmode="decimal"><span class="mu" id="c_tpUnit"></span></div><div class="slres" id="c_tpRes"></div></div></div>
+  <div class="csave"><input id="cNameIn" maxlength="30" placeholder="條件名稱（選填，如：處置股）"><button type="button" class="cbtn" id="cSave">儲存條件</button><span class="mu" id="cMsg"></span></div>
+  <h3 class="simh">已存的條件<span class="mu" style="font-weight:400;font-size:13px">　點一列套用；價格依上面目前的股票、進場價和數量計算</span></h3>
+  <div class="scroll" id="cList"></div>
 </section>
 </div>
 <div class="bigcard folded" id="btcard">
@@ -1873,12 +1909,13 @@ $('ptabs').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)
 document.addEventListener('click',e=>{if(e.target.closest('#kpiZone')){showSec('topcard');showP('zone');$('topcard').scrollIntoView({behavior:'smooth',block:'start'})}});
 function showSec(id){
   document.querySelectorAll('#secs button').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);$(b.dataset.s).classList.toggle('folded',!on)});
-  ['btcard','simcard','realcard'].forEach(c=>$(c)?.classList.toggle('folded',c!==id));   // 這三個區段只從上方「回測／模擬交易／真實交易」按鈕進入
-  const HG={bt:'btcard',simo:'simcard',realo:'realcard'}; document.querySelectorAll('[data-hgo]').forEach(b=>b.setAttribute('aria-pressed',HG[b.dataset.hgo]===id));
+  ['btcard','simcard','realcard','calccard'].forEach(c=>$(c)?.classList.toggle('folded',c!==id));   // 這三個區段只從上方「回測／模擬交易／真實交易」按鈕進入
+  const HG={bt:'btcard',simo:'simcard',realo:'realcard',calc:'calccard'}; document.querySelectorAll('[data-hgo]').forEach(b=>b.setAttribute('aria-pressed',HG[b.dataset.hgo]===id));
   try{localStorage.setItem('dash_sec',id)}catch(e){}
   if(id==='thhcard'&&typeof renderThh==='function'&&DATA)requestAnimationFrame(renderThh);
 }
-function goTrade(k,sub){if(k==='bt'){showSec('btcard');if(typeof drawSide==='function')drawSide();window.scrollTo({top:0});return}
+function goTrade(k,sub){if(k==='calc'){showSec('calccard');if(typeof drawSide==='function')drawSide();window.scrollTo({top:0});return}
+  if(k==='bt'){showSec('btcard');if(typeof drawSide==='function')drawSide();window.scrollTo({top:0});return}
   const card=k==='simo'?'simcard':'realcard';showSec(card);
   let p=sub; if(!p){try{p=localStorage.getItem(k==='simo'?'dash_psim':'dash_preal')}catch(e){} }
   const ok=k==='simo'?['simo','sims','simu']:['realo','reals','realu']; showP(ok.includes(p)?p:k);
@@ -2615,6 +2652,109 @@ $('realDone')?.addEventListener('click',e=>{
     rset.onSnapshot(sn=>{const d=sn?.exists?(typeof sn.data==='function'?sn.data():sn.data):null;if(d){if(d.cap)REAL.cap=REAL._cap=d.cap;if(d.disc)REAL.disc=REAL._disc=d.disc}realRender()},()=>{});
     bookMigrate(db,'real/book','trades',rdoc);
   } else {try{REAL=JSON.parse(localStorage.getItem('dash_real')||'null')||{cap:1e6,disc:1,trades:[]}}catch(e){}rLoaded=true}})();
+// ---- 損利工具：輸入股號／進場價／數量／方向，算停損停利價；條件存在 db sim/calc/presets ----
+let CALC={code:'',px:null,dir:'L',unit:'lot',qty:1,sl:{m:'pct',v:5},tp:{m:'pct',v:10}}, CPRE=[], cdoc=null, cPxAuto=true;
+try{const o=JSON.parse(localStorage.getItem('dash_calc')||'null');if(o)CALC={...CALC,...o}}catch(e){}
+try{CPRE=JSON.parse(localStorage.getItem('dash_calcpre')||'[]')}catch(e){}
+const cSaveLocal=()=>{try{localStorage.setItem('dash_calc',JSON.stringify(CALC))}catch(e){}};
+function cLast(code){const K=DATA?.kline?.[code];return K?.k?.length?K.k[K.k.length-1][4]:null}
+// 依方向取整到跳動單位：up＝往上取、否則往下取
+function cRound(x,up){if(!(x>0))return null;let t=tick(x),v=up?Math.ceil(x/t-1e-9)*t:Math.floor(x/t+1e-9)*t;
+  if(v<=0)return null; t=tick(v); v=up?Math.ceil(v/t-1e-9)*t:Math.floor(v/t+1e-9)*t; return r2(v)}
+function cShares(){const q=Math.max(0,Math.floor(+CALC.qty||0));return CALC.unit==='lot'?q*1000:q}
+// 進出場手續費（打折依真實交易設定）、證交稅、融券手續費
+function cCost(e,x,sh,dir){const disc=(typeof REAL!=='undefined'&&REAL.disc)||1, mn=sh%1000?1:20, fee=a=>Math.max(mn,Math.floor(a*SIMR.fee*disc));
+  const ea=e*sh, xa=x*sh;
+  return dir==='L'?fee(ea)+fee(xa)+Math.floor(xa*SIMR.tax):fee(ea)+Math.floor(ea*SIMR.tax)+Math.floor(ea*SIMR.sf)+fee(xa)}
+// 算出某個停損／停利設定的出場價
+function cPrice(role,cfg,e,sh,dir){
+  if(!cfg||cfg.m==='off'||!(e>0))return null; const v=Math.abs(+cfg.v); if(!(v>0))return null;
+  const sign=(role==='sl')===(dir==='L')?-1:1;   // 多單停損往下、停利往上；空單相反
+  let raw; if(cfg.m==='pct')raw=e*(1+sign*v/100); else {if(!(sh>0))return null; raw=e+sign*v/sh}
+  // 停損往「少虧」方向取整、停利往「多賺」方向取整
+  const up=dir==='L';
+  return cRound(raw,up)}
+const cFmtP=v=>v==null?'—':String(+(+v).toFixed(2));
+const cFmtW=v=>(v<0?'-':v>0?'+':'')+Math.round(Math.abs(v)).toLocaleString()+' 元';
+const cCfgTxt=(role,c)=>!c||c.m==='off'?'不設':(role==='sl'?'虧 ':'賺 ')+(c.m==='pct'?(+c.v)+'%':Math.round(+c.v).toLocaleString()+' 元');
+function cOut(role,cfg){
+  const e=+CALC.px, sh=cShares(), dir=CALC.dir, x=cPrice(role,cfg,e,sh,dir);
+  if(x==null)return null;
+  const diff=(dir==='L'?x-e:e-x), pct=diff/e*100, pnl=diff*sh, cost=sh?cCost(e,x,sh,dir):0, net=pnl-cost;
+  return {x,pct,pnl,net,netPct:sh?net/(e*sh)*100:null}}
+function calcRender(){
+  const c=$('calccard'); if(!c)return;
+  if(document.activeElement!==$('cCode'))$('cCode').value=CALC.code||'';
+  $('cName').textContent=CALC.code?(nameOf(CALC.code)||'（沒有這檔的價格資料，請自己填進場價）'):'';
+  if(document.activeElement!==$('cPx'))$('cPx').value=CALC.px??'';
+  if(document.activeElement!==$('cQty'))$('cQty').value=CALC.qty??'';
+  $('cDir').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===CALC.dir));
+  $('cUnit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===CALC.unit));
+  const sh=cShares();
+  for(const role of ['sl','tp']){const cfg=CALC[role];
+    document.querySelector(`[data-cm="${role}"]`).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.m));
+    $(`c_${role}In`).hidden=cfg.m==='off'; $(`c_${role}Unit`).textContent=cfg.m==='pct'?'%':'元';
+    $(`c_${role}Val`).step=cfg.m==='pct'?'0.1':'100';
+    if(document.activeElement!==$(`c_${role}Val`))$(`c_${role}Val`).value=cfg.v??'';
+    const o=cfg.m==='off'?null:cOut(role,cfg), R=$(`c_${role}Res`);
+    if(cfg.m==='off'){R.innerHTML='';continue}
+    if(!(+CALC.px>0)){R.innerHTML='<span class="mu">請先填進場價</span>';continue}
+    if(cfg.m==='amt'&&!sh){R.innerHTML='<span class="mu">以金額計算要先填數量</span>';continue}
+    if(!o){R.innerHTML='<span class="mu">請填數字</span>';continue}
+    if(role==='sl'&&((CALC.dir==='L'&&o.x>=+CALC.px)||(CALC.dir==='S'&&o.x<=+CALC.px))){R.innerHTML='<span class="bad">停損距離太小，取整後已經碰到進場價</span>';continue}
+    R.innerHTML=`<div class="cbig ${role==='sl'?'dn':'up'}">${role==='sl'?'停損':'停利'}價 ${cFmtP(o.x)}</div>
+      <div>${o.pct>0?'+':''}${o.pct.toFixed(2)}%${sh?`・${cFmtW(o.pnl)}（${sh.toLocaleString()} 股）`:''}</div>
+      ${sh?`<div class="mu" style="font-size:12.5px">含成本實際約 ${o.netPct>0?'+':''}${o.netPct.toFixed(1)}%（${cFmtW(o.net)}）</div>`:''}`}
+  // 已存的條件
+  const L=$('cList');
+  if(!CPRE.length){L.innerHTML='<p class="empty">還沒有存條件。上面設好停損停利後按「儲存條件」。</p>';return}
+  const cell=(role,cfg)=>{const o=cOut(role,cfg);return o?`<b class="${role==='sl'?'dn':'up'}">${cFmtP(o.x)}</b>${sh?`<br><span class="mu" style="font-size:12px">${cFmtW(o.pnl)}</span>`:''}`:'<span class="mu">—</span>'};
+  L.innerHTML=`<table class="clist"><thead><tr><th class="l">條件</th><th>停損價</th><th>停利價</th><th></th></tr></thead><tbody>${
+    CPRE.map(p=>`<tr class="cl" data-cp="${esc(p.id)}"><td class="l" style="white-space:normal"><b>${esc(p.name||'未命名')}</b><br><span class="mu" style="font-size:12.5px">停損 ${cCfgTxt('sl',p.sl)}・停利 ${cCfgTxt('tp',p.tp)}</span></td><td>${cell('sl',p.sl)}</td><td>${cell('tp',p.tp)}</td>
+      <td><button type="button" class="cmini cdel" data-cdel="${esc(p.id)}">刪除</button></td></tr>`).join('')}</tbody></table>`;
+}
+function cSet(patch){CALC={...CALC,...patch};cSaveLocal();calcRender()}
+function cPersist(){try{localStorage.setItem('dash_calcpre',JSON.stringify(CPRE))}catch(e){}
+  if(cdoc)cdoc.save(CPRE,()=>{$('cMsg').textContent='雲端儲存失敗，先存在這台裝置'})}
+$('cCode').addEventListener('change',e=>{const v=e.target.value.trim();if(!v){cSet({code:''});return}
+  const c=findCode(v)||(/^\w{4,6}$/.test(v)?v.toUpperCase():null);
+  if(!c){$('cName').textContent='找不到這檔股票，請改用代號';return}
+  const lp=cLast(c); cSet({code:c,...(lp?{px:lp}:{})})});
+$('cCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('cPxR').addEventListener('click',()=>{const lp=cLast(CALC.code);if(lp)cSet({px:lp});else $('cName').textContent='沒有這檔的最新價，請自己填'});
+$('cPx').addEventListener('input',e=>{CALC.px=e.target.value===''?null:+e.target.value;cSaveLocal();calcRender()});
+$('cQty').addEventListener('input',e=>{CALC.qty=e.target.value===''?null:+e.target.value;cSaveLocal();calcRender()});
+$('cDir').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)cSet({dir:b.dataset.d})});
+$('cUnit').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||b.dataset.u===CALC.unit)return;
+  const sh=cShares(); cSet(b.dataset.u==='lot'?{unit:'lot',qty:Math.max(1,Math.round(sh/1000))}:{unit:'sh',qty:sh||1000})});
+document.querySelectorAll('[data-cq]').forEach(b=>b.addEventListener('click',()=>cSet({unit:'lot',qty:+b.dataset.cq})));
+for(const role of ['sl','tp']){
+  document.querySelector(`[data-cm="${role}"]`).addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;
+    const m=b.dataset.m, old=CALC[role]; let v=old.v;
+    if(m!==old.m&&m!=='off'&&old.m!=='off'){ // 切換 % ↔ 金額時換算成等值
+      const sh=cShares(),e0=+CALC.px; if(e0>0&&sh>0)v=m==='amt'?Math.round(e0*sh*(+old.v)/100):Math.round((+old.v)/(e0*sh)*10000)/100}
+    if(m!=='off'&&!(+v>0))v=m==='pct'?(role==='sl'?5:10):(role==='sl'?1000:5000);
+    cSet({[role]:{m,v}})});
+  $(`c_${role}Val`).addEventListener('input',e=>{CALC[role]={...CALC[role],v:e.target.value===''?null:Math.abs(+e.target.value)};cSaveLocal();calcRender()});
+}
+$('cSave').addEventListener('click',()=>{
+  if(CALC.sl.m==='off'&&CALC.tp.m==='off'){$('cMsg').textContent='停損、停利至少要設一個';return}
+  for(const r of ['sl','tp'])if(CALC[r].m!=='off'&&!(+CALC[r].v>0)){$('cMsg').textContent=(r==='sl'?'停損':'停利')+'請填數字';return}
+  const name=$('cNameIn').value.trim()||[cCfgTxt('sl',CALC.sl),cCfgTxt('tp',CALC.tp)].filter(x=>x!=='不設').join('／');
+  const pick=r=>CALC[r].m==='off'?{m:'off'}:{m:CALC[r].m,v:+CALC[r].v};
+  CPRE=[...CPRE,{id:'c'+Date.now().toString(36),name,sl:pick('sl'),tp:pick('tp')}];
+  $('cNameIn').value='';$('cMsg').textContent=`已儲存「${name}」`;cPersist();calcRender()});
+$('cList').addEventListener('click',e=>{
+  const d=e.target.closest('[data-cdel]');
+  if(d){e.stopPropagation();if(!d.classList.contains('arm')){$('cList').querySelectorAll('.cdel.arm').forEach(x=>{x.classList.remove('arm');x.textContent='刪除'});d.classList.add('arm');d.textContent='確定刪除';return}
+    const p=CPRE.find(x=>x.id===d.dataset.cdel);CPRE=CPRE.filter(x=>x.id!==d.dataset.cdel);$('cMsg').textContent=p?`已刪除「${p.name}」`:'';cPersist();calcRender();return}
+  const r=e.target.closest('[data-cp]');if(!r)return;const p=CPRE.find(x=>x.id===r.dataset.cp);if(!p)return;
+  cSet({sl:{m:p.sl.m,v:p.sl.v??null},tp:{m:p.tp.m,v:p.tp.v??null}});$('cMsg').textContent=`已套用「${p.name}」`;
+  $('calccard').scrollIntoView({behavior:'smooth',block:'start'})});
+(async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(db)cdoc=bookCol(db,'sim/calc/presets',a=>{CPRE=a.sort((x,y)=>x.id<y.id?-1:1);try{localStorage.setItem('dash_calcpre',JSON.stringify(CPRE))}catch(e){}calcRender()},()=>{});
+  calcRender()})();
+
 
 // ---- 策略回測（2022～2026，資料在 LB，來源 reports/longbt/result.json）----
 {
@@ -2679,7 +2819,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   $('upd').textContent=`最後更新 ${DATA.updated}・保留最近 ${DATA.days.length} 個交易日`;
   $('tabs').innerHTML=DATA.days.map((d,i)=>{const f=fmt(d.date);
     return `<button class="tab" role="tab" data-d="${d.date}"><b>${f.md}</b><small>${f.wd}${i===0?'・最新':''}${d.surge==null?'・晚上更新':d.partial?'・融資晚上更新':''}</small></button>`}).join('');
-  route(); renderW(); renderSim(); realRender(); klSync('sCode'); klSync('rCode'); $('calibLi').outerHTML=calibHTML(); drawSide();
+  route(); renderW(); renderSim(); realRender(); calcRender(); klSync('sCode'); klSync('rCode'); $('calibLi').outerHTML=calibHTML(); drawSide();
 }).catch(e=>{$('upd').textContent='資料讀取失敗：'+e.message});
 }
 </script>
