@@ -517,8 +517,8 @@ details.info .ibox p{margin:4px 0}
   <p class="smsg" style="color:var(--mute);font-weight:400">橫軸＝漲停前 20 日至少漲了幾 %（例如 20 代表只挑前 20 日漲 ≥ 20% 的）；縱軸＝每筆期望值（%，扣成本後）。門檻越高，期望值越高但筆數越少；頁面「強勢漲停」名單用 20%。</p>
   <div id="lbTh"></div>
   <h3 class="simh">策略①：最近第幾根漲停的結果（近 7 個月資料）</h3>
-  <p class="smsg" style="color:var(--mute);font-weight:400">同樣是「前 20 日漲 ≥ 20%＋漲停，收盤買、隔天開盤賣」，依這是最近第幾根漲停分組。按下方按鈕切換兩種算法，再按一次換回來。</p>
-  <button type="button" class="lbtg" id="lbNthBtn" title="再點一下切換"><span class="sa">10 天內第幾根</span><span class="sb">連續第幾根漲停</span><small>（點一下切換）</small></button>
+  <p class="smsg" style="color:var(--mute);font-weight:400">同樣是「前 20 日漲 ≥ 20%＋漲停，收盤買、隔天開盤賣」，依這是第幾根漲停分組。按下方按鈕可在三種算法之間輪流切換。</p>
+  <button type="button" class="lbtg" id="lbNthBtn" title="點一下切換下一種算法"><b id="lbNthLab">接力 5 天第幾根</b><small id="lbNthNext">（點一下切換：接力 10 天）</small></button>
   <div class="scroll"><table id="lbNth"></table></div>
   <p class="smsg" style="color:var(--mute);font-weight:400;margin-top:6px" id="lbNthNote"></p>
   <details class="rules" style="margin-top:14px"><summary>近 7 個月資料的補充結果（融資條件、處置股、進出場細節）</summary><div class="lbnote">
@@ -2861,14 +2861,18 @@ $('lbMain').innerHTML=`<thead><tr><th class="l">策略</th><th class="l">選股<
  $('lbYear').innerHTML=`<thead><tr><th class="l">策略</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${
   ST.map(t=>`<tr><td class="l">${esc(t.short)}</td>${ys.map(y=>{const b=S[t.k].by_year[y];return b?`<td><b class="${b.ev>0?'up':'dn'}">${f2(b.ev)}</b> <small class="mu">(${nf(b.n)})</small></td>`:'<td>—</td>'}).join('')}</tr>`).join('')}</tbody>`}
 // 策略① 第幾根漲停（近 7 個月資料，2026/05～12）
-{const N={"k10": [[1, 140, 62, 1.59, 0.83], [2, 248, 68, 1.99, 1.87], [3, 257, 70, 2.26, 1.69], [4, 216, 62, 2.21, 1.83], [5, 141, 69, 2.47, 2.51]], "streak": [[1, 680, 67, 1.99, 1.65], [2, 248, 66, 2.27, 1.72], [3, 105, 63, 2.49, 2.06], [4, 44, 52, 1.95, 0.44], [5, 13, 77, 3.34, 4.81]]}, f2=v=>(v>0?'+':'')+v.toFixed(2)+'%';
- const NOTE={k10:'「10 天內第 3 根」＝前 10 個交易日內已經有 2 根漲停，今天是第 3 根（中間可以有不漲停的日子）。',
-  streak:'「連續第 3 根」＝前 2 天都漲停，今天又漲停，也就是連續三天漲停。'};
- const draw=k=>{$('lbNth').innerHTML=`<thead><tr><th class="l">${k==='k10'?'10 天內':'連續'}第幾根</th><th>筆數</th><th>勝率</th><th>每筆期望值<br>（扣成本）</th><th title="把所有交易的報酬排好，正中間那一筆">中位數</th></tr></thead><tbody>${
-   N[k].map(r=>`<tr><td class="l">第 ${r[0]} 根</td><td>${r[1]}</td><td>${r[2]}%</td><td><b class="${r[3]>0?'up':'dn'}">${f2(r[3])}</b></td><td>${f2(r[4])}</td></tr>`).join('')}</tbody>`;
-  $('lbNthNote').textContent=NOTE[k]+' 資料只有 2026/05～12（股價未還原除權息），'+(k==='streak'?'連續第 4、5 根只有 44、13 筆，':'')+'樣本少，只能參考；越後面的漲停越容易鎖死、收盤買不到。'};
- let cur='k10'; draw(cur);
- $('lbNthBtn').onclick=()=>{cur=cur==='k10'?'streak':'k10'; $('lbNthBtn').classList.toggle('flip',cur==='streak'); draw(cur)};
+{const N={"c5": [[1, 309, 67, 1.91, 1.35], [2, 228, 63, 2.01, 1.38], [3, 186, 70, 2.51, 2.22], [4, 140, 66, 2.2, 1.91], [5, 79, 66, 2.17, 2.37], [6, 158, 62, 2.1, 2.04]], "c10": [[1, 140, 62, 1.59, 0.83], [2, 140, 66, 2.08, 1.72], [3, 139, 68, 1.86, 1.38], [4, 139, 65, 2.1, 1.76], [5, 112, 61, 2.11, 1.22], [6, 430, 68, 2.39, 2.26]], "streak": [[1, 680, 67, 1.99, 1.65], [2, 248, 66, 2.27, 1.72], [3, 105, 63, 2.49, 2.06], [4, 44, 52, 1.95, 0.44], [5, 13, 77, 3.34, 4.81], [6, 10, 50, 1.88, 0.6]]}, f2=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+ const M=[
+  {k:'c5',lab:'接力 5 天第幾根',col:'接力 5 天',note:'接力算法：漲停後 5 個交易日內又漲停就算第 2 根，接著從第 2 根再往後算 5 天，又出現漲停就是第 3 根，依此類推；間隔超過 5 天才再漲停，就重新從第 1 根算。'},
+  {k:'c10',lab:'接力 10 天第幾根',col:'接力 10 天',note:'接力算法：漲停後 10 個交易日內又漲停就算第 2 根，接著從第 2 根再往後算 10 天，又出現漲停就是第 3 根，依此類推；間隔超過 10 天才再漲停，就重新從第 1 根算。'},
+  {k:'streak',lab:'連續第幾根漲停',col:'連續',note:'「連續第 3 根」＝前 2 天都漲停，今天又漲停，也就是連續三天漲停。'}];
+ const draw=i=>{const m=M[i],R=N[m.k];
+  $('lbNth').innerHTML=`<thead><tr><th class="l">${m.col}第幾根</th><th>筆數</th><th>勝率</th><th>每筆期望值<br>（扣成本）</th><th title="把所有交易的報酬排好，正中間那一筆">中位數</th></tr></thead><tbody>${
+   R.map(r=>`<tr><td class="l">第 ${r[0]} 根${r[0]===6?'以上':''}</td><td>${r[1]}</td><td>${r[2]}%</td><td><b class="${r[3]>0?'up':'dn'}">${f2(r[3])}</b></td><td>${f2(r[4])}</td></tr>`).join('')}</tbody>`;
+  $('lbNthLab').textContent=m.lab; $('lbNthNext').textContent=`（點一下切換：${M[(i+1)%3].lab.replace('第幾根','').replace('漲停','')}）`;
+  $('lbNthNote').textContent=m.note+' 資料只有 2026/05～12（股價未還原除權息），每組筆數不多，只能參考；越後面的漲停越容易鎖死、收盤買不到。'};
+ let cur=0; draw(cur);
+ $('lbNthBtn').onclick=()=>{cur=(cur+1)%3; draw(cur)};
 }
 // 圖二：門檻折線（SVG）
 {const T=LB.thresholds, W=720,H=300,L=64,R=24,Tp=24,B=58, x0=10,x1=50,y0=0,y1=3;
