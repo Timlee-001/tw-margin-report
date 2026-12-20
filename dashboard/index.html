@@ -2,6 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日盤勢彙整</title>
+<meta name="claude:search" content="台股每日盤後彙整頁：爆量、融資增減排行、新聞摘要、集保大戶、策略回測與模擬交易。內含損利工具：一般模式用 % 或金額算停損停利價；箱型 R 模式輸入上下緣，中間價當停損、邊界當進場，算出 1R、2R、3R 停利價。版面像對折的交易日報，霧面灰藍配色。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Chiron+Hei+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -162,8 +163,8 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}@media 
 #btcard .lbr .vl{position:absolute;top:3px;font-size:14px;white-space:nowrap}#btcard .lbr .vl b{font-size:15px}#btcard .lbr .vl small{color:var(--mute);margin-left:6px}
 #btcard .lbax{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:10px;font-size:12px;color:var(--mute)}#btcard .lbax .tk{position:relative;height:30px;border-top:1px solid var(--line)}#btcard .lbax .tk span{position:absolute;transform:translateX(-50%);top:3px}#btcard .lbax .at{text-align:center;margin-top:-6px}
 #btcard .lbnote ul{margin:6px 0;padding-left:1.2em}#btcard .lbnote li{margin:6px 0}#btcard details.rules{margin-top:10px}
-#btcard tr.sub td{color:var(--mute);font-size:13px}#btcard #lbTh svg{width:100%;max-width:760px;height:auto;display:block}
 #btcard .lbtg{margin:4px 0 8px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--hi);font:inherit;font-weight:700;cursor:pointer}#btcard .lbtg small{font-weight:400;color:var(--mute);margin-left:4px}#btcard .lbtg .sb{display:none}#btcard .lbtg.flip .sa{display:none}#btcard .lbtg.flip .sb{display:inline}
+#btcard tr.sub td{color:var(--mute);font-size:13px}#btcard #lbTh svg{width:100%;max-width:760px;height:auto;display:block}
 #btcard .btrules dt{font-weight:700;margin-top:10px}#btcard .btrules dd{margin:2px 0 0}#btcard .btrules ul{margin:2px 0;padding-left:1.2em}
 .amtq{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.amtq .klbtn{padding:5px 12px}
 .kln{display:flex;gap:6px;align-items:stretch}.kln input{flex:1}
@@ -184,6 +185,13 @@ button.blink{font-family:inherit;border:0;cursor:pointer;margin-left:6px}@media 
 #calccard .cmini{all:unset;cursor:pointer;font-size:13px;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#5f6b68}
 #calccard .cmini:hover{border-color:var(--accent)}
 #calccard .cbig{font-size:22px;font-weight:700;margin-top:8px}
+#calccard .cmodes{margin:2px 0 14px}#calccard .cmodes .sbg button{min-width:7.5em;font-size:15px}
+#calccard .cmodebtn{all:unset;cursor:pointer;display:inline-block;margin:2px 0 14px;font-size:14.5px;padding:8px 14px;border:1px solid var(--blue);border-radius:999px;background:#fff;color:var(--ink)}#calccard .cmodebtn:hover{background:var(--pane)}#calccard .cmodebtn:focus-visible{outline:2px solid var(--accent)}#calccard .cmodebtn b{color:var(--blue)}
+#calccard .bxwrap[hidden],#calccard [hidden].cf{display:none}
+#calccard .bxin{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px;margin-bottom:12px}
+#calccard .crq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#calccard .crq .cmini[aria-pressed=true]{border-color:var(--accent);background:var(--hi);color:var(--ink);font-weight:700}
+#calccard .bxkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}#calccard .bxkp>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;display:flex;flex-direction:column}#calccard .bxkp small{color:var(--mute);font-size:13px}#calccard .bxkp b{font-size:24px}
+#calccard .rtab{width:100%;border-collapse:collapse;font-size:14px}#calccard .rtab th,#calccard .rtab td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#calccard .rtab th{font-size:13px;color:var(--mute);font-weight:500}#calccard .rtab .l{text-align:left}#calccard .rtab tbody tr{cursor:pointer}#calccard .rtab tr.on td{background:var(--hi);font-weight:700}
 #calccard .csave{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
 #calccard .csave input{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:12em}
 #calccard .cbtn{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700}
@@ -460,18 +468,28 @@ details.info .ibox p{margin:4px 0}
 </div>
 <div class="bigcard folded" id="calccard">
 <section class="panel on" data-p="calc" data-g="calc" style="padding-top:14px"><h2>損利工具</h2>
-  <p class="hint" style="display:block">輸入股號、進場價和數量，選做多或做空，馬上算出停損價和停利價（已對到台股跳動單位）。停損停利可以用 % 或固定金額；金額只算股價差，不含手續費和證交稅，下面小字是含成本的實際數字。常用的條件按「儲存條件」存起來，點一下就套用。</p>
+  <p class="hint" style="display:block">輸入股號、進場價和數量，選做多或做空，馬上算出停損價和停利價（已對到台股跳動單位）。停損停利可以用 % 或固定金額；金額只算股價差，不含手續費和證交稅，下面小字是含成本的實際數字。常用的條件按「儲存條件」存起來，點一下就套用。點「箱型 R」標籤可以改用另一種方式：輸入箱型的上緣和下緣，中間價當停損、上緣（做空是下緣）當進場價，停利用幾 R 來設。</p>
   <div class="cgrid">
     <label class="cf">股票<input id="cCode" placeholder="代號或名稱" autocomplete="off"></label>
     <div class="cf">　<span class="cname" id="cName"></span></div>
-    <label class="cf">進場價<span class="row"><input id="cPx" type="number" min="0" step="0.01" inputmode="decimal"><button type="button" class="cmini" id="cPxR" title="帶入前一天收盤價">昨收</button></span><span id="cRef" style="font-size:13px;min-height:1.3em"></span></label>
+    <label class="cf" id="cPxF">進場價<span class="row"><input id="cPx" type="number" min="0" step="0.01" inputmode="decimal"><button type="button" class="cmini" id="cPxR" title="帶入前一天收盤價">昨收</button></span><span id="cRef" style="font-size:13px;min-height:1.3em"></span></label>
     <div class="cf">方向<span class="sbg" id="cDir"><button type="button" data-d="L">做多</button><button type="button" data-d="S">做空</button></span></div>
     <div class="cf">數量<span class="row"><input id="cQty" type="number" min="1" step="1" inputmode="numeric" value="1" style="width:5.5em"><span class="sbg" id="cUnit"><button type="button" data-u="lot">張</button><button type="button" data-u="sh">股</button></span></span>
       <span class="row"><button type="button" class="cmini" data-cq="1">1 張</button><button type="button" class="cmini" data-cq="2">2 張</button><button type="button" class="cmini" data-cq="5">5 張</button><button type="button" class="cmini" data-cq="10">10 張</button></span></div>
   </div>
-  <div class="slwrap"><div class="slbox sl"><div class="slh"><b>停損</b><span class="sbg" data-cm="sl"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">以 %</button><button type="button" data-m="amt">以金額</button></span></div>
+  <div class="cmodes"><span class="sbg" id="cModeTabs" role="tablist"><button type="button" role="tab" data-mode="n">一般停損利</button><button type="button" role="tab" data-mode="box">箱型 R</button></span></div>
+  <div class="slwrap" id="cNormal"><div class="slbox sl"><div class="slh"><b>停損</b><span class="sbg" data-cm="sl"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">以 %</button><button type="button" data-m="amt">以金額</button></span></div>
       <div class="slin" id="c_slIn" hidden><span class="mu">虧</span><input id="c_slVal" type="number" min="0" step="0.1" inputmode="decimal"><span class="mu" id="c_slUnit"></span></div><div class="slres" id="c_slRes"></div></div><div class="slbox tp"><div class="slh"><b>停利</b><span class="sbg" data-cm="tp"><button type="button" data-m="off">不設</button><button type="button" data-m="pct">以 %</button><button type="button" data-m="amt">以金額</button></span></div>
       <div class="slin" id="c_tpIn" hidden><span class="mu">賺</span><input id="c_tpVal" type="number" min="0" step="0.1" inputmode="decimal"><span class="mu" id="c_tpUnit"></span></div><div class="slres" id="c_tpRes"></div></div></div>
+  <div class="bxwrap" id="cBox" hidden>
+    <div class="bxin">
+      <label class="cf">上緣（壓力）<input id="cBoxHi" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 52"></label>
+      <label class="cf">下緣（支撐）<input id="cBoxLo" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 48"></label>
+      <div class="cf">停利要幾 R<span class="row"><input id="cBoxK" type="number" min="0.1" step="0.1" inputmode="decimal" style="width:5.5em"><span class="mu">R</span></span>
+        <span class="crq" id="cBoxKq"><button type="button" class="cmini" data-bk="1">1R</button><button type="button" class="cmini" data-bk="1.5">1.5R</button><button type="button" class="cmini" data-bk="2">2R</button><button type="button" class="cmini" data-bk="3">3R</button></span></div>
+    </div>
+    <div id="cBoxRes"></div>
+  </div>
   <div class="csave"><input id="cNameIn" maxlength="30" placeholder="條件名稱（選填，如：處置股）"><button type="button" class="cbtn" id="cSave">儲存條件</button><span class="mu" id="cMsg"></span></div>
   <h3 class="simh">已存的條件<span class="mu" style="font-weight:400;font-size:13px">　點一列套用；價格依上面目前的股票、進場價和數量計算</span></h3>
   <div class="scroll" id="cList"></div>
@@ -480,6 +498,11 @@ details.info .ibox p{margin:4px 0}
 <div class="bigcard folded" id="btcard">
 <section class="panel on" data-p="bt" data-g="bt" style="padding-top:14px"><h2>策略回測・期望值較高的交易方式</h2>
   <p class="hint" style="display:block" id="lbMeta"></p>
+  <h3 class="simh">策略①：最近第幾根漲停的結果（近 7 個月資料）</h3>
+  <p class="smsg" style="color:var(--mute);font-weight:400">同樣是「前 20 日漲 ≥ 20%＋漲停，收盤買、隔天開盤賣」，依這是最近第幾根漲停分組。按下方按鈕切換兩種算法，再按一次換回來。</p>
+  <button type="button" class="lbtg" id="lbNthBtn" title="再點一下切換"><span class="sa">10 天內第幾根</span><span class="sb">連續第幾根漲停</span><small>（點一下切換）</small></button>
+  <div class="scroll"><table id="lbNth"></table></div>
+  <p class="smsg" style="color:var(--mute);font-weight:400;margin-top:6px" id="lbNthNote"></p>
   <div class="bttake"><b>一句話：</b>買強勢、不買回檔。最穩定的是「<b>強勢漲停隔日沖</b>」：前 20 日已漲 ≥ 20% 的股票收漲停，當天收盤買、隔天開盤賣，5 年來每筆平均賺約 2%，60 個月有 59 個月是賺的。
   <ul>
   <li><b>每筆期望值</b>＝平均每做一筆交易賺幾 %，已扣手續費＋證交稅約 0.585%。例如 +2.13% 代表做 100 筆、每筆投入 10 萬，平均每筆賺約 2,130 元。</li>
@@ -498,11 +521,6 @@ details.info .ibox p{margin:4px 0}
   <h3 class="simh">圖二・策略①：「前 20 日漲幅」門檻 vs 每筆期望值</h3>
   <p class="smsg" style="color:var(--mute);font-weight:400">橫軸＝漲停前 20 日至少漲了幾 %（例如 20 代表只挑前 20 日漲 ≥ 20% 的）；縱軸＝每筆期望值（%，扣成本後）。門檻越高，期望值越高但筆數越少；頁面「強勢漲停」名單用 20%。</p>
   <div id="lbTh"></div>
-  <h3 class="simh">策略①：最近第幾根漲停的結果（近 7 個月資料）</h3>
-  <p class="smsg" style="color:var(--mute);font-weight:400">同樣是「前 20 日漲 ≥ 20%＋漲停，收盤買、隔天開盤賣」，依這是最近第幾根漲停分組。按下方按鈕切換兩種算法，再按一次換回來。</p>
-  <button type="button" class="lbtg" id="lbNthBtn" title="再點一下切換"><span class="sa">10 天內第幾根</span><span class="sb">連續第幾根漲停</span><small>（點一下切換）</small></button>
-  <div class="scroll"><table id="lbNth"></table></div>
-  <p class="smsg" style="color:var(--mute);font-weight:400;margin-top:6px" id="lbNthNote"></p>
   <details class="rules" style="margin-top:14px"><summary>近 7 個月資料的補充結果（融資條件、處置股、進出場細節）</summary><div class="lbnote">
     <p>以下用 repo 內 2026/05～12 的資料（158 個交易日、股價未還原除權息）測，樣本較少，僅供參考：</p>
     <ul>
@@ -2659,8 +2677,9 @@ $('realDone')?.addEventListener('click',e=>{
     bookMigrate(db,'real/book','trades',rdoc);
   } else {try{REAL=JSON.parse(localStorage.getItem('dash_real')||'null')||{cap:1e6,disc:1,trades:[]}}catch(e){}rLoaded=true}})();
 // ---- 損利工具：輸入股號／進場價／數量／方向，算停損停利價；條件存在 db sim/calc/presets ----
-let CALC={code:'',px:null,dir:'L',unit:'lot',qty:1,sl:{m:'pct',v:5},tp:{m:'pct',v:10}}, CPRE=[], cdoc=null, cPxAuto=true;
-try{const o=JSON.parse(localStorage.getItem('dash_calc')||'null');if(o)CALC={...CALC,...o}}catch(e){}
+let CALC={code:'',px:null,dir:'L',unit:'lot',qty:1,sl:{m:'pct',v:5},tp:{m:'pct',v:10},mode:'n',box:{hi:null,lo:null,k:2}}, CPRE=[], cdoc=null, cPxAuto=true;
+try{const o=JSON.parse(localStorage.getItem('dash_calc')||'null');if(o)CALC={...CALC,...o,box:{...CALC.box,...(o.box||{})}}}catch(e){}
+if(CALC.tp&&CALC.tp.m==='r')CALC.tp={m:'pct',v:10};
 try{CPRE=JSON.parse(localStorage.getItem('dash_calcpre')||'[]')}catch(e){}
 const cSaveLocal=()=>{try{localStorage.setItem('dash_calc',JSON.stringify(CALC))}catch(e){}};
 // 前一天收盤：盤中有當天即時 K 棒時取倒數第二根，否則取最後一根
@@ -2719,16 +2738,68 @@ function calcRender(){
     R.innerHTML=`<div class="cbig ${role==='sl'?'dn':'up'}">${role==='sl'?'停損':'停利'}價 ${cFmtP(o.x)}</div>
       <div>${o.pct>0?'+':''}${o.pct.toFixed(2)}%${sh?`・${cFmtW(o.pnl)}（${sh.toLocaleString()} 股）`:''}</div>
       ${sh?`<div class="mu" style="font-size:12.5px">含成本實際約 ${o.netPct>0?'+':''}${o.netPct.toFixed(1)}%（${cFmtW(o.net)}）</div>`:''}`}
+  cBoxRender();
   // 已存的條件
   const L=$('cList');
   if(!CPRE.length){L.innerHTML='<p class="empty">還沒有存條件。上面設好停損停利後按「儲存條件」。</p>';return}
   const cell=(role,cfg)=>{const o=cOut(role,cfg);return o?`<b class="${role==='sl'?'dn':'up'}">${cFmtP(o.x)}</b>${sh?`<br><span class="mu" style="font-size:12px">${cFmtW(o.pnl)}</span>`:''}`:'<span class="mu">—</span>'};
   L.innerHTML=`<table class="clist"><thead><tr><th class="l">條件</th><th>停損價</th><th>停利價</th><th></th></tr></thead><tbody>${
-    CPRE.map(p=>`<tr class="cl" data-cp="${esc(p.id)}"><td class="l" style="white-space:normal"><b>${esc(p.name||'未命名')}</b><br><span class="mu" style="font-size:12.5px">停損 ${cCfgTxt('sl',p.sl)}・停利 ${cCfgTxt('tp',p.tp)}</span></td><td>${cell('sl',p.sl)}</td><td>${cell('tp',p.tp)}</td>
+    CPRE.map(p=>p.kind==='box'?(()=>{const t=cBoxCalc(+p.k), ok=!t.err;
+      return `<tr class="cl" data-cp="${esc(p.id)}"><td class="l" style="white-space:normal"><b>${esc(p.name||'未命名')}</b><br><span class="mu" style="font-size:12.5px">箱型 R：停損中間價・停利 ${esc(String(p.k))}R</span></td><td>${ok?`<b class="dn">${cFmtP(t.s)}</b>`:'<span class="mu">填箱型上下緣</span>'}</td><td>${ok&&t.x!=null?`<b class="up">${cFmtP(t.x)}</b>`:'<span class="mu">—</span>'}</td>
+      <td><button type="button" class="cmini cdel" data-cdel="${esc(p.id)}">刪除</button></td></tr>`})():`<tr class="cl" data-cp="${esc(p.id)}"><td class="l" style="white-space:normal"><b>${esc(p.name||'未命名')}</b><br><span class="mu" style="font-size:12.5px">停損 ${cCfgTxt('sl',p.sl)}・停利 ${cCfgTxt('tp',p.tp)}</span></td><td>${cell('sl',p.sl)}</td><td>${cell('tp',p.tp)}</td>
       <td><button type="button" class="cmini cdel" data-cdel="${esc(p.id)}">刪除</button></td></tr>`).join('')}</tbody></table>`;
+}
+// ---- 箱型 R：中間價當停損，做多用上緣、做空用下緣當進場價，停利＝進場 ± 幾 R ----
+function cBoxCalc(k,box=CALC.box){
+  const hi=+box.hi, lo=+box.lo, dir=CALC.dir, sh=cShares();
+  if(!(hi>0)||!(lo>0))return {err:'請填上緣和下緣'};
+  if(!(hi>lo))return {err:'上緣要大於下緣'};
+  const e=r2(dir==='L'?hi:lo), mid=(hi+lo)/2;
+  const s=cRound(mid,dir!=='L');          // 停損往遠離進場價的方向對齊跳動單位（寧可多算風險）
+  const R=r2(dir==='L'?e-s:s-e); if(!(R>0))return {err:'上下緣太接近，算不出停損'};
+  let x=null; if(k>0){const raw=dir==='L'?e+k*R:e-k*R; x=raw>0?cRound(raw,dir!=='L'):null} // 停利往進場價方向對齊（不多算報酬）
+  const pl=(p)=>{const d=dir==='L'?p-e:e-p; return {d,pct:d/e*100,pnl:d*sh,net:sh?d*sh-cCost(e,p,sh,dir):null}};
+  return {e,mid,s,R,x,sh,dir,real:x==null?null:(dir==='L'?x-e:e-x)/R,stop:pl(s),tgt:x==null?null:pl(x)}}
+function cBoxRender(){
+  const b=CALC.box, box=CALC.mode==='box';
+  $('cModeTabs').querySelectorAll('[data-mode]').forEach(x=>{const on=x.dataset.mode===(box?'box':'n');x.setAttribute('aria-pressed',on);x.setAttribute('aria-selected',on)});
+  $('cNormal').hidden=box; $('cBox').hidden=!box; $('cPxF').hidden=box;
+  if(!box)return;
+  for(const [id,v] of [['cBoxHi',b.hi],['cBoxLo',b.lo],['cBoxK',b.k]])if(document.activeElement!==$(id))$(id).value=v??'';
+  $('cBoxKq').querySelectorAll('[data-bk]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.bk===+b.k));
+  const O=$('cBoxRes'), k=+b.k, c=cBoxCalc(k);
+  if(c.err){O.innerHTML=`<p class="mu">${c.err}。做多：突破上緣進場、跌回中間價停損；做空：跌破下緣進場、彈回中間價停損。</p>`;return}
+  const L=c.dir==='L', sh=c.sh, W=v=>v==null?'—':cFmtW(v), pctW=v=>(v*100).toFixed(0)+'%';
+  const loss=sh?-c.stop.net:null;
+  const ks=[...new Set([1,1.5,2,3,...(k>0?[k]:[])])].sort((a,b)=>a-b);
+  const rows=ks.map(kk=>{const t=cBoxCalc(kk); if(t.x==null)return `<tr data-bk="${kk}"><td class="l">${kk}R</td><td colspan="6" class="mu">價格低於 0，算不出來</td></tr>`;
+    const be=1/(1+t.real), nbe=sh&&loss>0?(t.tgt.net>0?pctW(loss/(loss+t.tgt.net)):'<span class="bad">扣成本後不賺</span>'):'—';
+    return `<tr data-bk="${kk}" class="${kk===k?'on':''}"><td class="l">${kk}R${Math.abs(t.real-kk)>0.005?` <small class="mu">（對齊後 ${t.real.toFixed(2)}R）</small>`:''}</td><td class="up">${cFmtP(t.x)}</td><td>${t.tgt.pct>0?'+':''}${t.tgt.pct.toFixed(2)}%</td><td>${sh?cFmtW(t.tgt.pnl):'—'}</td><td>${sh?W(t.tgt.net):'—'}</td><td>${pctW(be)}</td><td>${nbe}</td></tr>`}).join('');
+  const costR=sh&&loss>0?(loss-c.R*sh)/(c.R*sh):null;
+  O.innerHTML=`<div class="bxkp">
+     <div><small>進場價（${L?'上緣，突破才進':'下緣，跌破才進'}）</small><b>${cFmtP(c.e)}</b><small>${L?'做多':'做空'}</small></div>
+     <div><small>停損價（上下緣中間價）</small><b class="dn">${cFmtP(c.s)}</b><small>中間價 ${cFmtP(r2(c.mid))}${Math.abs(c.s-c.mid)>1e-9?'，已對齊跳動單位':''}</small></div>
+     <div><small>停利價（${k>0?k+'R':'請填幾 R'}）</small><b class="up">${c.x==null?'—':cFmtP(c.x)}</b><small>${c.x==null?'':`${c.tgt.pct>0?'+':''}${c.tgt.pct.toFixed(2)}%`}</small></div>
+     <div><small>每股風險 R（進場到停損）</small><b>${cFmtP(c.R)} 元</b><small>佔進場價 ${(c.R/c.e*100).toFixed(2)}%，約箱子高度的一半</small></div>
+     <div><small>整筆風險（R × 股數）</small><b>${sh?Math.round(c.R*sh).toLocaleString()+' 元':'—'}</b><small>${sh?`含成本停損實際約虧 ${Math.round(loss).toLocaleString()} 元`:'填數量才算得出來'}</small></div>
+     <div><small>停利實際可賺（含成本）</small><b>${c.x!=null&&sh?W(c.tgt.net):'—'}</b><small>${c.x!=null&&sh&&loss>0?`扣成本後 停利 : 停損 ＝ ${(c.tgt.net/loss).toFixed(2)} : 1`:''}</small></div>
+   </div>
+   ${costR!=null&&costR>0.3?`<p class="kwarn" style="margin:0 0 10px">箱子太窄：手續費和證交稅約等於 ${costR.toFixed(2)}R，停利要設遠一點才划算。</p>`:''}
+   <div class="scroll"><table class="rtab"><thead><tr><th class="l">停利設在</th><th>停利價</th><th>獲利幅度</th><th>可賺（不含成本）</th><th>可賺（含成本）</th><th>損益兩平勝率</th><th>含成本的<br>損益兩平勝率</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="mu" style="font-size:13px;margin:8px 0 0">點表格的一列就套用那個 R。損益兩平勝率：長期至少要贏這個比例才不虧，例如停利 2R、停損 1R，每 3 筆贏 1 筆就打平（33%）；含成本那欄把手續費和證交稅算進去。停損價往遠離進場價的方向、停利價往進場價的方向對齊跳動單位，寧可保守。提醒：突破要等 K 棒收盤站上上緣（做空是收在下緣之下）才算，盤中碰到不算。</p>`;
 }
 function cSet(patch){CALC={...CALC,...patch};cSaveLocal();calcRender()}
 function cPersist(){try{localStorage.setItem('dash_calcpre',JSON.stringify(CPRE))}catch(e){}
+// 策略① 第幾根漲停（近 7 個月資料，2026/05～12）
+{const N={"k10": [[1, 140, 62, 1.59, 0.83], [2, 248, 68, 1.99, 1.87], [3, 257, 70, 2.26, 1.69], [4, 216, 62, 2.21, 1.83], [5, 141, 69, 2.47, 2.51]], "streak": [[1, 680, 67, 1.99, 1.65], [2, 248, 66, 2.27, 1.72], [3, 105, 63, 2.49, 2.06], [4, 44, 52, 1.95, 0.44], [5, 13, 77, 3.34, 4.81]]}, f2=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+ const NOTE={k10:'「10 天內第 3 根」＝前 10 個交易日內已經有 2 根漲停，今天是第 3 根（中間可以有不漲停的日子）。',
+  streak:'「連續第 3 根」＝前 2 天都漲停，今天又漲停，也就是連續三天漲停。'};
+ const draw=k=>{$('lbNth').innerHTML=`<thead><tr><th class="l">${k==='k10'?'10 天內':'連續'}第幾根</th><th>筆數</th><th>勝率</th><th>每筆期望值<br>（扣成本）</th><th title="把所有交易的報酬排好，正中間那一筆">中位數</th></tr></thead><tbody>${
+   N[k].map(r=>`<tr><td class="l">第 ${r[0]} 根</td><td>${r[1]}</td><td>${r[2]}%</td><td><b class="${r[3]>0?'up':'dn'}">${f2(r[3])}</b></td><td>${f2(r[4])}</td></tr>`).join('')}</tbody>`;
+  $('lbNthNote').textContent=NOTE[k]+' 資料只有 2026/05～12（股價未還原除權息），'+(k==='streak'?'連續第 4、5 根只有 44、13 筆，':'')+'樣本少，只能參考；越後面的漲停越容易鎖死、收盤買不到。'};
+ let cur='k10'; draw(cur);
+ $('lbNthBtn').onclick=()=>{cur=cur==='k10'?'streak':'k10'; $('lbNthBtn').classList.toggle('flip',cur==='streak'); draw(cur)};
+}
   if(cdoc)cdoc.save(CPRE,()=>{$('cMsg').textContent='雲端儲存失敗，先存在這台裝置'})}
 $('cCode').addEventListener('change',e=>{const v=e.target.value.trim();if(!v){cSet({code:''});return}
   const c=findCode(v)||(/^\w{4,6}$/.test(v)?v.toUpperCase():null);
@@ -2751,7 +2822,16 @@ for(const role of ['sl','tp']){
     cSet({[role]:{m,v}})});
   $(`c_${role}Val`).addEventListener('input',e=>{CALC[role]={...CALC[role],v:e.target.value===''?null:Math.abs(+e.target.value)};cSaveLocal();calcRender()});
 }
+$('cModeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!==CALC.mode)cSet({mode:b.dataset.mode})});
+for(const [id,key] of [['cBoxHi','hi'],['cBoxLo','lo'],['cBoxK','k']])
+  $(id).addEventListener('input',e=>{CALC.box={...CALC.box,[key]:e.target.value===''?null:Math.abs(+e.target.value)};cSaveLocal();calcRender()});
+$('cBoxKq').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b)cSet({box:{...CALC.box,k:+b.dataset.bk}})});
+$('cBoxRes').addEventListener('click',e=>{const r=e.target.closest('tr[data-bk]');if(r)cSet({box:{...CALC.box,k:+r.dataset.bk}})});
 $('cSave').addEventListener('click',()=>{
+  if(CALC.mode==='box'){const k=+CALC.box.k; if(!(k>0)){$('cMsg').textContent='請填停利要幾 R';return}
+    const name=$('cNameIn').value.trim()||`箱型・停利 ${k}R`;
+    CPRE=[...CPRE,{id:'c'+Date.now().toString(36),kind:'box',name,k}];
+    $('cNameIn').value='';$('cMsg').textContent=`已儲存「${name}」`;cPersist();calcRender();return}
   if(CALC.sl.m==='off'&&CALC.tp.m==='off'){$('cMsg').textContent='停損、停利至少要設一個';return}
   for(const r of ['sl','tp'])if(CALC[r].m!=='off'&&!(+CALC[r].v>0)){$('cMsg').textContent=(r==='sl'?'停損':'停利')+'請填數字';return}
   const name=$('cNameIn').value.trim()||[cCfgTxt('sl',CALC.sl),cCfgTxt('tp',CALC.tp)].filter(x=>x!=='不設').join('／');
@@ -2763,7 +2843,7 @@ $('cList').addEventListener('click',e=>{
   if(d){e.stopPropagation();if(!d.classList.contains('arm')){$('cList').querySelectorAll('.cdel.arm').forEach(x=>{x.classList.remove('arm');x.textContent='刪除'});d.classList.add('arm');d.textContent='確定刪除';return}
     const p=CPRE.find(x=>x.id===d.dataset.cdel);CPRE=CPRE.filter(x=>x.id!==d.dataset.cdel);$('cMsg').textContent=p?`已刪除「${p.name}」`:'';cPersist();calcRender();return}
   const r=e.target.closest('[data-cp]');if(!r)return;const p=CPRE.find(x=>x.id===r.dataset.cp);if(!p)return;
-  cSet({sl:{m:p.sl.m,v:p.sl.v??null},tp:{m:p.tp.m,v:p.tp.v??null}});$('cMsg').textContent=`已套用「${p.name}」`;
+  if(p.kind==='box')cSet({mode:'box',box:{...CALC.box,k:+p.k}}); else cSet({mode:'n',sl:{m:p.sl.m,v:p.sl.v??null},tp:{m:p.tp.m,v:p.tp.v??null}});$('cMsg').textContent=`已套用「${p.name}」`;
   $('calccard').scrollIntoView({behavior:'smooth',block:'start'})});
 (async()=>{let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
   if(db)cdoc=bookCol(db,'sim/calc/presets',a=>{CPRE=a.sort((x,y)=>x.id<y.id?-1:1);try{localStorage.setItem('dash_calcpre',JSON.stringify(CPRE))}catch(e){}calcRender()},()=>{});
@@ -2790,16 +2870,6 @@ $('lbMain').innerHTML=`<thead><tr><th class="l">策略</th><th class="l">選股<
 {const ys=Object.keys(S.s1.by_year);
  $('lbYear').innerHTML=`<thead><tr><th class="l">策略</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${
   ST.map(t=>`<tr><td class="l">${esc(t.short)}</td>${ys.map(y=>{const b=S[t.k].by_year[y];return b?`<td><b class="${b.ev>0?'up':'dn'}">${f2(b.ev)}</b> <small class="mu">(${nf(b.n)})</small></td>`:'<td>—</td>'}).join('')}</tr>`).join('')}</tbody>`}
-// 策略① 第幾根漲停（近 7 個月資料，2026/05～12）
-{const N={"k10": [[1, 140, 62, 1.59, 0.83], [2, 248, 68, 1.99, 1.87], [3, 257, 70, 2.26, 1.69], [4, 216, 62, 2.21, 1.83], [5, 141, 69, 2.47, 2.51]], "streak": [[1, 680, 67, 1.99, 1.65], [2, 248, 66, 2.27, 1.72], [3, 105, 63, 2.49, 2.06], [4, 44, 52, 1.95, 0.44], [5, 13, 77, 3.34, 4.81]]}, f2=v=>(v>0?'+':'')+v.toFixed(2)+'%';
- const NOTE={k10:'「10 天內第 3 根」＝前 10 個交易日內已經有 2 根漲停，今天是第 3 根（中間可以有不漲停的日子）。',
-  streak:'「連續第 3 根」＝前 2 天都漲停，今天又漲停，也就是連續三天漲停。'};
- const draw=k=>{$('lbNth').innerHTML=`<thead><tr><th class="l">${k==='k10'?'10 天內':'連續'}第幾根</th><th>筆數</th><th>勝率</th><th>每筆期望值<br>（扣成本）</th><th title="把所有交易的報酬排好，正中間那一筆">中位數</th></tr></thead><tbody>${
-   N[k].map(r=>`<tr><td class="l">第 ${r[0]} 根</td><td>${r[1]}</td><td>${r[2]}%</td><td><b class="${r[3]>0?'up':'dn'}">${f2(r[3])}</b></td><td>${f2(r[4])}</td></tr>`).join('')}</tbody>`;
-  $('lbNthNote').textContent=NOTE[k]+' 資料只有 2026/05～12（股價未還原除權息），'+(k==='streak'?'連續第 4、5 根只有 44、13 筆，':'')+'樣本少，只能參考；越後面的漲停越容易鎖死、收盤買不到。'};
- let cur='k10'; draw(cur);
- $('lbNthBtn').onclick=()=>{cur=cur==='k10'?'streak':'k10'; $('lbNthBtn').classList.toggle('flip',cur==='streak'); draw(cur)};
-}
 // 圖二：門檻折線（SVG）
 {const T=LB.thresholds, W=720,H=300,L=64,R=24,Tp=24,B=58, x0=10,x1=50,y0=0,y1=3;
  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>Tp+(1-(v-y0)/(y1-y0))*(H-Tp-B);
