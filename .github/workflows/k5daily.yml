@@ -1,0 +1,36 @@
+name: 每天存熱門股 5 分 K
+
+# 收盤後存成交值前 300 名的 5 分 K 到 data/k5/，給回測用。只有代號和股價。
+on:
+  schedule:
+    - cron: "23 7 * * 1-5"    # 台北 15:23
+    - cron: "53 12 * * 1-5"   # 台北 20:53 補抓（已存好就跳過）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["k5daily.py"]
+permissions:
+  contents: write
+concurrency:
+  group: k5daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python k5daily.py
+      - name: 存回
+        if: always()
+        run: |
+          git config user.name "k5-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p data/k5 && git add data/k5 reports/k5
+          git diff --cached --quiet && exit 0
+          git commit -m "每日 5 分 K $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done

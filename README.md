@@ -117,3 +117,8 @@
 `longbt.py`＋`.github/workflows/longbt.yml`：用 Yahoo Finance 日線（還原權息，2021/10～）重跑彙整頁「回測」上的策略，
 結果存到 `reports/longbt/result.json`、`summary.md`。寫入 `longbt_trigger/run.txt` 或手動 Run workflow 觸發（約 5 分鐘）。
 頁面上的回測數字是 2026/12/20 這次的結果，直接寫在 `dashboard/index.html` 裡（不會自動更新）。
+
+## 每天存 5 分 K（回測用）
+
+`k5daily.py` ＋ `.github/workflows/k5daily.yml`，每個交易日 15:23 由 GitHub 定時執行（20:53 補抓），
+把最近 20 日平均成交值前 300 名的 5 分 K 存到 `data/k5/YYYYMMDD.json.gz`；漏掉的日子 7 天內會自動補。結果看 `reports/k5/daily_last_run.txt`。
