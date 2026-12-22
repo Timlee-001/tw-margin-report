@@ -1,0 +1,39 @@
+name: 追漲停隔日沖回測（5 分鐘線）
+
+# 一次性：盤中碰漲停買進、隔天開盤賣，比較各停損價。
+# 寫入 limitbt_trigger/run.txt 或手動 Run workflow 觸發。結果存到 reports/limitbt/。
+on:
+  push:
+    branches: [main]
+    paths: ["limitbt_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: limitbt
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q yfinance pandas
+      - name: 回測
+        run: python limitbt.py
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "limitbt-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/limitbt; [ -d data/limitbt ] && git add data/limitbt
+          git diff --cached --quiet && exit 0
+          git commit -m "追漲停回測 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
