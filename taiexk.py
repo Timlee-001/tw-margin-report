@@ -8,6 +8,9 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import time
+
+import requests
 
 from bullbear import get, num, roc_date
 
@@ -36,8 +39,21 @@ def daily(months):
     return out
 
 
+def yahoo(url):
+    last = None
+    for i in range(6):   # 常遇到短暫限流，隔一段時間換主機再試
+        try:
+            r = requests.get(url.replace("query1", f"query{i % 2 + 1}"), headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(8 * (i + 1))
+    raise RuntimeError(last)
+
+
 def hourly(rng):
-    j = get(f"https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range={rng}&interval=60m")
+    j = yahoo(f"https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range={rng}&interval=60m")
     r = j["chart"]["result"][0]
     q, out = r["indicators"]["quote"][0], {}
     for i, ts in enumerate(r.get("timestamp") or []):
