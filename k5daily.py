@@ -1,5 +1,6 @@
 """每天收盤後存熱門股的 5 分 K（Yahoo Finance），給之後回測用：data/k5/YYYYMMDD.json.gz
-內容 {"代號":"HHMM,開,高,低,收,量|…"}。股票＝最近 20 個交易日平均成交值前 300 名（4 碼個股）＋交易檢討抓過的股票。
+內容 {"代號":"HHMM,開,高,低,收,量|…"}。股票＝最近 20 個交易日平均成交值前 300 名（4 碼個股）
+＋最近 60 個交易日平均成交量大於 2000 張的個股＋交易檢討抓過的股票。
 每次抓最近 7 天，前幾天漏掉的會自動補上。只有代號和股價。"""
 import csv, datetime as dt, glob, gzip, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
@@ -8,6 +9,19 @@ import requests
 TZ = dt.timezone(dt.timedelta(hours=8))
 UA = {"User-Agent": "Mozilla/5.0"}
 OUT, LOG = "data/k5", "reports/k5/daily_last_run.txt"
+
+
+def vol2000():
+    """最近 60 個交易日平均成交量大於 2000 張的個股"""
+    vol = {}
+    for f in sorted(glob.glob("data/margin/*.csv"))[-60:]:
+        for r in csv.DictReader(open(f, encoding="utf-8-sig")):
+            if re.fullmatch(r"[1-9]\d{3}", r["代號"]):
+                try:
+                    vol.setdefault(r["代號"], []).append(float(r["成交張數"].replace(",", "")))
+                except ValueError:
+                    pass
+    return {c: sum(v) / len(v) for c, v in vol.items() if sum(v) / len(v) > 2000}
 
 
 def codes():
@@ -21,7 +35,7 @@ def codes():
                     pass
     top = sorted(val, key=lambda c: -sum(val[c]) / 20)[:300]
     mine = {c for f in glob.glob("reports/k5/2*.json") for c in json.load(open(f, encoding="utf-8"))}
-    return top + sorted(mine - set(top))
+    return top + sorted((mine | set(vol2000())) - set(top))
 
 
 def fetch(code):

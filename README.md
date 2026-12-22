@@ -121,4 +121,4 @@
 ## 每天存 5 分 K（回測用）
 
 `k5daily.py` ＋ `.github/workflows/k5daily.yml`，每個交易日 15:23 由 GitHub 定時執行（20:53 補抓），
-把最近 20 日平均成交值前 300 名的 5 分 K 存到 `data/k5/YYYYMMDD.json.gz`；漏掉的日子 7 天內會自動補。結果看 `reports/k5/daily_last_run.txt`。
+把最近 20 日平均成交值前 300 名、加上最近 60 日平均成交量大於 2000 張的個股的 5 分 K 存到 `data/k5/YYYYMMDD.json.gz`；漏掉的日子 7 天內會自動補。結果看 `reports/k5/daily_last_run.txt`。
