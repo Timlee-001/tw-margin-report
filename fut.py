@@ -53,13 +53,25 @@ def rows_html(s):
     return out
 
 
+def back(fn, a, b):
+    """結束日還沒有資料時期交所會回空的，所以從今天往前找到有資料的那一天"""
+    d = dt.datetime.strptime(b, "%Y/%m/%d")
+    for i in range(12):
+        x = (d - dt.timedelta(days=i))
+        if x.weekday() < 5:
+            r = fn(a, x.strftime("%Y/%m/%d"))
+            if r:
+                return r
+    return {}
+
+
 def inst_csv(path, a, b):
     """三大法人下載檔 → {日期: {TX: [買, 賣, 未平倉淨額或 None]}}（外資）"""
     out = {}
     for cid, (k, _) in PROD.items():
         t = post(path, {"queryStartDate": a, "queryEndDate": b, "commodityId": cid})
         if "<html" in t[:500].lower():
-            continue
+            return {}
         for r in csv.reader(io.StringIO(t)):
             if len(r) >= 9 and r[2].startswith("外資"):
                 out.setdefault(r[0].replace("/", ""), {})[k] = [int(r[3]), int(r[5]), int(r[13]) if len(r) > 13 else None]
@@ -69,20 +81,16 @@ def inst_csv(path, a, b):
 def night_html(day):
     """夜盤外資：網頁表格（早上下載檔還沒放當天資料時用）；頁面日期不是 day 就當成還沒公布"""
     s = post("futContractsDateAh", {"queryType": "1", "goDay": "", "doQuery": "1", "dateaddcnt": "", "queryDate": day, "commodityId": ""})
-    if not re.search(r"日期\s*" + day, re.sub(r"<[^>]+>|&nbsp;", " ", s)):
+    y = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<script.*?</script>", "", s))))
+    i = y.find("日期" + day)
+    if i < 0:
         return {}
-    out, name = {}, ""
-    for r in rows_html(s):
-        for k, nm in PROD.values():
-            if nm in r:
-                name = k
-        if len(r) > 3 and re.fullmatch(r"\d+", r[0]):
-            name = next((k for k, nm in PROD.values() if nm in r[1]), "")
-        i = next((i for i, x in enumerate(r) if x.startswith("外資")), None)
-        if name and i is not None and len(r) >= i + 7:
-            v = [num(x) for x in r[i + 1:i + 7]]
-            if None not in v and int(v[0] - v[2]) == int(v[4]):
-                out[name] = [int(v[0]), int(v[2])]
+    y, out = y[i:], {}
+    for k, nm in PROD.values():
+        m = re.search(r"(?<!\S)\d+ " + nm + r" 自營商 (?:-?[\d,]+ ){6}投信 (?:-?[\d,]+ ){6}外資(?:及陸資)? ((?:-?[\d,]+ ){6})", y)
+        v = [num(x) for x in m.group(1).split()] if m else []
+        if v and v[0] - v[2] == v[4]:
+            out[k] = [int(v[0]), int(v[2])]
     return out
 
 
@@ -105,13 +113,12 @@ def px_html(day):
                                       "commodity_id2": "", "queryDate": day, "commodity_idt": "TX", "commodity_id2t": "", "commodity_id2t2": ""})
     if day not in re.sub(r"<[^>]+>", " ", s[s.find("盤後"):]):
         return {}
-    best = {}
     for r in rows_html(s):
         if len(r) >= 9 and r[0] == "TX" and re.fullmatch(r"\d{6}", r[1]):
             v = [num(x) for x in r[2:9]]
-            if None not in v and v[6] > best.get("vol", 0) and v[2] <= v[3] <= v[1]:
-                best = dict(m=r[1], o=v[0], h=v[1], l=v[2], c=v[3], chg=v[4], pct=v[5], vol=int(v[6]))
-    return best
+            if None not in v[:6] and v[2] <= v[3] <= v[1]:   # 第一個有成交的月份＝近月（網頁有時不列成交量）
+                return dict(m=r[1], o=v[0], h=v[1], l=v[2], c=v[3], chg=v[4], pct=v[5], vol=int(v[6]) if v[6] else None)
+    return {}
 
 
 def main():
@@ -130,11 +137,11 @@ def main():
         except Exception as e:  # noqa: BLE001
             msg.append(f"{name}：{e}")
             return {}
-    for D, v in step("夜盤外資", lambda: inst_csv("futContractsDateAhDown", a, b)).items():
+    for D, v in step("夜盤外資", lambda: back(lambda p, q: inst_csv("futContractsDateAhDown", p, q), a, b)).items():
         J["n"].setdefault(D, {}).update({k: x[:2] for k, x in v.items()})
-    for D, v in step("日盤外資", lambda: inst_csv("futContractsDateDown", a, b)).items():
+    for D, v in step("日盤外資", lambda: back(lambda p, q: inst_csv("futContractsDateDown", p, q), a, b)).items():
         J["d"][D] = {k: x[2] for k, x in v.items()}
-    for D, v in step("夜盤行情", lambda: px_csv(a, b)).items():
+    for D, v in step("夜盤行情", lambda: back(px_csv, a, b)).items():
         J["n"].setdefault(D, {})["px"] = v
     D, day = now.strftime("%Y%m%d"), now.strftime(f)
     if now.weekday() < 5 and now.hour >= 6:
@@ -166,17 +173,9 @@ if __name__ == "__main__":
     if "--test" in sys.argv:   # 用過去的日期確認「網頁備援」和下載檔讀到的一樣
         x = sys.argv[-1]
         k = x.replace("/", "")
-        import sys as _s
-        dbg = []
-        for d1, d2 in (("2026/11/24", "2026/12/22"), ("2026/12/01", "2026/12/22"), ("2026/12/09", "2026/12/22")):
-            t = post("futContractsDateAhDown", {"queryStartDate": d1, "queryEndDate": d2, "commodityId": "TXF"})
-            dbg.append(f"{d1} {len(t)} {t[:300]!r}")
-        for u, q in (("futContractsDateAh", {"queryType": "1", "goDay": "", "doQuery": "1", "dateaddcnt": "", "queryDate": x, "commodityId": ""}),
-                     ("futDailyMarketReport", {"queryType": "2", "marketCode": "1", "MarketCode": "1", "dateaddcnt": "", "commodity_id": "TX", "commodity_id2": "", "queryDate": x, "commodity_idt": "TX", "commodity_id2t": "", "commodity_id2t2": ""})):
-            t = post(u, q)
-            dbg += [u] + [repr(z)[:400] for z in rows_html(t) if len(z) > 5][:14]
-            y = re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", re.sub(r"(?s)<script.*?</script>", "", t)))
-            dbg += [y[max(0, m.start() - 80):m.end() + 60] for m in re.finditer(x, y)][:6]
+        t = post("futContractsDateAh", {"queryType": "1", "goDay": "", "doQuery": "1", "dateaddcnt": "", "queryDate": x, "commodityId": ""})
+        y = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<script.*?</script>", "", t))))
+        dbg = [y[y.find("日期" + x):][:700]]
         r = "\n".join(dbg) + "\n" + f"{night_html(x)}\n{inst_csv('futContractsDateAhDown', x, x).get(k)}\n{px_html(x)}\n{px_csv(x, x).get(k)}\n"
         (ROOT / "reports" / "fut").mkdir(parents=True, exist_ok=True)
         (ROOT / "reports" / "fut" / "test.txt").write_text(r, "utf-8")
