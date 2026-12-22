@@ -1,2 +1,2 @@
-2026-12-22 23:52
-ERROR 60分K失敗 抓取失敗：https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=730d&interval=60m：429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=730d&interval=60m 日K 846 根（到 20261222）、60分K 0 根（到 —）
+2026-12-22 23:53
+OK 日K 846 根（到 20261222）、60分K 2600 根（到 202612221300）
