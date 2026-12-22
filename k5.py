@@ -92,10 +92,27 @@ def hist(code):
     return None
 
 
+def histset():
+    """k5_trigger/set.txt 裡的代號（空白分隔）全部抓最近約 58 天，壓縮存成 reports/k5/set.json.gz"""
+    import gzip
+    from concurrent.futures import ThreadPoolExecutor
+    codes = open("k5_trigger/set.txt").read().split()
+    with ThreadPoolExecutor(4) as ex:
+        out = {c: g["days"] for c, g in zip(codes, ex.map(hist, codes)) if g}
+    with gzip.open("reports/k5/set.json.gz", "wt", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False)
+    return len(out), len(codes)
+
+
 def main():
     os.makedirs("reports/k5", exist_ok=True)
     msg, bad = [], False
     for line in open("k5_trigger/run.txt", encoding="utf-8"):
+        if line.strip() == "HISTSET":
+            a, b = histset()
+            bad = bad or a < b * 0.9
+            msg.append(f"整批歷史 {a}／{b} 檔")
+            continue
         h = re.match(r"HIST((?:\s+[0-9A-Z]{4,6})+)\s*$", line)
         if h:
             os.makedirs("reports/k5/hist", exist_ok=True)
