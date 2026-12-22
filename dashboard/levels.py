@@ -150,7 +150,7 @@ def calc(D, H, day=None, cap=9):
 
 
 def pack(days, nd=135, nh=140):
-    """給彙整頁：共用 K 線（日 K 附月線、季線；60 分 K）＋每一天各自的支撐壓力（只用到那一天為止的資料）"""
+    """給彙整頁：共用 K 線（日 K 附月線、季線；60 分 K）＋每一天盤前的支撐壓力（只用到前一個交易日收盤）"""
     D, H = load()
     if len(D) < 60:
         return None, {}
@@ -159,7 +159,8 @@ def pack(days, nd=135, nh=140):
     k = dict(d=[[*D[i], ma(i, 20), ma(i, 60)] for i in range(max(0, len(D) - nd), len(D))], h=H[-nh:])
     lv = {}
     for d in days:
-        r = calc(D, H, d)
+        prev = [x[0] for x in D if x[0] < d]   # 盤前看的是前一個交易日收盤後算好的結果，當天收盤後也不變
+        r = calc(D, H, prev[-1]) if prev else None
         if r:
             up = [z for z in r["z"] if z["side"] == "R"][-4:]
             dn = [z for z in r["z"] if z["side"] == "S"][:4]
