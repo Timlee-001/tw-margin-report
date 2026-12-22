@@ -766,7 +766,15 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("族群排名走勢計算失敗：", e)
         th_hist = None
-    data = {"updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
+    tw = None
+    try:   # 大盤支撐與壓力（盤前 → 多空指數下方）
+        import levels
+        tw, lv = levels.pack([d["date"] for d in days])
+        for d in days:
+            d["lv"] = lv.get(d["date"])
+    except Exception as e:  # noqa: BLE001
+        print("大盤支撐壓力計算失敗：", e)
+    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
     # 瀏覽器的 JSON.parse 不接受 NaN／Infinity（例如某檔沒有前日收盤時漲跌% 會是 NaN）：一律換成 null
     def clean(v):

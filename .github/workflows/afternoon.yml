@@ -33,6 +33,8 @@ jobs:
         run: python cb.py || echo "CB 資料更新失敗（不影響其他）"
       - name: 加權指數歷史（族群排名走勢扣除大盤用）
         run: python bullbear.py --taiex || echo "加權指數更新失敗（不影響其他）"
+      - name: 加權指數日 K、60 分 K（大盤支撐與壓力用）
+        run: python taiexk.py || echo "加權指數 K 線更新失敗（不影響其他）"
       - name: 存回 repository
         if: always()
         run: |
