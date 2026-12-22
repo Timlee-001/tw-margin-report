@@ -33,12 +33,34 @@ def fetch(code, day):
                 if bars:
                     prev = [x[2][3] for x in rows if x[0] < day][-19:]
                     return {"src": "Yahoo", "prev": ",".join(f"{x:g}" for x in prev),
-                            "bars": "|".join(",".join([h] + [f"{x:g}" for x in v] + [str(vol)]) for _, h, v, vol in bars)}
+                            "bars": "|".join(",".join([h] + [f"{x:g}" for x in v] + [str(vol)]) for _, h, v, vol in bars),
+                            **fetch_m1(code, suf, day)}
                 break
             except Exception as e:
                 print(code, suf, i, e)
                 time.sleep(3 * (i + 1))
     return None
+
+
+def fetch_m1(code, suf, day):
+    """當天 1 分鐘收盤價（走勢圖用，Yahoo 約只留 30 天）與昨收；抓不到就回傳空的，網頁會改用 5 分 K 畫。"""
+    start = dt.datetime.combine(day, dt.time(), TZ)
+    for i in range(3):
+        try:
+            r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}.{suf}", headers=UA, timeout=20,
+                             params={"interval": "1m", "period1": int(start.timestamp()), "period2": int(start.timestamp()) + 86400})
+            r.raise_for_status()
+            res = r.json()["chart"]["result"][0]
+            c = res["indicators"]["quote"][0].get("close") or []
+            pts = [f"{dt.datetime.fromtimestamp(t, TZ):%H%M},{round(v, 2):g}" for t, v in zip(res.get("timestamp") or [], c) if v is not None]
+            out = {"m1": "|".join(pts)} if len(pts) > 30 else {}
+            if res["meta"].get("chartPreviousClose"):
+                out["pc"] = round(res["meta"]["chartPreviousClose"], 2)
+            return out
+        except Exception as e:
+            print(code, "1m", i, e)
+            time.sleep(3 * (i + 1))
+    return {}
 
 
 def main():
@@ -57,7 +79,7 @@ def main():
                 out[code] = got
             else:
                 bad = True
-            msg.append(f"{day} {code} {'%d 根' % len(got['bars'].split('|')) if got else '抓不到'}")
+            msg.append(f"{day} {code} {'%d 根、走勢 %d 點、昨收 %s' % (len(got['bars'].split('|')), len(got.get('m1', '').split('|')), got.get('pc')) if got else '抓不到'}")
         json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     with open("reports/k5/last_run.txt", "w", encoding="utf-8") as f:
         f.write(f"{dt.datetime.now(TZ):%F %T}\n{'ERROR' if bad or not msg else 'OK'} {'；'.join(msg)}\n")
