@@ -128,7 +128,7 @@ def main():
     except Exception:  # noqa: BLE001
         J = {"n": {}, "d": {}}
     f = "%Y/%m/%d"
-    a, b = (now - dt.timedelta(days=10 if len(J["n"]) > 15 else 29)).strftime(f), now.strftime(f)
+    a, b = (now - dt.timedelta(days=10 if sum("TX" in v for v in J["n"].values()) > 15 else 28)).strftime(f), now.strftime(f)
     msg = []
 
     def step(name, fn):
@@ -173,10 +173,7 @@ if __name__ == "__main__":
     if "--test" in sys.argv:   # 用過去的日期確認「網頁備援」和下載檔讀到的一樣
         x = sys.argv[-1]
         k = x.replace("/", "")
-        t = post("futContractsDateAh", {"queryType": "1", "goDay": "", "doQuery": "1", "dateaddcnt": "", "queryDate": x, "commodityId": ""})
-        y = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<script.*?</script>", "", t))))
-        dbg = [y[y.find("日期" + x):][:700]]
-        r = "\n".join(dbg) + "\n" + f"{night_html(x)}\n{inst_csv('futContractsDateAhDown', x, x).get(k)}\n{px_html(x)}\n{px_csv(x, x).get(k)}\n"
+        r = f"{night_html(x)}\n{inst_csv('futContractsDateAhDown', x, x).get(k)}\n{px_html(x)}\n{px_csv(x, x).get(k)}\n"
         (ROOT / "reports" / "fut").mkdir(parents=True, exist_ok=True)
         (ROOT / "reports" / "fut" / "test.txt").write_text(r, "utf-8")
     main()

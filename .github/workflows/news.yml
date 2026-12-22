@@ -45,6 +45,8 @@ jobs:
           D=$(grep -oP '^DATE=\K\d{8}' news_trigger/run.txt 2>/dev/null || true)
           [ "${{ github.event_name }}" = "push" ] || D="${{ github.event.inputs.date }}"
           python bullbear.py $D || echo "多空指數計算失敗（不影響新聞）"
+      - name: 台指夜盤與外資期貨口數
+        run: python fut.py || echo "台指夜盤讀取失敗（不影響新聞）"
       - name: 內部人持股轉讓申報
         run: python insider.py || echo "內部人申報讀取失敗（不影響新聞）"
       - name: 存回 repository
@@ -54,6 +56,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add reports/news
           [ -f data/taiex.json ] && git add data/taiex.json
+          [ -f data/fut.json ] && git add data/fut.json reports/fut
           [ -d data/insider ] && git add data/insider
           git diff --cached --quiet && exit 0
           git commit -m "盤前新聞 $(TZ=Asia/Taipei date +'%F %H:%M')"

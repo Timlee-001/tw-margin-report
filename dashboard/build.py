@@ -439,6 +439,31 @@ BB_W = {"us": 0.25, "adr": 0.20, "tech": 0.20, "chip": 0.20, "news": 0.15}
 BB_NAME = {"us": "昨晚美股", "adr": "台積電 ADR", "tech": "技術面", "chip": "籌碼面", "news": "新聞"}
 
 
+FUT_W = {"TX": 1, "MTX": .25, "TMF": .05}   # 折合大台：小台 4 口、微台 20 口＝大台 1 口
+
+
+def night_fut(J, D):
+    """D 早上看到的：D 的夜盤（前一交易日 15:00～D 05:00）、近 10 個夜盤外資淨買賣、前一交易日日盤後外資未平倉"""
+    def eq(v):
+        return round(sum((v[k][0] - v[k][1]) * w for k, w in FUT_W.items())) if all(k in v for k in FUT_W) else None
+    n, dd = J["n"], J["d"]
+    v = n.get(D)
+    if not v or eq(v) is None:
+        return None
+    ds = [x for x in sorted(dd) if x < D and all(k in dd[x] for k in FUT_W)][-2:]
+    prev = [x for x in sorted(set(n) | set(dd)) if x < D]
+    out = dict(px=v.get("px"), v={k: v[k] for k in FUT_W}, eq=eq(v), frm=prev[-1] if prev else None,
+               hist=[[x, eq(n[x]), (n[x].get("px") or {}).get("pct")] for x in sorted(n) if x <= D and eq(n[x]) is not None][-10:])
+    if ds and ds[-1] == out["frm"]:
+        a = dd[ds[-1]]
+        out["oi"] = dict(d=ds[-1], v={k: a[k] for k in FUT_W}, eq=round(sum(a[k] * w for k, w in FUT_W.items())))
+        if len(ds) == 2:
+            b = dd[ds[0]]
+            out["oi"]["chg"] = {k: a[k] - b[k] for k in FUT_W}
+            out["oi"]["ceq"] = round(sum((a[k] - b[k]) * w for k, w in FUT_W.items()))
+    return out
+
+
 def bullbear(D):
     """盤前多空指數：reports/news/D/bullbear.json（數字部分）＋ news_score.json（新聞，Claude 排程判讀）"""
     base = REP / "news" / D
@@ -774,6 +799,12 @@ def main():
             d["lv"] = lv.get(d["date"])
     except Exception as e:  # noqa: BLE001
         print("大盤支撐壓力計算失敗：", e)
+    try:   # 台指夜盤與外資期貨口數（盤前 → 多空指數下方）
+        fj = json.loads((ROOT / "data" / "fut.json").read_text("utf-8"))
+        for d in days:
+            d["fut"] = night_fut(fj, d["date"])
+    except Exception as e:  # noqa: BLE001
+        print("台指夜盤計算失敗：", e)
     data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
     dest.parent.mkdir(parents=True, exist_ok=True)
     # 瀏覽器的 JSON.parse 不接受 NaN／Infinity（例如某檔沒有前日收盤時漲跌% 會是 NaN）：一律換成 null
