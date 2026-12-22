@@ -52,7 +52,8 @@ def fetch_m1(code, suf, day):
             r.raise_for_status()
             res = r.json()["chart"]["result"][0]
             c = res["indicators"]["quote"][0].get("close") or []
-            pts = [f"{dt.datetime.fromtimestamp(t, TZ):%H%M},{round(v, 2):g}" for t, v in zip(res.get("timestamp") or [], c) if v is not None]
+            pts = [f"{dt.datetime.fromtimestamp(t, TZ):%H%M},{round(v, 2):g}" for t, v in zip(res.get("timestamp") or [], c) if v is not None
+                   and dt.datetime.fromtimestamp(t, TZ).strftime("%H%M") < "1330"]   # 13:30 那點是抓取當下的最新價，不是當天收盤
             out = {"m1": "|".join(pts)} if len(pts) > 30 else {}
             if res["meta"].get("chartPreviousClose"):
                 out["pc"] = round(res["meta"]["chartPreviousClose"], 2)
