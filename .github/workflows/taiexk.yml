@@ -1,0 +1,34 @@
+name: 加權指數日K與60分K
+
+# 平常跟著下午收盤行情、晚上融資日報一起更新；這裡在 taiexk_trigger/run.txt 變動時單獨重跑（FULL=1 重抓全部）。
+on:
+  push:
+    branches: [main]
+    paths: ["taiexk_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taiexk
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - run: python taiexk.py $(grep -q '^FULL=1' taiexk_trigger/run.txt && echo --full)
+      - name: 存回 repository
+        run: |
+          git config user.name "taiexk-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/taiexk data/taiex_k.json
+          git diff --cached --quiet && exit 0
+          git commit -m "加權指數 K 線 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
