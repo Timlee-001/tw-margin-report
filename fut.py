@@ -166,7 +166,18 @@ if __name__ == "__main__":
     if "--test" in sys.argv:   # 用過去的日期確認「網頁備援」和下載檔讀到的一樣
         x = sys.argv[-1]
         k = x.replace("/", "")
-        r = f"{night_html(x)}\n{inst_csv('futContractsDateAhDown', x, x).get(k)}\n{px_html(x)}\n{px_csv(x, x).get(k)}\n"
+        import sys as _s
+        dbg = []
+        for d1, d2 in (("2026/11/24", "2026/12/22"), ("2026/12/01", "2026/12/22"), ("2026/12/09", "2026/12/22")):
+            t = post("futContractsDateAhDown", {"queryStartDate": d1, "queryEndDate": d2, "commodityId": "TXF"})
+            dbg.append(f"{d1} {len(t)} {t[:300]!r}")
+        for u, q in (("futContractsDateAh", {"queryType": "1", "goDay": "", "doQuery": "1", "dateaddcnt": "", "queryDate": x, "commodityId": ""}),
+                     ("futDailyMarketReport", {"queryType": "2", "marketCode": "1", "MarketCode": "1", "dateaddcnt": "", "commodity_id": "TX", "commodity_id2": "", "queryDate": x, "commodity_idt": "TX", "commodity_id2t": "", "commodity_id2t2": ""})):
+            t = post(u, q)
+            dbg += [u] + [repr(z)[:400] for z in rows_html(t) if len(z) > 5][:14]
+            y = re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", re.sub(r"(?s)<script.*?</script>", "", t)))
+            dbg += [y[max(0, m.start() - 80):m.end() + 60] for m in re.finditer(x, y)][:6]
+        r = "\n".join(dbg) + "\n" + f"{night_html(x)}\n{inst_csv('futContractsDateAhDown', x, x).get(k)}\n{px_html(x)}\n{px_csv(x, x).get(k)}\n"
         (ROOT / "reports" / "fut").mkdir(parents=True, exist_ok=True)
         (ROOT / "reports" / "fut" / "test.txt").write_text(r, "utf-8")
     main()
