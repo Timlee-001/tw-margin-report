@@ -454,6 +454,21 @@ def night_fut(J, D):
     prev = [x for x in sorted(set(n) | set(dd)) if x < D]
     out = dict(px=v.get("px"), v={k: v[k] for k in FUT_W}, eq=eq(v), frm=prev[-1] if prev else None,
                hist=[[x, eq(n[x]), (n[x].get("px") or {}).get("pct")] for x in sorted(n) if x <= D and eq(n[x]) is not None][-10:])
+    try:   # 前面幾天的日盤走勢（當天不放）：前一天收盤、開盤、收盤、5 分線（沒有就用 60 分 K）
+        tk = json.loads((ROOT / "data" / "taiex_k.json").read_text("utf-8"))
+        dk, pre = {r[0]: r for r in tk["d"]}, {}
+        for p, q in zip(tk["d"], tk["d"][1:]):
+            pre[q[0]] = p[4]
+        hh = {}
+        for r in tk["h"]:
+            hh.setdefault(r[0][:8], []).append([min(270, (int(r[0][8:10]) - 8) * 60), r[4]])
+        for h in out["hist"]:
+            r = dk.get(h[0])
+            if h[0] < D and r and h[0] in pre:
+                ln = (tk.get("m") or {}).get(h[0]) or hh.get(h[0]) or []
+                h.append(dict(pc=pre[h[0]], o=r[1], c=r[4], l=[[0, r[1]]] + [x for x in ln if 0 < x[0] < 270] + [[270, r[4]]]))
+    except Exception as e:  # noqa: BLE001
+        print("日盤走勢讀取失敗：", e)
     if ds and ds[-1] == out["frm"]:
         a = dd[ds[-1]]
         out["oi"] = dict(d=ds[-1], v={k: a[k] for k in FUT_W}, eq=round(sum(a[k] * w for k, w in FUT_W.items())))

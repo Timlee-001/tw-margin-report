@@ -65,6 +65,19 @@ def hourly(rng):
     return out
 
 
+def minute(rng):
+    """5 分 K 收盤 → {YYYYMMDD: [[開盤後第幾分鐘, 指數]...]}（每根的結束時間；給「當天日盤走勢」迷你線用）"""
+    j = yahoo(f"https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range={rng}&interval=5m")
+    r = j["chart"]["result"][0]
+    q, out = r["indicators"]["quote"][0]["close"], {}
+    for i, ts in enumerate(r.get("timestamp") or []):
+        t = dt.datetime.fromtimestamp(ts, TZ)
+        m = t.hour * 60 + t.minute - 540 + 5
+        if q[i] and 5 <= m <= 270:
+            out.setdefault(t.strftime("%Y%m%d"), []).append([m, round(q[i], 2)])
+    return {k: v for k, v in out.items() if len(v) >= 10}
+
+
 def main():
     try:
         old = json.loads(OUT.read_text("utf-8"))
@@ -82,15 +95,24 @@ def main():
         h.update(hourly("730d" if full or len(h) < 1000 else "1mo"))
     except Exception as e:  # noqa: BLE001
         msg.append(f"60分K失敗 {e}")
+    mm = old.get("m") or {}
+    try:
+        for k, v in minute("5d" if len(mm) >= 15 and not full else "60d").items():
+            if len(v) >= len(mm.get(k, [])):
+                mm[k] = v
+    except Exception as e:  # noqa: BLE001
+        msg.append(f"5分K失敗 {e}")
+    mm = dict(sorted(mm.items())[-30:])
     now = dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
     D = [[k, *v] for k, v in sorted(d.items())][-KEEP_D:]
     H = [[k, *v] for k, v in sorted(h.items())][-KEEP_H:]
     if D or H:
-        OUT.write_text('{"made":"%s",\n"d":%s,\n"h":%s}\n' % (now, json.dumps(D).replace("], [", "],\n["),
-                                                            json.dumps(H).replace("], [", "],\n[")), "utf-8")
+        OUT.write_text('{"made":"%s",\n"d":%s,\n"h":%s,\n"m":%s}\n' % (now, json.dumps(D).replace("], [", "],\n["),
+                                                            json.dumps(H).replace("], [", "],\n["),
+                                                            json.dumps(mm, separators=(",", ":")).replace(']],"', ']],\n"')), "utf-8")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     LOG.write_text(f"{now}\n{'ERROR ' + '；'.join(msg) if msg else 'OK'} 日K {len(D)} 根（到 {D[-1][0] if D else '—'}）、"
-                   f"60分K {len(H)} 根（到 {H[-1][0] if H else '—'}）\n", "utf-8")
+                   f"60分K {len(H)} 根（到 {H[-1][0] if H else '—'}）、5分K {len(mm)} 天（到 {max(mm, default='—')}）\n", "utf-8")
     print(LOG.read_text("utf-8"))
 
 
