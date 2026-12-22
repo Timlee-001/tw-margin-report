@@ -1,0 +1,33 @@
+name: 交易檢討用 5 分 K
+
+# 寫入 k5_trigger/run.txt 觸發：抓指定日期、股票的 5 分 K，存到 reports/k5/。只有代號和股價，不放交易內容。
+on:
+  push:
+    branches: [main]
+    paths: ["k5_trigger/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: report
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python k5.py
+      - name: 存回
+        if: always()
+        run: |
+          git config user.name "k5-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/k5
+          git diff --cached --quiet && exit 0
+          git commit -m "5 分 K $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
