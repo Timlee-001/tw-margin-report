@@ -1,5 +1,5 @@
 """抓指定日期、指定股票的 5 分 K（Yahoo Finance），存成 reports/k5/YYYYMMDD.json。
-k5_trigger/run.txt 每行：YYYY-MM-DD 代號 代號 …（Yahoo 只留約 60 天，要早點抓）"""
+k5_trigger/run.txt 每行：YYYY-MM-DD 代號 代號 …，或 HIST 代號 代號 …（抓最近約 58 天）（Yahoo 只留約 60 天，要早點抓）"""
 import datetime as dt, json, os, re, time
 import requests
 
@@ -64,10 +64,49 @@ def fetch_m1(code, suf, day):
     return {}
 
 
+def hist(code):
+    """最近約 58 天的 5 分 K（算歷史統計用），存成 reports/k5/hist/代號.json：{"src","days":{"YYYYMMDD":"HHMM,開,高,低,收,量|…"}}"""
+    now = int(time.time())
+    for suf in ("TW", "TWO"):
+        for i in range(3):
+            try:
+                r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}.{suf}", headers=UA, timeout=30,
+                                 params={"interval": "5m", "period1": now - 58 * 86400, "period2": now})
+                if r.status_code == 404:
+                    break
+                r.raise_for_status()
+                res = r.json()["chart"]["result"][0]
+                q, days = res["indicators"]["quote"][0], {}
+                for k, t in enumerate(res.get("timestamp") or []):
+                    v = [q[x][k] for x in ("open", "high", "low", "close")]
+                    if None in v:
+                        continue
+                    d = dt.datetime.fromtimestamp(t, TZ)
+                    days.setdefault(f"{d:%Y%m%d}", []).append(",".join([f"{d:%H%M}"] + [f"{round(x, 2):g}" for x in v] + [str(int(q["volume"][k] or 0))]))
+                if days:
+                    return {"src": "Yahoo", "days": {d: "|".join(x) for d, x in days.items()}}
+                break
+            except Exception as e:
+                print(code, suf, "hist", i, e)
+                time.sleep(3 * (i + 1))
+    return None
+
+
 def main():
     os.makedirs("reports/k5", exist_ok=True)
     msg, bad = [], False
     for line in open("k5_trigger/run.txt", encoding="utf-8"):
+        h = re.match(r"HIST((?:\s+[0-9A-Z]{4,6})+)\s*$", line)
+        if h:
+            os.makedirs("reports/k5/hist", exist_ok=True)
+            for code in h[1].split():
+                got = hist(code)
+                if got:
+                    json.dump(got, open(f"reports/k5/hist/{code}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+                else:
+                    bad = True
+                msg.append(f"歷史 {code} {'%d 天' % len(got['days']) if got else '抓不到'}")
+            continue
         m = re.match(r"(\d{4}-\d\d-\d\d)((?:\s+[0-9A-Z]{4,6})+)\s*$", line)
         if not m:
             continue
