@@ -23,9 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q requests
-      - run: |
-          mkdir -p reports/fut
-          if [ -f fut_probe.py ]; then python fut_probe.py > reports/fut/probe.txt 2>&1; else python fut.py; fi
+      - run: python fut.py $(grep -oP '^TEST=\K\S+' fut_trigger/run.txt | sed 's/^/--test /')
       - name: 存回 repository
         run: |
           git config user.name "fut-bot"
