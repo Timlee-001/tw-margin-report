@@ -1,6 +1,7 @@
 """盤中均量比＋權證成交熱度（每日盤勢彙整頁「盤中」區段）
 
-由 Claude 排程在交易日 10:00、11:00、12:00、13:00、13:35 寫入 intraday_trigger/run.txt 觸發。
+由 Claude 排程在交易日 09:05、09:25、10:00、12:00、13:35 寫入 intraday_trigger/run.txt 觸發。
+13:35（收盤）那次用同一批報價順便算「布林位置」，寫 reports/boll_live/（原本另外跑一次）。
 
 均量比：
   範圍：最近一份融資 CSV 中 10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔）
@@ -31,6 +32,8 @@ import sys
 import time
 import traceback
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
 import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -53,6 +56,10 @@ TOP = 20          # 權證熱度
 VOL_TOP = 30      # 均量比
 WARR_MAX = 6000   # 權證熱度只抓前一日成交金額前幾檔
 WARR_SECS = 300   # 權證報價最多花幾秒
+WORKERS = 4       # 報價最多同時抓幾批
+REQ_TIMEOUT = 12  # 一批最多等幾秒
+QUOTE_SECS = 150  # 全部報價最多花幾秒
+VOL_ENTER = 5     # 新衝進均量比（5日）前幾名才通知
 VOL_JUMP = 10     # 均量比（5日）名次一次往前幾名以上才提醒
 # 開盤後分鐘數 → 通常已完成全天量的比例（概略值，會自動校正）
 DEFAULT_CURVE = [(0, 0.0), (15, 0.15), (30, 0.25), (60, 0.35), (90, 0.43), (120, 0.50), (150, 0.56),
@@ -67,35 +74,57 @@ def fnum(x):
         return None
 
 
+def _parse(j, out, dates):
+    for m in j.get("msgArray", []):
+        c = m.get("c")
+        z = fnum(m.get("z")) or fnum(m.get("pz"))
+        y = fnum(m.get("y"))
+        if not z:  # 沒有成交價時用買賣價中間
+            b = fnum((m.get("b") or "").split("_")[0])
+            a = fnum((m.get("a") or "").split("_")[0])
+            z = (a + b) / 2 if a and b else (a or b)
+        out[c] = dict(z=z, y=y, v=fnum(m.get("v")) or 0, o=fnum(m.get("o")), h=fnum(m.get("h")), l=fnum(m.get("l")))
+        dates[m.get("d")] = dates.get(m.get("d"), 0) + 1
+
+
 def quotes(sess, chans, deadline=None):
     """chans: [(代號, 'tse'|'otc')]；回傳 ({代號: dict(z, y, v)}, 資料日期)。
-    deadline（time.time() 秒）：時間到就停止，只回傳已取得的部分。"""
+    每批 100 檔，最多 WORKERS 批同時抓；一批超過 REQ_TIMEOUT 秒沒回應就先跳過，全部抓完一輪再補抓。
+    deadline（time.time() 秒）：時間到就停止，只回傳已取得的部分。
+    （2026/12/23 早盤報價網站回應慢，舊版一批一批等，整整花了 17 分鐘）"""
     out, dates = {}, {}
-    for i in range(0, len(chans), 100):   # 一次問 100 檔
-        if deadline and time.time() > deadline:
-            print(f"報價時間到，只取 {i}/{len(chans)} 檔", flush=True)
+    deadline = deadline or time.time() + QUOTE_SECS
+    todo = [chans[i:i + 100] for i in range(0, len(chans), 100)]
+
+    def one(k, chunk):
+        if time.time() > deadline:
+            raise TimeoutError("時間到")
+        time.sleep(0.3 * (k % WORKERS))   # 錯開，不要同一瞬間送出
+        ex = "|".join(f"{m}_{c}.tw" for c, m in chunk)
+        r = requests.get(API.format(ex, int(time.time() * 1000)), headers=UA, cookies=sess.cookies.get_dict(),
+                         timeout=(5, REQ_TIMEOUT))
+        j = r.json()
+        if not j.get("msgArray"):
+            raise ValueError("沒有資料")
+        return j
+
+    for rnd in range(4):
+        if not todo or time.time() > deadline:
             break
-        ex = "|".join(f"{m}_{c}.tw" for c, m in chans[i:i + 100])
-        j = {}
-        for k in range(3):
-            try:
-                j = sess.get(API.format(ex, int(time.time() * 1000)), timeout=30).json()
-                break
-            except Exception:  # noqa: BLE001
-                if k == 2:
-                    print("報價失敗一批", flush=True)
-                time.sleep(2)
-        for m in j.get("msgArray", []):
-            c = m.get("c")
-            z = fnum(m.get("z")) or fnum(m.get("pz"))
-            y = fnum(m.get("y"))
-            if not z:  # 沒有成交價時用買賣價中間
-                b = fnum((m.get("b") or "").split("_")[0])
-                a = fnum((m.get("a") or "").split("_")[0])
-                z = (a + b) / 2 if a and b else (a or b)
-            out[c] = dict(z=z, y=y, v=fnum(m.get("v")) or 0, o=fnum(m.get("o")), h=fnum(m.get("h")), l=fnum(m.get("l")))
-            dates[m.get("d")] = dates.get(m.get("d"), 0) + 1
-        time.sleep(0.3)
+        t0, fail = time.time(), []
+        with ThreadPoolExecutor(WORKERS) as pool:
+            fs = {pool.submit(one, k, ch): ch for k, ch in enumerate(todo)}
+            for f in as_completed(fs):
+                try:
+                    _parse(f.result(), out, dates)
+                except Exception:  # noqa: BLE001
+                    fail.append(fs[f])
+        print(f"報價第 {rnd + 1} 輪：{len(todo)} 批、失敗 {len(fail)} 批、{time.time() - t0:.0f} 秒", flush=True)
+        todo = fail
+        if todo:
+            time.sleep(2)
+    if todo:
+        print(f"報價時間到，還缺 {len(todo)} 批（約 {sum(map(len, todo))} 檔）", flush=True)
     return out, (max(dates, key=dates.get) if dates else None)
 
 
@@ -214,6 +243,40 @@ def vol_alerts(vrows, old, D):
                 alert[k].append(dict(base, kind="jump", from_rank=prev[k][c]))
     newseen = {k: sorted(seen[k] | set(ranks[k])) for k in ("up", "dn")}
     return ranks, newseen, alert
+
+
+def top5_new(vrows, ranks, old, D):
+    """今天第一次衝進均量比（5日）前 VOL_ENTER 名的股票（給手機通知）。今天第一次更新只記錄、不通知。"""
+    by = {r["code"]: r for r in vrows}
+    first = old.get("date") != D or not old.get("vol_rank")
+    seen, new = {}, {}
+    for k in ("up", "dn"):
+        now5 = sorted((c for c, rk in ranks[k].items() if rk <= VOL_ENTER), key=lambda c: ranks[k][c])
+        was = set() if first else (set((old.get("top5_seen") or {}).get(k, [])) |
+                                   {c for c, rk in ((old.get("vol_rank") or {}).get(k) or {}).items() if rk <= VOL_ENTER})
+        new[k] = [] if first else [dict(code=c, name=by[c]["name"], pct=by[c]["pct"], rank=ranks[k][c]) for c in now5 if c not in was]
+        seen[k] = sorted(was | set(now5))
+    return seen, new
+
+
+def boll_close(D, ad, q, names, hm):
+    """收盤那次順便算布林位置（內容、格式同 boll_live.py）"""
+    import boll
+    live = {}
+    for c, x in q.items():
+        if c in names and x.get("z") and x.get("y"):
+            z = x["z"]
+            live[c] = dict(name=names[c]["name"], mkt=names[c]["mkt"], close=z, diff=round(z - x["y"], 4), vol=x["v"],
+                           h=max(x.get("h") or z, z), l=min(x.get("l") or z, z))
+    g = boll.groups(D, ad=ad, live=live)
+    if g is None:
+        raise RuntimeError("布林位置：歷史資料不足")
+    g["asof"] = {"date": D, "time": hm, "label": "收盤即時價"}
+    o = ROOT / "reports" / "boll_live"
+    o.mkdir(parents=True, exist_ok=True)
+    (o / "latest.json").write_text(json.dumps({"date": D, "time": hm, "label": "收盤即時價", "groups": g},
+                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return "、".join(f"{k}{v}" for k, v in g["n"].items()) + f"（報價 {len(live)} 檔）"
 
 
 def warrant_heat(sess, prev, stockq, names):
@@ -349,18 +412,23 @@ def main():
                if r["close"] >= strong.PRICE_MIN and (strong._avgvol(c, w10) or 0) >= strong.VOL10}
         sess = requests.Session()
         sess.headers.update(UA)
-        for k in range(4):  # 先開首頁取得 cookie；偶爾連線被重置，重試幾次
+        for k in range(2):  # 先開首頁取得 cookie；拿不到也照樣試著抓報價
             try:
-                sess.get("https://mis.twse.com.tw/stock/index.jsp", timeout=30)
+                sess.get("https://mis.twse.com.tw/stock/index.jsp", timeout=(5, 10))
                 break
             except Exception:  # noqa: BLE001
-                time.sleep(5 * (k + 1))
-        chans = [(c, "otc" if names[c]["mkt"] == "櫃" else "tse") for c in sorted(names)]
+                time.sleep(2)
+        # 均量比範圍內的約 500 檔先抓，時間不夠時至少榜單是完整的
+        order = sorted(uni) + sorted(c for c in names if c not in uni)
+        chans = [(c, "otc" if names[c]["mkt"] == "櫃" else "tse") for c in order]
         q, qd = quotes(sess, chans)
-        if not test and (qd != D or len(q) < 300):
-            raise RuntimeError(f"報價日期 {qd}，只取得 {len(q)} 檔")
+        got = sum(1 for c in uni if c in q)
+        print(f"均量比範圍 {len(uni)} 檔，取得 {got} 檔", flush=True)
+        tq = now if test else dt.datetime.now(TZ)   # 報價時間：以抓完報價的時間為準
+        if not test and (qd != D or len(q) < 300 or got < len(uni) * 0.8):
+            raise RuntimeError(f"報價日期 {qd}，只取得 {len(q)} 檔（均量比範圍 {got}/{len(uni)}）")
         D2 = qd if test else D
-        m = 270 if test else minutes(now.time())
+        m = 270 if test else minutes(tq.time())
         try:
             calibrate()
         except Exception:  # noqa: BLE001
@@ -378,7 +446,7 @@ def main():
         except Exception:  # noqa: BLE001
             traceback.print_exc()
             dsp = None
-        hm = now.strftime("%H:%M")
+        hm = tq.strftime("%H:%M")
         label = "收盤" if m >= 270 else "盤中"
         # 今天盤中 K 棒（給彙整頁個股 K 線）：{代號: [開, 高, 低, 現價, 累計量(張)]}
         kq = {}
@@ -402,6 +470,7 @@ def main():
         except Exception:  # noqa: BLE001
             old2 = {}
         vrank, vseen, valert = vol_alerts(vrows, old2, D2)
+        t5seen, t5new = top5_new(vrows, vrank, old2, D2)
         # 盤中異動當日累積：今天出現過的股票都保留在表上（不再符合的標 now=False，價格更新成最新）
         try:
             abn = abn_keep(abn, old2 if old2.get("date") == D2 else {}, q, hm, uni)
@@ -411,14 +480,14 @@ def main():
                        for r in ((abn or {}).get(k) or []) if r["code"] not in seen[k]] for k in ("up", "dn")}
         res = dict(date=D2, time=hm, label=label, frac=fr, minutes=m,
                    curve_days=(cinfo or {}).get("days", 0), vol=vrows, warrant=wh, kq=kq, disp=dsp, abn=abn, abn_seen=seen, abn_new=abn_new,
-                   vol_rank=vrank, vol_seen=vseen, vol_alert=valert)
+                   vol_rank=vrank, vol_seen=vseen, vol_alert=valert, top5_seen=t5seen, top5_new=t5new)
         (OUT / ("test.json" if test else "latest.json")).write_text(
             json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
         if not test:  # 量能曲線校正用快照
             SNAP.mkdir(parents=True, exist_ok=True)
             sp = SNAP / f"{D}.json"
             snap = json.loads(sp.read_text("utf-8")) if sp.exists() else {}
-            snap[now.strftime("%H%M")] = {c: round(q[c]["v"]) for c in uni if c in q and q[c]["v"]}
+            snap[tq.strftime("%H%M")] = {c: round(q[c]["v"]) for c in uni if c in q and q[c]["v"]}
             sp.write_text(json.dumps(snap, separators=(",", ":")), "utf-8")
             for p in sorted(SNAP.glob("2*.json"))[:-30]:
                 p.unlink()
@@ -427,13 +496,26 @@ def main():
             hd.mkdir(parents=True, exist_ok=True)
             hp = hd / f"{D}.json"
             hl = json.loads(hp.read_text("utf-8")) if hp.exists() else {}
-            hl[now.strftime("%H%M")] = {c: v[1:4] for c, v in kq.items()}
+            hl[tq.strftime("%H%M")] = {c: v[1:4] for c, v in kq.items()}
             hp.write_text(json.dumps(hl, separators=(",", ":")), "utf-8")
             for p in sorted(hd.glob("2*.json"))[:-7]:
                 p.unlink()
         status = (f"OK {D2} {hm} {label}：均量比 {len(vrows)} 檔（已完成比例 {fr:.0%}）、"
                   f"處置股 {len(dsp or [])} 檔、"
                   f"異動 漲 {len((abn or {}).get('up') or [])} 跌 {len((abn or {}).get('dn') or [])}")
+        if m >= 270:
+            bs = ""
+            try:
+                bs = boll_close(D2, ad, q, names, hm) if not test else "測試略過"
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                bs = f"失敗 {type(e).__name__}: {e}"[:120]
+            status += f"、布林位置 {bs}"
+            if not test:
+                bd = ROOT / "reports" / "boll_live"
+                bd.mkdir(parents=True, exist_ok=True)
+                (bd / "last_run.txt").write_text(tq.strftime("%Y-%m-%d %H:%M:%S") + "\n" +
+                                                 (f"ERROR {bs}" if bs.startswith("失敗") else f"OK {D2} {hm} 收盤即時價：{bs}") + "\n", "utf-8")
     except SystemExit:
         status = f"HOLIDAY {D} 台股休市"
     except Exception as e:  # noqa: BLE001

@@ -5,6 +5,7 @@
 給 Claude 網頁（每日盤勢彙整）讀取。只讀 repository 裡已經存好的檔案，不連網。
 
 用法：python dashboard/build.py [輸出路徑，預設 dashboard/data.json] [--watch 2330,3529,...]
+      同一個資料夾會一起產生 kline.json（K 線），兩個檔都要發布到網頁
       --watch：使用者的自選股代號，保證收錄它們的 K 線資料
 """
 import csv
@@ -820,7 +821,10 @@ def main():
             d["fut"] = night_fut(fj, d["date"])
     except Exception as e:  # noqa: BLE001
         print("台指夜盤計算失敗：", e)
-    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"], "kline": kd}
+    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"]}
+    # K 線另存 kline.json（網頁點到股票才載入）；data.json 只留名稱、市場，和自選股、持有中股票的完整 K 線
+    full = watch | {"2330"}
+    data["kline"] = {c: (v if c in full else {"n": v["n"], "m": v.get("m", "")}) for c, v in kd.items()}
     dest.parent.mkdir(parents=True, exist_ok=True)
     # 瀏覽器的 JSON.parse 不接受 NaN／Infinity（例如某檔沒有前日收盤時漲跌% 會是 NaN）：一律換成 null
     def clean(v):
@@ -831,6 +835,8 @@ def main():
         if isinstance(v, list):
             return [clean(x) for x in v]
         return v
+    kf = dest.parent / "kline.json"
+    kf.write_text(json.dumps(clean({"updated": data["updated"], "kline": kd}), ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     dest.write_text(json.dumps(clean(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print(f"寫入 {dest}：" + "、".join(
         f"{d['date']}({'融' if d['inc'] is not None else '-'}{'新' if d['news'] else '-'}跌{len(d['fall'] or [])})" for d in days) + "；集保週報：" + "、".join(w["date"] for w in wk))
