@@ -3,6 +3,9 @@
   hist  各股利年度的殖利率：過去 5 個年底最後交易日的交易所公布值（data/yield/hist.json，年底資料只抓一次）＋這次的值
   eps / eps0  近四季 EPS 與一年前的近四季 EPS：收盤價 ÷ 交易所公布的本益比（虧損時交易所不公布本益比 → None）
   rev / rev0  最近 3 個月營收合計與去年同 3 個月合計（千元，公開資訊觀測站每月營收彙總）；revm＝最後一個月份
+  y     殖利率（只算現金股利，並換算成發完股票股利後的股數）；y0＝交易所公布的原始值；free＝今年每股配發的股票股利倍數（1.2＝每股多 0.2 股）
+        上櫃公布的「每股股利」含股票股利、上市只有現金股利；兩邊都沒有因為後來除權而調整，所以要自己換算
+  sh0   一年前的發行張數（判斷面額變更，換算一年前的 EPS 用）
   ind   產業別（同上，每月營收彙總表）
 
 由 Claude 排程每週六寫入 yield_trigger/run.txt 觸發（也可手動執行）。
@@ -97,14 +100,108 @@ def closes(d):
     return {k: v["close"] for k, v in q.items() if v["close"] == v["close"]}
 
 
+def otc_ex(y, end=None):
+    """上櫃某年除權息事件 {代號: [[日期, 除權息前收盤, 每股現金股利, 每股無償配股（股）], ...]}"""
+    e = end or dt.date(y, 12, 31)
+    j = report.get(f"https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate={y}/01/01&endDate={e:%Y/%m/%d}&response=json")
+    out = {}
+    for t in j.get("tables") or []:
+        F = [re.sub(r"<[^>]+>|\s", "", str(f)) for f in t.get("fields") or []]
+        if not t.get("data"):
+            continue
+        i1 = next(i for i, f in enumerate(F) if f.startswith("現金股利"))
+        i2 = next(i for i, f in enumerate(F) if "無償配股" in f)
+        for r in t["data"]:
+            c = str(r[1]).strip()
+            if STOCK.match(c):
+                q = [int(v) for v in re.findall(r"\d+", str(r[0]))]
+                out.setdefault(c, []).append([f"{q[0] + (1911 if q[0] < 1911 else 0)}{q[1]:02d}{q[2]:02d}", num(r[3]), num(r[i1]) or 0,
+                                              (num(r[i2]) or 0) / 1000])
+    if len(out) < 100 and (end is None or end.month > 8):
+        raise RuntimeError(f"上櫃 {y} 除權息只有 {len(out)} 檔")
+    return {c: sorted(v) for c, v in out.items()}
+
+
+def shares_hist():
+    """data/margin 每天的發行張數與收盤 → {代號: [(日期, 發行張數, 收盤)]}"""
+    import csv
+    out = {}
+    for f in sorted((report.ROOT / "data" / "margin").glob("2*.csv"))[-250:]:
+        with open(f, encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                s = num(r.get("發行張數"))
+                if s:
+                    out.setdefault(r["代號"], []).append((f.stem, s, num(r.get("收盤"))))
+    return out
+
+
+def fix_yield(rows, d):
+    """把殖利率換算成「只算現金股利、以現在股數計」，並記下今年的股票股利倍數 free"""
+    p = closes(d)
+    ev = otc_ex(d.year, d)
+    X = json.loads((report.ROOT / "data" / "exdiv.json").read_text("utf-8"))
+    S = shares_hist()
+    n = 0
+    for c, x in rows.items():
+        x["y0"], x["free"] = x["y"], 1.0
+        if x["mkt"] == "櫃":
+            E = ev.get(c) or []
+            if any(e[3] > 0 for e in E):
+                cash = 0.0
+                for _, _, a, b in E:           # 由舊到新：先前領的現金換算成配股後的股數
+                    cash = (cash + a) / (1 + b)
+                    x["free"] *= 1 + b
+                if p.get(c):
+                    x["y"] = round(cash / p[c] * 100, 2)
+                n += 1
+        else:
+            q = S.get(c) or []
+            J = [(b[0], b[1] / a[1]) for a, b in zip(q, q[1:]) if b[1] / a[1] >= 1.015]
+            pend = False
+            for day, f in sorted(X.get(c, {}).items()):
+                if day[:4] != str(d.year) or day > f"{d:%Y%m%d}" or f > 0.985:
+                    continue
+                e = dt.datetime.strptime(day, "%Y%m%d").date()
+                # 除權後約 1～2 個月股數才增加；參考價 × 倍數不應高於除權前股價（現金增資會高於）
+                m = [(jd, k) for jd, k in J if 0 <= (dt.datetime.strptime(jd, "%Y%m%d").date() - e).days <= 80 and 0.85 <= f * k <= 1.01]
+                if m:
+                    k = max(m, key=lambda t: t[1])
+                    J.remove(k)
+                    x["free"] *= k[1]
+                elif f <= 0.85 and (d - e).days <= 80:
+                    pend = True
+            if x["free"] > 1 and x["y"]:
+                x["y"] = round(x["y"] / x["free"], 2)
+                n += 1
+            if pend:
+                x["pend"] = True
+        x["free"] = round(x["free"], 4)
+    return f"已換算股票股利 {n} 檔"
+
+
+def shares_at(d):
+    """某交易日發行張數 {代號: 張}"""
+    q = report.get(f"https://www.twse.com.tw/rwd/zh/fund/MI_QFIIS?date={d:%Y%m%d}&selectType=ALLBUT0999&response=json")
+    out = {r[0].strip(): num(r[3]) for r in (q.get("data") or q["tables"][0]["data"])}
+    o = report.get(f"https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date={d:%Y/%m/%d}&type=EW&response=json")["tables"][0]
+    i = report.idx(o["fields"], "發行股數")
+    out.update({r[0].strip(): num(r[i]) for r in o["data"]})
+    return {c: v / 1000 for c, v in out.items() if v}
+
+
 def add_hist(rows, d):
-    """hist＝[[股利年度, 殖利率], ...] 新到舊：這次＋過去 5 個年底"""
+    """hist＝[[股利年度, 殖利率], ...] 新到舊：這次＋過去 5 個年底；上櫃有配股票的年度改用「現金股利 ÷ 除息前股價」"""
     fn = DATA / "hist.json"
     H = json.loads(fn.read_text("utf-8")) if fn.exists() else {}
     want = [str(y) for y in range(d.year - 1, d.year - 6, -1)]
     for y in want:
         if y not in H:
             dd, r = snap(dt.date(int(y), 12, 31))
+            ev = otc_ex(int(y))
+            for c, x in r.items():
+                E = ev.get(c) or []
+                if x["mkt"] == "櫃" and any(e[3] > 0 for e in E):
+                    x["y"] = round(sum(e[2] / e[1] * 100 for e in E if e[1]), 2)
             H[y] = {"date": f"{dd:%Y%m%d}", "rows": {c: [x["yr"], x["y"]] for c, x in r.items()}}
             fn.write_text(json.dumps(H, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for y in list(H):
@@ -123,12 +220,13 @@ def add_hist(rows, d):
 def add_eps(rows, d):
     d0 = d.replace(year=d.year - 1) if not (d.month == 2 and d.day == 29) else dt.date(d.year - 1, 2, 28)
     d0, r0 = snap(d0)
-    p1, p0 = closes(d), closes(d0)
+    p1, p0, s0 = closes(d), closes(d0), shares_at(d0)
     n = 0
     for c, x in rows.items():
         o = r0.get(c)
         x["eps"] = round(p1[c] / x["pe"], 2) if x.get("pe") and p1.get(c) else None
         x["eps0"] = round(p0[c] / o["pe"], 2) if o and o.get("pe") and p0.get(c) else None
+        x["sh0"] = round(s0[c]) if s0.get(c) else None
         x["had0"] = bool(o)      # 一年前有資料（有資料但沒有本益比＝當時虧損）
         n += x["eps"] is not None and x["eps0"] is not None
     return f"一年前 {d0:%Y%m%d}、兩期都有 EPS {n} 檔"
@@ -196,7 +294,7 @@ def main():
             msg = "ERROR 找不到最近 10 天的殖利率資料"
         else:
             d, rows, na, nb = got
-            for lab, fnc in (("配息紀錄", add_hist), ("EPS", add_eps), ("營收", add_rev)):
+            for lab, fnc in (("殖利率換算", fix_yield), ("配息紀錄", add_hist), ("EPS", add_eps), ("營收", add_rev)):
                 try:
                     notes.append(f"{lab} OK：{fnc(rows, d)}")
                 except Exception as e:  # noqa: BLE001
