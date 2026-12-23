@@ -122,3 +122,13 @@
 
 `k5daily.py` ＋ `.github/workflows/k5daily.yml`，每個交易日 15:23 由 GitHub 定時執行（20:53 補抓），
 把最近 20 日平均成交值前 300 名、加上最近 60 日平均成交量大於 2000 張的個股的 5 分 K 存到 `data/k5/YYYYMMDD.json.gz`；漏掉的日子 7 天內會自動補。結果看 `reports/k5/daily_last_run.txt`。
+
+# 高殖利率（彙整頁「高殖利率」區段）
+
+`yields.py`＋`.github/workflows/yield.yml`（每週六由 Claude 排程觸發）抓資料存到 `data/yield/YYYYMMDD.json`；`dashboard/highyield.py` 由 `dashboard/build.py` 計算三種清單，各取前 30。
+- 全部：收盤 ≥ 10 元、20 日均量 ≥ 500 張。
+- 穩健：再加上配發率（殖利率 × 本益比）≤ 100%、最近 5 個股利年度都配現金、市值 ≥ 50／100／300 億（頁面切換，預設 100 億）。
+- 穩健＋成長：再加上近 3 個月營收、近四季 EPS 都比一年前高（一年前虧損轉盈也算）。
+- 殖利率只算現金股利：交易所公布值含股票股利（1 股算 10 元），用除權息參考價拆開，並換算成配股後的股數；上市配股再用實際增加的發行張數核對，排除現金增資。
+- `data/yield/hist.json`：過去 5 個年底的殖利率（只抓一次；刪掉會重抓，約 10 分鐘）。
+- 某一項抓不到時，`reports/yield/last_run.txt` 第 3 行起會寫「失敗」，該篩選的股票數會變少或變 0。

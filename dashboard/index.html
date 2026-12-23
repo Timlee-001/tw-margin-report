@@ -732,6 +732,8 @@ details.info .ibox p{margin:4px 0}
 .seg2 button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}
 .seg2 button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .seg2.sm button{font-size:14px;padding:4px 12px;min-height:32px}
+.yctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:10px 0 6px}.yctl[hidden],.ycap[hidden]{display:none}.ycap{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.yctl button{white-space:nowrap}
+.ycond{margin:0 0 6px;font-size:14px}
 .thc{border:1px solid var(--line);border-radius:12px;padding:10px 12px 4px;margin:0 0 14px;background:var(--card)}
 .thc.hot{border-top:4px solid var(--up)}.thc.cold{border-top:4px solid var(--dn)}
 .thc>summary{list-style:none;cursor:pointer}.thc>summary::-webkit-details-marker{display:none}.thc>summary h3::after{content:"展開 ▾";margin-left:auto;font-size:12.5px;color:var(--blue);font-weight:600}.thc[open]>summary h3::after{content:"收起 ▴"}.thc:not([open]){padding-bottom:6px}.thc:not([open]) h3{margin-bottom:0}
@@ -768,9 +770,11 @@ details.info .ibox p{margin:4px 0}
 </div>
 <div class="bigcard folded" id="ycard">
 <section class="panel on" data-g="yield" style="padding-top:14px"><h2>高殖利率前 30</h2>
+  <div class="yctl"><span class="seg2" id="yView" role="group" aria-label="篩選方式"><button type="button" data-v="all" aria-pressed="false">全部</button><button type="button" data-v="ok" aria-pressed="true">穩健</button><button type="button" data-v="gr" aria-pressed="false">穩健＋成長</button></span><span class="ycap" id="yCapBox">市值至少<span class="seg2 sm" id="yCap" role="group" aria-label="市值至少"><button type="button" data-v="50" aria-pressed="false">50 億</button><button type="button" data-v="100" aria-pressed="true">100 億</button><button type="button" data-v="300" aria-pressed="false">300 億</button></span></span></div>
+  <p class="ycond" id="yCond"></p>
   <p class="hint" id="yAsof" style="color:var(--blue);font-weight:600"></p>
-  <p class="hint">依交易所公布的殖利率排序・收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・點欄位名稱可排序</p>
-  <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價（證交所、櫃買中心公布值，「股利年度」欄是民國年）。殖利率 ≥ 10% 標「偏高」：常是一次性的特別股利、或股價大跌造成，未來不一定能維持，要另外查配息紀錄。本益比空白＝虧損或無資料。股價淨值比＝股價 ÷ 每股淨值。資料範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
+  <p class="hint">基本條件：收盤價 ≥ 10 元、最近 20 日均量 ≥ 500 張・依殖利率排序・點欄位名稱可排序</p>
+  <p class="legend"><b>殖利率</b>＝最近一個股利年度的現金股利 ÷ 收盤價。交易所公布的數字會把股票股利也算進去，這裡只算現金，並換算成配股後的股數（標「有配股」的股票，滑鼠移上去可看原始值）。<b>配發率</b>＝每股現金股利 ÷ 近四季每股盈餘（EPS），超過 100% 代表配的比賺的多，例如賺 5 元卻配 8 元＝160%。<b>5 年平均</b>＝最近 5 個股利年度殖利率的平均。<b>營收年增</b>＝最近 3 個月營收合計，跟去年同樣 3 個月比。<b>EPS 年增</b>＝近四季 EPS 跟一年前比，已換算配股與面額變更；「轉盈」＝一年前虧損、現在賺錢。<b>建設股</b>常在完工交屋那年才認列獲利，隔年股利可能差很多。資料：證交所、櫃買中心、公開資訊觀測站；範圍為可融資的上市櫃個股。每週六更新。僅供參考，非投資建議。</p>
   <div class="scroll" id="yT"></div>
 </section>
 </div>
@@ -2598,14 +2602,31 @@ $('thSel').addEventListener('change',e=>thSetPick(e.target.value));
 $('thAll').addEventListener('click',e=>{const a=e.target.closest('.thpick');if(!a)return;e.preventDefault();thSetPick(a.dataset.n);$('thList').scrollIntoView({behavior:'smooth',block:'start'})});
 $('thSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thSide=b.dataset.v;thPick='';try{localStorage.setItem('dash_thk','')}catch(x){}try{localStorage.setItem('dash_ths',thSide)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
 $('thPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;thPer=b.dataset.v;try{localStorage.setItem('dash_thp',thPer)}catch(x){}const day=DATA.days.find(d=>d.date===cur);if(day)renderTh(day)});
+let yView='ok', yCap='100';
+try{yView=localStorage.getItem('dash_yv')||'ok';yCap=localStorage.getItem('dash_yc')||'100'}catch(e){}
+if(!['all','ok','gr'].includes(yView))yView='ok'; if(!['50','100','300'].includes(yCap))yCap='100';
 function renderYield(){
-  const Y=DATA.yield;
-  if(!Y){$('yAsof').textContent='';$('yT').innerHTML='<p class="empty">還沒有殖利率資料（每週六更新）。</p>';return}
-  const f=fmt(Y.date);
-  $('yAsof').textContent=`資料日期：${f.md}（${f.wd}）・符合條件 ${Y.n} 檔，列出殖利率前 ${Y.rows.length} 名・每週六更新`;
-  $('yT').innerHTML=`<table><thead><tr><th>#</th><th class="l">股票</th><th>殖利率%</th><th>股利<br>年度</th><th>收盤</th><th>5 日%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th>本益比</th><th>股價<br>淨值比</th><th>20日均量</th></tr></thead><tbody>${
-    Y.rows.map((r,i)=>`<tr class="${hlc(r.code)}"><td class="mu">${i+1}</td><td class="l">${nameBtn(r)}${r.y>=10?'<span class="tg r" title="可能含一次性特別股利或股價大跌，未來不一定能維持">偏高</span>':''}</td><td><b>${num(r.y,2)}</b></td><td>${esc(r.yr||'')}</td><td>${num(r.close,2)}</td><td>${sg(r.p5)}</td><td>${bias(r.b20)}</td><td>${r.pe==null?'—':num(r.pe,2)}</td><td>${r.pb==null?'—':num(r.pb,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
+  const Y=DATA.yield, v2=Y&&Y.v===2, view=v2?yView:'all';
+  document.querySelectorAll('#yView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  document.querySelectorAll('#yCap button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===yCap));
+  document.querySelector('.yctl').hidden=!v2; $('yCapBox').hidden=view==='all';
+  if(!Y){$('yAsof').textContent='';$('yCond').textContent='';$('yT').innerHTML='<p class="empty">還沒有殖利率資料（每週六更新）。</p>';return}
+  const f=fmt(Y.date), rows=Y.rows.filter(r=>view==='all'||(r[view]&&r.cap>=+yCap)).slice(0,Y.top||30), n=v2?Y.cnt[view==='all'?'all':view+yCap]:Y.n;
+  const ok=`配發率 100% 以下、連續 5 年配現金、市值 ${yCap} 億以上`;
+  $('yCond').textContent=view==='all'?'只看殖利率高低，沒有過濾；標籤是要留意的地方。':view==='ok'?`條件：${ok}`:`條件：${ok}，而且近 3 個月營收、近四季 EPS 都比一年前高`;
+  $('yAsof').textContent=`資料日期：${f.md}（${f.wd}）・符合條件 ${n} 檔，列出殖利率前 ${rows.length} 名・每週六更新`;
+  if(!rows.length){$('yT').innerHTML='<p class="empty">沒有符合條件的股票。</p>';return}
+  const tg=(c,t,h)=>`<span class="tg ${c}" title="${h}">${t}</span>`;
+  const tags=r=>(r.bad?tg('r','數字失真','殖利率高得不合理，多半是面額變更等原因，請另外查證'):'')
+    +(v2&&r.pe==null?tg('r','虧損','近四季沒有賺錢，或沒有本益比資料'):r.pay>100?tg('r','配超過賺','配發率 '+num(r.pay,0)+'%，股利比近四季賺的還多'):'')
+    +(v2&&!r.div5?tg('','配息未滿 5 年','最近 5 個股利年度有中斷，或上市櫃未滿 5 年'):'')
+    +(r.build?tg('','建設股','獲利集中在完工交屋那年，股利起伏大'):'')
+    +(r.free?tg('','有配股','今年另配股票股利；交易所公布的殖利率為 '+num(r.y0,2)+'%（含股票股利）'):'');
+  $('yT').innerHTML=`<table><thead><tr><th>#</th><th class="l">股票</th><th>殖利率%</th>${v2?'<th>5 年<br>平均%</th><th title="每股現金股利 ÷ 近四季 EPS">配發率%</th><th>市值<br>（億）</th><th title="最近 3 個月合計，跟去年同期比">營收<br>年增%</th><th title="近四季 EPS，跟一年前比">EPS<br>年增%</th>':''}<th>收盤</th><th>5 日%</th><th title="(收盤 − 20 日均價) ÷ 20 日均價">月線<br>乖離%</th><th>本益比</th><th>股價<br>淨值比</th><th>20日均量</th></tr></thead><tbody>${
+    rows.map((r,i)=>`<tr class="${hlc(r.code)}"><td class="mu">${i+1}</td><td class="l">${nameBtn(r)}${tags(r)}</td><td><b>${num(r.y,2)}</b></td>${v2?`<td>${num(r.y5,2)}</td><td${r.pay>100?' class="up"':''}>${num(r.pay,0)}</td><td>${num(r.cap,0)}</td><td>${sg(r.rg,1)}</td><td>${r.turn?'<span class="up">轉盈</span>':sg(r.eg,1)}</td>`:''}<td>${num(r.close,2)}</td><td>${sg(r.p5)}</td><td>${bias(r.b20)}</td><td>${r.pe==null?'—':num(r.pe,2)}</td><td>${r.pb==null?'—':num(r.pb,2)}</td><td>${num(r.vol20,0)}</td></tr>`).join('')}</tbody></table>`;
 }
+for(const [id,set] of [['yView',v=>{yView=v;try{localStorage.setItem('dash_yv',v)}catch(x){}}],['yCap',v=>{yCap=v;try{localStorage.setItem('dash_yc',v)}catch(x){}}]])
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);renderYield()});
 function renderEtf(){
   const E=DATA.etf981;
   if(!E){$('etfAsof').textContent='';$('etfT').innerHTML='<p class="empty">還沒有 00981A 持股資料（每個交易日晚上更新）。</p>';$('etfRm').innerHTML='';$('c_etf').textContent='';return}
