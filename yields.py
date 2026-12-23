@@ -141,9 +141,18 @@ def tse_ex(y, end=None):
     return {c: sorted(v) for c, v in out.items()}
 
 
-def split(E, D):
+def jump(J, day, s):
+    """除權後 80 天內、跟推算配股倍數 1＋s 最接近的發行張數增加倍數；差太多回傳 None"""
+    e = dt.datetime.strptime(day, "%Y%m%d").date()
+    K = [k for jd, k in J if 0 <= (dt.datetime.strptime(jd, "%Y%m%d").date() - e).days <= 80]
+    k = min(K, key=lambda v: abs(v - 1 - s), default=None)
+    return k if k and abs(k - 1 - s) <= max(0.004, 0.12 * s) else None
+
+
+def split(E, D, J=None):
     """把上市一年的除權息事件拆成 [(日期, 除權息前收盤, 每股現金, 每股配股)]；D＝交易所公布的每股股利合計（現金＋股票，1 股算 10 元）
-    同一天又除權又除息：現金＋10×配股＝剩下的股利，且 (前收盤−現金)÷(1＋配股)＝參考價，兩式解出。解不出來回傳 None"""
+    同一天又除權又除息：現金＋10×配股＝剩下的股利，且 (前收盤−現金)÷(1＋配股)＝參考價，兩式解出。解不出來回傳 None
+    J＝[(日期, 發行張數增加倍數)]：有給的話，配股要跟實際增加的股數對得上（用來分辨現金增資）"""
     out, rest, mix = [], D, []
     for day, pc, ref, k in E:
         if "權" not in k:
@@ -151,7 +160,7 @@ def split(E, D):
             rest -= pc - ref
         elif "息" not in k:
             s = pc / ref - 1
-            if 0 < s and 10 * s <= D * 1.05 + 0.1:      # 大於公布股利的是現金增資，不算配股
+            if 0 < s and 10 * s <= D * 1.05 + 0.1 and (J is None or jump(J, day, s)):   # 大於公布股利、或股數對不上的是現金增資，不算配股
                 out.append((day, pc, 0.0, s))
                 rest -= 10 * s
         else:
@@ -166,6 +175,9 @@ def split(E, D):
         c = rest - 10 * s
         if rest <= 0 or s < -0.003 or c < -0.06 - 0.01 * D:
             return None
+        k = jump(J or [], day, max(s, 0.0))
+        if k and -0.05 <= pc - ref * k <= D:
+            s, c = k - 1, pc - ref * k
         out.append((day, pc, max(c, 0.0), max(s, 0.0)))
     return sorted(out)
 
@@ -200,7 +212,9 @@ def fix_yield(rows, d):
             t = tv.get(c) or []
             if not any("權" in e[3] for e in t):
                 continue
-            E = split(t, D)
+            q = S.get(c) or []
+            J = [(b[0], b[1] / a[1]) for a, b in zip(q, q[1:]) if b[1] / a[1] > 1.003]
+            E = split(t, D, J)
             if E is None:       # 解不出來：用除權後增加的發行張數推算配股
                 back.append(c)
                 e0 = next(e for e in t if "權" in e[3])
@@ -213,7 +227,7 @@ def fix_yield(rows, d):
             for _, _, a, s in E:        # 由舊到新：先前領的現金換算成配股後的股數
                 cash = (cash + a) / (1 + s)
                 x["free"] *= 1 + s
-            x["y"], x["free"] = round(cash / p[c] * 100, 2), round(x["free"], 4)
+            x["y"], x["free"] = min(round(cash / p[c] * 100, 2), x["y0"]), round(x["free"], 4)
             n += 1
     return f"已換算股票股利 {n} 檔" + (f"（{len(back)} 檔用發行張數推算：{'、'.join(back[:12])}）" if back else "")
 
