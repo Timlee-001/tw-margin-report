@@ -163,13 +163,16 @@ def fix_yield(rows, d):
                     continue
                 e = dt.datetime.strptime(day, "%Y%m%d").date()
                 # 除權後約 1～2 個月股數才增加；參考價 × 倍數不應高於除權前股價（現金增資會高於）
-                m = [(jd, k) for jd, k in J if 0 <= (dt.datetime.strptime(jd, "%Y%m%d").date() - e).days <= 80 and 0.85 <= f * k <= 1.01]
+                m = [(jd, k) for jd, k in J if 0 <= (dt.datetime.strptime(jd, "%Y%m%d").date() - e).days <= 80 and 0.85 <= f * k <= 1.02]
                 if m:
                     k = max(m, key=lambda t: t[1])
                     J.remove(k)
                     x["free"] *= k[1]
                 elif f <= 0.85 and (d - e).days <= 80:
-                    pend = True
+                    # 剛除權、股數還沒增加；如果跌幅用現金股利就能解釋，就只是除息
+                    pc = next((v[2] for v in reversed(q) if v[0] < day and v[2]), None)
+                    cash = (x["y0"] or 0) / 100 * (p.get(c) or 0)
+                    pend = not (pc and pc * (1 - f) <= cash * 1.03)
             if x["free"] > 1 and x["y"]:
                 x["y"] = round(x["y"] / x["free"], 2)
                 n += 1
