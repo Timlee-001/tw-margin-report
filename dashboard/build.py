@@ -56,7 +56,8 @@ def quotes(D):
     return out
 
 
-SURGE_PCT, SURGE_VOL, SURGE_RATIO, PRICE_MAX = 5.0, 3000, 1.5, 500  # 與 report.py 爆量上漲股相同條件
+SURGE_PCT, SURGE_VOL, SURGE_RATIO, PRICE_MAX = 5.0, 1500, 1.5, 500  # 與 report.py 爆量上漲股相同條件
+FALL_VOL = 3000  # 爆量下跌股的成交門檻（張），和上漲股分開設定
 STOCK = re.compile(r"^[1-9]\d{3}$")
 
 
@@ -104,7 +105,7 @@ def falls(D, up=False):
         if avg <= 0 or base <= 0:
             continue
         pct = diff / base * 100
-        if (pct > SURGE_PCT if up else pct < -SURGE_PCT) and vol > SURGE_VOL and vol >= SURGE_RATIO * avg and close < PRICE_MAX:
+        if (pct > SURGE_PCT if up else pct < -SURGE_PCT) and vol > (SURGE_VOL if up else FALL_VOL) and vol >= SURGE_RATIO * avg and close < PRICE_MAX:
             mb = fnum(r.get("融資增減幅%"))
             fl = []
             if mb is not None and mb >= 5:
@@ -411,7 +412,7 @@ def day(D):
                              pct=r1(s.get("pct")), vol=round(s.get("vol") or 0), ratio=r1(s.get("ratio"), 1),
                              amt=r1(s.get("amt")), md=s.get("d"), mbal=r1(s.get("bal"), 1), mpct=r1(s.get("mpct")),
                              flags=s.get("flags", [])) for s in j.get("surge", [])]
-        # 舊的 analysis.json 用舊門檻（5,000 張）算的：用收盤 CSV 補上新門檻才符合的股票
+        # 舊的 analysis.json 用舊門檻（5,000、3,000 張）算的：用收盤 CSV 補上新門檻才符合的股票
         have = {x["code"] for x in out["surge"]}
         extra = [x for x in (rises(D) or []) if x["code"] not in have]
         if extra:

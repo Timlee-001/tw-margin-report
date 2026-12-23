@@ -116,7 +116,7 @@ def fetch(d):
 
 
 # ---------- 爆量上漲股 ----------
-SURGE_PCT, SURGE_VOL, SURGE_RATIO = 5.0, 3000, 1.5  # 2026/12/14 起成交門檻 5,000 → 3,000 張
+SURGE_PCT, SURGE_VOL, SURGE_RATIO = 5.0, 1500, 1.5  # 成交門檻：2026/12/14 起 5,000 → 3,000 張，2026/12/24 起 1,500 張
 
 
 def fetch_quotes(d):
