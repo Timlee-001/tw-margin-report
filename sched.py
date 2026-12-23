@@ -6,6 +6,10 @@
 最後一行印出：
   RESULT OK ...／HOLIDAY ...／SKIP ...／NOT_READY ...／ERROR ...（GitHub 回報的狀態）
   RESULT TIMEOUT  （等不到結果；再執行一次並加 --no-trigger 可以繼續等同一次）
+
+檢查有沒有漏掉的更新：python3 sched.py check close|day|week
+  close＝今天 13:35 盤中收盤、布林位置；day＝close＋盤前新聞、收盤行情、00981A、權證；week＝集保週報、高殖利率
+  印出 ALLOK，或 MISSING 項目（原因）、…
 """
 import datetime as dt
 import pathlib
@@ -44,7 +48,42 @@ def push():
     raise RuntimeError("push 失敗")
 
 
+def check(kind):
+    """看各項目最近一次的結果；沒跑、或結果不是 OK／SKIP 就列出來（連排程根本沒啟動也抓得到）"""
+    now = dt.datetime.now(TZ)
+    today, bad = now.strftime("%Y-%m-%d"), []
+
+    def look(name, path, since):
+        try:
+            a = (ROOT / path).read_text("utf-8").splitlines()
+        except OSError:
+            a = []
+        if len(a) < 2 or a[0][:19] < since:
+            bad.append(f"{name}（沒有執行）")
+        elif not a[1].startswith(("OK", "SKIP")):
+            bad.append(f"{name}（{a[1][:40]}）")
+
+    if kind in ("close", "day"):
+        look("盤中收盤", "reports/intraday/last_run.txt", today + " 13:30")
+        look("布林位置", "reports/boll_live/last_run.txt", today + " 13:30")
+    if kind == "day":
+        look("盤前新聞", "reports/news/last_run.txt", today)
+        if not (ROOT / "reports/news" / now.strftime("%Y%m%d") / "digest.md").exists() and not any("盤前新聞" in b for b in bad):
+            bad.append("盤前新聞（沒有整理完成）")
+        look("收盤行情", "reports/afternoon/last_run.txt", today)
+        look("00981A 持股", "reports/etf/last_run.txt", today)
+        look("權證籌碼", "reports/warrant/last_run.txt", today)
+    if kind == "week":
+        w = (now - dt.timedelta(days=3)).strftime("%Y-%m-%d")
+        look("集保週報", "reports/weekly/last_run.txt", w)
+        look("高殖利率", "reports/yield/last_run.txt", w)
+    print("MISSING " + "、".join(bad) if bad else "ALLOK")
+
+
 def main():
+    if sys.argv[1:2] == ["check"]:
+        check(sys.argv[2] if len(sys.argv) > 2 else "day")
+        return
     job = sys.argv[1] if len(sys.argv) > 1 else ""
     if job not in JOBS:
         print("RESULT ERROR 沒有這個項目：" + job)
