@@ -358,6 +358,9 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     traceback.print_exc()
                     notes.append(f"{lab} 失敗：{e!r}"[:300].replace("\n", " "))
+            bad = [x.split(" ")[0] for x in notes if "失敗" in x]
+            if bad:       # 缺任何一項都會讓篩選結果不完整：不存檔，頁面保留上一次的資料，排程會重跑並通知
+                raise RuntimeError("、".join(bad) + "抓取失敗")
             fn = DATA / f"{d:%Y%m%d}.json"
             fn.write_text(json.dumps({"date": f"{d:%Y%m%d}", "rows": list(rows.values())}, ensure_ascii=False), "utf-8")
             for old in sorted(DATA.glob("2*.json"))[:-8]:
