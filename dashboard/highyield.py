@@ -1,7 +1,7 @@
 """高殖利率（彙整頁「高殖利率」）：全部／穩健／穩健＋成長，各取前 30
 
 資料：data/yield/YYYYMMDD.json（每週六由 yields.py 抓證交所、櫃買中心、公開資訊觀測站）
-殖利率 y＝最近一個股利年度的現金股利 ÷ 收盤價；有發股票股利的，現金股利已換算成現在的股數（y0＝交易所原始值）
+殖利率 y＝最近一個股利年度的現金股利 ÷ 收盤價；有發股票股利的，現金股利已換算成現在的股數（y0＝交易所原始值，含股票股利）
 基本條件：收盤價 ≥ 10 元、最近 20 日平均成交量 ≥ 500 張（可融資個股）
 穩健：配發率 ≤ 100% 且近四季有賺錢、最近 5 個股利年度都有配現金、市值 ≥ 50／100／300 億（頁面上切換，預設 100 億）
 成長：近 3 個月營收合計、近四季 EPS 都比一年前高（一年前虧損、現在賺錢也算）
@@ -85,7 +85,7 @@ def compute(ad=None):
                  rg=rg, eg=eg, turn=turn, build=x.get("ind") == "建材營造")
         if (x.get("free") or 1) > 1.0:
             q["y0"], q["free"] = x.get("y0"), round(x["free"], 2)
-        q["bad"] = bool(x.get("pend") or y > YMAX)
+        q["bad"] = bool(y > YMAX)
         q["ok"] = bool(not q["bad"] and pe and y * pe <= 100 and q["div5"])
         q["gr"] = bool(q["ok"] and rg is not None and rg > 0 and (turn or (eg is not None and eg > 0)))
         rows.append(q)

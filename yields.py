@@ -4,7 +4,7 @@
   eps / eps0  近四季 EPS 與一年前的近四季 EPS：收盤價 ÷ 交易所公布的本益比（虧損時交易所不公布本益比 → None）
   rev / rev0  最近 3 個月營收合計與去年同 3 個月合計（千元，公開資訊觀測站每月營收彙總）；revm＝最後一個月份
   y     殖利率（只算現金股利，並換算成發完股票股利後的股數）；y0＝交易所公布的原始值；free＝今年每股配發的股票股利倍數（1.2＝每股多 0.2 股）
-        上櫃公布的「每股股利」含股票股利、上市只有現金股利；兩邊都沒有因為後來除權而調整，所以要自己換算
+        證交所、櫃買中心公布的殖利率都把股票股利算進去（每配 1 股算 10 元），也沒有因為後來除權而調整，所以要自己拆開、換算
   sh0   一年前的發行張數（判斷面額變更，換算一年前的 EPS 用）
   ind   產業別（同上，每月營收彙總表）
 
@@ -122,6 +122,54 @@ def otc_ex(y, end=None):
     return {c: sorted(v) for c, v in out.items()}
 
 
+def tse_ex(y, end=None):
+    """上市某年除權息事件 {代號: [[日期, 除權息前收盤, 參考價, 權/息], ...]}"""
+    e = end or dt.date(y, 12, 31)
+    a, out = dt.date(y, 1, 1), {}
+    while a <= e:
+        b = min(a + dt.timedelta(days=89), e)
+        j = report.get(f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={a:%Y%m%d}&endDate={b:%Y%m%d}&response=json")
+        for r in j.get("data") or []:
+            c = str(r[1]).strip()
+            pc, ref = num(r[3]), num(r[4])
+            if STOCK.match(c) and pc and ref:
+                q = [int(v) for v in re.findall(r"\d+", str(r[0]))]
+                out.setdefault(c, []).append([f"{q[0] + 1911}{q[1]:02d}{q[2]:02d}", pc, ref, str(r[6]).strip()])
+        a = b + dt.timedelta(days=1)
+    if len(out) < 100 and (end is None or end.month > 8):
+        raise RuntimeError(f"上市 {y} 除權息只有 {len(out)} 檔")
+    return {c: sorted(v) for c, v in out.items()}
+
+
+def split(E, D):
+    """把上市一年的除權息事件拆成 [(日期, 除權息前收盤, 每股現金, 每股配股)]；D＝交易所公布的每股股利合計（現金＋股票，1 股算 10 元）
+    同一天又除權又除息：現金＋10×配股＝剩下的股利，且 (前收盤−現金)÷(1＋配股)＝參考價，兩式解出。解不出來回傳 None"""
+    out, rest, mix = [], D, []
+    for day, pc, ref, k in E:
+        if "權" not in k:
+            out.append((day, pc, pc - ref, 0.0))
+            rest -= pc - ref
+        elif "息" not in k:
+            s = pc / ref - 1
+            if 0 < s and 10 * s <= D * 1.05 + 0.1:      # 大於公布股利的是現金增資，不算配股
+                out.append((day, pc, 0.0, s))
+                rest -= 10 * s
+        else:
+            mix.append((day, pc, ref))
+    if len(mix) > 1:
+        return None
+    if mix:
+        day, pc, ref = mix[0]
+        if abs(ref - 10) < 1.5:
+            return None
+        s = (pc - rest - ref) / (ref - 10)
+        c = rest - 10 * s
+        if rest <= 0 or s < -0.003 or c < -0.06 - 0.01 * D:
+            return None
+        out.append((day, pc, max(c, 0.0), max(s, 0.0)))
+    return sorted(out)
+
+
 def shares_hist():
     """data/margin 每天的發行張數與收盤 → {代號: [(日期, 發行張數, 收盤)]}"""
     import csv
@@ -138,48 +186,36 @@ def shares_hist():
 def fix_yield(rows, d):
     """把殖利率換算成「只算現金股利、以現在股數計」，並記下今年的股票股利倍數 free"""
     p = closes(d)
-    ev = otc_ex(d.year, d)
-    X = json.loads((report.ROOT / "data" / "exdiv.json").read_text("utf-8"))
+    ev, tv = otc_ex(d.year, d), tse_ex(d.year, d)
     S = shares_hist()
-    n = 0
+    n, back = 0, []
     for c, x in rows.items():
         x["y0"], x["free"] = x["y"], 1.0
+        if not x["y"] or not p.get(c):
+            continue
+        D = x["y"] * p[c] / 100
         if x["mkt"] == "櫃":
-            E = ev.get(c) or []
-            if any(e[3] > 0 for e in E):
-                cash = 0.0
-                for _, _, a, b in E:           # 由舊到新：先前領的現金換算成配股後的股數
-                    cash = (cash + a) / (1 + b)
-                    x["free"] *= 1 + b
-                if p.get(c):
-                    x["y"] = round(cash / p[c] * 100, 2)
-                n += 1
+            E = [(e[0], e[1], e[2], e[3]) for e in ev.get(c) or []]
         else:
-            q = S.get(c) or []
-            J = [(b[0], b[1] / a[1]) for a, b in zip(q, q[1:]) if b[1] / a[1] >= 1.015]
-            pend = False
-            for day, f in sorted(X.get(c, {}).items()):
-                if day[:4] != str(d.year) or day > f"{d:%Y%m%d}" or f > 0.985:
-                    continue
-                e = dt.datetime.strptime(day, "%Y%m%d").date()
-                # 除權後約 1～2 個月股數才增加；參考價 × 倍數不應高於除權前股價（現金增資會高於）
-                m = [(jd, k) for jd, k in J if 0 <= (dt.datetime.strptime(jd, "%Y%m%d").date() - e).days <= 80 and 0.85 <= f * k <= 1.02]
-                if m:
-                    k = max(m, key=lambda t: t[1])
-                    J.remove(k)
-                    x["free"] *= k[1]
-                elif f <= 0.85 and (d - e).days <= 80:
-                    # 剛除權、股數還沒增加；如果跌幅用現金股利就能解釋，就只是除息
-                    pc = next((v[2] for v in reversed(q) if v[0] < day and v[2]), None)
-                    cash = (x["y0"] or 0) / 100 * (p.get(c) or 0)
-                    pend = not (pc and pc * (1 - f) <= cash * 1.03)
-            if x["free"] > 1 and x["y"]:
-                x["y"] = round(x["y"] / x["free"], 2)
-                n += 1
-            if pend:
-                x["pend"] = True
-        x["free"] = round(x["free"], 4)
-    return f"已換算股票股利 {n} 檔"
+            t = tv.get(c) or []
+            if not any("權" in e[3] for e in t):
+                continue
+            E = split(t, D)
+            if E is None:       # 解不出來：用除權後增加的發行張數推算配股
+                back.append(c)
+                e0 = next(e for e in t if "權" in e[3])
+                q = [v for v in S.get(c) or [] if v[0] >= e0[0]]
+                k = max([b[1] / a[1] for a, b in zip(q, q[1:])], default=1.0)
+                k = k if k >= 1.015 else 1.0
+                E = [(e0[0], e0[1], max(D - 10 * (k - 1), 0.0), k - 1)]
+        if any(e[3] > 0.0005 for e in E):
+            cash = 0.0
+            for _, _, a, s in E:        # 由舊到新：先前領的現金換算成配股後的股數
+                cash = (cash + a) / (1 + s)
+                x["free"] *= 1 + s
+            x["y"], x["free"] = round(cash / p[c] * 100, 2), round(x["free"], 4)
+            n += 1
+    return f"已換算股票股利 {n} 檔" + (f"（{len(back)} 檔用發行張數推算：{'、'.join(back[:12])}）" if back else "")
 
 
 def shares_at(d):
@@ -193,18 +229,23 @@ def shares_at(d):
 
 
 def add_hist(rows, d):
-    """hist＝[[股利年度, 殖利率], ...] 新到舊：這次＋過去 5 個年底；上櫃有配股票的年度改用「現金股利 ÷ 除息前股價」"""
+    """hist＝[[股利年度, 殖利率], ...] 新到舊：這次＋過去 5 個年底；有配股票的年度改用「現金股利 ÷ 除息前股價」"""
     fn = DATA / "hist.json"
     H = json.loads(fn.read_text("utf-8")) if fn.exists() else {}
     want = [str(y) for y in range(d.year - 1, d.year - 6, -1)]
     for y in want:
         if y not in H:
             dd, r = snap(dt.date(int(y), 12, 31))
-            ev = otc_ex(int(y))
+            ev, tv, py = otc_ex(int(y)), tse_ex(int(y)), closes(dd)
             for c, x in r.items():
                 E = ev.get(c) or []
                 if x["mkt"] == "櫃" and any(e[3] > 0 for e in E):
                     x["y"] = round(sum(e[2] / e[1] * 100 for e in E if e[1]), 2)
+                t = tv.get(c) or []
+                if x["mkt"] == "市" and x["y"] and py.get(c) and any("權" in e[3] for e in t):
+                    q = split(t, x["y"] * py[c] / 100)
+                    if q is not None and any(e[3] > 0.0005 for e in q):
+                        x["y"] = round(sum(e[2] / e[1] * 100 for e in q), 2)
             H[y] = {"date": f"{dd:%Y%m%d}", "rows": {c: [x["yr"], x["y"]] for c, x in r.items()}}
             fn.write_text(json.dumps(H, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for y in list(H):
