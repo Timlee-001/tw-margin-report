@@ -1,4 +1,9 @@
 """高殖利率股：每週六抓證交所、櫃買中心的「個股殖利率、本益比、股價淨值比」（最近一個交易日），存檔給彙整頁用。
+另外補上「穩健」「穩健＋成長」篩選要用的資料（任一項抓不到不影響基本資料，狀態寫在 last_run.txt 第 3 行起）：
+  hist  各股利年度的殖利率：過去 5 個年底最後交易日的交易所公布值（data/yield/hist.json，年底資料只抓一次）＋這次的值
+  eps / eps0  近四季 EPS 與一年前的近四季 EPS：收盤價 ÷ 交易所公布的本益比（虧損時交易所不公布本益比 → None）
+  rev / rev0  最近 3 個月營收合計與去年同 3 個月合計（千元，公開資訊觀測站每月營收彙總）；revm＝最後一個月份
+  ind   產業別（同上，每月營收彙總表）
 
 由 Claude 排程每週六寫入 yield_trigger/run.txt 觸發（也可手動執行）。
 寫入：data/yield/YYYYMMDD.json（YYYYMMDD＝資料日期）
@@ -70,11 +75,112 @@ def tpex(d):
     return None
 
 
+def snap(d, back=10):
+    """d 當天或往前最近一個交易日的上市＋上櫃殖利率資料：(日期, {代號: row})"""
+    for _ in range(back):
+        if d.weekday() < 5:
+            a = twse(d)
+            if a:
+                b = tpex(d)
+                if not b:
+                    raise RuntimeError(f"{d} 上櫃資料抓取失敗")
+                return d, {**a, **b}
+        d -= dt.timedelta(days=1)
+    raise RuntimeError(f"{d} 附近沒有資料")
+
+
+def closes(d):
+    """某交易日收盤價 {代號: 收盤}"""
+    q = report.fetch_quotes(d)
+    if not q:
+        raise RuntimeError(f"{d} 沒有行情")
+    return {k: v["close"] for k, v in q.items() if v["close"] == v["close"]}
+
+
+def add_hist(rows, d):
+    """hist＝[[股利年度, 殖利率], ...] 新到舊：這次＋過去 5 個年底"""
+    fn = DATA / "hist.json"
+    H = json.loads(fn.read_text("utf-8")) if fn.exists() else {}
+    want = [str(y) for y in range(d.year - 1, d.year - 6, -1)]
+    for y in want:
+        if y not in H:
+            dd, r = snap(dt.date(int(y), 12, 31))
+            H[y] = {"date": f"{dd:%Y%m%d}", "rows": {c: [x["yr"], x["y"]] for c, x in r.items()}}
+            fn.write_text(json.dumps(H, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    for y in list(H):
+        if y not in want:
+            del H[y]
+    fn.write_text(json.dumps(H, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    for c, x in rows.items():
+        got = {}
+        for yr, y in [[x["yr"], x["y"]]] + [H[k]["rows"][c] for k in want if c in H[k]["rows"]]:
+            if yr and str(yr).isdigit():
+                got.setdefault(int(yr), y or 0)
+        x["hist"] = [[k, got[k]] for k in sorted(got, reverse=True)]
+    return "過去年底 " + "、".join(H[k]["date"] for k in want)
+
+
+def add_eps(rows, d):
+    d0 = d.replace(year=d.year - 1) if not (d.month == 2 and d.day == 29) else dt.date(d.year - 1, 2, 28)
+    d0, r0 = snap(d0)
+    p1, p0 = closes(d), closes(d0)
+    n = 0
+    for c, x in rows.items():
+        o = r0.get(c)
+        x["eps"] = round(p1[c] / x["pe"], 2) if x.get("pe") and p1.get(c) else None
+        x["eps0"] = round(p0[c] / o["pe"], 2) if o and o.get("pe") and p0.get(c) else None
+        x["had0"] = bool(o)      # 一年前有資料（有資料但沒有本益比＝當時虧損）
+        n += x["eps"] is not None and x["eps0"] is not None
+    return f"一年前 {d0:%Y%m%d}、兩期都有 EPS {n} 檔"
+
+
+def rev_month(mk, y, m):
+    """公開資訊觀測站每月營收彙總 {代號: (當月營收, 去年當月營收, 產業別)}"""
+    import csv
+    import io
+
+    import requests
+    last = None
+    for host in ("mopsov.twse.com.tw", "mops.twse.com.tw"):
+        try:
+            r = requests.get(f"https://{host}/nas/t21/{mk}/t21sc03_{y - 1911}_{m}.csv", headers=report.UA, timeout=40)
+            r.raise_for_status()
+            R = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig", "replace"))))
+            F = [f.strip() for f in R[0]]
+            ic, ii = F.index("公司代號"), F.index("產業別")
+            i1 = next(i for i, f in enumerate(F) if f.endswith("當月營收") and "去年" not in f)
+            i0 = next(i for i, f in enumerate(F) if "去年當月" in f and "增減" not in f)
+            out = {r[ic].strip(): (num(r[i1]), num(r[i0]), r[ii].strip()) for r in R[1:] if len(r) > max(i1, i0)}
+            if len(out) > 300:
+                return out
+            last = f"只有 {len(out)} 檔 欄位 {F}"
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)[:200]
+    raise RuntimeError(f"{mk} {y}/{m} 營收抓取失敗：{last}")
+
+
+def add_rev(rows, d):
+    k = d.year * 12 + d.month - 1 - (1 if d.day >= 11 else 2)   # 每月 10 日前公布上月營收
+    ms = [((k - i) // 12, (k - i) % 12 + 1) for i in range(3)]
+    M = []
+    for y, m in ms:
+        M.append({**rev_month("sii", y, m), **rev_month("otc", y, m)})
+    n = 0
+    for c, x in rows.items():
+        g = [q.get(c) for q in M]
+        x["ind"] = next((v[2] for v in g if v), None)
+        ok = all(v and v[0] is not None and v[1] is not None for v in g)
+        x["rev"], x["rev0"] = (sum(v[0] for v in g), sum(v[1] for v in g)) if ok else (None, None)
+        x["revm"] = f"{ms[0][0]}{ms[0][1]:02d}"
+        n += ok
+    return f"最近 3 個月到 {ms[0][0]}/{ms[0][1]:02d}、{n} 檔"
+
+
 def main():
     now = dt.datetime.now(report.TZ)
     OUT.mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
-    msg = "ERROR"
+    msg, notes = "ERROR", []
     try:
         d = now.date()
         got = None
@@ -90,6 +196,12 @@ def main():
             msg = "ERROR 找不到最近 10 天的殖利率資料"
         else:
             d, rows, na, nb = got
+            for lab, fnc in (("配息紀錄", add_hist), ("EPS", add_eps), ("營收", add_rev)):
+                try:
+                    notes.append(f"{lab} OK：{fnc(rows, d)}")
+                except Exception as e:  # noqa: BLE001
+                    traceback.print_exc()
+                    notes.append(f"{lab} 失敗：{e!r}"[:300].replace("\n", " "))
             fn = DATA / f"{d:%Y%m%d}.json"
             fn.write_text(json.dumps({"date": f"{d:%Y%m%d}", "rows": list(rows.values())}, ensure_ascii=False), "utf-8")
             for old in sorted(DATA.glob("2*.json"))[:-8]:
@@ -98,7 +210,7 @@ def main():
     except Exception:  # noqa: BLE001
         traceback.print_exc()
         msg = "ERROR " + traceback.format_exc().strip().splitlines()[-1][:200]
-    (OUT / "last_run.txt").write_text(f"{now:%Y-%m-%d %H:%M:%S} 台北時間\n{msg}\n", encoding="utf-8")
+    (OUT / "last_run.txt").write_text(f"{now:%Y-%m-%d %H:%M:%S} 台北時間\n{msg}\n" + "".join(x + "\n" for x in notes), encoding="utf-8")
     print(msg)
 
 
