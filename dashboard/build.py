@@ -350,6 +350,18 @@ def margin_n(D, N, all_d):
     return inc, dec
 
 
+def vol5(D, all_d):
+    """{代號: 5 日均量（張）}：D（含）以前最近 5 個有收盤資料的交易日平均；不滿 5 天的股票不列。"""
+    ds = [x for x in all_d if x <= D][-5:]
+    tot = {}
+    for x in ds:
+        for c, r in csv_rows(x).items():
+            v = fnum(r.get("成交張數"))
+            if v is not None:
+                tot.setdefault(c, []).append(v)
+    return {c: round(sum(v) / 5, 1) for c, v in tot.items() if len(v) == 5}
+
+
 def disp_after(D, all_d, notice_codes=()):
     """處置結束後 1～5 個交易日的股票（出關後觀察）。
     day＝出關後第幾個交易日；after＝處置最後一天收盤到今天的漲跌%；during＝處置前一天到處置最後一天的漲跌%。"""
@@ -704,6 +716,13 @@ def main():
                 d["disp"]["after"] = disp_after(d["date"], all_d, {x["code"] for x in d["disp"].get("notice") or [] if x.get("today")})
             except Exception as e:  # noqa: BLE001
                 print("處置後清單計算失敗：", e)
+        # 處置四張表加上 5 日均量：網頁只列 1,000 張以上（資料照留，其他表格的處置／注意標籤還要用）
+        try:
+            v5 = vol5(d["date"], all_d)
+            for x in [y for k in ("disposing", "notice", "after") for y in (d["disp"] or {}).get(k) or []] + ((d["intra"] or {}).get("disp") or []):
+                x["v5"] = v5.get(x["code"])
+        except Exception as e:  # noqa: BLE001
+            print("處置股 5 日均量計算失敗：", e)
     for d in days:
         if d["fall"] and d["date"] in all_d and all_d.index(d["date"]) > 0:
             pf = {x["code"] for x in (falls(all_d[all_d.index(d["date"]) - 1]) or [])}
