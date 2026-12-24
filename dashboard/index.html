@@ -1214,6 +1214,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab u" data-p="srp">主力紅包<em id="c_srp"></em></button>
   <button class="ptab u" data-p="sflip">隔日沖大戶<em id="c_sflip"></em></button>
   <button class="ptab u" data-p="slu">強勢漲停<em id="c_slu"></em></button>
+  <button class="ptab pair" data-p="loup" data-a="loup" data-b="lodn" title="再點一下切換漲停打開／跌停打開"><span class="sa u">漲停打開<em id="c_loup"></em></span><span class="sb d">跌停打開<em id="c_lodn"></em></span></button>
   <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
 <section class="panel" data-p="snear" data-g="strong"><h2 class="up">月線附近（乖離 −3% ～ +3%）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
@@ -1253,6 +1254,16 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="legend"><b>條件</b>：當天漲停（漲幅 ≥ 9.5%）、前 20 日漲幅 ≥ 20%、20 日均量 ≥ 1,000 張、收盤 ≥ 10 元。<b>前 20 日漲幅</b>＝漲停前一天收盤 ÷ 21 個交易日前收盤 − 1，例如 100 元漲到 125 元就是 +25%。<b>量／5日均</b>＝今天成交量 ÷ 前 5 日平均量。<b>融資佔股本</b>用前一天的數字（融資每天晚上才公布，收盤前看得到的是前一天的）。盤中（12:00 前後、13:35）先用即時報價算，收盤後改用正式資料。股價未還原除權息。</p>
   <p class="legend"><b>回測怎麼做</b>（2022～2026，詳見上方「回測」）：漲停當天收盤買、隔天開盤賣，每筆期望值為正；隔天開盤就鎖漲停的，繼續抱著、一打開就賣。<b>要注意</b>：最強的漲停常常鎖死、收盤排不到，實際買得到的多半是盤中打開過的，結果會比回測差。只是觀察名單，非投資建議。</p>
   <div class="scroll" id="luT"></div></section>
+<section class="panel" data-p="loup" data-g="strong"><h2 class="up"><span class="t0">漲停打開</span><span class="seg" role="group"><button type="button" class="segb u" data-to="loup" aria-pressed="true">漲停打開</button><button type="button" class="segb d" data-to="lodn" aria-pressed="false">跌停打開</button></span></h2>
+  <p class="hint">當天鎖住漲停後被打開過、最後收盤又鎖回漲停的股票。一路鎖死沒打開的、收盤沒鎖回去的都不列。依打開次數排序，點欄位名稱可排序</p>
+  <p class="legend"><b>怎麼算</b>：用 5 分 K 統計，只列當天成交量 1,000 張以上。某根 K 收在漲停價（或開盤第一筆就是漲停）算<b>鎖住</b>；之後某根 K 的最低價低於漲停價算<b>打開</b>。連續幾根都打開只算 <b>1 次</b>，中間至少有一整根都鎖著，之後再打開才算下一次。例如 12/22 瑞昱 09:20 鎖住漲停，之後打開 3 次、共 13 根。</p>
+  <p class="legend"><b>打開 K 數</b>＝有打開的 5 分 K 共幾根，13 根大約就是在 65 分鐘裡都有打開過。<b>最低到</b>＝鎖住之後打開時出現的最低價，旁邊是和昨收相比的漲跌%。時間都是那根 5 分 K 的開始時間，13:30 是收盤最後一盤。同一根 5 分 K 裡快速打開又鎖回好幾次只能算 1 次，所以實際次數可能更多。每個交易日 14:47 更新。只是觀察紀錄，非投資建議。</p>
+  <p class="rps" id="loupS"></p><div class="scroll" id="loupT"></div></section>
+<section class="panel" data-p="lodn" data-g="strong"><h2 class="dn"><span class="t0">跌停打開</span><span class="seg" role="group"><button type="button" class="segb u" data-to="loup" aria-pressed="false">漲停打開</button><button type="button" class="segb d" data-to="lodn" aria-pressed="true">跌停打開</button></span></h2>
+  <p class="hint">當天鎖住跌停後被打開過、最後收盤又鎖回跌停的股票。一路鎖死沒打開的、收盤沒鎖回去的都不列。依打開次數排序，點欄位名稱可排序</p>
+  <p class="legend"><b>怎麼算</b>：用 5 分 K 統計，只列當天成交量 1,000 張以上。某根 K 收在跌停價（或開盤第一筆就是跌停）算<b>鎖住</b>；之後某根 K 的最高價高於跌停價算<b>打開</b>。連續幾根都打開只算 <b>1 次</b>，中間至少有一整根都鎖著，之後再打開才算下一次。例如 12/22 瑞昱 09:20 鎖住漲停，之後打開 3 次、共 13 根。</p>
+  <p class="legend"><b>打開 K 數</b>＝有打開的 5 分 K 共幾根，13 根大約就是在 65 分鐘裡都有打開過。<b>最高到</b>＝鎖住之後打開時出現的最高價，旁邊是和昨收相比的漲跌%。時間都是那根 5 分 K 的開始時間，13:30 是收盤最後一盤。同一根 5 分 K 裡快速打開又鎖回好幾次只能算 1 次，所以實際次數可能更多。每個交易日 14:47 更新。只是觀察紀錄，非投資建議。</p>
+  <p class="rps" id="lodnS"></p><div class="scroll" id="lodnT"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
   <p class="hint" id="bAsof" style="color:var(--blue);font-weight:600"></p>
@@ -1760,6 +1771,16 @@ function luT(L){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="漲停前一天收盤 ÷ 21 個交易日前收盤 − 1">前20日<br>漲幅%</th><th>成交量<br>(張)</th><th title="今天成交量 ÷ 前 5 日平均量">量／<br>5日均</th><th title="收盤價 × 發行張數">市值<br>(億)</th><th title="前一天的融資餘額 ÷ 股本">融資佔股本%<br>(前一天)</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}${r.cap!=null&&r.cap<100?'<span class="tg r" title="市值小於 100 億">小型股</span>':''}${r.mpct!=null&&r.mpct>=3?'<span class="tg r" title="融資佔股本 ≥ 3%">融資 ≥ 3%</span>':''}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.r20,1)}</b></td><td>${num(r.vol,0)}</td><td>${r.vr==null?'—':num(r.vr,2)+'×'}</td><td>${num(r.cap,1)}</td><td>${num(r.mpct,2)}</td></tr>`).join('')}</tbody></table>`;
 }
+// 漲跌停打開：鎖住後被打開、收盤又鎖回去（5 分 K 統計）
+function loT(P,dn){
+  const L=dn?'跌停':'漲停', hm=t=>t.slice(0,2)+':'+t.slice(2);
+  if(!P)return '<p class="empty">這一天還沒有資料（每個交易日 14:47 更新）。</p>';
+  if(!P.list.length)return `<p class="empty">這一天沒有鎖住${L}後被打開、收盤又鎖回去的股票。</p>`;
+  return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="連續幾根 5 分 K 都打開只算 1 次">打開<br>次數</th><th title="有打開的 5 分 K 共幾根">打開<br>K 數</th><th title="第一根收在${L}價的 5 分 K">第一次<br>鎖住</th><th title="最後一次打開之後，第一根收回${L}價的 5 分 K">最後<br>鎖回</th><th title="鎖住之後打開時出現的${dn?'最高':'最低'}價">打開時<br>${dn?'最高':'最低'}到</th><th title="打開時${dn?'最高':'最低'}價和昨收相比">當時<br>漲跌%</th><th>成交量<br>(張)</th></tr></thead><tbody>${
+  P.list.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${r.n}</b></td><td>${r.k}</td><td>${hm(r.first)}</td><td>${hm(r.back)}</td><td>${num(r.ext,2)}</td><td>${sg(r.ep)}</td><td>${num(r.vol,0)}</td></tr>`).join('')}</tbody></table>`;
+}
+function loS(P,dn){if(!P)return '';const L=dn?'跌停':'漲停';
+  return `收在${L}的有 ${P.lim} 檔，其中成交量 1,000 張以上 ${P.liq} 檔；被打開又鎖回的有 <b>${P.list.length}</b> 檔。`+(P.miss.length?`沒抓到 5 分 K、無法判斷：${P.miss.map(esc).join('、')}。`:'')}
 function strongT(rows){
   if(rows==null)return '<p class="empty">這一天的收盤報表還沒產生，或歷史資料不足 65 天。</p>';
   if(!rows.length)return '<p class="empty">這一天沒有符合條件的股票。</p>';
@@ -2088,6 +2109,7 @@ function render(D){
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
    const rpMd=`${+cur.slice(4,6)}/${+cur.slice(6)}`; $('srpD').textContent=`漲停版：${rpMd} 名單`; $('srdD').textContent=`跌停版：${rpMd} 名單`; $('srdT').innerHTML=rpT(day.rpd,1); $('srdS').innerHTML=rpS(DATA.redpack?.dn,1); $('srdH').innerHTML=rpH(DATA.redpack?.dn,1); $('srpT').innerHTML=rpT(day.rp); $('c_srp').textContent=(day.rp?.list.length||0)+(day.rpd?.list.length||0)||''; $('srpS').innerHTML=rpS(DATA.redpack); $('srpH').innerHTML=rpH(DATA.redpack);
   fpRender();
+  for(const [k,x] of [['loup','up'],['lodn','dn']]){const P=day.lko?.[x]; $(k+'T').innerHTML=loT(P,x==='dn'); $(k+'S').innerHTML=loS(P,x==='dn'); $('c_'+k).textContent=P?P.list.length:''}
   {const L=day.lu; $('luT').innerHTML=luT(L); $('c_slu').textContent=L?L.n:'';
    $('luAsof').textContent=!L?'':L.src==='live'?`盤中暫定（${L.asof||''} 即時報價）・收盤後改用正式資料`:'正式收盤資料'}
   renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderThh(); renderCb(); renderYield(); renderEtf();
@@ -2862,7 +2884,7 @@ const SIDE=[
   ['族群',[['th','族群熱度','thcard',[]],['thh','排名走勢','thhcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['處置',[['disp',['處置名單','處置名單'],'dispcard',['dact','dnot','dpost']],['idisp','處置股漲跌','intracard',['idisp']]]],
-  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['slu','強勢漲停','strongcard',['slu']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
+  ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['slu','強勢漲停','strongcard',['slu']],['lo',['漲跌停打開','漲跌停打開'],'strongcard',['loup','lodn']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
   ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5','srp']],['flip','隔日沖大戶','strongcard',['sflip']]]],
   ['可轉債 CB',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','突然大漲','cbcard',['cbjump']]]],
   ['工具',[['kelly','凱利公式','kellycard',[]]]]];
