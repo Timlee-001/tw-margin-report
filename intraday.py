@@ -56,9 +56,10 @@ TOP = 20          # 權證熱度
 VOL_TOP = 30      # 均量比
 WARR_MAX = 6000   # 權證熱度只抓前一日成交金額前幾檔
 WARR_SECS = 300   # 權證報價最多花幾秒
-WORKERS = 4       # 報價最多同時抓幾批
-REQ_TIMEOUT = 12  # 一批最多等幾秒
-QUOTE_SECS = 150  # 全部報價最多花幾秒
+WORKERS = 2       # 報價最多同時抓幾批（盤中同時抓太多，網站會慢到全部逾時）
+REQ_TIMEOUT = 30  # 一批最多等幾秒（盤中回應常超過 12 秒，不要調短）
+QUOTE_SECS = 420  # 全部報價最多花幾秒（sched.py 等 9 分鐘，要留時間給安裝與存檔）
+ROUNDS = 8        # 沒抓到的最多補抓幾輪
 VOL_ENTER = 5     # 新衝進均量比（5日）前幾名才通知
 VOL_JUMP = 10     # 均量比（5日）名次一次往前幾名以上才提醒
 # 開盤後分鐘數 → 通常已完成全天量的比例（概略值，會自動校正）
@@ -91,7 +92,8 @@ def quotes(sess, chans, deadline=None):
     """chans: [(代號, 'tse'|'otc')]；回傳 ({代號: dict(z, y, v)}, 資料日期)。
     每批 100 檔，最多 WORKERS 批同時抓；一批超過 REQ_TIMEOUT 秒沒回應就先跳過，全部抓完一輪再補抓。
     deadline（time.time() 秒）：時間到就停止，只回傳已取得的部分。
-    （2026/12/23 早盤報價網站回應慢，舊版一批一批等，整整花了 17 分鐘）"""
+    （2026/12/23 早盤網站回應慢，一批一批等花了 17 分鐘；12/24 改 4 批同時、每批只等 12 秒，
+    盤中幾乎全部逾時、5 次失敗 4 次，所以改成 2 批同時、每批等 30 秒）"""
     out, dates = {}, {}
     deadline = deadline or time.time() + QUOTE_SECS
     todo = [chans[i:i + 100] for i in range(0, len(chans), 100)]
@@ -108,21 +110,23 @@ def quotes(sess, chans, deadline=None):
             raise ValueError("沒有資料")
         return j
 
-    for rnd in range(4):
+    for rnd in range(ROUNDS):
         if not todo or time.time() > deadline:
             break
-        t0, fail = time.time(), []
+        t0, fail, why = time.time(), [], {}
         with ThreadPoolExecutor(WORKERS) as pool:
             fs = {pool.submit(one, k, ch): ch for k, ch in enumerate(todo)}
             for f in as_completed(fs):
                 try:
                     _parse(f.result(), out, dates)
-                except Exception:  # noqa: BLE001
+                except Exception as e:  # noqa: BLE001
                     fail.append(fs[f])
-        print(f"報價第 {rnd + 1} 輪：{len(todo)} 批、失敗 {len(fail)} 批、{time.time() - t0:.0f} 秒", flush=True)
+                    why[type(e).__name__] = why.get(type(e).__name__, 0) + 1
+        print(f"報價第 {rnd + 1} 輪：{len(todo)} 批、失敗 {len(fail)} 批、{time.time() - t0:.0f} 秒"
+              + (f"（{why}）" if why else ""), flush=True)
         todo = fail
         if todo:
-            time.sleep(2)
+            time.sleep(min(2 * (rnd + 1), 10))
     if todo:
         print(f"報價時間到，還缺 {len(todo)} 批（約 {sum(map(len, todo))} 檔）", flush=True)
     return out, (max(dates, key=dates.get) if dates else None)
@@ -360,7 +364,7 @@ def disp_track(sess, D, ad, q):
     rows = [x for x in P.get("disposing") or [] if x.get("start") and x.get("end") and x["start"] <= D <= x["end"]]
     miss = [(x["code"], "otc" if x.get("mkt") == "櫃" else "tse") for x in rows if x["code"] not in q]
     if miss:
-        q2, _ = quotes(sess, miss)
+        q2, _ = quotes(sess, miss, time.time() + 40)
         q = {**q, **q2}
     out = []
     for x in rows:
@@ -418,13 +422,17 @@ def main():
                 break
             except Exception:  # noqa: BLE001
                 time.sleep(2)
-        # 均量比範圍內的約 500 檔先抓，時間不夠時至少榜單是完整的
-        order = sorted(uni) + sorted(c for c in names if c not in uni)
-        chans = [(c, "otc" if names[c]["mkt"] == "櫃" else "tse") for c in order]
-        q, qd = quotes(sess, chans)
+        # 均量比範圍內的約 500 檔先抓、補齊，再用剩下的時間抓其他股票
+        def ch(cs):
+            return [(c, "otc" if names[c]["mkt"] == "櫃" else "tse") for c in sorted(cs)]
+        end = time.time() + QUOTE_SECS
+        q, qd = quotes(sess, ch(uni), end)
+        tq = now if test else dt.datetime.now(TZ)   # 報價時間：以均量比範圍抓完的時間為準（預估全日量要用）
+        q2, qd2 = quotes(sess, ch(c for c in names if c not in uni), end)
+        q = {**q2, **q}
+        qd = qd or qd2
         got = sum(1 for c in uni if c in q)
         print(f"均量比範圍 {len(uni)} 檔，取得 {got} 檔", flush=True)
-        tq = now if test else dt.datetime.now(TZ)   # 報價時間：以抓完報價的時間為準
         if not test and (qd != D or len(q) < 300 or got < len(uni) * 0.8):
             raise RuntimeError(f"報價日期 {qd}，只取得 {len(q)} 檔（均量比範圍 {got}/{len(uni)}）")
         D2 = qd if test else D
