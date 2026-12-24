@@ -690,7 +690,7 @@ details.info[open] summary{background:var(--accent-ink);color:var(--accent);bord
 details.info::details-content{flex:0 0 100%}
 details.info .ibox{flex:0 0 100%;min-width:min(60vw,100%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
 details.info .ibox p{margin:4px 0}
-.rph{margin:22px 0 4px;font-size:17px;font-weight:700;color:var(--ink)}#srpD{margin-top:14px}.rps{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:var(--ink)}
+.rph{margin:22px 0 4px;font-size:17px;font-weight:700;color:var(--ink)}#srpD{margin-top:14px}.rpdn{margin-top:34px;border-top:1px solid #9FB0AA;padding-top:2px}.rps{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:var(--ink)}
 .ptab.pair .sb{display:none}.ptab.pair.flip .sa{display:none}.ptab.pair.flip .sb{display:inline}
 .ptab .sw{font-style:normal;margin-left:6px;font-size:13px;color:var(--mute);opacity:.55}
 .ptab.pair[aria-selected=true] .sw{opacity:1;color:var(--accent-ink,#8a6400);background:var(--hi);border-radius:6px;padding:1px 5px}
@@ -1225,13 +1225,16 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <section class="panel" data-p="smf5" data-g="strong"><h2 class="up"><span class="t0">主力買超（近五日）</span><span class="seg" role="group"><button type="button" class="segb" data-to="smf1" aria-pressed="false">近一日</button><button type="button" class="segb" data-to="smf5" aria-pressed="true">近五日</button><button type="button" class="segb" data-to="srp" aria-pressed="false">主力紅包</button></span></h2>
   <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
 <section class="panel" data-p="srp" data-g="strong"><h2 class="up"><span class="t0">主力紅包</span><span class="seg" role="group"><button type="button" class="segb" data-to="smf1" aria-pressed="false">近一日</button><button type="button" class="segb" data-to="smf5" aria-pressed="false">近五日</button><button type="button" class="segb" data-to="srp" aria-pressed="true">主力紅包</button></span></h2>
-  <p class="hint">最後一盤（13:30）才被拉到漲停，而且當天投信買超占成交量 5% 以上的股票</p>
-  <p class="legend">這裡看的是<b>投信</b>，和前兩張表的券商分點不同。<b>條件</b>：13:25 收盤集合競價前還沒漲停、13:30 收在漲停，且投信買超 ÷ 當天成交量 ≥ 5%。投信買賣超是<b>全天合計</b>，不能證明就是最後一盤買的。範圍是每天有存 5 分 K 的約 450 檔熱門股，冷門股不在內。每個交易日 21:35 更新。</p>
+  <p class="hint">漲停版：最後一盤（13:30）才被拉到漲停，而且當天投信買超占成交量 5% 以上。跌停版條件相反：最後一盤才被打到跌停，而且投信賣超占成交量 5% 以上</p>
+  <p class="legend">這裡看的是<b>投信</b>，和前兩張表的券商分點不同。<b>條件</b>：13:25 收盤集合競價前還沒漲停、13:30 收在漲停，且投信買超 ÷ 當天成交量 ≥ 5%；<b>跌停版</b>把漲停換成跌停、買超換成賣超。投信買賣超是<b>全天合計</b>，不能證明就是最後一盤買（賣）的。範圍是每天有存 5 分 K 的約 450 檔熱門股，冷門股不在內。每個交易日 21:35 更新。</p>
   <h3 class="rph" id="srpD"></h3><div class="scroll" id="srpT"></div>
-  <h3 class="rph">過去紀錄與隔天走勢</h3>
+  <h3 class="rph">漲停版：過去紀錄與隔天走勢</h3>
   <p class="rps" id="srpS"></p>
-  <p class="legend"><b>早盤差距</b>＝隔天 09:00～10:30 的最高價與最低價，先發生的減去後發生的，除以先發生的價格。<b>正數是先高後低</b>（例如先到 113 元、再跌到 106 元＝+6.2%），<b>負數是先低後高</b>。這是事後看到的最高和最低點，實際做不到完整幅度。時間是那根 5 分 K 的開始時間。隔天開盤、收盤都和漲停價相比（遇除權息用參考價）。只是觀察紀錄，非投資建議。</p>
-  <div class="scroll" id="srpH"></div></section>
+  <p class="legend"><b>早盤漲跌</b>＝隔天 09:00～10:30 的最高價與最低價，從先發生的那個走到後發生的那個，漲跌幾 %。<b>負數是先高後低</b>（例如先到 113 元、再跌到 106 元＝−6.2%），<b>正數是先低後高</b>。這是事後看到的最高和最低點，實際做不到完整幅度。時間是那根 5 分 K 的開始時間。隔天開盤、收盤都和前一天的漲停（跌停）價相比（遇除權息用參考價）。只是觀察紀錄，非投資建議。</p>
+  <div class="scroll" id="srpH"></div>
+  <div class="rpdn"><h3 class="rph" id="srdD"></h3><div class="scroll" id="srdT"></div>
+  <h3 class="rph">跌停版：過去紀錄與隔天走勢</h3>
+  <p class="rps" id="srdS"></p><div class="scroll" id="srdH"></div></div></section>
 <section class="panel" data-p="slu" data-g="strong"><h2 class="up">強勢漲停：前 20 日漲 ≥ 20% 又收漲停</h2>
   <p class="hint">已經漲一段的強勢股，今天又漲停・依前 20 日漲幅排序（越強越前面）・點欄位名稱可排序</p>
   <p class="hint" id="luAsof" style="color:var(--blue);font-weight:600"></p>
@@ -1625,20 +1628,21 @@ function mfT(rows){
   rows.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.net,0)}</b></td><td><b>${num(r.ratio,1)}</b></td><td>${num(r.buy,0)}</td><td>${num(r.sell,0)}</td><td>${num(r.vol10,0)}</td><td>${bias(r.b20)}</td><td>${sg(r.mbal,1)}</td><td class="l">${r.grp?`<span class="tg r">${esc(r.grp)}</span>`:''}</td></tr>`).join('')}</tbody></table>`;
 }
 // 主力紅包：當天名單、過去紀錄
-function rpT(p){
+function rpT(p,dn){
+  const L=dn?'跌停':'漲停', BS=dn?'賣超':'買超';
   if(!p)return '<p class="empty">這一天的資料還沒算好（每個交易日 21:35 更新）。</p>';
-  if(!p.list.length)return `<p class="empty">這一天沒有符合的股票。${p.lim?`最後一盤才收漲停的有 ${p.lim} 檔，但投信買超都不到成交量的 5%。`:'沒有股票是最後一盤才收漲停。'}</p>`;
-  return `<table><thead><tr><th class="l">股票</th><th title="收盤集合競價前最後成交價">13:25<br>價格</th><th>漲停<br>收盤價</th><th title="漲停收盤價 ÷ 13:25 價格 − 1">最後一盤<br>拉高%</th><th>投信買超<br>(張)</th><th title="投信買超 ÷ 當天成交量">投信占<br>成交量%</th><th title="不含當天">前5日投信<br>買賣超(張)</th></tr></thead><tbody>${
-  p.list.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.p25,2)}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pull)}</b></td><td>${sg(r.net,0)}</td><td><b>${num(r.sh,1)}</b></td><td>${sg(r.pre5,0)}</td></tr>`).join('')}</tbody></table>`;
+  if(!p.list.length)return `<p class="empty">這一天沒有符合的股票。${p.lim?`最後一盤才收${L}的有 ${p.lim} 檔，但投信${BS}都不到成交量的 5%。`:`沒有股票是最後一盤才收${L}。`}</p>`;
+  return `<table><thead><tr><th class="l">股票</th><th title="收盤集合競價前最後成交價">13:25<br>價格</th><th>${L}<br>收盤價</th><th title="${L}收盤價 ÷ 13:25 價格 − 1">最後一盤<br>${dn?'壓低':'拉高'}%</th><th>投信${BS}<br>(張)</th><th title="投信${BS} ÷ 當天成交量">投信占<br>成交量%</th><th title="不含當天">前5日投信<br>買賣超(張)</th></tr></thead><tbody>${
+  p.list.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.p25,2)}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pull)}</b></td><td>${sg(r.net,0)}</td><td><b>${num(Math.abs(r.sh),1)}</b></td><td>${sg(r.pre5,0)}</td></tr>`).join('')}</tbody></table>`;
 }
-const rpHm=t=>t?t.slice(0,2)+':'+t.slice(2):'', rpPct=v=>v==null?'—':(v>0?'+':'')+num(v,1);
-function rpS(J){const s=J?.sum; if(!s?.n)return '還沒有紀錄。';
-  return `累積 <b>${s.n}</b> 筆，來自 ${s.days} 個交易日（${fmt(J.since).md} 起）。隔天收盤平均 <b>${sg(s.close,1,'%')}</b>，其中 ${s.down} 筆下跌`+(s.nam?`；早盤有 ${s.hf} 筆先高後低，差距平均 <b>${rpPct(s.diff)}%</b>`:'')+`。${s.n<30?'筆數還少，只供觀察。':''}`}
-function rpH(J){
+const rpHm=t=>t?t.slice(0,2)+':'+t.slice(2):'';
+function rpS(J,dn){const s=J?.sum; if(!s?.n)return '還沒有紀錄。';
+  return `累積 <b>${s.n}</b> 筆，來自 ${s.days} 個交易日（${fmt(J.since).md} 起）。隔天收盤平均 <b>${sg(s.close,1,'%')}</b>，其中 ${dn?s.up:s.down} 筆${dn?'上漲':'下跌'}`+(s.nam?`；早盤有 ${dn?s.nam-s.hf:s.hf} 筆${dn?'先低後高':'先高後低'}，漲跌平均 <b>${sg(s.mv,1,'%')}</b>`:'')+`。${s.n<30?'筆數還少，只供觀察。':''}`}
+function rpH(J,dn){
   if(!J?.hist?.length)return '<p class="empty">還沒有紀錄。</p>';
-  return `<table><thead><tr><th class="l">漲停日</th><th class="l">股票</th><th>最後一盤<br>拉高%</th><th title="投信買超 ÷ 當天成交量">投信占<br>成交量%</th><th>隔天<br>開盤%</th><th class="l" title="隔天 09:00～10:30">早盤先發生</th><th class="l" title="隔天 09:00～10:30">後發生</th><th title="先發生 − 後發生；正數＝先高後低">早盤<br>差距%</th><th>隔天<br>收盤%</th></tr></thead><tbody>${
-  J.hist.map(r=>{const x=r.nx, w=x&&x.diff!=null, hi=w?`高 ${num(x.hi,2)}（${rpHm(x.th)}）`:'', lo=w?`低 ${num(x.lo,2)}（${rpHm(x.tl)}）`:'';
-   return `<tr class="${hlc(r.code)}"><td class="l">${r.d.slice(4,6)}/${r.d.slice(6)}</td><td class="l">${nameBtn(r)}</td><td>${sg(r.pull)}</td><td>${num(r.sh,1)}</td>`+(x?`<td>${sg(x.open,1)}</td><td class="l">${w?(x.hf?hi:lo):'<span class="mu">沒有 5 分 K</span>'}</td><td class="l">${w?(x.hf?lo:hi):''}</td><td><b>${rpPct(x.diff)}</b></td><td><b>${sg(x.close,1)}</b></td>`:'<td class="mu">等隔天</td><td class="l"></td><td class="l"></td><td class="mu">—</td><td class="mu">—</td>')+'</tr>'}).join('')}</tbody></table>`;
+  return `<table><thead><tr><th class="l">${dn?'跌停':'漲停'}日</th><th class="l">股票</th><th>最後一盤<br>${dn?'壓低':'拉高'}%</th><th title="投信${dn?'賣超':'買超'} ÷ 當天成交量">投信占<br>成交量%</th><th>隔天<br>開盤%</th><th class="l" title="隔天 09:00～10:30">早盤先發生</th><th class="l" title="隔天 09:00～10:30">後發生</th><th title="隔天 09:00～10:30，從先發生的價格走到後發生的價格；負數＝先高後低">早盤<br>漲跌%</th><th>隔天<br>收盤%</th></tr></thead><tbody>${
+  J.hist.map(r=>{const x=r.nx, w=x&&x.mv!=null, hi=w?`高 ${num(x.hi,2)}（${rpHm(x.th)}）`:'', lo=w?`低 ${num(x.lo,2)}（${rpHm(x.tl)}）`:'';
+   return `<tr class="${hlc(r.code)}"><td class="l">${r.d.slice(4,6)}/${r.d.slice(6)}</td><td class="l">${nameBtn(r)}</td><td>${sg(r.pull)}</td><td>${num(Math.abs(r.sh),1)}</td>`+(x?`<td>${sg(x.open,1)}</td><td class="l">${w?(x.hf?hi:lo):'<span class="mu">沒有 5 分 K</span>'}</td><td class="l">${w?(x.hf?lo:hi):''}</td><td><b>${sg(x.mv,1)}</b></td><td><b>${sg(x.close,1)}</b></td>`:'<td class="mu">等隔天</td><td class="l"></td><td class="l"></td><td class="mu">—</td><td class="mu">—</td>')+'</tr>'}).join('')}</tbody></table>`;
 }
 let ivN=5, ivSide='up', iwK='call';
 function ivT(I,side){
@@ -1909,7 +1913,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
-   $('srpD').textContent=`${+cur.slice(4,6)}/${+cur.slice(6)} 名單`; $('srpT').innerHTML=rpT(day.rp); $('c_srp').textContent=day.rp?.list.length||''; $('srpS').innerHTML=rpS(DATA.redpack); $('srpH').innerHTML=rpH(DATA.redpack);
+   const rpMd=`${+cur.slice(4,6)}/${+cur.slice(6)}`; $('srpD').textContent=`漲停版：${rpMd} 名單`; $('srdD').textContent=`跌停版：${rpMd} 名單`; $('srdT').innerHTML=rpT(day.rpd,1); $('srdS').innerHTML=rpS(DATA.redpack?.dn,1); $('srdH').innerHTML=rpH(DATA.redpack?.dn,1); $('srpT').innerHTML=rpT(day.rp); $('c_srp').textContent=(day.rp?.list.length||0)+(day.rpd?.list.length||0)||''; $('srpS').innerHTML=rpS(DATA.redpack); $('srpH').innerHTML=rpH(DATA.redpack);
   {const L=day.lu; $('luT').innerHTML=luT(L); $('c_slu').textContent=L?L.n:'';
    $('luAsof').textContent=!L?'':L.src==='live'?`盤中暫定（${L.asof||''} 即時報價）・收盤後改用正式資料`:'正式收盤資料'}
   renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderThh(); renderCb(); renderYield(); renderEtf();

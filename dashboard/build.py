@@ -815,10 +815,12 @@ def main():
     rp = None
     try:   # 主力紅包（籌碼 → 主力買超 → 主力紅包）
         _rj = redpack.load()
-        rp = redpack.pack(_rj)
-        for d in days:
-            d["rp"] = redpack.day(_rj, d["date"])
-        codes |= {e["code"] for e in (rp or {}).get("hist", [])}
+        if _rj:
+            rp = redpack.pack(_rj, _rj["since"], _rj.get("made"))
+            rp["dn"] = redpack.pack(_rj.get("dn"), _rj["since"], _rj.get("made"))   # 跌停版
+            for d in days:
+                d["rp"], d["rpd"] = redpack.day(_rj, d["date"]), redpack.day(_rj.get("dn"), d["date"])
+            codes |= {e["code"] for g in (rp, rp["dn"] or {}) for e in g.get("hist", [])}
     except Exception as e:  # noqa: BLE001
         print("主力紅包計算失敗：", e)
     kd = kline(codes | watch, all_d, intra)

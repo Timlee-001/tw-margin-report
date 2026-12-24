@@ -3,12 +3,13 @@
 條件（使用者 2026/12/24 定案）
   1. 13:25 還沒漲停，13:30 最後一盤才收漲停
   2. 當天投信買超 ÷ 當天成交量 ≥ 5%（投信買賣超是全天合計，不能證明是最後一盤買的）
-隔天紀錄：開盤、收盤漲跌%，以及 09:00～10:30 最高價、最低價之中「先發生的 − 後發生的」差距%
-  （以先發生的價格為底；正數＝先高後低，負數＝先低後高）
+跌停版（2026/12/24 加入）：條件完全相反——13:25 還沒跌停、13:30 最後一盤才收跌停，且投信賣超 ÷ 成交量 ≥ 5%
+隔天紀錄：開盤、收盤漲跌%，以及 09:00～10:30 最高價、最低價之中，從先發生的那個走到後發生的漲跌%（mv）
+  （負數＝先高後低，正數＝先低後高）
 
 資料：data/k5/（5 分 K，約 450 檔熱門股）、data/margin/（正式收盤）、投信買賣超（證交所 T86、櫃買中心三大法人）
 輸出：data/trust/YYYYMMDD.json  {"代號": 投信買賣超張數}（只存不是 0 的，留 120 天）
-      data/redpack.json          {"since","made","days":{日期:{"cov","lim"}},"ev":[…]}
+      data/redpack.json          {"since","made","days":{日期:{"cov","lim"}},"ev":[…],"dn":{"days","ev"}}（dn＝跌停版）
       reports/redpack/last_run.txt  第 1 行時間、第 2 行狀態（OK／NOT_READY／ERROR）
 每次執行都會補做還沒處理的日子，並補上隔天結果。用法：python redpack.py
 """
@@ -47,6 +48,11 @@ def tick(c):                      # 價格單位都用「分」，避免小數�
 def limit_up(ref):
     x = round(ref * 100) * 11 // 10
     return (x - x % tick(x)) / 100
+
+
+def limit_down(ref):
+    x = -(-round(ref * 100) * 9 // 10)
+    return -(-x // tick(x)) * tick(x) / 100
 
 
 # ---------- 讀檔 ----------
@@ -126,8 +132,9 @@ def trust(D):
 
 
 # ---------- 計算 ----------
-def scan(D):
-    """D 當天符合的股票；資料不齊回傳 None"""
+def scan(D, down=False):
+    """D 當天符合的股票（down＝跌停版）；資料不齊回傳 None"""
+    limit, sgn = (limit_down, -1) if down else (limit_up, 1)
     K = k5(D)
     if K is None:
         return None
@@ -139,22 +146,22 @@ def scan(D):
     q, ev, lim = daily(D), [], 0
     for c, s in K.items():
         r = q.get(c)
-        if not r or abs(r["c"] - limit_up(r["ref"])) > .001:
+        if not r or abs(r["c"] - limit(r["ref"])) > .001:
             continue
         y = [b for b in bars(s) if b[0] < "1330"]
         if not y or y[-1][0] < "1300":
             continue
         p = round(y[-1][4], 2)
-        if p >= r["c"] - .001 or p < r["c"] * .8:     # 13:25 已經漲停，或價格明顯對不上
+        if (r["c"] - p) * sgn <= .001 or not .8 < p / r["c"] < 1.25:     # 13:25 已經漲（跌）停，或價格明顯對不上
             continue
         lim += 1
         net = T.get(c, 0)
         sh = net / r["vol"] * 100 if r["vol"] else 0
-        if sh < MIN_SHARE:
+        if sh * sgn < MIN_SHARE:
             continue
         ev.append(dict(d=D, code=c, name=r["name"], mkt=r["mkt"], p25=p, close=r["c"], pull=round((r["c"] / p - 1) * 100, 2),
                        vol=round(r["vol"]), net=round(net), sh=round(sh, 1), pre5=round(sum(x.get(c, 0) for x in past)), nx=None))
-    return dict(cov=len(K), lim=lim), sorted(ev, key=lambda x: -x["sh"])
+    return dict(cov=len(K), lim=lim), sorted(ev, key=lambda x: -abs(x["sh"]))
 
 
 def follow(e):
@@ -182,33 +189,36 @@ def follow(e):
             o = r["o"] if a == 0 else y[a][1]
             first_hi = a < z if a != z else o >= hi or (o > lo and y[a][4] < o)
             out.update(hi=round(hi, 2), lo=round(lo, 2), th=y[a][0], tl=y[z][0], hf=first_hi,
-                       diff=round((1 - lo / hi) * 100 if first_hi else (1 - hi / lo) * 100, 2))
+                       mv=round((lo / hi - 1) * 100 if first_hi else (hi / lo - 1) * 100, 2))
     return out
 
 
 def main():
     now = dt.datetime.now(TZ)
     J = json.loads(OUT.read_text("utf-8")) if OUT.exists() else dict(since=SINCE, days={}, ev=[])
+    J.setdefault("dn", dict(days={}, ev=[]))
     wait, new = [], 0
     try:
-        for D in [d for d in DATES if d >= SINCE and d not in J["days"]]:
-            got = scan(D)
-            if got is None:
-                wait.append(D)
-                continue
-            J["days"][D], ev = got
-            J["ev"] = [e for e in J["ev"] if e["d"] != D] + ev
-            new += len(ev)
-        for e in J["ev"]:
-            if e["nx"] is None:
-                e["nx"] = follow(e)
-        J["ev"].sort(key=lambda e: (e["d"], e["sh"]), reverse=True)
+        for G, down in ((J, False), (J["dn"], True)):
+            for D in [d for d in DATES if d >= SINCE and d not in G["days"]]:
+                got = scan(D, down)
+                if got is None:
+                    if D not in wait:
+                        wait.append(D)
+                    continue
+                G["days"][D], ev = got
+                G["ev"] = [e for e in G["ev"] if e["d"] != D] + ev
+                new += len(ev)
+            for e in G["ev"]:
+                if e["nx"] is None or "diff" in e["nx"]:     # diff 是舊的正負號（跌為正），重算
+                    e["nx"] = follow(e) or e["nx"]
+            G["ev"].sort(key=lambda e: (e["d"], abs(e["sh"])), reverse=True)
         J["made"] = now.strftime("%Y-%m-%d %H:%M")
         OUT.write_text(json.dumps(J, ensure_ascii=False, indent=0), "utf-8")
         for p in sorted(TR.glob("2*.json"))[:-KEEP_TRUST]:
             p.unlink()
         last = max(J["days"], default="—")
-        msg = f"{'NOT_READY' if DATES and DATES[-1] in wait else 'OK'} 處理到 {last}、新增 {new} 筆、累積 {len(J['ev'])} 筆" + (f"；等資料：{'、'.join(wait[-5:])}" if wait else "")
+        msg = f"{'NOT_READY' if DATES and DATES[-1] in wait else 'OK'} 處理到 {last}、新增 {new} 筆、累積 漲停版 {len(J['ev'])}、跌停版 {len(J['dn']['ev'])} 筆" + (f"；等資料：{'、'.join(wait[-5:])}" if wait else "")
     except Exception:  # noqa: BLE001
         traceback.print_exc()
         msg = "ERROR " + traceback.format_exc().strip().splitlines()[-1][:200]

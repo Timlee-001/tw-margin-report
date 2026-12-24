@@ -1,4 +1,6 @@
-"""主力紅包（籌碼 → 主力買超 → 主力紅包）：整理 data/redpack.json（由根目錄 redpack.py 每晚更新）給頁面用"""
+"""主力紅包（籌碼 → 主力買超 → 主力紅包）：整理 data/redpack.json（由根目錄 redpack.py 每晚更新）給頁面用
+
+J 是漲停版，J["dn"] 是條件相反的跌停版，兩者格式相同。"""
 import json
 import pathlib
 
@@ -17,13 +19,13 @@ def day(J, D):
     return dict(J["days"][D], list=[{k: v for k, v in e.items() if k != "nx"} for e in J["ev"] if e["d"] == D])
 
 
-def pack(J):
+def pack(J, since, made):
     if not J:
         return None
     done = [e for e in J["ev"] if (e.get("nx") or {}).get("close") is not None]
-    am = [e["nx"] for e in done if e["nx"].get("diff") is not None]
+    am = [e["nx"] for e in done if e["nx"].get("mv") is not None]
     avg = lambda v: round(sum(v) / len(v), 2) if v else None  # noqa: E731
     s = dict(n=len(done), days=len({e["d"] for e in done}), open=avg([e["nx"]["open"] for e in done]),
-             close=avg([e["nx"]["close"] for e in done]), down=sum(e["nx"]["close"] < 0 for e in done),
-             nam=len(am), hf=sum(bool(x["hf"]) for x in am), diff=avg([x["diff"] for x in am]))
-    return dict(since=J["since"], made=J.get("made"), sum=s, hist=J["ev"][:SHOW])
+             close=avg([e["nx"]["close"] for e in done]), down=sum(e["nx"]["close"] < 0 for e in done), up=sum(e["nx"]["close"] > 0 for e in done),
+             nam=len(am), hf=sum(bool(x["hf"]) for x in am), mv=avg([x["mv"] for x in am]))
+    return dict(since=since, made=made, sum=s, hist=J["ev"][:SHOW])
