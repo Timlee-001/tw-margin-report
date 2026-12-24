@@ -2,7 +2,7 @@ name: 隔日沖大戶
 
 # 每日更新在「主力買賣超蒐集」（mainforce.yml，19:05）裡一起跑；這個流程用來：
 #   1. 每月 2 日 03:17 重算分點名單（約 70～90 分鐘）
-#   2. 第一次補資料、手動補抓：改 flip_trigger/run.txt（寫 RANK=1 會改成重算名單）
+#   2. 第一次補資料、手動補抓：改 flip_trigger/run.txt（寫 RANK=1 會改成重算名單，再加 TEST=1 只試算、不動名單）
 on:
   push:
     branches: [main]
@@ -29,7 +29,7 @@ jobs:
       - run: pip install -q requests
       - name: 執行
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || grep -q "RANK=1" flip_trigger/run.txt 2>/dev/null; then python flip.py --rank; else python flip.py --any; fi
+          if [ "${{ github.event_name }}" = "schedule" ] || grep -q "RANK=1" flip_trigger/run.txt 2>/dev/null; then python flip.py --rank $(if [ "${{ github.event_name }}" != "schedule" ] && grep -q "TEST=1" flip_trigger/run.txt; then echo --test; fi); else python flip.py --any; fi
       - name: 存回 repository
         if: always()
         run: |

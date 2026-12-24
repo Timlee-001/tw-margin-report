@@ -12,6 +12,7 @@
   python flip.py          每日更新（只在網站資料已是今天時執行；漏掉的日子會自動補）
   python flip.py --any    不檢查日期（補資料、測試用）
   python flip.py --rank   重算分點名單（每月一次，約 70～90 分鐘）
+  python flip.py --rank --test   只用最近 15 個交易日試算，寫到 reports/flip/rank_test.json，不動名單
 輸出
   data/flip.json          {"made","days":[買進日…],"ev":[{d,code,br,amt,f:{日期:[買張,賣張]}}…]}  留最近 7 個交易日
   data/flip_brokers.json  分點名單與過去倒貨率
@@ -177,8 +178,8 @@ def limitups(D):
     return out
 
 
-def rank():
-    ds = dates()[-WIN:]
+def rank(test=False):
+    ds = [d for d in dates() if d <= json.loads(OUT.read_text("utf-8"))["upto"]][-(15 if test else WIN):]   # 只算分點資料已公布的日子
     LU = {d: limitups(d) for d in ds}
     LU = {d: s for d, s in LU.items() if len(s) < BROAD}
     # 1) 從漲停股反查買超分點，找出候選（總公司、外資不列入：客戶太多，看不出是誰）
@@ -236,6 +237,9 @@ def rank():
         b.update(n=u[0], d1=pc(u[1], u[0]), d3=pc(u[2], u[0]), on=o[0], o1=pc(o[1], o[0]))
         res.append(b)
         print(b, flush=True)
+    if test:
+        (REP / "rank_test.json").write_text(json.dumps({"days": ds, "miss": miss, "res": res}, ensure_ascii=False), "utf-8")
+        return status(f"OK 試算 {len(res)} 個分點、{miss} 個抓不到", "rank_run.txt")
     new = sorted([b for b in res if b["n"] >= R_N and b["d1"] >= R_D1 and b["d3"] >= R_D3], key=lambda b: -b["d1"])
     if len(new) < 8 or miss > 5:
         raise RuntimeError(f"只有 {len(new)} 個分點符合、{miss} 個抓不到，保留舊名單")
@@ -248,7 +252,7 @@ def rank():
 if __name__ == "__main__":
     R = "--rank" in sys.argv
     try:
-        rank() if R else daily("--any" in sys.argv)
+        rank("--test" in sys.argv) if R else daily("--any" in sys.argv)
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         status(f"ERROR {str(e)[:120]}", "rank_run.txt" if R else "last_run.txt")
