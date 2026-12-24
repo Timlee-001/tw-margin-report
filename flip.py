@@ -1,4 +1,4 @@
-"""隔日沖大戶：17 個隔日沖分點每天大買哪些股票，以及之後賣掉多少（籌碼 → 隔日沖大戶）
+"""隔日沖大戶：隔日沖分點（名單在 data/flip_brokers.json）每天大買哪些股票，以及之後賣掉多少（籌碼 → 隔日沖大戶）
 
 資料來源：富邦證券網站公開頁面（MoneyDJ 系統）
   券商進出排行 /z/zg/zgb/zgb0.djhtm?a=券商&b=分點&c=B&e=日期&f=日期   單一分點當天買超、賣超各前 50 名（金額，仟元）
@@ -14,7 +14,7 @@
   python flip.py --rank   重算分點名單（每月一次，約 70～90 分鐘）
   python flip.py --rank --test   只用最近 15 個交易日試算，寫到 reports/flip/rank_test.json，不動名單
 輸出
-  data/flip.json          {"made","days":[買進日…],"ev":[{d,code,br,amt,f:{日期:[買張,賣張]}}…]}  留最近 7 個交易日
+  data/flip.json          {"made","days":[買進日…],"done":{買進日:[抓過的分點]},"ev":[{d,code,br,amt,f:{日期:[買張,賣張]}}…]}  留最近 7 個交易日
   data/flip_brokers.json  分點名單與過去倒貨率
   reports/flip/last_run.txt、reports/flip/rank_run.txt   第 1 行時間、第 2 行狀態（OK／SKIP／STALE／ERROR）
 """
@@ -116,32 +116,35 @@ def daily(force):
     T = m.group(1)
     if T != today and not force:
         return status(f"STALE 網站資料日期 {T}，不是今天 {today}（休市或尚未更新）")
-    if J.get("upto") == T and T in J["days"] and not force:
+    names = {b["name"] for b in B}
+    done = J.setdefault("done", {})          # {買進日: [已經抓過的分點]}；名單新增分點或某天沒抓到時，會自動補抓
+    if J.get("upto") == T and names <= set(done.get(T, [])) and not force:
         return status(f"SKIP {T} 已經抓過")
     ds = sorted({d for d in dates() if d <= T} | {T})[-KEEP:]
-    J["days"] = [d for d in J["days"] if d in ds]
-    J["ev"] = [e for e in J["ev"] if e["d"] in J["days"]]
+    J["ev"] = [e for e in J["ev"] if e["d"] in ds]
+    J["done"] = done = {d: v for d, v in done.items() if d in ds}
     byname = {b["name"]: b for b in B}
-    fresh = [d for d in ds if d not in J["days"]]
-    for D in fresh:
-        got, bad = [], 0
+    for D in ds:
+        got, bad, ok = [], 0, []
         for b in B:
+            if b["name"] in done.get(D, []):
+                continue
             o = branch_day(b, D)
             if o is None:
                 bad += 1
                 continue
+            ok.append(b["name"])
             got += [dict(d=D, code=c, br=b["name"], amt=n, f={}) for c, n in big(o).items()]
-        if bad > 3 or not got:
-            if D == T:
-                raise RuntimeError(f"{D} 有 {bad} 個分點抓不到、{len(got)} 筆大買")
-            print(f"{D} 先略過（{bad} 個分點抓不到、{len(got)} 筆）", flush=True)
+        if D == T and (bad > 3 or not (got or done.get(D))):
+            raise RuntimeError(f"{D} 有 {bad} 個分點抓不到、{len(got)} 筆大買")
+        if not ok:
             continue
-        J["days"].append(D)
+        done[D] = done.get(D, []) + ok
         J["ev"] += got
-        print(f"{D} 大買 {len(got)} 筆", flush=True)
-    J["days"].sort()
+        print(f"{D} 新抓 {len(ok)} 個分點、大買 {len(got)} 筆", flush=True)
+    J["days"] = sorted(done)
     # 賣出進度：最近 TRACK 個買進日，加上這次才補進來的日子
-    need = [e for e in J["ev"] if (e["d"] in ds[-TRACK:] or e["d"] in fresh) and e["br"] in byname]
+    need = [e for e in J["ev"] if (e["d"] in ds[-TRACK:] or not e["f"]) and e["br"] in byname]
     cache, fail = {}, 0
     for e in need:
         k = (e["br"], e["code"])
