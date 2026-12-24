@@ -1241,7 +1241,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 <section class="panel" data-p="sflip" data-g="strong"><h2 class="up">隔日沖大戶買進</h2>
   <nav class="wsub" id="fpsub" role="tablist" aria-label="買進日"></nav>
   <p class="legend"><b>怎麼看</b>：下方名單裡的分點，常常今天大買、隔天就賣。這裡列出他們最近三個交易日買了哪些股票，以及到所選日期為止賣掉多少。</p>
-  <p class="legend"><b>列入條件</b>：單一分點買超 ≥ 1,000 萬元、當天賣出不到買進的三成，而且買超占當天成交量 ≥ 1%。漲停股排前面，再依占成交量排序，同一檔股票的分點排在一起。</p>
+  <p class="legend"><b>列入條件</b>：單一分點買超 ≥ 1,000 萬元、當天賣出不到買進的三成，而且買超占當天成交量 ≥ 1%、波動率 ≥ 4%。<b>波動率</b>＝每天（最高價 − 最低價）÷ 前一天收盤，取最近 20 個交易日平均；中華電約 2.3%，太穩就不列。當天漲停的股票不受波動率限制。漲停股排前面，再依占成交量排序，同一檔股票的分點排在一起。</p>
   <p class="legend"><b>已賣出</b>：買進之後每天淨賣出的張數，先抵掉這一批。例如買超 100 張、隔天淨賣 80 張，就是已賣出 80%、剩 20 張。分點裡有很多客戶，不能證明是同一個人賣的。</p>
   <p class="legend"><b>過去隔天倒貨率</b>：這個分點以前大買後，隔天就淨賣出七成以上的比例。漲停股看漲停日的紀錄，其他股票看非漲停日的紀錄，兩者差很多。</p>
   <p class="legend"><b>不是放空訊號</b>：9/24～12/23 的回測中，隔日沖分點買很多的漲停股，隔天開盤到收盤平均跌 1.4%，其他漲停股也跌 1.2%，差異不明顯。資料來源：富邦證券網站「券商進出排行」公開頁面，每個交易日約 19:05 抓取、21:35 顯示。只是觀察紀錄，非投資建議。</p>
@@ -1830,7 +1830,7 @@ function fpRender(){
   $('fpS').innerHTML=(rows.length?`${fmt(D).md} 共 <b>${rows.length}</b> 筆買進，其中 ${nlu} 筆買在漲停股。`+(wait?'賣出進度要等下一個交易日的資料。':`到 ${fmt(to).md} 收盤，<b>${k}</b> 筆已賣掉七成以上。`):'')+(cur>P.upto?`<span class="mu">${fmt(cur).md} 的名單 21:35 更新。</span>`:'');
   $('fpT').innerHTML=!rows.length?'<p class="empty">這一天沒有符合條件的買進。</p>':`<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th class="l">分點</th><th>買超<br>(張)</th><th title="買超張數 ÷ 當天成交量">占成交量%</th><th title="買進之後淨賣出的張數 ÷ 買超張數">已賣出%</th><th>剩餘<br>(張)</th><th title="這個分點大買後，隔天就淨賣出七成以上的比例；漲停股看漲停日的紀錄，其他看非漲停日的紀錄">過去隔天<br>倒貨率%</th></tr></thead><tbody>${
    rows.map(e=>{const L=fpLeft(e,to), p=Math.round((1-L/e.net)*100), b=bk[e.br], q=b&&(e.lu?b.d1:b.o1), n=b&&(e.lu?b.n:b.on);
-    return `<tr class="${hlc(e.code)}"><td class="l">${nameBtn(e)}</td><td>${num(e.close,2)}</td><td>${sg(e.pct)}${e.lu?'<span class="tg r">漲停</span>':''}</td><td class="l">${esc(e.br)}</td><td><b>${num(e.net,0)}</b></td><td${nb[e.code]>1?` title="${nb[e.code]} 個分點合計 ${num(tot[e.code],1)}%"`:''}>${num(e.sh,1)}</td>`+
+    return `<tr class="${hlc(e.code)}"><td class="l">${nameBtn(e)}</td><td>${num(e.close,2)}</td><td${e.va!=null?` title="最近 20 日平均波動率 ${num(e.va,1)}%"`:''}>${sg(e.pct)}${e.lu?'<span class="tg r">漲停</span>':''}</td><td class="l">${esc(e.br)}</td><td><b>${num(e.net,0)}</b></td><td${nb[e.code]>1?` title="${nb[e.code]} 個分點合計 ${num(tot[e.code],1)}%"`:''}>${num(e.sh,1)}</td>`+
      (wait?'<td class="mu">—</td>':`<td class="fpc"><b>${p}</b><i style="--p:${p}%"></i></td>`)+`<td>${num(L,0)}</td><td${n?` title="${e.lu?'漲停日':'非漲停日'}大買 ${n} 次"`:''}>${q==null?'—':q}</td></tr>`}).join('')}</tbody></table>`;
   const B=P.bk, ch=[B.add.length?`新增 ${B.add.join('、')}`:'',B.drop.length?`移除 ${B.drop.join('、')}`:''].filter(Boolean).join('；');
   $('fpBh').textContent=`${B.list.length} 個分點名單與過去倒貨率`;
