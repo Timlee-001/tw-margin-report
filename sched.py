@@ -8,7 +8,7 @@
   RESULT TIMEOUT  （等不到結果；再執行一次並加 --no-trigger 可以繼續等同一次）
 
 檢查有沒有漏掉的更新：python3 sched.py check close|day|week
-  close＝今天 13:35 盤中收盤、布林位置；day＝close＋盤前新聞、收盤行情、00981A、權證；week＝集保週報、高殖利率
+  close＝今天 13:35 盤中收盤、布林位置；day＝close＋盤前新聞、收盤行情、00981A、權證、隔日沖大戶；week＝集保週報、高殖利率
   印出 ALLOK，或 MISSING 項目（原因）、…
 """
 import datetime as dt
@@ -73,6 +73,7 @@ def check(kind):
         look("收盤行情", "reports/afternoon/last_run.txt", today)
         look("00981A 持股", "reports/etf/last_run.txt", today)
         look("權證籌碼", "reports/warrant/last_run.txt", today)
+        look("隔日沖大戶", "reports/flip/last_run.txt", today)
     if kind == "week":
         w = (now - dt.timedelta(days=3)).strftime("%Y-%m-%d")
         look("集保週報", "reports/weekly/last_run.txt", w)

@@ -1,6 +1,7 @@
 name: 主力買賣超蒐集
 
 # 每個交易日 19:05 抓前 15 大券商分點買賣超（約 500 檔，約 15 分鐘），20:35 再補一次（若 19:05 還沒更新）。
+# 同時抓「隔日沖大戶」（flip.py，17 個分點大買的股票與賣出進度）。
 # 結果在 21:35 融資增減日報更新彙整頁時一起顯示。
 # mainforce_trigger/run.txt 有「ANY=1」時，不檢查日期（抓網站目前最新一天，測試用）。
 on:
@@ -28,6 +29,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q requests
+      - name: 隔日沖大戶（17 個分點，約 4 分鐘；今天抓過會自動略過，失敗不影響下面的主力進出）
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python flip.py
       - name: 已經抓過今天就略過
         id: chk
         run: |
@@ -40,11 +45,11 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] && grep -q "ANY=1" mainforce_trigger/run.txt 2>/dev/null; then A="--any"; fi
           python mainforce.py $A
       - name: 存回 repository
-        if: always() && steps.chk.outputs.skip != '1'
+        if: always()
         run: |
           git config user.name "margin-report-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data/mainforce reports/mainforce
+          mkdir -p reports/flip && git add -A data/mainforce reports/mainforce data/flip*.json reports/flip
           git diff --cached --quiet && exit 0
           git commit -m "主力買賣超 $(TZ=Asia/Taipei date +'%F %H:%M')"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
