@@ -141,3 +141,11 @@
 - 隔天自動補上：開盤、收盤漲跌%，以及 09:00～10:30 最高、最低價從先發生的走到後發生的漲跌%（負數＝先高後低）。
 - 跌停版（同一頁下方）：條件相反，13:25 還沒跌停、最後一盤才收跌停，且投信賣超 ÷ 成交量 ≥ 5%；存在 `data/redpack.json` 的 `dn`。
 - 存檔：`data/redpack.json`（全部紀錄）、`data/trust/`（每日投信買賣超張數，120 天）；狀態 `reports/redpack/last_run.txt`。
+
+# 漲跌停打開（彙整頁「技術線型 → 漲跌停打開」）
+
+`lockopen.py`，每天隨收盤行情（afternoon.yml，14:47）更新；`.github/workflows/lockopen.yml` 可手動補算（寫入 `lockopen_trigger/run.txt`）。
+- 只列當天鎖住漲停（跌停）後被打開過、收盤又鎖回去的股票，當天成交量 ≥ 1,000 張。
+- 用 5 分 K 統計：收在漲停價＝鎖住；之後最低價低於漲停價＝打開；連續幾根都打開算 1 次，中間至少一整根都鎖著，再打開才算下一次。
+- 5 分 K 先用 `data/k5/`，沒存到的股票另外抓 Yahoo；抓不到的記在 `miss`，之後 5 個交易日內會再補。
+- 存檔：`data/lockopen.json`（20 個交易日）；狀態 `reports/lockopen/last_run.txt`。

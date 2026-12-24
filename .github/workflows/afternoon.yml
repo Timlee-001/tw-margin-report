@@ -35,12 +35,16 @@ jobs:
         run: python bullbear.py --taiex || echo "加權指數更新失敗（不影響其他）"
       - name: 加權指數日 K、60 分 K（大盤支撐與壓力用）
         run: python taiexk.py || echo "加權指數 K 線更新失敗（不影響其他）"
+      - name: 漲跌停打開次數（技術線型 → 漲跌停打開）
+        if: always()
+        timeout-minutes: 4
+        run: python lockopen.py || echo "漲跌停打開更新失敗（不影響其他）"
       - name: 存回 repository
         if: always()
         run: |
           git config user.name "afternoon-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add reports/afternoon data
+          mkdir -p reports/lockopen && git add reports/afternoon reports/lockopen data
           git diff --cached --quiet && exit 0
           git commit -m "收盤行情先存 $(TZ=Asia/Taipei date +'%F %H:%M')"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 5; done

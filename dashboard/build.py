@@ -824,6 +824,13 @@ def main():
             codes |= {e["code"] for g in (rp, rp["dn"] or {}) for e in g.get("hist", [])}
     except Exception as e:  # noqa: BLE001
         print("主力紅包計算失敗：", e)
+    try:   # 漲跌停打開（技術線型 → 漲跌停打開）
+        _lo = json.loads((ROOT / "data" / "lockopen.json").read_text("utf-8"))["days"]
+        for d in days:
+            d["lko"] = _lo.get(d["date"])
+            codes |= {x["code"] for k in ("up", "dn") for x in (d["lko"] or {}).get(k, {}).get("list", [])}
+    except Exception as e:  # noqa: BLE001
+        print("漲跌停打開讀取失敗：", e)
     fp = None
     try:   # 隔日沖大戶（籌碼 → 隔日沖大戶）
         fp = flip.pack()
