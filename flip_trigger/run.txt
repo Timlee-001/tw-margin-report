@@ -1,1 +1,1 @@
-RANK=1 TEST=1 試算 1798100226
+待命（每月 2 日 03:17 自動重算名單；用法見 .github/workflows/flip.yml）
