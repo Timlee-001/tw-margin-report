@@ -1,0 +1,35 @@
+name: 主力紅包
+
+# 每天隨融資增減日報（report.yml，21:35）更新；這個流程用來第一次補資料或手動補算。
+on:
+  push:
+    branches: [main]
+    paths: ["redpack_trigger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redpack
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - run: python redpack.py
+      - name: 存回 repository
+        if: always()
+        run: |
+          git config user.name "margin-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p data/trust reports/redpack && git add data reports
+          git diff --cached --quiet && exit 0
+          git commit -m "主力紅包 $(TZ=Asia/Taipei date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done

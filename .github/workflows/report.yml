@@ -54,6 +54,8 @@ jobs:
         run: python bullbear.py --taiex || echo "加權指數更新失敗（不影響報表）"
       - name: 加權指數日 K、60 分 K（大盤支撐與壓力用）
         run: python taiexk.py || echo "加權指數 K 線更新失敗（不影響其他）"
+      - name: 主力紅包（最後一盤拉到漲停＋投信大買）
+        run: python redpack.py || echo "主力紅包更新失敗（不影響其他）"
       - name: 存回 repository
         if: always()
         run: |
