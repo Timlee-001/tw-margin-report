@@ -690,6 +690,7 @@ details.info[open] summary{background:var(--accent-ink);color:var(--accent);bord
 details.info::details-content{flex:0 0 100%}
 details.info .ibox{flex:0 0 100%;min-width:min(60vw,100%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
 details.info .ibox p{margin:4px 0}
+.rph{margin:22px 0 4px;font-size:17px;font-weight:700;color:var(--ink)}#srpD{margin-top:14px}.rps{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:var(--ink)}
 .ptab.pair .sb{display:none}.ptab.pair.flip .sa{display:none}.ptab.pair.flip .sb{display:inline}
 .ptab .sw{font-style:normal;margin-left:6px;font-size:13px;color:var(--mute);opacity:.55}
 .ptab.pair[aria-selected=true] .sw{opacity:1;color:var(--accent-ink,#8a6400);background:var(--hi);border-radius:6px;padding:1px 5px}
@@ -1209,6 +1210,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <button class="ptab u" data-p="sabove" hidden>站上月線<em id="c_sabove"></em></button>
   <button class="ptab u" data-p="sfar" hidden>強勢遠離<em id="c_sfar"></em></button>
   <button class="ptab pair" data-p="smf1" data-a="smf1" data-b="smf5" title="再點一下切換近一日／近五日"><span class="sa u">主力買超 1日<em id="c_smf1"></em></span><span class="sb u">主力買超 5日<em id="c_smf5"></em></span></button>
+  <button class="ptab u" data-p="srp">主力紅包<em id="c_srp"></em></button>
   <button class="ptab u" data-p="slu">強勢漲停<em id="c_slu"></em></button>
   <button class="ptab u" data-p="sboll">布林位置<em id="c_sboll"></em></button>
 </nav>
@@ -1218,10 +1220,18 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">兩線上彎、股價穩穩站在月線之上的標準多頭股・依季線斜率排序（越陡越前面），最多 20 檔</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="saboveT"></div></section>
 <section class="panel" data-p="sfar" data-g="strong"><h2 class="up">強勢遠離（乖離 +10% 以上）</h2><nav class="wsub masub" role="tablist" aria-label="均線多頭分組"><button class="wtab" data-ma="snear">月線附近 −3%～+3%</button><button class="wtab" data-ma="sabove">站上月線 +3%～+10%</button><button class="wtab" data-ma="sfar">強勢遠離 +10% 以上</button></nav>
   <p class="hint">兩線上彎、已經漲離月線 10% 以上・依季線斜率排序（越陡越前面），最多 20 檔・注意「過熱」「融資大增」標籤</p><p class="legend">共同條件：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元；月線（20 日均價）比 5 天前高 ≥ 0.5%、季線（60 日均價）比 5 天前高（兩線上彎），且月線在季線之上（多頭排列）。月線／季線斜率＝均線 5 天的漲幅%。「過熱」＝月線乖離 ≥ 20%；「融資大增」＝當天融資增幅 ≥ 5%。大戶增減＝集保 400 張以上大戶最近一週持股變化。點欄位名稱可排序・股價未還原除權息。資料範圍為可融資個股。</p><p class="legend">回測（2026/08～11，74 個交易日，與同條件量價股票的平均報酬相比）：三組 5 日、10 日後平均報酬都只比大盤高一點點（約 0～+1.8%），但中位數多為負、勝率 40～48%，代表多數股票表現普通，少數大漲拉高平均。訊號偏弱，適合當觀察名單，不適合單獨當買進依據。</p><div class="scroll" id="sfarT"></div></section>
-<section class="panel" data-p="smf1" data-g="strong"><h2 class="up"><span class="t0">主力買超（近一日）</span><span class="seg" role="group"><button type="button" class="segb " data-to="smf1" aria-pressed="true">主力買超（近一日）</button><button type="button" class="segb " data-to="smf5" aria-pressed="false">主力買超（近五日）</button></span></h2>
-  <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔・再點一次分頁切換近五日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
-<section class="panel" data-p="smf5" data-g="strong"><h2 class="up"><span class="t0">主力買超（近五日）</span><span class="seg" role="group"><button type="button" class="segb " data-to="smf1" aria-pressed="false">主力買超（近一日）</button><button type="button" class="segb " data-to="smf5" aria-pressed="true">主力買超（近五日）</button></span></h2>
-  <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔・再點一次分頁切換近一日</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
+<section class="panel" data-p="smf1" data-g="strong"><h2 class="up"><span class="t0">主力買超（近一日）</span><span class="seg" role="group"><button type="button" class="segb" data-to="smf1" aria-pressed="true">近一日</button><button type="button" class="segb" data-to="smf5" aria-pressed="false">近五日</button><button type="button" class="segb" data-to="srp" aria-pressed="false">主力紅包</button></span></h2>
+  <p class="hint">前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序（大小股票可公平比較），最多 20 檔</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf1T"></div></section>
+<section class="panel" data-p="smf5" data-g="strong"><h2 class="up"><span class="t0">主力買超（近五日）</span><span class="seg" role="group"><button type="button" class="segb" data-to="smf1" aria-pressed="false">近一日</button><button type="button" class="segb" data-to="smf5" aria-pressed="true">近五日</button><button type="button" class="segb" data-to="srp" aria-pressed="false">主力紅包</button></span></h2>
+  <p class="hint">近五個交易日前 15 大券商分點的淨買超，依「主力買超 ÷ 10 日均量」排序，最多 20 檔</p><p class="legend">主力＝當天（或近五日）買超最多的前 15 家券商分點合計，減掉賣超最多的前 15 家合計（與看盤軟體「主力買賣超」相同算法）。資料來源：富邦證券網站「主力進出」公開頁面，每個交易日約 19:05 抓取，21:35 融資日報更新時一起顯示；網站改版或無法連線時這裡會沒有資料。範圍：10 日均量 ≥ 1,000 張、收盤 ≥ 10 元的個股（約 500 檔），主力買超 ≥ 300 張才列入，依「主力買超 ÷ 10 日均量」排序，最多 20 檔。「強勢組別」標示這檔是否也在月線附近／站上月線／強勢遠離三組。</p><div class="scroll" id="smf5T"></div></section>
+<section class="panel" data-p="srp" data-g="strong"><h2 class="up"><span class="t0">主力紅包</span><span class="seg" role="group"><button type="button" class="segb" data-to="smf1" aria-pressed="false">近一日</button><button type="button" class="segb" data-to="smf5" aria-pressed="false">近五日</button><button type="button" class="segb" data-to="srp" aria-pressed="true">主力紅包</button></span></h2>
+  <p class="hint">最後一盤（13:30）才被拉到漲停，而且當天投信買超占成交量 5% 以上的股票</p>
+  <p class="legend">這裡看的是<b>投信</b>，和前兩張表的券商分點不同。<b>條件</b>：13:25 收盤集合競價前還沒漲停、13:30 收在漲停，且投信買超 ÷ 當天成交量 ≥ 5%。投信買賣超是<b>全天合計</b>，不能證明就是最後一盤買的。範圍是每天有存 5 分 K 的約 450 檔熱門股，冷門股不在內。每個交易日 21:35 更新。</p>
+  <h3 class="rph" id="srpD"></h3><div class="scroll" id="srpT"></div>
+  <h3 class="rph">過去紀錄與隔天走勢</h3>
+  <p class="rps" id="srpS"></p>
+  <p class="legend"><b>早盤差距</b>＝隔天 09:00～10:30 的最高價與最低價，先發生的減去後發生的，除以先發生的價格。<b>正數是先高後低</b>（例如先到 113 元、再跌到 106 元＝+6.2%），<b>負數是先低後高</b>。這是事後看到的最高和最低點，實際做不到完整幅度。時間是那根 5 分 K 的開始時間。隔天開盤、收盤都和漲停價相比（遇除權息用參考價）。只是觀察紀錄，非投資建議。</p>
+  <div class="scroll" id="srpH"></div></section>
 <section class="panel" data-p="slu" data-g="strong"><h2 class="up">強勢漲停：前 20 日漲 ≥ 20% 又收漲停</h2>
   <p class="hint">已經漲一段的強勢股，今天又漲停・依前 20 日漲幅排序（越強越前面）・點欄位名稱可排序</p>
   <p class="hint" id="luAsof" style="color:var(--blue);font-weight:600"></p>
@@ -1614,6 +1624,22 @@ function mfT(rows){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="前 15 大買超分點合計 − 前 15 大賣超分點合計">主力買超<br>(張)</th><th title="主力買超 ÷ 10 日均量">÷10日均量%</th><th>前15大<br>買超合計</th><th>前15大<br>賣超合計</th><th>10日均量</th><th>月線<br>乖離%</th><th>融資增減幅%</th><th class="l">強勢組別</th></tr></thead><tbody>${
   rows.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${sg(r.net,0)}</b></td><td><b>${num(r.ratio,1)}</b></td><td>${num(r.buy,0)}</td><td>${num(r.sell,0)}</td><td>${num(r.vol10,0)}</td><td>${bias(r.b20)}</td><td>${sg(r.mbal,1)}</td><td class="l">${r.grp?`<span class="tg r">${esc(r.grp)}</span>`:''}</td></tr>`).join('')}</tbody></table>`;
 }
+// 主力紅包：當天名單、過去紀錄
+function rpT(p){
+  if(!p)return '<p class="empty">這一天的資料還沒算好（每個交易日 21:35 更新）。</p>';
+  if(!p.list.length)return `<p class="empty">這一天沒有符合的股票。${p.lim?`最後一盤才收漲停的有 ${p.lim} 檔，但投信買超都不到成交量的 5%。`:'沒有股票是最後一盤才收漲停。'}</p>`;
+  return `<table><thead><tr><th class="l">股票</th><th title="收盤集合競價前最後成交價">13:25<br>價格</th><th>漲停<br>收盤價</th><th title="漲停收盤價 ÷ 13:25 價格 − 1">最後一盤<br>拉高%</th><th>投信買超<br>(張)</th><th title="投信買超 ÷ 當天成交量">投信占<br>成交量%</th><th title="不含當天">前5日投信<br>買賣超(張)</th></tr></thead><tbody>${
+  p.list.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.p25,2)}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pull)}</b></td><td>${sg(r.net,0)}</td><td><b>${num(r.sh,1)}</b></td><td>${sg(r.pre5,0)}</td></tr>`).join('')}</tbody></table>`;
+}
+const rpHm=t=>t?t.slice(0,2)+':'+t.slice(2):'', rpPct=v=>v==null?'—':(v>0?'+':'')+num(v,1);
+function rpS(J){const s=J?.sum; if(!s?.n)return '還沒有紀錄。';
+  return `累積 <b>${s.n}</b> 筆，來自 ${s.days} 個交易日（${fmt(J.since).md} 起）。隔天收盤平均 <b>${sg(s.close,1,'%')}</b>，其中 ${s.down} 筆下跌`+(s.nam?`；早盤有 ${s.hf} 筆先高後低，差距平均 <b>${rpPct(s.diff)}%</b>`:'')+`。${s.n<30?'筆數還少，只供觀察。':''}`}
+function rpH(J){
+  if(!J?.hist?.length)return '<p class="empty">還沒有紀錄。</p>';
+  return `<table><thead><tr><th class="l">漲停日</th><th class="l">股票</th><th>最後一盤<br>拉高%</th><th title="投信買超 ÷ 當天成交量">投信占<br>成交量%</th><th>隔天<br>開盤%</th><th class="l" title="隔天 09:00～10:30">早盤先發生</th><th class="l" title="隔天 09:00～10:30">後發生</th><th title="先發生 − 後發生；正數＝先高後低">早盤<br>差距%</th><th>隔天<br>收盤%</th></tr></thead><tbody>${
+  J.hist.map(r=>{const x=r.nx, w=x&&x.diff!=null, hi=w?`高 ${num(x.hi,2)}（${rpHm(x.th)}）`:'', lo=w?`低 ${num(x.lo,2)}（${rpHm(x.tl)}）`:'';
+   return `<tr class="${hlc(r.code)}"><td class="l">${r.d.slice(4,6)}/${r.d.slice(6)}</td><td class="l">${nameBtn(r)}</td><td>${sg(r.pull)}</td><td>${num(r.sh,1)}</td>`+(x?`<td>${sg(x.open,1)}</td><td class="l">${w?(x.hf?hi:lo):'<span class="mu">沒有 5 分 K</span>'}</td><td class="l">${w?(x.hf?lo:hi):''}</td><td><b>${rpPct(x.diff)}</b></td><td><b>${sg(x.close,1)}</b></td>`:'<td class="mu">等隔天</td><td class="l"></td><td class="l"></td><td class="mu">—</td><td class="mu">—</td>')+'</tr>'}).join('')}</tbody></table>`;
+}
 let ivN=5, ivSide='up', iwK='call';
 function ivT(I,side){
   if(!I)return '<p class="empty">這一天沒有盤中資料（交易日 09:05、09:25、10:00、12:00、13:35 更新）。</p>';
@@ -1883,6 +1909,7 @@ function render(D){
   {const B=day.boll; for(const k of ['top','down','up','near']){$('bT_'+k).innerHTML=bollT(B?B[k]:null,k); $('nb_'+k).textContent=B?.n?B.n[k]:''} $('c_sboll').textContent=B?.n?Object.values(B.n).reduce((a,b)=>a+b,0):''}
   {const S=day.strong; for(const k of ['near','above','far']){$('s'+k+'T').innerHTML=strongT(S?S[k]:null); const n=S?.n?.[k]; $('c_s'+k).textContent=n==null?'':n>20?`20／${n}`:n}
    const M=S?.mf; for(const k of ['1','5']){$('smf'+k+'T').innerHTML=mfT(M?M['d'+k]:null); const n=M?.['n'+k]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
+   $('srpD').textContent=`${+cur.slice(4,6)}/${+cur.slice(6)} 名單`; $('srpT').innerHTML=rpT(day.rp); $('c_srp').textContent=day.rp?.list.length||''; $('srpS').innerHTML=rpS(DATA.redpack); $('srpH').innerHTML=rpH(DATA.redpack);
   {const L=day.lu; $('luT').innerHTML=luT(L); $('c_slu').textContent=L?L.n:'';
    $('luAsof').textContent=!L?'':L.src==='live'?`盤中暫定（${L.asof||''} 即時報價）・收盤後改用正式資料`:'正式收盤資料'}
   renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderThh(); renderCb(); renderYield(); renderEtf();
@@ -2658,7 +2685,7 @@ const SIDE=[
   ['族群',[['th','族群熱度','thcard',[]],['thh','族群排名走勢','thhcard',[]]]],
   ['盤中',[['ivol','均量比','intracard',['ivol']],['idisp','處置股漲跌','intracard',['idisp']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['處置',[['disp',['處置','處置'],'dispcard',['dact','dnot','dpost']]]],
-  ['技術籌碼',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['slu','強勢漲停','strongcard',['slu']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']],['—'],['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5']]]],
+  ['技術籌碼',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['slu','強勢漲停','strongcard',['slu']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']],['—'],['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買超','主力買超'],'strongcard',['smf1','smf5','srp']]]],
   ['§',[]],
   ['CB 關鍵時間點',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','有 CB 且突然大漲','cbcard',['cbjump']]]],
   ['高殖利率',[['yield','高殖利率','ycard',[]]]],
