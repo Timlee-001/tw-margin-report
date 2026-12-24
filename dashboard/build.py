@@ -25,6 +25,7 @@ import highyield  # noqa: E402
 import etf981  # noqa: E402
 import abn as abnmod  # noqa: E402
 import redpack  # noqa: E402
+import flip  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REP = ROOT / "reports"
@@ -823,6 +824,12 @@ def main():
             codes |= {e["code"] for g in (rp, rp["dn"] or {}) for e in g.get("hist", [])}
     except Exception as e:  # noqa: BLE001
         print("主力紅包計算失敗：", e)
+    fp = None
+    try:   # 隔日沖大戶（籌碼 → 隔日沖大戶）
+        fp = flip.pack()
+        codes |= {e["code"] for e in (fp or {}).get("ev", [])}
+    except Exception as e:  # noqa: BLE001
+        print("隔日沖大戶計算失敗：", e)
     kd = kline(codes | watch, all_d, intra)
     cp = ROOT / "data" / "bias_calib.json"
     calib = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
@@ -853,7 +860,7 @@ def main():
             d["fut"] = night_fut(fj, d["date"])
     except Exception as e:  # noqa: BLE001
         print("台指夜盤計算失敗：", e)
-    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "redpack": rp, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"]}
+    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "redpack": rp, "flip": fp, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"]}
     # K 線另存 kline.json（網頁點到股票才載入）；data.json 只留名稱、市場，和自選股、持有中股票的完整 K 線
     full = watch | {"2330"}
     data["kline"] = {c: (v if c in full else {"n": v["n"], "m": v.get("m", "")}) for c, v in kd.items()}
