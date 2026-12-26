@@ -5,6 +5,11 @@
 族群漲跌：符合門檻成員的平均漲跌幅（今天、近 3、5、10、20 日）
 量比：成員近 5 日成交量合計 ÷ 前 20 日（不含近 5 日）平均每 5 日成交量合計 → 代表資金有沒有湧入
 最熱／最冷：依各期間族群平均漲跌幅排出前 5 名與後 5 名
+對照表裡標 "rank": false 的族群（「其他」）只供查詢成員，不參加排名
+
+近期有量＝最近 20 個交易日內，5 日均量曾超過 2,000 張；這些股票每一檔都要至少歸到一個族群
+  python3 dashboard/themes.py gap                              列出有量但未歸類的股票（全部歸類就印 ALLOK）
+  python3 dashboard/themes.py add 族群名=代號,代號 [...] [--new] 把股票加進族群（新族群要加 --new），自動檢查、記錄
 股價未還原除權息；資料範圍為可融資個股。
 """
 import json
@@ -57,6 +62,8 @@ def compute(D, ad=None):
     cache = {}
     themes = []
     for t in doc.get("themes", []):
+        if t.get("rank") is False:
+            continue
         ms = []
         for c in t["codes"]:
             if c not in cache:
@@ -83,7 +90,7 @@ def compute(D, ad=None):
         s = sorted(ok, key=lambda t: -t[k])
         rank[str(n)] = {"hot": [t["name"] for t in s[:TOP]], "cold": [t["name"] for t in s[::-1][:TOP]]}
     return dict(themes=themes, rank=rank, updated=doc.get("updated"), log=(doc.get("log") or [])[-5:],
-                ntheme=len(doc.get("themes", [])))
+                ntheme=sum(1 for t in doc.get("themes", []) if t.get("rank") is not False))
 
 
 HIST_DAYS = 60   # 族群排名走勢：近 3 個月（約 60 個交易日）
@@ -110,6 +117,9 @@ def history(D, ad=None, days=HIST_DAYS):
                 h = out["themes"].setdefault(t["name"], {f"{x}{m}": [None] * len(dates) for m in PERIODS for x in "ra"})
                 h[f"r{n}"][k] = rk.get(t["name"])
                 h[f"a{n}"][k] = t[key]
+    for t in (load() or {}).get("themes", []):
+        if t.get("rank") is False:   # 「其他」：沒有名次，但可以查成員
+            out["themes"].setdefault(t["name"], {f"{x}{m}": [None] * len(dates) for m in PERIODS for x in "ra"})
     out["members"] = members_all(D, ad)
     out["mkt"] = market(dates)
     return out
@@ -166,8 +176,65 @@ def members_all(D, ad):
     return out
 
 
+RECENT = 20   # 近期有量：回看交易日數
+
+
+def gap(ad=None):
+    """近期有量但沒有歸到任何族群的股票：[(代號, 名稱, 期間最大 5 日均量)]，量大的在前"""
+    ad = ad or strong.all_dates()
+    rows = [strong.day_rows(x) for x in ad[-(RECENT + 4):]]
+    done = {c for t in (load() or {}).get("themes", []) for c in t["codes"]}
+    names = {}
+    for x in rows:
+        names.update({c: r["name"] for c, r in x.items()})
+    out = []
+    for c in names.keys() - done:
+        v = [x[c]["vol"] if c in x else 0 for x in rows]
+        m = max(sum(v[i - 4:i + 1]) / 5 for i in range(4, len(v)))
+        if m > VOL5_MIN and c in rows[-1]:
+            out.append((c, names[c], round(m)))
+    return sorted(out, key=lambda x: -x[2])
+
+
+def add(items, new=False):
+    """items：["族群名=代號,代號", ...]。檢查代號、族群名稱後寫回對照表並記一筆 log"""
+    import datetime
+    doc = load()
+    today = strong.day_rows(strong.all_dates()[-1])
+    by = {t["name"]: t for t in doc["themes"]}
+    text = []
+    for it in items:
+        n, _, cs = it.partition("=")
+        n, cs = n.strip(), [c.strip() for c in cs.split(",") if c.strip()]
+        bad = [c for c in cs if c not in today]
+        if not cs or bad:
+            raise SystemExit(f"ERROR 代號不存在：{it} {bad}")
+        if n not in by:
+            if not new:
+                raise SystemExit(f"ERROR 沒有這個族群：{n}（要開新族群請加 --new）")
+            by[n] = {"name": n, "codes": []}
+            doc["themes"].append(by[n])
+        ok = [c for c in cs if c not in by[n]["codes"]]
+        by[n]["codes"] += ok
+        if ok:
+            text.append(n + "＋" + "、".join(f"{today[c]['name']}({c})" for c in ok))
+    if text:
+        d = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+        doc["updated"] = d
+        doc["log"] = (doc.get("log") or [])[-19:] + [{"date": d, "text": "有量股票歸類：" + "，".join(text)}]
+        FILE.write_text(json.dumps(doc, ensure_ascii=False, indent=1), "utf-8")
+    print("ADDED", "，".join(text) or "沒有變動")
+
+
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:2] == ["gap"]:
+        g = gap()
+        print("\n".join(f"MISSING {c} {n} {v}張" for c, n, v in g) or "ALLOK")
+        sys.exit()
+    if sys.argv[1:2] == ["add"]:
+        add([a for a in sys.argv[2:] if a != "--new"], "--new" in sys.argv)
+        sys.exit()
     D = sys.argv[1] if len(sys.argv) > 1 else strong.all_dates()[-1]
     g = compute(D)
     by = {t["name"]: t for t in g["themes"]}

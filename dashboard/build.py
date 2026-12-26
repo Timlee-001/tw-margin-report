@@ -799,7 +799,7 @@ def main():
             codes |= {x["code"] for x in (d.get("bsel") or {}).get(k) or []}
         for k in ("new", "hold"):
             codes |= {x["code"] for x in (d.get("sq") or {}).get(k) or []}
-        if d.get("themes") and d is days[0]:
+        if d.get("themes") and d is next((x for x in days if x.get("themes")), None):   # 最近一個有族群資料的日子（早上或休市日 days[0] 還沒有）
             hot = {n for r in d["themes"]["rank"].values() for n in r["hot"] + r["cold"]}
             codes |= {m["code"] for t in d["themes"]["themes"] if t["name"] in hot for m in t["members"]}
             codes |= {c for t in (themes.load() or {}).get("themes", []) for c in t["codes"]}   # 族群組成：全部成員可點開 K 線
