@@ -1,0 +1,7 @@
+twse_L.json 200 1336219 application/json
+tpex_O.json 200 1086680 application/json
+mopsov.html 200 11486 text/html; charset=UTF-8
+mopsapi.json 200 5030 application/json;charset=UTF-8
+ic_index.html 200 20065 text/html
+ic_D000.html 200 316660 text/html
+ic_co.html 200 32969 text/html
