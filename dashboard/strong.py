@@ -134,8 +134,9 @@ GRP_NAME = {"near": "月線附近", "above": "站上月線", "far": "強勢遠�
 
 
 def mainforce(D, ad=None, top=TOP):
-    """主力（前 15 大分點）買超排行：依 主力買超 ÷ 10 日均量 排序，買超 ≥ 300 張。
-    回傳 {"d1": [...], "d5": [...], "n1": 數量, "n5": 數量}；沒有資料回傳 None"""
+    """主力（前 15 大分點）買超、賣超排行：依 主力買賣超 ÷ 10 日均量 排序，買超或賣超 ≥ 300 張。
+    回傳 {"d1": 買超近一日, "d5": 買超近五日, "n1", "n5": 買超檔數,
+          "s1": 賣超近一日, "s5": 賣超近五日, "m1", "m5": 賣超檔數}；賣超的 net、ratio 是負數。沒有資料回傳 None"""
     p = MF_DIR / f"{D}.json"
     if not p.exists():
         return None
@@ -156,7 +157,7 @@ def mainforce(D, ad=None, top=TOP):
             if not r or v[bi] is None or v[si] is None:
                 continue
             net = v[bi] - v[si]
-            if net < MF_MIN:
+            if abs(net) < MF_MIN:
                 continue
             v10 = _avgvol(c, w10)
             if not v10 or v10 < VOL10 or r["close"] < PRICE_MIN:
@@ -169,9 +170,10 @@ def mainforce(D, ad=None, top=TOP):
                             b20=round((r["close"] / m20 - 1) * 100, 1) if m20 else None,
                             mbal=None if r["mbal"] is None else round(r["mbal"], 1),
                             grp=GRP_NAME.get(grp.get(c))))
-        lst.sort(key=lambda x: -x["ratio"])
-        out[k] = lst[:top]
-        out["n" + k[1]] = len(lst)
+        buy = sorted((x for x in lst if x["net"] > 0), key=lambda x: -x["ratio"])
+        sell = sorted((x for x in lst if x["net"] < 0), key=lambda x: x["ratio"])
+        out[k], out["n" + k[1]] = buy[:top], len(buy)
+        out["s" + k[1]], out["m" + k[1]] = sell[:top], len(sell)
     return out
 
 

@@ -783,7 +783,7 @@ def main():
             codes |= {x["code"] for x in d.get(k) or []}
         for k in ("near", "above", "far"):
             codes |= {x["code"] for x in (d.get("strong") or {}).get(k) or []}
-        for k in ("d1", "d5"):
+        for k in ("d1", "d5", "s1", "s5"):
             codes |= {x["code"] for x in ((d.get("strong") or {}).get("mf") or {}).get(k) or []}
         codes |= {x["code"] for x in (d.get("intra") or {}).get("vol") or []}
         codes |= {x["code"] for x in (d.get("intra") or {}).get("disp") or []}
