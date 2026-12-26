@@ -4,7 +4,7 @@
   證交所 公布注意股票  /rwd/zh/announcement/notice   處置股票 /rwd/zh/announcement/punish
   櫃買中心 注意股      /www/zh-tw/bulletin/attention  處置股   /www/zh-tw/bulletin/disposal
 
-處置條件（2026/8/10 新制，證交所與櫃買相同）：注意股達下列任一，隔日起處置
+處置條件（2026/8/10 起，12/18 修正時沿用，證交所與櫃買相同）：注意股達下列任一，隔日起處置
 （已經據以處置過的注意紀錄不重複計算，本程式只計算最近一次處置公布日之後的注意）：
   ① 連續 3 個營業日因第 1 款被公布注意
   ② 連續 5 個營業日因第 1～8 款被公布注意
@@ -12,7 +12,12 @@
   ④ 最近 30 個營業日內有 12 個營業日因第 1～8 款被公布注意
 本程式依公告自行計算次數，標記「已達處置標準」（今天已達標，處置公告可能稍晚才發布）、
 「明天可能處置」（再 1 次注意即達標）、「接近處置」（差 2 次）。
-交易所也可能不依上述條件直接處置，僅供參考。
+交易所也可能不依上述條件直接處置，或經會報決議暫停、終止、調整處置（12/18 起），僅供參考。
+
+第 1 款門檻（2026/12/18 新制，上市、上櫃相同；舊制的價差條件已刪除）：
+  最近 6 個營業日（含當日）累積漲跌幅超過 35%，且與全體、同類股平均的差距都在 30 個百分點以上。
+  官方的「累積漲跌幅」＝6 天每日漲跌幅相加（不是頭尾兩天收盤價相除）。
+  本程式只比對全體（同市場個股）平均，沒有比對同類股平均，所以是估計值。
 
 範圍：個股與 ETF（不含權證、可轉債）。
 輸出：data/notice/YYYYMMDD.json（每日注意股原始資料，留 60 天）
@@ -153,6 +158,53 @@ def weekdays_between(a, b):
     return n
 
 
+K1_PCT, K1_GAP = 35.0, 30.0   # 第 1 款：6 日累積漲跌幅、與全體平均的差距（2026/12/18 起）
+
+
+def cum_pct(ad, i, c, n):
+    """到 ad[i] 為止最近 n 個有成交的營業日，每日漲跌幅相加（官方算法）；資料不足回傳 None"""
+    if c not in strong.day_rows(ad[i]):
+        return None
+    v = []
+    for d in reversed(ad[max(0, i - n - 9):i + 1]):   # 沒有成交的日子跳過，往前多取
+        r = strong.day_rows(d).get(c)
+        if not r:
+            continue
+        if r.get("diff") is None or not r["close"] - r["diff"]:
+            return None
+        v.append(r["diff"] / (r["close"] - r["diff"]) * 100)
+        if len(v) == n:
+            return sum(v)
+    return None
+
+
+def market_avg(ad, i, n):
+    """{市場: 該市場個股最近 n 個營業日累積漲跌幅的平均}"""
+    g = {}
+    for c, r in strong.day_rows(ad[i]).items():
+        if re.fullmatch(r"[1-9]\d{3}", c):
+            v = cum_pct(ad, i, c, n)
+            if v is not None:
+                g.setdefault(r.get("mkt"), []).append(v)
+    return {k: sum(v) / len(v) for k, v in g.items()}
+
+
+def k1_text(close, s5, avg5):
+    """第 1 款估計：明天收盤要到多少才會再被列。s5＝到今天為止 5 天的累積漲跌幅；大盤明天以平盤估計"""
+    up = max(K1_PCT, avg5 + K1_GAP) - s5      # 明天至少要漲幾 %
+    dn = min(-K1_PCT, avg5 - K1_GAP) - s5     # 明天至多到幾 %（負數＝要跌）
+    if up <= -10 or dn >= 10:
+        return "第1款估計：明天不論漲跌都會再被列"
+    parts = []
+    if up <= 10:
+        parts.append(f"≥ {close * (1 + up / 100):.2f}（{up:+.1f}%）")
+    if dn >= -10:
+        parts.append(f"≤ {close * (1 + dn / 100):.2f}（{dn:+.1f}%）")
+    if not parts:
+        return "第1款：明天不可能達到（其他款仍可能）"
+    return "第1款估計：明天收盤約 " + "；或 ".join(parts) + "就會再被列"
+
+
 def compute(D, ad, notes, punish):
     i = ad.index(D)
     w30 = ad[max(0, i - 29):i + 1]
@@ -171,6 +223,7 @@ def compute(D, ad, notes, punish):
             if not prev or p["pub"] > prev["pub"]:
                 active[p["code"]] = p
     rows = strong.day_rows(D)
+    avg5 = market_avg(ad, i, 5)
     codes = set()
     for d in w30:
         codes |= set(day(d))
@@ -241,33 +294,15 @@ def compute(D, ad, notes, punish):
         if need and risk:
             again = any(p["code"] == c and p["end"] >= ad[max(0, i - 29)] and p["pub"] <= D for p in punish)
             need += "（再次處置・全部預收）" if again else "（第一次處置）"
-        c6 = None
-        if i >= 6:
-            b6 = strong.day_rows(ad[i - 6]).get(c)
-            r0 = rows.get(c)
-            if b6 and r0 and b6.get("close"):
-                c6 = round((r0["close"] / b6["close"] - 1) * 100, 2)
+        c6 = cum_pct(ad, i, c, 6)   # 近 6 日累積漲跌幅（每日漲跌幅相加，同官方算法）
+        c6 = None if c6 is None else round(c6, 2)
         info = today or next((day(d)[c] for d in reversed(w30) if c in day(d)), {})
         # 第 1 款門檻（估計）：明天收盤要漲到／跌到多少，近 6 日累積漲跌幅才會超過門檻
         k1txt = ""
-        if risk in (1, 2) and i >= 5:
-            b5 = strong.day_rows(ad[i - 5]).get(c)
-            r0 = rows.get(c)
-            if b5 and r0 and b5.get("close") and r0.get("close"):
-                base, now = b5["close"], r0["close"]
-                otc = (r0.get("mkt") or info.get("mkt") or "") in ("櫃", "otc", "上櫃")
-                if otc:
-                    up, dn = base * 1.30, base * 0.70
-                else:   # 上市：超過 32%，或超過 25% 且 6 日起迄價差達 50 元
-                    up = min(base * 1.32, max(base * 1.25, base + 50))
-                    dn = max(base * 0.68, min(base * 0.75, base - 50))
-                pu, pdn = (up / now - 1) * 100, (dn / now - 1) * 100
-                parts = []
-                if pu <= 10:
-                    parts.append(f"≥ {up:.2f}")
-                if pdn >= -10:
-                    parts.append(f"≤ {dn:.2f}")
-                k1txt = ("第1款估計：明天收盤 " + "；或 ".join(parts) + " 就會再被列") if parts else "第1款：明天不可能達到（其他款仍可能）"
+        if risk in (1, 2):
+            r0, s5 = rows.get(c), cum_pct(ad, i, c, 5)
+            if r0 and s5 is not None:
+                k1txt = k1_text(r0["close"], s5, avg5.get(r0.get("mkt"), 0.0))
         r = rows.get(c, {})
         base = (r.get("close") or 0) - (r.get("diff") or 0)
         notice.append(dict(code=c, name=info.get("name") or r.get("name", ""), mkt=info.get("mkt", ""),
