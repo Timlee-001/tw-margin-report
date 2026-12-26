@@ -1,9 +1,10 @@
 """上市櫃公司基本資料（官方公開資料），給彙整頁「？」公司介紹參考
 來源：公開資訊觀測站（產業別、主要經營業務）、產業價值鏈資訊平台（在各產業鏈的位置）
 用法：python company.py            補抓還沒有的公司（已抓過的跳過）
+      python company.py old 代號,…  補抓曾用公司名稱（核對「早期為…」用）
 輸出：data/company/raw.json {代號: {n 簡稱, f 全名, m 市場, ind 產業別, biz 主要經營業務, ic [產業鏈位置]}}
 """
-import csv, glob, html, json, pathlib, re, subprocess, time
+import csv, glob, html, json, pathlib, re, subprocess, sys, time
 import requests
 
 OUT = pathlib.Path("data/company"); OUT.mkdir(parents=True, exist_ok=True)
@@ -68,5 +69,17 @@ def main():
     (OUT / "last_run.txt").write_text(f"done {time.time():.0f} 有業務 {sum(1 for v in d.values() if v.get('biz'))}／{len(d)}\n", "utf-8")
 
 
+def old(codes):
+    d = json.loads(RAW.read_text("utf-8"))
+    for c in codes:
+        try:
+            q = S.post("https://mops.twse.com.tw/mops/api/t05st03", json={"companyId": c}, timeout=30).json()["result"]
+            d[c]["old"] = [str((q.get(k) or {}).get("value") or "").strip() for k in ("beforeChangeName", "beforeChangeAbbreviation", "note")]
+        except Exception as e:
+            print("X", c, e)
+        time.sleep(0.8)
+    save(d, "曾用名稱")
+
+
 if __name__ == "__main__":
-    main()
+    old(sys.argv[2].split(",")) if sys.argv[1:2] == ["old"] else main()
