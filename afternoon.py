@@ -9,6 +9,7 @@ import datetime as dt
 import sys
 import traceback
 
+import news  # 共用證交所休市日判斷
 import report
 
 OUT = report.ROOT / "reports" / "afternoon"
@@ -31,6 +32,8 @@ def main():
         fn = report.DATA / f"{d:%Y%m%d}.csv"
         if d.weekday() >= 5:
             msg = f"HOLIDAY {d:%Y%m%d} 週末"
+        elif not news.is_trading(d):
+            msg = f"HOLIDAY {d:%Y%m%d} 台股休市"
         elif fn.exists() and has_margin(fn):
             msg = f"SKIP {d:%Y%m%d} 已有完整融資資料"
         else:

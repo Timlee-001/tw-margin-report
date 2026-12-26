@@ -106,11 +106,19 @@ def get(url, tries=3, **kw):
 
 
 # ---------- 交易日 ----------
-def holidays(year):
-    """證交所休市日（排除「開始交易」「最後交易」這類其實有交易的日子）。失敗回傳 None。"""
+HOL_FILE = ROOT / "data" / "holidays.json"  # 備用休市日清單（證交所連不上或給錯年份時用）
+
+
+def holidays_online(year):
+    """向證交所要某一年的休市日（排除「開始交易」「最後交易」這類其實有交易的日子）。
+    注意：證交所不看 queryYear，只看 date；所以用該年 1 月 1 日去問，並核對回傳的年份。
+    失敗或年份不符回傳 None。"""
     try:
-        r = get(f"https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&queryYear={year - 1911}")
+        r = get(f"https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&date={year}0101")
         js = r.json()
+        m = re.search(r"(\d{2,4})\s*年", str(js.get("title", "")))
+        if not m or int(m.group(1)) + (1911 if int(m.group(1)) < 1000 else 0) != year:
+            return None
         out = set()
         for row in js.get("data", []):
             d, name = str(row[0]), " ".join(str(x) for x in row[1:])
@@ -121,10 +129,31 @@ def holidays(year):
                 continue
             y = int(m.group(1))
             y = y + 1911 if y < 1000 else y
-            out.add(dt.date(y, int(m.group(2)), int(m.group(3))))
-        return out
+            if y == year:
+                out.add(dt.date(y, int(m.group(2)), int(m.group(3))))
+        return out or None
     except Exception:  # noqa: BLE001
         return None
+
+
+def holidays_backup(year):
+    """倉庫裡的備用清單 data/holidays.json；沒有這一年就回傳 None。"""
+    try:
+        js = json.loads(HOL_FILE.read_text("utf-8"))
+        days = js.get(str(year))
+        if not days:
+            return None
+        return {dt.date.fromisoformat(x) for x in days}
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def holidays(year):
+    """證交所休市日：先問證交所，失敗或年份不符就用備用清單。兩者都沒有回傳 None。"""
+    h = holidays_online(year)
+    if h is None:
+        h = holidays_backup(year)
+    return h
 
 
 _HOL = {}

@@ -512,7 +512,10 @@ def main():
             return
         if today_mode:
             d = now.date()
-            if d.weekday() >= 5 or not fetch_quotes(d):
+            import news  # 共用證交所休市日判斷（放這裡避免影響其他引用 report 的程式）
+            if d.weekday() >= 5 or not news.is_trading(d):
+                msg = f"HOLIDAY {d:%Y%m%d} 台股休市"
+            elif not fetch_quotes(d):
                 msg = f"HOLIDAY {d:%Y%m%d} 今天沒有開盤"
             elif (OUT / f"{d:%Y%m%d}" / "summary.md").exists() and not force:
                 msg = f"OK {d:%Y%m%d} 已經產生過"
