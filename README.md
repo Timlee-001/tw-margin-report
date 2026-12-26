@@ -151,3 +151,9 @@
 - 用 5 分 K 統計：收在漲停價＝鎖住；之後最低價低於漲停價＝打開；連續幾根都打開算 1 次，中間至少一整根都鎖著，再打開才算下一次。
 - 5 分 K 先用 `data/k5/`，沒存到的股票另外抓 Yahoo；抓不到的記在 `miss`，之後 5 個交易日內會再補。
 - 存檔：`data/lockopen.json`（20 個交易日）；狀態 `reports/lockopen/last_run.txt`。
+
+# 公司介紹（彙整頁「？」按鈕）
+
+- `data/company/company.json`：上市櫃公司介紹（族群＋重點），發布到彙整頁當 `company.json`，按「？」直接顯示；格式 `{updated, n, c:{代號:[族群,[重點…],1=轉型中或資料較少]}}`
+- `data/company/raw.json`：`company.py` 抓的官方資料（公開資訊觀測站主要經營業務、產業價值鏈位置）；寫入 `company_trigger/run.txt` 觸發，只補抓還沒有的公司
+- 每日更新只發布 `data.json`、`kline.json`，不會動到 `company.json`；沒收錄的新公司，頁面會請 Claude 當場整理
