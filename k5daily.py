@@ -1,8 +1,9 @@
 """每天收盤後存熱門股的 5 分 K（Yahoo Finance），給之後回測用：data/k5/YYYYMMDD.json.gz
 內容 {"代號":"HHMM,開,高,低,收,量|…"}。股票＝最近 20 個交易日平均成交值前 300 名（4 碼個股）
-＋最近 60 個交易日平均成交量大於 2000 張的個股＋交易檢討抓過的股票。
+＋最近 60 個交易日平均成交量大於 2000 張的個股＋交易檢討抓過的股票
+＋「隔日沖大戶」名單的股票（頁面「隔天表現」要用；flip_fill 每次會把名單隔天缺的補進已存的檔案）。
 每次抓最近 7 天，前幾天漏掉的會自動補上。只有代號和股價。"""
-import csv, datetime as dt, glob, gzip, json, os, re, time
+import csv, datetime as dt, glob, gzip, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import requests
 
@@ -38,13 +39,13 @@ def codes():
     return top + sorted((mine | set(vol2000())) - set(top))
 
 
-def fetch(code):
+def fetch(code, back=7):
     now = int(time.time())
     for suf in ("TW", "TWO"):
         for i in range(3):
             try:
                 r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}.{suf}", headers=UA, timeout=30,
-                                 params={"interval": "5m", "period1": now - 7 * 86400, "period2": now})
+                                 params={"interval": "5m", "period1": now - back * 86400, "period2": now})
                 if r.status_code == 404:
                     break
                 r.raise_for_status()
@@ -71,13 +72,59 @@ def save(day, data):
         g.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())
 
 
+def flip_need():
+    """{交易日: 前一個交易日隔日沖大戶買進的股票}；只列最近幾天、頁面會用到的"""
+    sys.path.insert(0, "dashboard")
+    import flip      # dashboard/flip.py（不是根目錄抓資料的那支）
+    import strong
+    ad, out = strong.all_dates(), {}
+    today = f"{dt.datetime.now(TZ):%Y%m%d}"
+    for e in (flip.pack() or {}).get("ev", []):
+        if e["d"] >= today:      # 今天才買的，明天再抓
+            continue
+        n = next((d for d in ad if d > e["d"]), today)
+        out.setdefault(n, set()).add(e["code"])
+    return out
+
+
+def flip_fill(need):
+    """已存的檔案裡缺的隔日沖股票補進去，其他股票不動"""
+    miss = {}
+    for d, cs in need.items():
+        p = f"{OUT}/{d}.json.gz"
+        if os.path.exists(p):
+            have = json.loads(gzip.open(p).read())
+            for c in cs - set(have):
+                miss.setdefault(c, set()).add(d)
+    if not miss:
+        return 0
+    L = sorted(miss)
+    with ThreadPoolExecutor(4) as ex:
+        got = dict(zip(L, ex.map(lambda c: fetch(c, 20), L)))
+    n = 0
+    for d in sorted({d for v in miss.values() for d in v}):
+        add = {c: got[c][d] for c in L if d in miss[c] and d in got[c]}
+        if add:
+            save(d, json.loads(gzip.open(f"{OUT}/{d}.json.gz").read()) | add)
+            n += len(add)
+    print(f"隔日沖名單補 5 分 K：缺 {sum(map(len, miss.values()))} 筆，補到 {n} 筆")
+    return n
+
+
 def main():
     now = dt.datetime.now(TZ)
     today = f"{now:%Y%m%d}"
+    need = {}
+    try:      # 隔日沖這段失敗不影響原本的存檔
+        need = flip_need()
+        flip_fill(need)
+    except Exception as e:
+        print("隔日沖名單補 5 分 K 失敗：", e)
     if os.path.exists(f"{OUT}/{today}.json.gz"):
         print("今天已經存好")
         return
     L = codes()
+    L += sorted(need.get(today, set()) - set(L))
     with ThreadPoolExecutor(4) as ex:
         got = dict(zip(L, ex.map(fetch, L)))
     new, few = [], []
