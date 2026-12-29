@@ -1877,8 +1877,8 @@ function fpRender(){
   }
   const B=P.bk, ch=[B.add.length?`新增 ${B.add.join('、')}`:'',B.drop.length?`移除 ${B.drop.join('、')}`:''].filter(Boolean).join('；');
   $('fpBh').textContent=`${B.list.length} 個分點名單與過去倒貨率`;
-  $('fpB').innerHTML=`<p class="rps">用 ${fmt(B.from).md}～${fmt(B.to).md} 的資料計算，每月 2 日重算。${ch?`上次重算：${esc(ch)}。`:''}</p><table><thead><tr><th class="l">分點</th><th>漲停日<br>大買次數</th><th>隔天<br>倒貨%</th><th>3 天內<br>倒貨%</th><th>非漲停日<br>大買次數</th><th>隔天<br>倒貨%</th></tr></thead><tbody>${
-   B.list.map(b=>`<tr><td class="l">${esc(b.name)}</td><td>${b.n}</td><td><b>${b.d1}</b></td><td>${b.d3}</td><td>${b.on}</td><td>${b.o1??'—'}</td></tr>`).join('')}</tbody></table>`;
+  $('fpB').innerHTML=`<p class="rps">用 ${fmt(B.from).md}～${fmt(B.to).md} 的資料計算，每月 2 日重算。${ch?`上次重算：${esc(ch)}。`:''}</p><table><thead><tr><th class="l">分點</th><th>漲停日<br>大買次數</th><th>隔天<br>倒貨%</th><th>3 天內<br>倒貨%</th><th>非漲停日<br>大買次數</th><th>隔天<br>倒貨%</th><th title="非漲停日大買後，從隔天起累計賣超達到買超 9 成，平均要幾個交易日（最多看 10 天）">平均幾天<br>賣超過 9 成</th></tr></thead><tbody>${
+   B.list.map(b=>`<tr><td class="l">${esc(b.name)}</td><td>${b.n}</td><td><b>${b.d1}</b></td><td>${b.d3}</td><td>${b.on}</td><td>${b.o1??'—'}</td><td${b.o90n?` title="10 天內賣超過 9 成：${b.o90r}%（共 ${b.o90n} 次）"`:''}>${b.o90==null?'—':`${b.o90} 天`}${b.o90r!=null?`<br><span class="mu" style="font-size:12px">達成 ${b.o90r}%</span>`:''}</td></tr>`).join('')}</tbody></table><p class="legend"><b>平均幾天賣超過 9 成</b>：非漲停日大買後，從隔天起把這個分點在這檔股票每天的淨賣出加起來，第幾個交易日超過買超的 9 成，取平均（最多看 10 天）。下面小字是 10 天內有賣到 9 成的比例，比例低代表平均天數比較不可靠。</p>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#fpvw [data-fv]');if(b){fpW=+b.dataset.fv;fpV=0;try{localStorage.setItem('dash_fpw',fpW)}catch(e){}fpRender()}});
 document.addEventListener('click',e=>{const b=e.target.closest('#fpsub [data-fp]');if(b){fpV=+b.dataset.fp;fpRender();$('fpsub').querySelector(`[data-fp="${fpV}"]`)?.focus({preventScroll:true})}});

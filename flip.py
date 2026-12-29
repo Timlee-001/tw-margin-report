@@ -37,6 +37,7 @@ HOST = "https://fubon-ebrokerdj.fbs.com.tw"
 H = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 TZ = dt.timezone(dt.timedelta(hours=8))
 AMT, SELL, DUMP = 10000, 0.3, 0.7     # 仟元、賣÷買、倒貨比例
+T90 = 0.9                             # 「賣超過 9 成」的門檻（非漲停日大買，最多看 10 天）
 KEEP, TRACK = 7, 3                    # 留幾個買進日、每天更新最近幾個買進日的賣出進度
 WIN, BROAD = 60, 60                   # 重算名單：看幾個交易日；當天漲停超過幾檔就不列入（全面大漲）
 R_N, R_D1, R_D3 = 14, 45, 65          # 入選：漲停日大買 ≥ 14 次、隔天倒貨 ≥ 45%、3 天內 ≥ 65%
@@ -227,22 +228,31 @@ def rank(test=False):
             miss += 1
             continue
         k = {True: [0, 0, 0], False: [0, 0, 0]}
+        t90 = []          # 非漲停日大買：第幾個交易日累計賣超達買超 9 成（10 天內），沒達到記 None
         for i, D in enumerate(ds[:-1]):
             if D not in LU or not P[D] or P[ds[i + 1]] is None:
                 continue
             for c, n in big(P[D]).items():
-                x, cum, d1, d3 = k[c in LU[D]], 0, 0, 0
-                for j in (1, 2, 3):
+                lu = c in LU[D]
+                x, cum, d1, d3, hit = k[lu], 0, 0, 0, None
+                full = i + 10 < len(ds)      # 後面有滿 10 天資料，才算進 9 成統計
+                for j in range(1, 11):
                     if i + j < len(ds) and P[ds[i + j]]:
                         y = P[ds[i + j]].get(c)
                         cum += (y[1] - y[0]) if y else 0
-                    if cum >= DUMP * n:
+                    if j <= 3 and cum >= DUMP * n:
                         d3 = 1
                         d1 = d1 or j == 1
+                    if hit is None and cum >= T90 * n:
+                        hit = j
+                if not lu and (full or hit is not None):
+                    t90.append(hit)
                 x[0], x[1], x[2] = x[0] + 1, x[1] + d1, x[2] + d3
         u, o = k[True], k[False]
         pc = lambda v, n: round(v / n * 100) if n else None  # noqa: E731
-        b.update(n=u[0], d1=pc(u[1], u[0]), d3=pc(u[2], u[0]), on=o[0], o1=pc(o[1], o[0]))
+        hs = [h for h in t90 if h is not None]
+        b.update(n=u[0], d1=pc(u[1], u[0]), d3=pc(u[2], u[0]), on=o[0], o1=pc(o[1], o[0]),
+                 o90=round(sum(hs) / len(hs), 1) if hs else None, o90n=len(t90), o90r=pc(len(hs), len(t90)))
         res.append(b)
         print(b, flush=True)
     if test:
