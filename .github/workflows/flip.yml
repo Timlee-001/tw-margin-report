@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "margin-report-bot"
           git config user.email "actions@users.noreply.github.com"
-          mkdir -p reports/flip && git add -A data/flip*.json data/flip_hist reports/flip
+          mkdir -p reports/flip data/flip_hist && git add -A data/flip*.json data/flip_hist reports/flip
           git diff --cached --quiet && exit 0
           git commit -m "隔日沖大戶 $(TZ=Asia/Taipei date +'%F %H:%M')"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
