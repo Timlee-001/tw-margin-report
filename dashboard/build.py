@@ -221,6 +221,48 @@ def lim_trust(D, all_d):
     return lim, trust
 
 
+def accum(D, all_d, W=8):
+    """主力吸籌墊高：最近 8 個交易日主力至少 6 天買超、累計 ≥ 這段成交量 5%；
+    8 天漲幅 0～8%（最後一天前）、後 4 天低點不破前 4 天低點、前 7 天單日漲跌 ≤ 4%、收盤在月線上、每天量 ≥ 300 張"""
+    MF = ROOT / "data" / "mainforce"
+    mfd = sorted(p.stem for p in MF.glob("2*.json") if p.stem <= D)
+    if D not in all_d or not mfd or mfd[-1] != D:
+        return None
+    win = [d for d in all_d if d in set(mfd)][-W:]
+    if len(win) < W or all_d.index(D) < 19:
+        return None
+    mf = {d: json.loads((MF / f"{d}.json").read_text("utf-8")) for d in win}
+    rows = {d: csv_rows(d) for d in win}
+    i = all_d.index(D)
+    c20 = [csv_rows(x) for x in all_d[i - 19:i + 1]]
+    out = []
+    for c, r in rows[D].items():
+        try:
+            rs = [rows[d][c] for d in win]
+            nets = [mf[d][c][0] - mf[d][c][1] for d in win]
+        except (KeyError, TypeError, IndexError):
+            continue
+        cl, lo, v, df = ([fnum(x.get(k)) for x in rs] for k in ("收盤", "最低", "成交張數", "漲跌"))
+        if None in cl + lo + v or min(v) < 300:
+            continue
+        df = [x or 0 for x in df]
+        pos, cum = sum(n > 0 for n in nets), sum(nets)
+        if pos < 6 or cum < 0.05 * sum(v):
+            continue
+        pc = [df[k] / (cl[k] - df[k]) * 100 if cl[k] - df[k] else 0 for k in range(W)]
+        if max(abs(x) for x in pc[:-1]) > 4 or min(lo[W // 2:]) < min(lo[:W // 2]):
+            continue
+        ch = (cl[-2] / cl[0] - 1) * 100
+        m20 = [fnum(x[c]["收盤"]) for x in c20 if c in x and fnum(x[c].get("收盤"))]
+        if not 0 <= ch <= 8 or len(m20) < 20 or cl[-1] < sum(m20) / 20:
+            continue
+        out.append(dict(code=c, name=r["名稱"], close=cl[-1], pct=round(pc[-1], 2), days=pos, net=round(cum),
+                        ratio=round(cum / sum(v) * 100, 1), ch8=round(ch, 1), b20=bias(c, D, 20, all_d),
+                        nets=[round(n) for n in nets], from_=win[0]))
+    out.sort(key=lambda x: -x["ratio"])
+    return dict(frm=win[0], list=out[:30])
+
+
 K_DAYS, K_MIN_VOL = 60, 1000
 
 
@@ -688,6 +730,7 @@ def main():
         d["strong"] = strong.groups(d["date"]) if d.get("surge") is not None else None
         if d["strong"] is not None:
             d["strong"]["mf"] = strong.mainforce(d["date"])
+            d["strong"]["acc"] = accum(d["date"], all_d)
         d["boll"] = boll.groups(d["date"]) if d["date"] in all_d else None
         if d["boll"] is not None:
             d["boll"]["asof"] = {"date": d["date"], "label": "正式收盤資料"}
