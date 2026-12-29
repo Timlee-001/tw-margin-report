@@ -159,6 +159,11 @@ def daily(force):
     if fail > 0.3 * max(1, len(need)):
         raise RuntimeError(f"賣出進度有 {fail}/{len(need)} 筆抓不到")
     OUT.write_text(json.dumps(J, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    # 歷史另存（給之後回測用）：data/flip_hist/買進日.json，保留全部
+    HIST = ROOT / "data" / "flip_hist"
+    HIST.mkdir(exist_ok=True)
+    for d in J["days"]:
+        (HIST / f"{d}.json").write_text(json.dumps([e for e in J["ev"] if e["d"] == d], ensure_ascii=False, separators=(",", ":")), "utf-8")
     status(f"OK {T} 大買 {sum(e['d'] == T for e in J['ev'])} 筆，追蹤 {len(need)} 筆" + (f"（{fail} 筆沒有明細）" if fail else ""))
 
 

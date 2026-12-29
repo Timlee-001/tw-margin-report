@@ -190,6 +190,37 @@ def bias_rank(D, all_d):
     return pos_, neg_
 
 
+def lim_trust(D, all_d):
+    """多空分區用：漲停／跌停（漲跌幅 ≥ 9.5%）、投信買賣超前 20（買賣超張數 ÷ 5 日均量）。
+    股票池同回測：5 日均量 ≥ 1,000 張、收盤 10～500 元"""
+    if D not in all_d or all_d.index(D) < 19:
+        return None, None
+    i = all_d.index(D)
+    last5 = [csv_rows(x) for x in all_d[i - 4:i + 1]]
+    tp = ROOT / "data" / "trust" / f"{D}.json"
+    tr = json.loads(tp.read_text("utf-8")) if tp.exists() else None
+    up, dn, tl = [], [], []
+    for c, r in csv_rows(D).items():
+        close, diff = fnum(r.get("收盤")), fnum(r.get("漲跌"))
+        vs = [fnum(x[c]["成交張數"]) for x in last5 if c in x]
+        if not close or not (10 <= close < 500) or len(vs) < 5 or None in vs or sum(vs) / 5 < 1000:
+            continue
+        base = close - (diff or 0)
+        pct = round((diff or 0) / base * 100, 2) if base else None
+        x = dict(code=c, name=r["名稱"], close=close, pct=pct, vol5=round(sum(vs) / 5),
+                 b20=bias(c, D, 20, all_d), mbal=r1(fnum(r.get("融資增減幅%")), 1))
+        if pct is not None and pct >= 9.5:
+            up.append(x)
+        elif pct is not None and pct <= -9.5:
+            dn.append(x)
+        if tr and isinstance(tr.get(c), (int, float)) and tr[c]:
+            tl.append(dict(x, net=round(tr[c]), ratio=round(tr[c] / x["vol5"] * 100, 1)))
+    lim = dict(up=sorted(up, key=lambda x: -x["pct"]), dn=sorted(dn, key=lambda x: x["pct"]))
+    trust = None if tr is None else dict(buy=sorted((x for x in tl if x["net"] > 0), key=lambda x: -x["ratio"])[:20],
+                                         sell=sorted((x for x in tl if x["net"] < 0), key=lambda x: x["ratio"])[:20])
+    return lim, trust
+
+
 K_DAYS, K_MIN_VOL = 60, 1000
 
 
@@ -653,6 +684,7 @@ def main():
                 x["b60"] = bias(x["code"], d["date"], 60, all_d)
                 x["b20"] = bias(x["code"], d["date"], 20, all_d)
         d["bpos"], d["bneg"] = bias_rank(d["date"], all_d) if d.get("surge") is not None else (None, None)
+        d["lim"], d["trust"] = lim_trust(d["date"], all_d) if d.get("surge") is not None else (None, None)
         d["strong"] = strong.groups(d["date"]) if d.get("surge") is not None else None
         if d["strong"] is not None:
             d["strong"]["mf"] = strong.mainforce(d["date"])
