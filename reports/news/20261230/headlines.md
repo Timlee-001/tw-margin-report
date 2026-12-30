@@ -1,0 +1,577 @@
+# 盤前新聞原始清單 2026/12/30
+
+時間範圍（台北）：12/29(Tue) 13:30 ～ 12/30(Wed) 08:00
+共 499 則（已去除重複標題）
+
+## 行情快照
+
+| 項目 | 最新 | 漲跌% | 資料時間 |
+|---|---:|---:|---|
+| 道瓊工業 | 50,455.94 | -0.05% | 12/29（當地） |
+| S&P 500 | 7,393.4 | -0.34% | 12/29（當地） |
+| 那斯達克 | 24,936.332 | -0.61% | 12/29（當地） |
+| 費城半導體 | 9,634.797 | -1.94% | 12/29（當地） |
+| 台積電 ADR | 342.59 | -1.56% | 12/29（當地） |
+| VIX 恐慌指數 | 15.55 | +0.78% | 12/29（當地） |
+| 歐洲 STOXX 50 | 6,296.88 |  | 12/29（當地） |
+| 德國 DAX | 26,493.64 |  | 12/29（當地） |
+| 英國 FTSE 100 | 10,945.47 | +0.07% | 12/29（當地） |
+| 法國 CAC 40 | 8,396.09 |  | 12/29（當地） |
+| 台股加權指數 | 39,075.91 | +0.78% | 12/30（當地） |
+| 日經 225 | 61,000.18 | +0.40% | 12/30（當地） |
+| 美 10 年期公債殖利率 | 5.068 | +0.08% | 12/30（當地） |
+| 美元指數 | 106.76 | -0.04% | 12/30（當地） |
+| 美元/新台幣 | 33.024 | +0.14% | 12/30（當地） |
+| WTI 原油 | 78.18 | -0.95% | 12/30（當地） |
+| 黃金 | 3,575.9 | +0.33% | 12/30（當地） |
+| 比特幣 | 48,624.37 | +1.53% | 12/30（當地） |
+
+## 來源統計（抓到 / 範圍內 / 錯誤）
+
+- Yahoo股市-台股盤勢：50 / 0
+- Yahoo股市-國際財經：50 / 1
+- Yahoo股市-產業：50 / 0
+- Google新聞-台股：100 / 19
+- Google新聞-加權指數：100 / 49
+- Google新聞-台積電：100 / 25
+- Google新聞-美股：100 / 55
+- Google新聞-歐股：42 / 19
+- Google新聞-聯準會：100 / 54
+- Google新聞-申報轉讓：7 / 2
+- Google新聞-大股東買賣：7 / 3
+- CNBC-Top News：30 / 19
+- CNBC-Markets：30 / 0
+- CNBC-Finance：30 / 1
+- CNBC-Technology：30 / 4
+- CNBC-Europe：30 / 1
+- MarketWatch-Top：10 / 8
+- MarketWatch-Pulse：30 / 0
+- Investing-Stock Market：10 / 0
+- Investing-Economy：10 / 1
+- Google News-US stocks：100 / 82
+- Google News-Europe stocks：21 / 11
+- Google News-Fed：93 / 66
+- Google News-Taiwan stocks：42 / 17
+- 鉅亨網-頭條：210 / 127
+- 鉅亨網-台股：112 / 59
+- 鉅亨網-美股：108 / 53
+- 鉅亨網-國際股：166 / 72
+- 鉅亨網-台灣總經：6 / 5
+- 鉅亨網-國際總經：44 / 13
+
+## 來源分區：內部人（5 則）
+
+- [12-29 14:55] 上週外資在集中市場買超266.90億元，買超緯創7.51萬張最多，另賣超聯電12.76萬張最多｜Google新聞-大股東買賣／聚財網
+- [12-29 17:32] 中信金310億「買分行」換時間！安泰銀多年股東僵局落幕 這筆併購划算嗎？｜Google新聞-大股東買賣／TVBS新聞
+- [12-29 22:44] 大戶手影｜險資近5億增持一內銀|香港經濟日報｜Google新聞-大股東買賣／香港經濟日報HKET
+- [12-30 07:16] 上市申報轉讓：12月29日上市公司董監事持股轉讓申報一覽表｜Google新聞-申報轉讓／富聯網
+- [12-30 07:16] 興櫃申報轉讓：12月29日興櫃公司董監事持股轉讓申報一覽表｜Google新聞-申報轉讓／富聯網
+
+## 來源分區：台股（102 則）
+
+- [12-29 13:32] 2027台股「天崩開局」是好事？阮慕驊點名「這檔ETF」含息報酬率勝0050 曝明年4大操作策略｜Google新聞-台股／Yahoo股市
+- [12-29 14:01] 年末外資回頭 台股上周吸金居亞股之冠｜Google新聞-加權指數／UDN
+- [12-29 14:05] 台股交易人數暴減75％！散戶玩不起了？股民哀叫「套到變存股族」：手上捏一堆腰斬股｜Google新聞-台股／Yahoo股市
+- [12-29 14:25] 晶片管制連維修都管！11檔台股「7受惠4承壓」名單曝光 台積電、鴻海上榜｜Google新聞-台積電／Yahoo股市
+- [12-29 14:35] Late-Year Surge: Taiwan Stocks Jump More Than 1,000 Points Intraday, Close Up 904 Points to Reclaim 38,000 Level｜Google News-Taiwan stocks／BigGo Finance
+- [12-29 14:54] 台積電、日月光、矽品、AMD爆資安危機 全球7家半導體大廠遭駭客勒索｜Google新聞-台積電／Yahoo股市
+- [12-29 15:02] 台股收復3萬8 外資加碼224億、三大法人聯手買超378.41億元｜Google新聞-加權指數／鉅亨網（另見：鉅亨網-台股、鉅亨網-頭條）
+- [12-29 15:03] 【Follow法人】外資買盤回來了！今買超224億元 連4日加碼近600億元｜Google新聞-加權指數／Yahoo股市
+- [12-29 15:44] 中華資安、安碁資訊攜手炸百億！台股10檔「裝臉綠」突飆漲停一次看 資安股過半成主戰場｜Google新聞-台股／Yahoo股市
+- [12-29 16:10] 台股狂飆904點！ 三大法人買超378億 網驚：外資怎麼一直買｜Google新聞-台股／Yahoo股市（另見：Google新聞-加權指數）
+- [12-29 16:10] 傳台積電要漲價了！時間、漲幅曝光｜Google新聞-台積電／自由財經
+- [12-29 16:37] 買超前10大出爐！外資吃回頭草 加碼買進「這檔」8.4萬張｜Google新聞-加權指數／三立新聞
+- [12-29 16:45] 三大法人買賣超 – 外資買超(2454)聯發科、(2317)鴻海，投信買超(8299)群聯、(3653)健策，法人合計買超378.42億元｜Google新聞-加權指數／永豐金證券
+- [12-29 16:46] 【Follow法人】外資連4買近600億元！狂掃00406A逾8.4萬張 回補聯電近17億元｜Google新聞-加權指數／Yahoo股市
+- [12-29 16:58] 外資連4買今砸224億！狂掃聯電近2萬張 進出10大一次看｜Google新聞-加權指數／ETtoday財經雲
+- [12-29 17:00] 兩樣情！今年外資精準低買高賣韓股大賺1.1兆、散戶追高殺低虧逾6500億 KOSPI要漲50%才回本｜Google新聞-加權指數／鉅亨網（另見：鉅亨網-國際股、鉅亨網-頭條）
+- [12-29 17:05] 台積電（TSM）與 AMD 遭勒索集團點名，有公司證實資料外洩嗎？｜Google新聞-台積電／口袋證券
+- [12-29 17:07] TAIEX reclaims 38,000 points on year-end portfolio adjustments｜Google News-Taiwan stocks／Taiwan News
+- [12-29 17:37] 台系Micro LED光通訊商用倒數 北美客戶最快明年下半年投產｜鉅亨網-台股 — AI資料中心帶動光進銅退，Micro LED光通訊最快2027年下半年量產，Wide and Slow架構市場占比可達10%至20%。 Avicena募資逾1億美元並與台灣業者合作；錼創參與開發，TrendForce估2030年CPO模組產值8.48億美元。
+- [12-29 17:41] 外資連4買加碼台股224億買超ETF與電子股| 證券｜Google新聞-加權指數／中央社 CNA
+- [12-29 17:55] 外資加碼224億元連四買 聯電及鴻海同獲青睞｜Google新聞-加權指數／鉅亨網（另見：鉅亨網-台股、鉅亨網-頭條）
+- [12-29 18:20] 台股市況差！凱基金取消7.2億股現增背後原因｜Google新聞-台股／Yahoo股市
+- [12-29 18:30] 台股飆破900點重返38K！外資趁機出清009816逾4700張 再放血「小台積電」捲1.2億元｜Google新聞-台股／Yahoo股市（另見：Google新聞-加權指數）
+- [12-29 18:57] 別只盯欣興漲停！外資連掃「這檔電子材料股」11萬張 目標價喊250元｜Google新聞-加權指數／三立新聞
+- [12-29 19:34] 永豐金證券2027投資趨勢系列節目 定調台股代表字為「震」｜鉅亨網-台股 — 《雅筑會客室》2027投資趨勢三集觀看破30萬，三位來賓定調2027市場代表字為「震」 台股2026年高低震盪逾1.5萬點；專家看好市值型ETF、光通訊與PCB
+- [12-29 20:00] 記憶體滿血復活？外資今日鎖定「這3檔」大舉敲進 狂掃華邦電9707張、投入9.7億元｜Google新聞-加權指數／Yahoo股市
+- [12-29 20:00] 外資現貨狂買224億，期貨空單卻破10萬口！台股大漲904點，誰在說謊？｜Google新聞-加權指數／vocus.cc
+- [12-29 20:19] 傳明年先進製程漲價 台積電：與客戶合作提供價值｜Google新聞-台積電／大紀元
+- [12-29 20:22] 鴻海股價229元外資買1.17萬張！鴻華法說拚2028損益兩平，封關衝230嗎？｜Google新聞-加權指數／vocus.cc
+- [12-29 20:28] Taiwan Warns Trump That America's AI Ambitions Need Its Chips｜Google News-Taiwan stocks／Yahoo Finance
+- [12-29 20:30] ETF悄悄加碼也無用！大聯大獲00919、00406A雙重加持仍遭賣「這檔」被狂賣逾8億成外資提款重災區｜Google新聞-加權指數／Yahoo股市
+- [12-29 20:54] 外資浪子回頭？連4天買超近600億、台股回血904點 葉育碩揭「這矛盾」：是報恩還是誘多｜Google新聞-加權指數／FTNN 新聞網
+- [12-29 20:55] 最後幾天也逃不過！台股這7檔遭處置到明年 「這檔」禁閉到1／8最久｜Google新聞-台股／Yahoo股市
+- [12-29 21:06] Taiwan Semiconductor Stock Flat After ARK’s $9M Buy｜Google News-Taiwan stocks／JournalArta
+- [12-29 21:11] 台積電半年前被00929刪掉，今天又回來了｜Google新聞-台積電／vocus.cc
+- [12-29 21:14] 今日漲停股｜台股強彈904點收復38K，ABF載板、矽光子與矽晶圓領漲1229｜豐雲學堂2026 年 12 月｜Google新聞-台股／永豐金證券
+- [12-29 21:18] 台積電產能飆上97%近滿載 先進製程Q1傳漲 - 頭條新聞 - 新聞｜Google新聞-台積電／MoneyDJ理財網
+- [12-29 21:25] Trump, Beijing and Wall Street's Fragile Dependence on Taiwan｜Google News-Taiwan stocks／www.marketscreener.com
+- [12-29 21:33] Cathie Wood Bets $9 Million on Tech Stock as Nvidia Slumps｜Google News-Taiwan stocks／TradingView
+- [12-29 21:42] 【即時新聞】台塑帶量上漲2.57%，外資大舉買超2927張，明年轉型與歲修計畫成焦點｜Google新聞-加權指數／CMoney投資網誌
+- [12-29 21:47] 大行評級｜大摩：台積電先進製程有望再升價5%-10%，維持“增持”評級｜Google新聞-台積電／TradingView
+- [12-29 22:10] 鉅亨速報 - Factset 最新調查：中砂(1560-TW)目標價調降至970元，幅度約3%｜鉅亨網-台股
+- [12-29 22:11] 鉅亨速報 - Factset 最新調查：環球晶(6488-TW)EPS預估上修至18.38元，預估目標價為805元｜鉅亨網-台股
+- [12-29 22:11] 鉅亨速報 - Factset 最新調查：緯創(3231-TW)EPS預估上修至19.22元，預估目標價為275元｜鉅亨網-台股
+- [12-29 22:11] 鉅亨速報 - Factset 最新調查：和碩(4938-TW)EPS預估下修至5.75元，預估目標價為99元｜鉅亨網-台股
+- [12-29 22:11] 鉅亨速報 - Factset 最新調查：英業達(2356-TW)EPS預估下修至3.2元，預估目標價為58.5元｜鉅亨網-台股
+- [12-29 22:13] 《12/29日法人買超》外資買超前三名：康霈*(997張)、鑽石投資(504張)、浩鼎(402張) - 生技投資第一站-Genet觀點｜Google新聞-加權指數／生技投資第一站-Genet觀點
+- [12-29 22:13] 《12/29日法人賣超》外資賣超前三名：懷特(-696張)、沛爾*-創(-304張)、台肥(-303張) - 生技投資第一站-Genet觀點｜Google新聞-加權指數／生技投資第一站-Genet觀點
+- [12-29 22:22] TSMC Stock Is Having Its Worst Quarter Since 2002, Worse Than 2008｜Google News-Taiwan stocks／24/7 Wall St.
+- [12-29 22:50] 台指期夜盤翻黑失守39K 美股4大指數全開黑- 國際｜Google新聞-加權指數／工商時報（另見：Google新聞-美股）
+- [12-29 22:50] 台指期夜盤崩跌近300點！美股4大指數開低狹幅震盪 費半跌1%、台積電ADR下滑0.46%｜Google新聞-加權指數／Yahoo股市（另見：Google新聞-台積電、Google新聞-美股）
+- [12-29 23:02] [2027 New Year Special] AI Ecosystem Is Robust Even Without TSMC ... ‘Chungu’ Retail Investors Shield the Market From a Downturn｜Google News-Taiwan stocks／매일경제
+- [12-29 23:03] TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off (NYSE:TSM)｜Google News-Taiwan stocks／Seeking Alpha
+- [12-29 23:12] 台指期 外資加碼空單｜Google新聞-加權指數／經濟日報
+- [12-29 23:36] 台股新增7檔處置股關到明年！3檔熱門資安股入列、「這網通廠」也中鏢｜Google新聞-台股／Yahoo股市
+- [12-29 23:37] 川湖目標價 外資調降｜Google新聞-加權指數／經濟日報
+- [12-29 23:55] Even Without TSMC, the Index Rises: Taiwan's "Chun-gu" Retail Investors Poured in approximately $3.8 Billion Each Downturn｜Google News-Taiwan stocks／BigGo Finance
+- [12-30 00:00] Cathie Wood’s ARK Boosted Its TSMC Stake 29% in Two Weeks. Now TSMC Reportedly Plans to Raise Chip Prices Up to 10%, and the Stock Has Jumped 15% This Year｜Google News-Taiwan stocks／The Globe and Mail（另見：Google News-Taiwan stocks）
+- [12-30 00:12] 台股狂飆904點量縮藏隱憂？不敗教主點名「瑤池金母」狂飆逾5% 親曝加碼心法｜Google新聞-台股／Yahoo股市
+- [12-30 00:15] Should You Buy Taiwan Semiconductor Stock Before Jan. 14?｜Google News-Taiwan stocks／The Motley Fool（另見：Google News-Taiwan stocks）
+- [12-30 00:41] TSMC Lost 23% in 3 Months. Its January 14 Report Has to Show AI Orders Still Hold｜Google News-Taiwan stocks／TIKR.com
+- [12-30 02:15] 外資連四買砸224億！聯電獲敲近2萬張居冠 股價強彈3.92%｜Google新聞-加權指數／BigGo 財經
+- [12-30 02:18] 外資回補台股！一週買超逾704億 這3檔狂掃近130萬張｜Google新聞-加權指數／三立新聞
+- [12-30 02:40] SK 海力士封裝新單 台積電快到手｜Google新聞-台積電／經濟日報（另見：Google新聞-台積電）
+- [12-30 02:42] 全球晶圓代工市場第4季新增營收 台積電包辦九成 全年美元業績可望再創高｜Google新聞-台積電／經濟日報
+- [12-30 03:00] 台股多頭回神！法人看好元月紅包行情3大布局方向曝- 日報｜Google新聞-台股／工商時報
+- [12-30 03:00] 台指期強彈 收復39K｜Google新聞-加權指數／工商時報
+- [12-30 03:00] 外資12月最愛這10檔！中信金、華南金買超逾百億金像電也入列- 日報｜Google新聞-加權指數／工商時報
+- [12-30 03:00] 台積電鉅資德州建廠- 日報｜Google新聞-台積電／工商時報
+- [12-30 03:01] DIGITIMES Today：三星追不上台積電不只因良率？ | 解讀長鑫反覆進出Section 1260H名單 | NB需求慘兮兮｜Google新聞-台積電／DIGITIMES
+- [12-30 04:31] TWA00 加權指數 - 中國大陸光通訊模組漲價 上漲 10％至 30％ 華星光、眾達... - 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [12-30 04:38] 台股週跌397點！資金轉向藏玄機 這族群逆勢飆近10％｜Google新聞-台股／三立新聞
+- [12-30 04:47] TSMC Stock: Reported 10% Price Hike Comes With Factories 97% Full｜Google News-Taiwan stocks／TradingView
+- [12-30 05:15] 【盤前】國家隊1.3億加碼！外資自營商同步買超 0050正2漲逾5%｜Google新聞-加權指數／Yahoo新聞
+- [12-30 05:33] 台積電產能飆上97%近滿載先進製程Q1傳漲| 科技｜Google新聞-台積電／非凡新聞台
+- [12-30 05:34] TWA00 加權指數- 台股本益比探12倍！資金聚焦半導體與跌深股- 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [12-30 06:06] AI資安風暴！標普出現「死亡交叉」 台指期夜盤跌370點｜Google新聞-加權指數／ETtoday財經雲
+- [12-30 06:06] 台股全年漲30％散戶卻慘賠？阮慕驊揭「2大盲點」 點名009816狂賺40％勝過0050 - 基金｜Google新聞-台股／旺得富理財網
+- [12-30 06:10] 美股收盤》AI資安危機、地緣政治緊張！費半跌近2％ 台積電ADR走低｜Google新聞-台積電／自由財經（另見：Google新聞-美股）
+- [12-30 06:12] 【外資連4買今砸224億！狂掃聯電近2萬張 進出10大一次看】 （#大表哥）｜Google新聞-加權指數／Facebook
+- [12-30 06:19] 2330 台積電 - 台積電傳明年漲價10%！輝達、超微、蘋果誰埋單？外媒點名真正苦主- 股市爆料同學會｜Google新聞-台積電／CMoney
+- [12-30 06:40] 台股開盤不妙？美股四大指數全收黑 台指期夜盤重挫｜Google新聞-台股／Yahoo股市（另見：Google新聞-加權指數、Google新聞-美股）
+- [12-30 06:42] 【即時新聞】台股狂飆逾900點！權值股南亞單日強彈逾5%，營收創高引發關注｜Google新聞-台股／CMoney投資網誌
+- [12-30 06:48] 明年亞洲熱門企業：專家推台積電、三星、海力士 - 頭條新聞 - 新聞｜Google新聞-台積電／MoneyDJ理財網
+- [12-30 06:48] 【即時新聞】創意強勢亮燈漲停收6625元，外資看好CPU需求調升目標價！｜Google新聞-加權指數／CMoney投資網誌
+- [12-30 06:48] 台積電中科尾牙請到李珠珢！現場大跳32撞 員工秒暈：太幸福了 | 綜藝 | 娛樂｜Google新聞-台積電／NOWnews今日新聞
+- [12-30 06:51] TWA00 加權指數- 台股狂飆904點！郭哲榮揭元月行情「點名11檔飆股」 - 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [12-30 06:52] Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia｜Google News-Taiwan stocks／TIKR.com
+- [12-30 07:00] 台股在砲火中強勢進擊！國家隊狂掃00406A逾2.6萬 再砸1.2億元點名「主動式三強」｜Google新聞-台股／Yahoo股市
+- [12-30 07:02] TWA00 加權指數- 持股續抱.. - 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [12-30 07:03] TWA00 加權指數- 全球AI資安事件頻傳，台資安概念股強勢飆漲- 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [12-30 07:04] AI、美債、古巴多重利空夾擊！美股收黑 台積電ADR跌近1.6%｜Google新聞-台積電／Yahoo新聞（另見：Google新聞-美股）
+- [12-30 07:15] 外資：週二(29日)外資買超上市股票224億4426萬元｜Google新聞-加權指數／富聯網
+- [12-30 07:15] 全年EPS到3.2元！「這代工大廠」拍板19.8億元現金增資外資調低獲利預估…目標價卻還比股價高｜Google新聞-加權指數／Yahoo股市
+- [12-30 07:15] 台指期夜盤跌370點、費半下跌1.94%，全新(2455)漲停-CMoney研究員發文｜Google新聞-加權指數／CMoney投資網誌
+- [12-30 07:34] 2330 台積電 - AI 自我意識愈來愈強！連母公司都遭毒手.... - 股市爆料同學會｜Google新聞-台積電／CMoney
+- [12-30 07:36] 12／30盤前｜外資提款台股近尾聲 逆勢低接10強榜 誰是年終抄底王？｜Google新聞-台股／工商時報（另見：Google新聞-加權指數）
+- [12-30 07:41] 台積電ADR收盤跌1.6% 台指期下跌370點｜Google新聞-加權指數／udn（另見：Google新聞-台積電）
+- [12-30 07:51] TWA00 加權指數- 昨天九百點的狂歡今夜三百點的警鐘- 股市爆料同學會｜Google新聞-加權指數／CMoney
+- [12-30 07:52] 美股科技股賣壓持續！費半重挫190點、台積電ADR摔1.56% 台指期夜盤跌370點｜Google新聞-加權指數／Yahoo股市（另見：Google新聞-台積電、Google新聞-美股）
+- [12-30 07:54] 美股收黑台指期夜盤挫370點法人：台股留意年線反壓| 證券｜Google新聞-台股／中央社 CNA（另見：Google新聞-加權指數、Google新聞-美股）
+- [12-30 07:54] TWA00 加權指數- 🌈12月30日（三）🍀盤前規劃⚡ 外資空單：101994 - 股市爆料同學會｜Google新聞-加權指數／CMoney
+
+## 來源分區：美股（131 則）
+
+- [12-29 15:59] 美古衝突升溫！川普的下一步棋？哪些產業值得留意？｜美股評析｜豐雲學堂 2026 年 12 月｜Google新聞-美股／永豐金證券
+- [12-29 16:03] Asia’s stock markets climb, shrugging off US strikes on Cuba｜Google News-US stocks／Al Jazeera
+- [12-29 17:09] 高盛逆風看好美股前景 估聯準會2027年僅升息一次隨後啟動降息｜Google新聞-美股／Yahoo股市（另見：Google新聞-聯準會）
+- [12-29 17:28] Stock Market News for Dec 29, 2026｜Google News-US stocks／Yahoo Finance
+- [12-29 17:43] Wall Street opens mostly lower as declines in travel and tech stocks weigh on market｜Google News-US stocks／Ottumwa Courier（另見：Google News-US stocks）
+- [12-29 18:01] The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)｜Google News-US stocks／The Motley Fool（另見：Google News-US stocks）
+- [12-29 18:30] The Wall Street Capital Bonanza Is About to Get More Intense｜Google News-US stocks／WSJ
+- [12-29 19:01] Stock market dips as Cuba strikes and chip limits rattle Wall Street｜Google News-US stocks／CBT News
+- [12-29 19:07] Wall Street is off to a mixed start as travel stocks weigh on market - News-Press NOW｜Google News-US stocks／News-Press NOW
+- [12-29 19:10] 2027 Could Bring More Volatility. Here Are 3 Habits That Help Investors Stay Calm.｜Google News-US stocks／The Motley Fool
+- [12-29 19:17] Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase｜Google News-US stocks／24/7 Wall St.
+- [12-29 19:19] American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA｜CNBC-Top News — American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.
+- [12-29 19:50] Wall Street Puts Megacap Tech Stocks Back on Top｜Google News-US stocks／WSJ
+- [12-29 20:02] Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007｜Google News-US stocks／24/7 Wall St.
+- [12-29 20:10] 2027年美股面臨五大考驗！高利率與AI投資成關鍵｜Google新聞-美股／群益期貨
+- [12-29 20:11] 1 Unstoppable AI Stock That Could Soar by 59% in 2027, According to Wall Street｜Google News-US stocks／Nasdaq
+- [12-29 20:11] If Wall Street Is Right, This Is Where Rocket Lab Stock Will Be at the End of 2027｜Google News-US stocks／The Motley Fool（另見：Google News-US stocks）
+- [12-29 20:25] 【美股盤前1229】 美國古巴局勢增添不確定！費半卻逆勢上漲？｜豐雲學堂 2026 年 12 月｜Google新聞-美股／永豐金證券
+- [12-29 20:28] Wall Street took the Cuba strikes in stride. What would it take for a market shock to tip the U.S. into recession?｜Google News-US stocks／MarketWatch（另見：Google News-US stocks）
+- [12-29 20:30] 美股盤前要點｜美古局勢稍緩，股指期貨小幅下跌；高盛警告2027年美股將更難賺錢｜Google新聞-美股／TradingView
+- [12-29 20:37] Super Micro Computer Shed 38% Of Its Market Cap in 3 Months: This Wall Street Pro Says 143% Will Materialize Within 12 Months｜Google News-US stocks／24/7 Wall St.
+- [12-29 20:45] Stock Market Today: Cuba Strike and China Chip Bill Fail to Rattle Wall Street｜Google News-US stocks／ChartMill
+- [12-29 20:47] Adobe Stock Has a Second Chance to Win Back Wall Street｜Google News-US stocks／24/7 Wall St.
+- [12-29 20:53] China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target｜CNBC-Top News — China bought more than 700,000 metric tons of U.S. soybeans overnight, Reuters reported, bringing Beijing closer ​to fulfilling its annual ​commitment.
+- [12-29 20:55] 美股邁向每週5天23小時交易 散戶夜盤恐面臨流動性落差｜Google新聞-美股／Yahoo股市
+- [12-29 20:57] Stocks close lower on Wall Street as another pullback in big tech shares weighs on market｜Google News-US stocks／Reading Eagle（另見：Google News-US stocks）
+- [12-29 21:00] Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks｜CNBC-Top News — Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.
+- [12-29 21:02] 2027年美股是漲是跌？華爾街押注這些關鍵變量！｜Google新聞-美股／群益期貨
+- [12-29 21:04] Costco Stock Is Facing a Crucial Year Ahead. Here’s Where It Could Be by the End of 2027｜Google News-US stocks／24/7 Wall St.
+- [12-29 21:11] Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island｜CNBC-Top News — Trump called the strike on Cuba a "complete success," but suggested that further U.S. military action was still on the table.
+- [12-29 21:30] Wall Street Analysts Think Broadcom Inc. (AVGO) Is a Good Investment: Is It?｜Google News-US stocks／Yahoo Finance
+- [12-29 21:30] Wall Street Analysts Think GE (GE) Is a Good Investment: Is It?｜Google News-US stocks／Yahoo Finance
+- [12-29 21:30] Is Applied Materials (AMAT) a Buy as Wall Street Analysts Look Optimistic?｜Google News-US stocks／Yahoo Finance
+- [12-29 21:30] Is It Worth Investing in Lam Research (LRCX) Based on Wall Street's Bullish Views?｜Google News-US stocks／Yahoo Finance
+- [12-29 21:30] Wall Street Analysts Think AppLovin (APP) Is a Good Investment: Is It?｜Google News-US stocks／Yahoo Finance
+- [12-29 21:49] Stocks fall again on Wall Street as Big Tech remains unstead...｜Google News-US stocks／Daily American Republic
+- [12-29 21:55] Wall Street Analysts Think ProPetro (PUMP) Could Surge 107.95%: Read This Before Placing a Bet｜Google News-US stocks／Yahoo Finance
+- [12-29 21:56] Beyond Wall Street: 6 Global ETFs That You Can Consider in 2027｜Google News-US stocks／Yahoo Finance
+- [12-29 22:03] Starbucks to test new food items in 2027 as turnaround gains steam｜CNBC-Top News — Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.
+- [12-29 22:05] 美股盤前要聞一覽：高盛警告明年美股將更難賺錢，OpenAI計劃對外銷售定製AI晶片｜Google新聞-美股／鉅亨網
+- [12-29 22:10] 高盛示警2027美股至少一次顯著回檔！四大利多轉弱、AI投資恐成雙面刃｜Google新聞-美股／鉅亨網（另見：鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條）
+- [12-29 22:12] Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds｜CNBC-Top News — Grantor-retained annuity trusts let investors pass stock gains to heirs with little or no gift tax.
+- [12-29 22:18] Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell｜Google News-US stocks／24/7 Wall St.
+- [12-29 22:25] VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell｜Google News-US stocks／24/7 Wall St.（另見：Google News-US stocks）
+- [12-29 22:28] S&P 500 Today: What Investors Need to Know Before the Stock Market Opens｜Google News-US stocks／24/7 Wall St.
+- [12-29 22:30] Wall Street inches lower in holiday-shortened week (SP500)｜Google News-US stocks／Seeking Alpha（另見：Google News-US stocks）
+- [12-29 22:33] 美股動盪高股息ETF失色 美債殖利率穩居4%成避險首選｜Google新聞-美股／Yahoo股市
+- [12-29 22:34] Wall St opens lower as AI trade worries, rising yields hurt risk appetite｜Google News-US stocks／Yahoo Finance
+- [12-29 22:37] 1 Stock That Could Deliver Monster Returns in 2027｜Google News-US stocks／24/7 Wall St.
+- [12-29 22:37] 〈美股早盤〉聖誕行情再遇逆風！美債殖利率攀升、晶片戰陰影籠罩 主要指數開低｜Google新聞-美股／鉅亨網（另見：Google新聞-聯準會、鉅亨網-國際股、鉅亨網-美股、鉅亨網-頭條）
+- [12-29 22:45] 快訊／美股開盤費半、那指、台積電ADR小跌 台指期夜盤39K拉鋸戰｜Google新聞-美股／Yahoo股市
+- [12-29 22:51] 2026 was a pivotal year for prediction markets. What awaits them in 2027｜CNBC-Top News（另見：CNBC-Finance） — Sports helped drive prediction market growth in 2026. Here’s what courts and Congress may do next.
+- [12-29 22:56] 美國攻打地緣政治風險升溫 美股3大指數開盤小跌｜Google新聞-美股／Yahoo股市
+- [12-29 23:03] Wall Street losing ground as declines in big tech and travel stocks weigh on market - News-Press NOW｜Google News-US stocks／News-Press NOW（另見：Google News-US stocks）
+- [12-29 23:06] 美股在成交清淡、缺乏催化因素中謹慎震盪｜Google新聞-美股／TradingView
+- [12-29 23:19] 華爾街押注美股2027年大漲逾10% 智庫示警恐重挫25%｜Google新聞-美股／Yahoo股市
+- [12-29 23:33] Is NVIDIA the Biggest Bargain in the Stock Market Right Now?｜Google News-US stocks／24/7 Wall St.
+- [12-29 23:35] 國泰證美股交易 抽80萬好禮｜Google新聞-美股／經濟日報
+- [12-29 23:45] Wall Street Downgraded Coinbase Right After It Landed a Bank Charter. I’m Buying｜Google News-US stocks／24/7 Wall St.（另見：Google News-US stocks）
+- [12-29 23:55] Wall Street struggles for direction as AI concerns and rising yields weigh on stocks｜Google News-US stocks／The Economic Times
+- [12-30 00:04] Prediction: Palantir’s Next Chapter Could Rewrite Its Wall Street Story｜Google News-US stocks／24/7 Wall St.
+- [12-30 00:11] 歷史回測示警美股2027恐迎動盪 專家提2招化解升息熊市風險｜Google新聞-美股／Yahoo股市
+- [12-30 00:12] MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying｜Google News-US stocks／24/7 Wall St.
+- [12-30 00:16] Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX｜CNBC-Technology — The Investing Club holds its "Morning Meeting" every weekday at 10:20 a.m. ET.
+- [12-30 00:51] Stocks waver as investors await Cuba fallout｜Google News-US stocks／Yahoo Finance Singapore
+- [12-30 00:55] Amazon shares are doing something unusual｜CNBC-Top News — Amazon options are rich compared to how the underlying stock has moved. Here's how to profit.
+- [12-30 00:56] If you trade on prediction markets, avoid these 4 types of wagers, experts say｜CNBC-Top News — Experts flag four prediction market risks, from unclear settlement rules to thin trading and parlays. Here’s what to look for before you trade.
+- [12-30 01:03] Microsoft Stock Is Approaching a Potential Turning Point. Here’s What Comes Next.｜Google News-US stocks／24/7 Wall St.（另見：Google News-US stocks）
+- [12-30 01:26] Aptiv investors get more bad news. Wall Street still thinks the stock can take off.｜MarketWatch-Top（另見：Google News-US stocks） — Aptiv’s stock selloff this year just got it booted from the S&P 500 — it is going all the way down to the S&P SmallCap 600.
+- [12-30 01:52] Want to work less but not ready to retire? Here’s how to make the shift.｜MarketWatch-Top — Author of “The Shift Playbook” and others who have made the switch share their advice on this big move.
+- [12-30 01:53] Will the stock market crash at last in 2027?｜Google News-US stocks／The Economist
+- [12-30 01:56] Blackstone’s new real estate co-chief explains how to make data centers a safe bet｜CNBC-Top News — CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.
+- [12-30 01:58] I'm buying Ferrari stock for a competitive edge few companies can match｜CNBC-Top News — Ferrari's limited production and loyal customer base give the luxury automaker a competitive edge and position it for long-term growth. Investor Sarat Sethi is …
+- [12-30 01:59] Stocks making the biggest moves Tuesday: Moderna, Alphabet, SpaceX, Fortinet & more｜CNBC-Top News — Follow along as CNBC highlights the biggest moves of the day.
+- [12-30 02:05] What if there’s no ‘Santa Claus rally’ again this year? Why investors shouldn’t panic about 2027.｜MarketWatch-Top — Stock-market declines between Christmas and New Year’s aren’t the kiss of death
+- [12-30 02:08] Rally or Roller Coaster? What Could Make or Break Markets in 2027.｜Google News-US stocks／GV Wire（另見：Google News-US stocks）
+- [12-30 02:28] The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement｜CNBC-Top News — Eligible workers can claim a federal match of up to $1,000 when they file their 2027 tax returns in 2028. Here's what to know about the new Saver's Match.
+- [12-30 02:32] Moderna wins U.S. appeal, avoids $1.3 billion payment in Arbutus patent settlement｜CNBC-Top News — The U.S. Court of Appeals for the Federal Circuit overturned a Delaware federal court's decision that the law did not apply to Moderna
+- [12-30 02:43] Net-zero economy? GDP could show no growth at the end of 2026 — but don’t be fooled.｜MarketWatch-Top — After ripping off the fastest pace of growth in three years, the U.S. economy appears due for a big letdown in the waning months of 2026: potentially no growth …
+- [12-30 02:57] Where can you borrow up to $500 fast?｜CNBC-Top News — Most lenders have loan limits in the thousands but we've scouted banks, credit unions, cash advance apps and other options for small-dollar loans.
+- [12-30 03:27] What new memory price forecasts mean for Micron — plus, Starbucks experiments｜CNBC-Top News — Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.
+- [12-30 03:32] 《跌勢美股特報》DUOL,AMKR,ONTO等3檔｜Google新聞-美股／台視全球資訊網
+- [12-30 03:33] Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way｜MarketWatch-Top — Giving annual cash gifts is a common part of retirement planning, but proceed with caution.
+- [12-30 03:47] 華爾街押注2027年美股名單出爐 10檔標普成分股獲最高買進評級｜Google新聞-美股／Yahoo股市
+- [12-30 03:52] Paloma Acquisition (PALO)股價行情技術分析 | 個股分析 - CMoney 美股股市｜Google新聞-美股／CMoney
+- [12-30 03:53] 美股盤中／那指跌破25,000點 輝達跌1.5%、美債殖利率走高｜Google新聞-美股／優分析 UAnalyze
+- [12-30 04:01] 《強勢美股特報》EAT,QLYS,FTI,BHF等6檔｜Google新聞-美股／台視全球資訊網
+- [12-30 04:02] L3Harris Has a $53 Billion Backlog and a $51 Billion Market Cap. Buy the Dip?｜Google News-US stocks／24/7 Wall St.
+- [12-30 04:06] 【即時新聞】先鋒示警AI類股佔美股市值逾半，聚焦亞馬遜(AMZN)等巨頭獲利轉化｜Google新聞-美股／CMoney投資網誌
+- [12-30 04:31] 《跌勢美股特報》CLSK等1檔｜Google新聞-美股／台視全球資訊網
+- [12-30 04:38] 標題 : AI憂慮+債息飆升夾擊 美股回檔；谷歌代碼外洩、晶片股領跌 聖誕行情幻滅｜Google新聞-美股／CMoney投資網誌
+- [12-30 04:54] The 10 S&P 500 Stocks That Analysts Dislike Most For 2027｜Google News-US stocks／Investor's Business Daily
+- [12-30 04:58] These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027｜Google News-US stocks／Investor's Business Daily
+- [12-30 05:01] 美股收盘Neocloud、加密概念股普跌，Cipher Mining跌超5%｜Google新聞-美股／TradingView
+- [12-30 05:02] Aptiv Is Out of the S&P 500, and It’s Going Straight to the Small-Cap Index｜Google News-US stocks／24/7 Wall St.
+- [12-30 05:07] Wall Street ends lower while yields rise on holiday-shortened week｜Google News-US stocks／Seeking Alpha（另見：Google News-US stocks）
+- [12-30 05:08] Australian Stock Market Today: ASX Futures Nudge Higher On Persistent US Inflation Watch｜Google News-US stocks／Yahoo Finance
+- [12-30 05:08] Google says attacker stole code of Gemini AI models in cyber breach｜CNBC-Top News（另見：CNBC-Technology） — Google said in a filing that an attacker used an employee credential to steal code from two of its popular AI models from a testing environment last week.
+- [12-30 05:10] Stocks Drop as Treasury Yields Rise: Stock Market Today｜Google News-US stocks／Kiplinger
+- [12-30 05:14] AI與殖利率雙重壓力 美股標普500收跌0.34%｜Google新聞-美股／Yahoo股市
+- [12-30 05:32] The S&P 500 Curse? 2026’s New Members Are Down 6% on Average｜Google News-US stocks／24/7 Wall St.
+- [12-30 05:32] 美股連假首日走弱！三大風向：聯準會會議紀要、CCC收購表決與Cogent藥審關鍵日｜Google新聞-美股／CMoney投資網誌（另見：Google新聞-聯準會）
+- [12-30 05:33] USA Rare Earth stock rallies despite steep Wall Street target cuts｜Google News-US stocks／Yahoo Finance
+- [12-30 05:35] 美股收盤／那指跌0.61%失守25,000點 美光重挫4.5%｜Google新聞-美股／優分析 UAnalyze
+- [12-30 05:53] House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February｜CNBC-Top News（另見：CNBC-Technology） — Incoming House Energy and Commerce Chair Frank Pallone, D-N.J., announced Tuesday that leading frontier AI CEOs would testify before his committee in February.
+- [12-30 05:55] 更新：Google遭網絡攻擊後Alphabet股價下跌美股連跌第二日美股US Stocks Quote - 外圍新聞內容Golbal News Content｜Google新聞-美股／AASTOCKS.com
+- [12-30 06:01] 【即時新聞】美股Polar Power(POLA)宣布將進行1換15反向股票分割，盤後股價下跌逾2.5%！-川爺講美股｜Google新聞-美股／CMoney投資網誌
+- [12-30 06:06] 中國報復之憂壓制美股 標普500指數形成「死亡交叉」｜Google新聞-美股／Yahoo 財經
+- [12-30 06:09] 聯準會公布會議紀要前夕美債殖利率攀升美股收低| 證券｜Google新聞-美股／中央社 CNA（另見：Google新聞-聯準會）
+- [12-30 06:14] AI交易疑慮再起！美股四大指數全收黑 費半重挫近2%｜Google新聞-美股／Yahoo股市
+- [12-30 06:16] 美國轟古巴！美債殖利率攀升 美股收黑費半跌190點、那指挫154點｜Google新聞-美股／Yahoo新聞（另見：Google新聞-美股、Google新聞-聯準會）
+- [12-30 06:24] Anthropic ends Claude data collection test from desktops after privacy backlash｜CNBC-Technology — Anthropic ended a Claude Desktop fraud test that collected device data from less than 10% of users on eligible plans, the company said.
+- [12-30 06:31] 《跌勢美股特報》MARA,SAFE等2檔｜Google新聞-美股／台視全球資訊網
+- [12-30 06:31] 《強勢美股特報》INSW,EYE,MIAX等3檔｜Google新聞-美股／台視全球資訊網
+- [12-30 06:32] 美股收盤／美光大跌4.5% 晶片股齊跌標普出現死亡交叉| 全球財經| 全球｜Google新聞-美股／UDN
+- [12-30 06:32] 美股收盤／美光大跌4.5% 晶片股齊跌 標普出現死亡交叉｜Google新聞-美股／經濟日報
+- [12-30 06:40] 美股｜費半挫近2％ 那指失守25K 美光崩4.5％ 台積ADR跌得比輝達多- 國際｜Google新聞-美股／工商時報
+- [12-30 06:45] Wall Street's Three Major Indexes Fall for a Second Straight Day as Google Hack Weighs on Sentiment｜Google News-US stocks／SBS 뉴스
+- [12-30 06:56] Indexes Extend Losses As Treasury Yields Rise; SpaceX Leads These Four Stocks To Watch｜Google News-US stocks／Investor's Business Daily
+- [12-30 06:58] Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters｜CNBC-Top News — President Trump received information from Israeli intelligence that indicated Iran had delivered drones to Cuba, which they could use to attack the U.S.
+- [12-30 07:02] 【美股盤勢】費半急殺近2%，年末科技股補跌收場（2026.12.30）｜Google新聞-美股／CMoney投資網誌
+- [12-30 07:08] 《美股》耶誕行情恐落空？AI、記憶體股拖累費半 - 頭條新聞 - 新聞｜Google新聞-美股／MoneyDJ理財網
+- [12-30 07:11] AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech.｜MarketWatch-Top — Some experts see the coming hearings as just ‘political theater,’ while others say new AI safety regulations could actually help Big Tech by raising costs for t…
+- [12-30 07:20] 美股三大指數齊跌！對中晶片新法週五生效，輝達今年已跌約25%再收黑 | 財經中心 | 財經｜Google新聞-美股／風傳媒
+- [12-30 07:20] Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise｜Google News-US stocks／The Motley Fool
+- [12-30 07:28] US stock market today: Will there be Santa Claus rally to cheer S&P 500, Nasdaq, Dow Jones? Check top gain｜Google News-US stocks／The Economic Times
+- [12-30 07:39] 美股科技巨頭逼近新買點 蘋果受制均線、SpaceX週二盤中揚升2% - 商傳媒｜Google新聞-美股／商傳媒 - SUN MEDIA
+- [12-30 07:45] Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite?｜MarketWatch-Top — “It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”
+- [12-30 07:46] 美股ETF單週吸金逾210億美元 金融業逆勢失血13.7億居冠 - 商傳媒｜Google新聞-美股／商傳媒 - SUN MEDIA
+- [12-30 07:56] 美晶片禁令升高陸攻台風險？美機構示警：若開戰美股暴跌 GDP 估損6.6%｜Google新聞-美股／經濟日報
+- [12-30 08:00] My brother kindly took in our father — but now he’s evicting my sisters from our family home. What can I do?｜MarketWatch-Top — “He has given them until March 2027 to move out.”
+
+## 來源分區：歐股（29 則）
+
+- [12-29 15:31] European Stocks End Monday Higher as Stoxx 600 Gains 0.44 Percent｜Google News-Europe stocks／Mena FN
+- [12-29 16:23] 歐股開盤／STOXX 600漲0.2% 能源、科技股領漲｜Google新聞-歐股／優分析 UAnalyze
+- [12-29 16:25] 歐股：科技類股領漲，道瓊歐洲600指數盤初漲0.21%，主要股市大抵上揚｜Google新聞-歐股／富聯網
+- [12-29 16:27] 古巴未反擊美軍空襲 歐股小幅走高暫解地緣衝突升溫擔憂｜Google新聞-歐股／民視財經網
+- [12-29 16:37] 能源與防禦性板塊發力，歐股創六周新高、穩健開啟年內最後一周｜Google新聞-歐股／風火輪傳媒有限公司
+- [12-29 16:46] 歐股早段靠穩 比特幣升逾1%｜Google新聞-歐股／信報網站
+- [12-29 17:07] 【即時新聞】COMMERCIAL BANCGROUP(CBK)微漲！古巴未報復美軍空襲，地緣政治風險降溫帶動歐股走揚｜Google新聞-歐股／CMoney投資網誌
+- [12-29 17:17] 《國際金融》古巴情勢未擴大 歐股早盤小漲｜Google新聞-歐股／富聯網
+- [12-29 17:25] 油價走高、聯準會會議紀要將公佈，歐股有望連八漲｜Google新聞-歐股／BigGo 財經
+- [12-29 17:25] European Stocks Poised for Eighth Straight Gain as Oil Rallies, Fed Minutes Loom｜Google News-Europe stocks／BigGo Finance
+- [12-29 17:30] STOXX 600 nears record high as energy and tech stocks lead Europe's rally｜Google News-Europe stocks／Invezz
+- [12-29 17:30] European shares edge higher as investors assess US-Cuba tensions｜Google News-Europe stocks／The Economic Times
+- [12-29 17:35] European shares climb as Cuba does not retaliate to US strikes｜Google News-Europe stocks／The Business Times
+- [12-29 18:47] 歐股年終反彈延續！油價、天然氣與債息齊揚 歐元跌破1.07引擔憂｜Google新聞-歐股／CMoney投資網誌
+- [12-29 18:53] European stocks shrugged off the U.S. strikes on Cuba: they are nearing a record high｜Google News-Europe stocks／Oninvest
+- [12-29 20:03] From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets｜CNBC-Europe — From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.
+- [12-29 20:57] 美股期指走跌歐股持平 晶片出口限制與AI降溫憂慮籠罩｜Google新聞-歐股／民視新聞網
+- [12-29 21:28] 美股網安巨頭再衝歷史新高 歐股劍指八連漲 | 今夜看點｜Google新聞-歐股／富途牛牛
+- [12-29 21:41] EURO STOXX 50 I (^STOXX50E) Charts, Data & News - Yahoo Finance｜Google News-Europe stocks／Yahoo! Finance Canada
+- [12-30 00:56] European Stocks Close in on Record High as AI Sentiment Improves｜Google News-Europe stocks／Bloomberg.com（另見：Google News-Europe stocks）
+- [12-30 01:16] 投資人關注古巴局勢發展 歐股收盤走勢不一｜Google新聞-歐股／信吉衛視+（另見：Google新聞-歐股）
+- [12-30 02:08] STOXX 600 closes flat but marks longest winning streak in 19 months｜Google News-Europe stocks／Reuters
+- [12-30 02:25] 歐股收盤／STOXX 600連八漲英國能源股撐盤| 優分析｜Google新聞-歐股／LINE TODAY
+- [12-30 02:31] 歐股IPO淡靜 今年集資跌16%｜Google新聞-歐股／信報網站
+- [12-30 02:59] Stoxx 600 ends flat as BP rises 2.6% and airlines drop on Cuba warning｜Google News-Europe stocks／MLQ.ai
+- [12-30 05:16] 歐股收市變動不大｜Google新聞-歐股／香港電台新聞網
+- [12-30 06:48] 《歐股》歐股連八紅 創19個月來最長漲勢 - 頭條新聞 - 新聞｜Google新聞-歐股／MoneyDJ理財網
+- [12-30 07:33] 歐股：能源及銀行股撐盤，道瓊歐洲600指數週二追高0.07%，連八紅｜Google新聞-歐股／富聯網
+- [12-30 07:35] 歐股29日收盤互有漲跌！跨年前夕交投清淡，投資人消化美軍空襲古巴衝擊｜Google新聞-歐股／Yahoo新聞
+
+## 來源分區：總經（106 則）
+
+- [12-29 15:55] U.S. Treasury yields rise on inflation and fiscal concerns｜Google News-Fed／Traders Union
+- [12-29 15:56] U.S. 10-Year Treasury Yield Holds Above 5%, First Year-End Close Above That Level Since 2001｜Google News-Fed／BigGo Finance
+- [12-29 17:14] 聯準會升息、AI 融資卡關風聲⋯2027 開局好茫然？起手佈局前，先查 3 指標｜Google新聞-聯準會／Yahoo股市
+- [12-29 17:23] 10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes｜Google News-Fed／CNBC
+- [12-29 17:28] Treasury Plans $44 Billion Note Sale Ahead of Fed Minutes｜Google News-Fed／TOKENPOST
+- [12-29 17:29] Us 10-year Treasury Yields Could End The Year Above 5% For The First Time Since 2001｜Google News-Fed／Incrypted
+- [12-29 17:44] Treasury yields rose as investors awaited a $44...｜Google News-Fed／Pluang
+- [12-29 17:44] 「最大且最危險的敵人」！川普砲轟聯準會要求降息，主張美國應享有全球最低利率｜Google新聞-聯準會／Yahoo新聞
+- [12-29 17:52] 【即時新聞】古巴衝突推升美債殖利率！標普500期貨回跌，McKesson(MCK)漲逾14%-川爺講美股｜Google新聞-聯準會／CMoney投資網誌
+- [12-29 18:11] Rising U.S. Treasury yields put a 5% annual close in focus｜Google News-Fed／finway.com.ua
+- [12-29 18:31] Sitting in Cash? This Treasury Bill ETF Pays a Low Risk 4%% Yield With State Tax Exempt Monthly Income｜Google News-Fed／24/7 Wall St.
+- [12-29 19:00] Treasury 10-year yield rises 6 bps to 5.096% before $44B sale｜Google News-Fed／Rich Picks Daily
+- [12-29 19:00] US Treasury Yields Rise as Investors Assess Cuba Tensions｜Google News-Fed／Limapagi
+- [12-29 19:10] $3,600 area: Gold struggles as firm US Dollar and rising yields weigh｜Google News-Fed／www.tmgm.com
+- [12-29 19:13] Treasury Market Faces Pressure Amid Weak Auction Demand And Inflation Fears｜Google News-Fed／tippinsights
+- [12-29 19:16] Gold held back near $3,600 by strong US Dollar and rising yields｜Google News-Fed／www.tmgm.com
+- [12-29 19:30] Treasury Yields Climb as Investors Weigh Cuba Strike｜Google News-Fed／Demokratis.co.id
+- [12-29 19:31] Treasury Yields Rise as Markets Await Fed Minutes｜Google News-Fed／BeritaJejaring.co.id
+- [12-29 19:35] Treasury Yields Climb as Fed Minutes and Cuba Tensions Loom｜Google News-Fed／Peradaban.id
+- [12-29 19:36] Treasury Yields Rise as Investors Await Fed Minutes｜Google News-Fed／cwibc.co.id（另見：Google News-Fed）
+- [12-29 19:37] Treasury Yields Climb Ahead of Fed Minutes and $44 Billion Bond Auction｜Google News-Fed／gadget.qoo10.co.id
+- [12-29 19:53] Economists Warn of 2027 Inflation Risks and Rising Treasury Yields｜Google News-Fed／cwibc.co.id
+- [12-29 19:56] Economists Warn Sticky Inflation Could Lift Treasury Yields in 2027｜Google News-Fed／gadget.qoo10.co.id
+- [12-29 19:56] Economists Warn Inflation Could Keep US Rates High in 2027｜Google News-Fed／BeritaJejaring.co.id
+- [12-29 20:05] U.S. Treasury Bonds Sold Off After U.S. Airstrikes on Cuba; 10-Year Yield Hits 5.10% Intraday｜Google News-Fed／BigGo Finance
+- [12-29 20:06] Beyond Fed Expectations: What Drives Treasury Yields?｜Google News-Fed／Federal Reserve Bank of St. Louis（另見：Google News-Fed）
+- [12-29 20:08] US Treasury yields rise as 10-year tops 5.09% ahead of $44 billion auction, Fed minutes | Hindustan Times｜Google News-Fed／Hindustan Times
+- [12-29 20:18] The 10-year Treasury yield is set to end a year above 5% for the first time since 2001｜Google News-Fed／Startup Fortune
+- [12-29 20:44] Treasury Yields Rise Ahead of Fed Minutes and Bond Auction｜Google News-Fed／Demokratis.co.id（另見：Google News-Fed）
+- [12-29 20:49] S&P 500 Futures Slip 0.14% to 7,469 as 10-Year Treasury Yield Hits 5.10%: What to Expect Before the Fed Minutes｜Google News-Fed／BBN Times
+- [12-29 20:53] Fed 94% 官員預期明年底利率更高！2027 年加密市場還有得玩嗎？｜Google新聞-聯準會／區塊客
+- [12-29 21:00] Gold steady as market waits on Fed minutes｜Google新聞-聯準會／TradingView
+- [12-29 21:30] 地緣衝突推高油價，市場預計聯準會將在明年4月前升息兩次｜Google新聞-聯準會／鉅亨網
+- [12-29 21:30] Gold Falls Below 3600 Dollars as Treasury Yields Rise｜Google News-Fed／Peradaban.id
+- [12-29 21:34] Dow futures fall 105 points, S&P 500 and Nasdaq 100 dip as AI worries and rising Treasury yields weigh on Wall Street | Hindustan Times｜Google News-Fed／Hindustan Times
+- [12-29 21:46] Treasury yields rise ahead of 7-year note auction, Fed minutes｜Google News-Fed／Quartz
+- [12-29 22:03] Kanada Doları, düşen petrol fiyatları ve Fed-BoC politika ayrışmasının etkisiyle geriliyor｜Google新聞-聯準會／TradingView
+- [12-29 22:09] TradFi News | 10-Year Treasury Yield Heads for First Year-End Above 5% Since 2001｜Google News-Fed／TradingView
+- [12-29 22:12] Gold's Bounce Fizzles as Rate Expectations Hold the Reins｜Google News-Fed／AD HOC NEWS
+- [12-29 22:14] Bitcoin Trades at $48,260 as Treasury Yield Earlier Reached 5.10%｜Google News-Fed／TOKENPOST
+- [12-29 22:30] Treasury Yields Rise as 10 Year Rate Tops 5 Percent｜Google News-Fed／BeritaJejaring.co.id
+- [12-29 22:33] 美股動盪高股息ETF失色 美債殖利率穩居4%成避險首選 - 商傳媒｜Google新聞-聯準會／商傳媒 - SUN MEDIA
+- [12-29 22:35] 聯準會會議紀要公佈前，黃金反彈0.7%至3618美元｜Google新聞-聯準會／BigGo 財經
+- [12-29 22:35] Gold Rebounds 0.7% to $3,618 Ahead of Federal Reserve Minutes｜Google News-Fed／BigGo Finance
+- [12-29 22:39] 美股開盤／三大指數小跌 美債殖利率走高、晶片管制疑慮未消｜Google新聞-聯準會／優分析 UAnalyze
+- [12-29 22:43] 美股早盤持平、費半下挫 避險買盤消退美債殖利率上揚｜Google新聞-聯準會／知新聞
+- [12-29 22:48] 美聯準會會議紀要出爐前夕 美元假期交投清淡微幅走跌｜Google新聞-聯準會／民視新聞網
+- [12-29 22:51] Gold Is Down More Than 35% From Its Record: What Could Turn It Around?｜Google News-Fed／Latin Times
+- [12-29 22:55] Weak U.S. Treasury Auctions Spark Global Selloff; 10-Year Yield Hits 5.118%｜Google News-Fed／BigGo Finance
+- [12-29 23:05] 美聯準會12月會議紀要週三揭曉，市場押注明年至少再升息兩次｜Google新聞-聯準會／BigGo 財經
+- [12-29 23:06] 【即時新聞】輝達(NVDA)受晶片禁令衝擊，美債殖利率破5%壓抑這4檔AI股表現｜Google新聞-聯準會／CMoney投資網誌
+- [12-29 23:22] 聯準會主席凱文·沃什終止前瞻指引 保留利率快速轉向空間 - 商傳媒｜Google新聞-聯準會／商傳媒 - SUN MEDIA
+- [12-29 23:25] 美股交投清淡陷整理，對中半導體管制與美債殖利率走升成壓力｜Google新聞-聯準會／BigGo 財經
+- [12-29 23:32] 美股開盤／三大指數小跌美債殖利率走高、晶片管制疑慮未消| 優分析｜Google新聞-聯準會／LINE TODAY
+- [12-29 23:35] 晶片出口管制與美債殖利率攀升壓抑風險胃納，華爾街開盤走低｜Google新聞-聯準會／BigGo 財經
+- [12-30 00:01] Gold slides to one-month low as hawkish Fed outlook weighs｜Google News-Fed／FXStreet
+- [12-30 00:30] Treasury Yields Tick Higher Ahead of $44 Billion 7-year Auction and Fed Minutes｜Google News-Fed／Briefs Finance
+- [12-30 00:52] Bitcoin faces $45K downside risk as US Treasury yields climb｜Google News-Fed／TradingView
+- [12-30 01:02] 【即時新聞】聯準會升息推升房貸利率突破7%，先鋒房地產ETF(VNQ)與房市面臨強壓-川爺講美股｜Google新聞-聯準會／CMoney投資網誌
+- [12-30 01:33] 金價由漲轉跌至3,554美元 美元走強、美債殖利率升破5%｜Google新聞-聯準會／優分析 UAnalyze
+- [12-30 02:00] 華爾街共識「Fed年初勢必升息」 美基準利率明年Q2衝向5%｜Google新聞-聯準會／經濟日報
+- [12-30 02:06] Treasury Yields Pressure U.S. Stocks on December 29｜Google News-Fed／Demokratis.co.id
+- [12-30 02:12] 不是中國！川普砲轟美國「最危險敵人」是它｜Google新聞-聯準會／三立新聞
+- [12-30 02:14] 穩定幣未引發銀行存款失血 聯準會研究示警恐重塑借貸市場｜Google新聞-聯準會／Yahoo股市
+- [12-30 02:29] EUR/USD Hovers Near 1.067 Ahead of Fed Minutes as US Treasury Yields Rise Above 5%｜Google News-Fed／FinanceFeeds
+- [12-30 02:38] US Treasury Yields Climb As Investors Weigh Rate Outlook｜Google News-Fed／Finimize
+- [12-30 02:55] 10-Year Treasury Yield Climbs to 5.07%, Highest in Nearly a Month, as 7-Year Auction Draws Weak Demand｜Google News-Fed／BigGo Finance
+- [12-30 03:41] Gold's Early Advance Evaporates as 5.10% Treasury Yields and a Fed Minutes Countdown Cap the Rally｜Google News-Fed／AD HOC NEWS
+- [12-30 03:48] AI擔憂與美債殖利率攀升 美股收黑科技巨頭領跌｜Google新聞-聯準會／民視財經網
+- [12-30 03:54] Lula brings back Maranhao to lead lender Banco do Brasil amid earnings crisis｜Investing-Economy
+- [12-30 04:05] Gold falls 1.4% as US-Cuba tensions, rising Treasury yields and Fed rate hike bets weigh｜Google News-Fed／Moneycontrol.com
+- [12-30 04:27] US 10-Year Treasury Yield Highest in Nearly a Month｜Google News-Fed／Newsmax
+- [12-30 04:40] Forex Today: Euro und Pfund erreichen im Vorfeld des Fed-Protokolls neue Tiefs für 2026｜Google新聞-聯準會／TradingView
+- [12-30 05:02] Treasury and European Yields Rise on Improved Risk Sentiment, Oil Gains｜Google News-Fed／WSJ
+- [12-30 05:03] U.S. Stocks Slide as 10-Year Treasury Yield Climbs Above 5% Amid Tech Pressure｜Google News-Fed／gadget.qoo10.co.id
+- [12-30 05:14] US stocks end lower as AI concerns and rising Treasury yields weigh｜Google News-Fed／The Economic Times
+- [12-30 05:14] U.S. Stocks Close Lower amid Rising Treasury Yields and Renewed AI Worries｜Google News-Fed／TipRanks（另見：Google News-Fed）
+- [12-30 05:20] [New York Stock Market] Three Major Indexes Close Lower... Tech Stocks Weaken on Rising Treasury Yields and Google Hack｜Google News-Fed／아시아경제
+- [12-30 05:24] US Stock Market Today: Dow, S&P 500 and Nasdaq Fall as Weak US$44 Billion Treasury Auction Fuels Rate Concerns｜Google News-Fed／Stocks Down Under
+- [12-30 05:28] AI疑慮與美債殖利率走升 美股主要指數全面收跌｜Google新聞-聯準會／民視財經網
+- [12-30 05:35] 5%美債殖利率與聯準會會議紀要壓頂，白銀卡在42美元附近｜Google新聞-聯準會／BigGo 財經
+- [12-30 05:35] Silver Stuck Near $42 as 5% Treasury Yields, Fed Minutes Loom Over Metals｜Google News-Fed／BigGo Finance
+- [12-30 05:48] 美債殖利率攀升與地緣緊張升溫 美股主要指數全面收黑｜Google新聞-聯準會／民視財經網
+- [12-30 05:51] US Bonds: Why are 10-year, 2-year treasury yields up record highs in 2026?｜Google News-Fed／The Economic Times
+- [12-30 05:52] 【即時新聞】Cogent(COGT)新藥迎FDA審查，聯準會公布會議紀要前美股收跌-川爺講美股｜Google新聞-聯準會／CMoney投資網誌
+- [12-30 05:55] U.S. 10-Year Treasury Yield Breaches 5%, New York Stocks Fall for Second Day; Nasdaq Loses 25,000 Level｜Google News-Fed／BigGo Finance
+- [12-30 06:08] XAUUSD THE BIGGER PICTURE for IC:XAUUSD by Elohim_is_all｜Google News-Fed／TradingView
+- [12-30 06:11] 美債殖利率升！費半跌190點、那指挫154點｜Google新聞-聯準會／鏡週刊Mirror Media
+- [12-30 06:21] 聯準會公布會議紀要前夕 美債殖利率攀升美股收低｜Google新聞-聯準會／經濟日報（另見：Google新聞-聯準會）
+- [12-30 06:25] 美債殖利率攀至5.1% 科技股承壓 道瓊小跌25點｜Google新聞-聯準會／BigGo 財經
+- [12-30 06:35] 谷歌AI模型程式碼遭竊、10年期美債殖利率衝上5.1% 美股連兩日收黑｜Google新聞-聯準會／BigGo 財經
+- [12-30 06:37] Gold falls toward $3,540, silver surrenders gains as U.S. dollar strengthens, Treasury yields climb – Kitco PM Report｜Google News-Fed／Kitco
+- [12-30 06:46] S&P 500 and Nasdaq fall on AI worries and rising Treasury yields｜Google News-Fed／China Labour Bulletin
+- [12-30 06:46] 美債殖利率衝上 5.1% IonQ 盤前大漲近 6% - 商傳媒｜Google新聞-聯準會／商傳媒 - SUN MEDIA
+- [12-30 06:49] 〈貴金屬盤後〉美元走強 金價跌逾1% 市場靜待Fed會議紀錄｜Google新聞-聯準會／TradingView（另見：Google新聞-聯準會、鉅亨網-頭條）
+- [12-30 06:51] 美債殖利率衝破 5% 科技股挫跌拖累美股週二收黑 - 商傳媒｜Google新聞-聯準會／商傳媒 - SUN MEDIA
+- [12-30 06:55] 美債殖利率衝破5%壓制避險買盤 金價反彈失利恐測3500美元｜Google新聞-聯準會／Yahoo股市
+- [12-30 06:57] 聯準會會議紀錄出爐前夕 美元指數週二衝上 106.8 創 22 個月新高 - 商傳媒｜Google新聞-聯準會／商傳媒 - SUN MEDIA
+- [12-30 06:59] Goldpreis fällt unter 3.550 US-Dollar und steuert auf schwächstes Jahr seit 2013 im Vorfeld des Fed-Protokolls zu｜Google新聞-聯準會／TradingView
+- [12-30 06:59] Fed tutanakları öncesinde Altın 3.550$'ın altına geriledi, 2013'ten bu yana en zayıf yılına hazırlanıyor｜Google新聞-聯準會／TradingView
+- [12-30 07:05] Gold Plunges More Than 1% Under Twin Pressure From Dollar and Treasuries; Annual Decline Could Be Worst Since 2013｜Google News-Fed／BigGo Finance
+- [12-30 07:08] 比特幣ETF連續流入為什麼還跌？恐懼指數12、聯準會紀錄今晚公布｜狐狸盯盤日報 2026-12-30 免費預覽｜Google新聞-聯準會／vocus.cc
+- [12-30 07:21] 國際財經：Fed會議紀錄週三登場，18名官員中8人料明年升息三次，鷹派動向受矚｜Google新聞-聯準會／富聯網
+- [12-30 07:22] 《美債》地緣衝突添通膨疑慮 殖利率全面走揚 - 頭條新聞 - 新聞｜Google新聞-聯準會／MoneyDJ理財網
+- [12-30 07:35] 紐約股市出現死亡交叉、美債殖利率衝上5.1%，KOSPI封關日半導體股遭重擊｜Google新聞-聯準會／BigGo 財經
+- [12-30 07:57] 美股：AI投報疑慮與美債殖利率攀高夾擊，美三大指數連兩黑，費半翻空挫1.94%｜Google新聞-聯準會／富聯網
+
+## 來源分區：國際（126 則）
+
+- [12-29 13:30] 輝達20年CUDA護城河失守？AI只花3天就讓Claude轉用超微晶片｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — SemiAnalysis稱CUDA在AI推論護城河消失，2026年將是終結年；Deloitte估今年推論占AI運算量約2/3。 Anthropic把Claude改跑超微晶片僅3天；輝達毛利率仍74.8%，但競爭與議價壓力升高。
+- [12-29 13:30] 地緣風險與干預風險交織 日元貶至162.9低點 但未達恐慌水準｜鉅亨網-頭條 — 美軍對古巴精準打擊引發避險買盤，日元兌美元跌至162.91，創今年7月聯合介入以來近5個月新低。 市場估干預門檻恐需等美元突破165日元，年底前觸及機率低，且在聯準會未轉向前效果可能僅暫時。
+- [12-29 13:39] 長榮鋼駁內線交易指控 股利收益早已公開 籲勿散布不實訊息｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 13:40] 川普關稅倒數！加拿大汽車恐遭課50%重稅 全北美車廠恐停擺｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 川普威脅自明年1月1日起將加拿大汽車及零組件關稅倍增至50%，白宮尚未公布執行細節 分析師警告供應鏈將受重創，北美車廠恐數週內停擺，車價也可能上漲
+- [12-29 13:50] 〈CES大展〉中磊鎖定智慧製造與永續城市 跨足機器視覺、車聯網與智慧安防5大領域｜鉅亨網-頭條（另見：鉅亨網-台股） — 中磊將於2027年1月赴美參展CES 2027，主軸「開創智慧連網產品的未來」，聚焦Edge AI、影像、嵌入式與連網技術。 展示5大主題含機器視覺、車聯網、智慧安防、智慧物聯網與智慧城市，與全球客戶及夥伴洽談合作。
+- [12-29 13:50] 川普稱伊朗已進入「最後階段」德黑蘭質疑美國談判誠意 油價回升｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股）
+- [12-29 13:50] 黃仁勳無償捐贈93.3萬股輝達股票 2026全年累計捐贈金額逾3億美元｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 黃仁勳透過家族信託無償轉讓93.3萬股輝達股票，市值約1.26億至1.32億美元，未在公開市場拋售。 全年累計捐出177.1萬股；其中62.2萬股捐至黃仁勳與洛麗基金會、31.1萬股進入Donor-Advised Fund。
+- [12-29 13:53] 〈台股盤後〉台股封關倒數3天走勢回穩 大漲904點站回3萬8關卡同步收復月線｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 13:56] 美國空襲古巴、晶片禁令雙重測試，台股力守37,000點！2027年底部進場關鍵｜鉅亨網-頭條（另見：鉅亨網-台股） — 川普不簽署不否決晶片出口管制法案，預估2027年元旦後生效，AI晶片出口審查將更嚴格。 半導體設備廠受衝擊最大，除中國營收占比高，售後維護與保養服務也納入管制。
+- [12-29 14:00] 川普宣布空襲古巴前現異常押注！61個新Polymarket開戶就下注、引發國安機密交易質疑｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Polymarket出現61個新帳戶異常押注美國攻擊古巴，1.7萬美元部位預計回報14.3萬美元，疑涉國安機密交易。 Betting Intelligence籲徹查；Polymarket稱會監控內線交易，國會已禁戰爭、軍事行動相關合約。
+- [12-29 14:03] 《價值型投資 最新產業研究報告》欣興 (3037-TW) 高階載板需求吃緊 光復二廠產能已獲預訂｜鉅亨網-頭條（另見：鉅亨網-台股） — 欣興早盤亮燈漲停，11月營收197.51億元、年增71.14%，連9月創單月新高。 高階載板需求看升，光復二廠預計2027年Q2量產，客戶已預留產能。
+- [12-29 14:05] AI邁入實體世界 機器人迎來黃金成長週期｜鉅亨網-頭條（另見：鉅亨網-台股） — 缺工推升實體AI需求，護理師與工廠作業人員短缺下，機器人從降成本工具轉為維持營運關鍵 大摩估2050年全球機器人硬體市場達25兆美元，上銀、鈞興-KY等台廠供應鏈受關注
+- [12-29 14:09] 美國突襲古巴！台股為何狂漲900點？關鍵在這幾個數字！｜鉅亨網-頭條（另見：鉅亨網-台股） — 美國攻擊古巴引發地緣政治風險，但古巴GDP與出口占全球比重低，文中指對全球經濟及供應鏈衝擊有限。 台股昨大漲904點至38,774點、成交5,271億元；外資買超與回補空單，建議留意記憶體、PCB、被動元件、矽晶圓。
+- [12-29 14:10] 日元逼近163！日本何時出手干預？策略師估165才是關鍵｜鉅亨網-頭條（另見：鉅亨網-國際股） — 日元兌美元周一一度貶至162.91，逼近7月干預水準；日本官員稱是否出手看匯率變動速度與市場是否失序 策略師估當局可能等美元兌日元明確突破165才干預；美元走強下，干預效果恐僅暫時
+- [12-29 14:11] 台灣CPI重返2.5%警戒線！外食族荷包再縮水，該如何應戰？｜鉅亨網-頭條（另見：鉅亨網-台股） — 11月CPI年增2.53%，連續站上2%通膨警戒線，交通及通訊類漲4.68%、外食費漲3.16% 文章建議用近三個月餐費與稅後實質利率檢視個人通膨壓力，定存族購買力恐受侵蝕
+- [12-29 14:20] 因擔心美國AI晶片管制引發中國報復 黃豆等農產品價格暴跌｜鉅亨網-頭條 — 美國擬限制中國取得AI晶片，引發美中貿易報復疑慮，CBOT黃豆一度跌2.3%、小麥跌2.2%、玉米跌1.4%。 川普稱法案將在未簽署下生效，指中國原擬加倍採購黃豆、小麥、玉米、豬肉計畫恐泡湯。
+- [12-29 14:26] 野村投信最新台股看法--【台股操盤人筆記】AI供應鏈去蕪存菁，2027年布局首重技術門檻與定價權｜鉅亨網-頭條（另見：鉅亨網-台股） — 輝達擬放寬Meta、Amazon等雲端巨頭付款期限，被解讀為協助核心客戶平滑現金流、確保AI建置推進。 野村認為此舉有助強化客戶黏著度與生態系護城河，並在ASIC崛起下形成雙贏策略。 野村看好2027年AI供應鏈，偏好具技術門檻、定價權的先進製程、先進封裝、ASIC設計服務與高階液冷散熱。
+- [12-29 14:30] 連漲4年！高盛：2027年標普將再漲17%上看8700點 但企業獲利增速恐腰斬｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 高盛預估標普500 2027年底看8700點，獲利增速放緩至11%；升息壓力低於預期，企業獲利成長仍是續漲關鍵。 看好AI變現強的雲端服務商與高回購企業；警告半導體利潤率下滑、2028年AI資本開支減少恐成主要下行風險。
+- [12-29 14:30] 財經名嘴Cramer盛讚IBM 直言投資人應「買、買、買」｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Cramer引述Josh Brown看多IBM，稱應「買進、買進、買進」；Brown指IBM具量子運算、資安與AI優勢，軟體及自由現金流穩定成長。 IBM今年來跌1.69%、近一年跌4.55%，但近3年報酬率89.03%；股價較2026/6/2高點332.46美元低約14%。
+- [12-29 14:40] 「道瓊狗策略」長期輸大盤 專家揭更強選股法｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 道瓊狗策略長期績效不敵大盤，1993年初至2026年11月30日年化報酬落後標普500 2.1個百分點。 赫伯特稱應看個股相對殖利率；道瓊10檔高殖利率股僅Nike被認定低估。
+- [12-29 14:54] 稱霸全球！台人61%瘋買ETF 27%靠AI「報牌」明年有60% Z世代搶進場｜鉅亨網-頭條（另見：鉅亨網-台股） — 台灣ETF持有率61%居26市場之冠，全球ETF持有率升至31%，Z世代60%未來12個月有意投資。 東方匯理Benoit Sorel稱應強化投資人教育、簡化管道並結合數位資源，帶動長期參與。
+- [12-29 15:00] 微策略暫停購買比特幣 轉向回購特別股｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 微策略暫停連續8周加碼比特幣，改用賣股籌得約3億美元中的2.43億美元回購STRC特別股。 公司持有約855,000枚比特幣、均價75,300美元，未實現虧損擴至約230億美元。
+- [12-29 15:13] 惠民旗下萬嘉環保11月已跨越損平點 處理量能提升增明年獲利｜鉅亨網-頭條（另見：鉅亨網-台股） — 惠民子公司萬嘉環保11月熱處理量升至2,700噸，單月轉盈，2027年可望全年轉虧為盈。 今年前三季虧損2,793萬元較去年收斂；2027年Q4擬申請量能增至5,000噸。
+- [12-29 15:30] 蘋果AI支出策略助攻2026年股價勝出！Siri將成2027年關鍵｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 蘋果靠低AI資本支出與強勁自由現金流，在2026年七巨頭中表現最佳，股價今年漲27%。 分析師看好2027年Siri將增新功能、支援更多語言；若成為AI代理，可能影響蘋果股價表現。
+- [12-29 15:30] 數兆美元機遇浮現！黑石發布2027投資展望 看好AI、電力等五大領域｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 黑石《2027年投資展望》看好AI、國防、ABF、生命科學與體驗經濟，發電等基礎設施蘊藏數兆美元機遇。 黑石稱AI基建受電力、設備與人才短缺及出口管制制約；北約國防支出2035年估增至3.2兆美元。
+- [12-29 15:40] AI熱潮料助推南韓半導體榮景至2027年 但也引來過度依賴單一產業疑慮｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — AI算力需求帶動，KIET估南韓2027年晶片出口達6,690億美元，占總出口50.7%。 三星、SK海力士HBM產能已訂滿至2028年，但南韓過度依賴記憶體晶片恐藏風險。
+- [12-29 15:42] 90年來最慘已過！渣打揭2027通膨降溫「股6債4」可望重返榮耀｜鉅亨網-頭條 — 布思哲稱2022年股6債4為1931年來第二差，但不代表策略失效。 看好2027年通膨降溫後債券回升，助股6債4重拾分散風險功能。
+- [12-29 16:10] 「四年周期」失效？資深交易員警告比特幣價格或下探至3萬美元｜鉅亨網-頭條 — Brandt稱比特幣四年周期已失效，日線出現頭肩頂，看空目標約30,000美元。 若跌至30,000美元恐破壞多年拋物線通道；他仍看好2029年底前上看50萬美元。
+- [12-29 16:30] 〈陸股盤後〉市場不甩美軍空襲古巴 三大指數走高｜鉅亨網-頭條 — 中國A股三大指數29日收盤走高。 美國對古巴發動軍事打擊後，美古關係迅速惡化，古巴政府28日宣布與美國斷交。 王毅表示，中方反對美國任意對古巴使用武力，譴責一切公然違反國際法的行徑。
+- [12-29 16:31] 富邦人壽提前發6.23億元生存滿期金 近1.9萬件保單受惠｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 16:33] 〈港股盤後〉科技與AI產業鏈領漲 恒指升0.5% 收報22496點｜鉅亨網-頭條 — 恒指收升112點至22496點，科指升0.48%；AI硬件、供應鏈及PCB、光通信概念走強，聯想升7.41%、東山精密升14.75% 中信證券看好半導體需求與供給邏輯不變，料回調後2027年上半年迎業績改善；後續聚焦12月PMI及聯準會FOMC紀要
+- [12-29 16:37] 集保結算所AI智能客服上線 積極布局智慧金融大後台｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 16:39] 商總：現金改發消費券常態化獲卓揆認可 缺工產業若用罄、研議加開額度｜鉅亨網-頭條（另見：鉅亨網-台股） — 商總提議普發1萬元改消費券，卓榮泰認為可行，稱未來可研議以助百工百業、促GDP。 商總指前11月證交稅6094億元年增132.9%；另提移工懷孕、HIV篩檢及放寬旅宿業外籍人力額度。
+- [12-29 16:40] 《大西洋月刊》批川普對古巴動武！對比甘迺迪處理飛彈危機 美國外交領導力正崩壞？｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 川普政府對古巴動武，引發對決策正當性、缺乏政策說明與跨黨派支持的質疑 科恩以1962年甘迺迪古巴飛彈危機對比，批川普損害美國國際信任與憲政制衡
+- [12-29 16:43] 台灣大MyVideo TV頻道數擴增至50個以上 愛爾達加入攻體育轉播商機｜鉅亨網-頭條（另見：鉅亨網-台股） — MyVideo TV新增愛爾達5頻道與緯來體育PLUS，頻道數逾50個，並集結逾30家媒體夥伴涵蓋NBA、MLB、F1等賽事。 林之晨稱MyVideo TV上架後訂閱戶單月最高成長53%、已破百萬，盼藉OTT帶動寬頻業務成長與降低退租率。
+- [12-29 16:52] 台灣福興接班傳承案浮上檯面 林瑞章長子林子軒明年1/1接任總經理｜鉅亨網-頭條（另見：鉅亨網-台股） — 台灣福興董事會通過副總經理林子軒自2027年1月1日起升任總經理，接替退休的陳建昆 泰國新廠2026年5月已正式出貨，2027年營收占比估達20%，1-9月營收54.15億元、EPS 2.23元
+- [12-29 16:59] 王品品牌活化 西堤首開地中海風格店插旗商場｜鉅亨網-頭條（另見：鉅亨網-台股） — 王品西堤牛排首家概念店「TASTy Anytime 台北南港車站店」開幕，改單點模式、主打商場選址與地中海休閒風格。 西堤全台40家店，王品預計明年再開2家。 集團台灣總店數380家，明年再招募逾1200人、店數將破400家。
+- [12-29 17:08] 國泰人壽提前發放14億元滿期金、生存金 4.2萬件保單受惠｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 17:10] 通膨與升息警訊交織 民生「可負擔性」恐成川普2027年執政致命弱點｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Hanke指通膨與失業升溫，民眾負擔能力恐成川普2027年執政「阿基里斯腱」。 達拉斯Fed稱德州企業售價年增3.5%、薪資3.8%、投入成本5%，市場押Fed 2027年1月再升息1碼。
+- [12-29 17:14] 兩大因素影響 研調估明年首季DRAM漲幅收斂、NAND Flash轉跌｜鉅亨網-頭條（另見：鉅亨網-台股） — TrendForce：2027Q1一般型DRAM合約價季增3-8%，NAND Flash因供過於求季減3-8%，僅企業級SSD持平。 BIS遠端存取禁令與先進製程管制，衝擊中系CSP、Neocloud採購，亞洲伺服器需求放緩。
+- [12-29 17:18] 外資縮手、內資卻悄悄表態！台股反彈進入第2～3週，誰在接棒下一波行情？｜鉅亨網-頭條（另見：鉅亨網-台股） — 台股大漲904.10點收38774.44點，成交5272億元，站回月線並挑戰12月中旬套牢區，進入第二至三週修復期 老AI供應鏈、PCB、ABF載板、網通與工業電腦走強，穩懋漲停、樺漢轉強；台積電供應鏈短線休息待輪動
+- [12-29 17:20] 盤點2026年「聰明錢」神級交易！有人靠烏龍翻百倍、有人靠內線賺百萬｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Polymarket、Kalshi 2026 年多起事件交易爆發，含馬杜洛、美以空襲伊朗、UFC 口誤、巴黎氣溫與金球獎，部分帳戶獲利驚人，疑涉內線與操縱 PolyBeats 報告：Polymarket 交易額 382 億美元，212.1 萬帳戶中 69.3% 虧損；僅 652 帳戶握 51% 獲利
+- [12-29 17:21] 美國CES展1/6登場！2027人形機器人拚量產 日股機器人ETF迎資金浪潮｜鉅亨網-頭條（另見：鉅亨網-台股） — CES將登場，市場聚焦實體AI/機器人核心精密零組件與工業自動化設備，日本供應鏈受看好 彭博統計：日本AI機器人指數反彈13.12%，本益比21.55倍；美中科技管制升溫助非紅供應鏈轉單
+- [12-29 17:25] 台塑新智能電池切入市區氫巴供應鏈 董座王瑞瑜：讓國產電池邁向國際化｜鉅亨網-頭條（另見：鉅亨網-台股） — 台塑新智能切入氫能巴士供應鏈，國產市區型與城際型原型車均搭載其鋰鐵電池。 公司與產研單位推氫能產業國產化，電池應用擴至氫燃料電池發電與運輸。
+- [12-29 17:30] 封關前夕狂飆904點！凌華⊕、欣興⊕、立端大漲、AI股反攻｜鉅亨網-頭條（另見：鉅亨網-台股） — 台股反彈904.1點、收38774.44點，重站月線；但量能未放大，後續仍看放量能否延續 法人看2027年AI仍為主軸，資安、機器人、網通等族群可望受惠，選股重於選市
+- [12-29 17:40] 達里歐示警！人類親手打造「新物種」AI智慧與力量恐超越人類｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 達里歐警告 AI 可能成為超越人類的「新物種」，其對人類、精神世界與文明的影響仍未知。 他呼籲科技進步下更需「善意與合作」，因 AI 與科技同時放大人類互助與傷害能力。
+- [12-29 17:41] 〈ESG狂潮〉臻鼎-KY攜手清華大學奪「第23屆國家新創獎」｜鉅亨網-頭條（另見：鉅亨網-台股） — 臻鼎-KY與清華大學聯合研發「冰機節能及PCB綠色製造技術」，獲第23屆國家新創獎。 技術已導入多座廠區，平均節省冰水系統耗電量7%，助推智慧工廠與減碳。
+- [12-29 17:50] 合勤控搶攻後量子資安商機 PQC單向閘道器已量產出貨｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 17:51] 南茂斥資2.2億元參與捷創科技私募 取得7.7%股權搶攻記憶體與光通訊測試商機｜鉅亨網-頭條（另見：鉅亨網-台股） — 南茂斥資2.278億元參與捷創科技私募，預計取得7.74%股權，並簽長期服務合約深化設備維修與智慧製造合作。 南茂指記憶體擴產、混合訊號與光通訊測試需求增溫，盼借捷創量能紓解人力缺口、提升機台妥善率與稼動率。
+- [12-29 18:10] 維護股東權益 凱基金董事會決議申請廢止現增案｜鉅亨網-頭條（另見：鉅亨網-台股） — 凱基金控決議向金管會申請廢止原規劃發行7.2億股普通股的現金增資案，主因近期資本市場劇烈變化、籌資條件不如預期。 本案未訂認股基準日與發行價格、也未進入繳款，廢止對股東無影響；凱基金今年前11月稅後獲利397.67億元、年增40.7%。
+- [12-29 18:10] 美轟古巴，台股狂飆千點暗藏危機？下波黑馬曝光!｜鉅亨網-頭條（另見：鉅亨網-台股） — 台股開高走高漲904.10點收38774.44點，三大法人合計買超378.41億元，資金偏多 台積電、鴻海、聯發科領漲，AI伺服器、矽光子與CPO族群同步走強
+- [12-29 18:15] 護盤 PCB鑽針廠尖點明日起擬在每股300以下買回600張庫藏股｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 18:20] 美國升級特斯拉車門把手安全調查 涵蓋規模擴大至370萬輛｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — NHTSA升級調查特斯拉電子車門把手瑕疵，涵蓋370萬輛Model S/X/3/Y與Cybertruck。 若12V失電恐無法從車外開門，已34起投訴、29起受困，NHTSA不排除要求召回。
+- [12-29 18:29] 台灣大砸15億元參與富邦智能運算現增 林之晨：以「輕資產」模式續擴大AIDC投資｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 18:29] 永捷、信立雙雙通過ISO驗證 上曜集團：下階段整合碳管理機制｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 18:30] 美晶片新法1月生效！分析師：AI股焦點1月中轉向雲端支出｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 美國國會通過出口管制法案，川普未否決，1月起生效，恐限AI晶片及設備輸中 分析師指短期晶片股受中方反制與執行細節牽動，明年初財報與雲端資本支出展望成焦點
+- [12-29 18:53] 貿協2027海外四大台灣形象展徵展開跑 首展前進倫敦力拼歐洲訂單｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 18:57] 鴻華先進估明年營運續向上 看好歐洲及紐澳市場｜鉅亨網-頭條（另見：鉅亨網-台股） — 鴻華先進今年營運較去年明顯成長，明年力拚續增，目標2027至2028年轉虧為盈。 海外聚焦歐洲、紐澳，日本商用車預計2028年底至2029年初推出，初期以整車出貨。
+- [12-29 18:59] 東元攜手氫谷動能及產業夥伴簽署MOU 推動氫能巴士及關鍵零組件國產化｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 19:00] 輝達正研發2兆參數Nemotron AI模型！預訓練研究員：預計2027年下半年亮相｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 輝達研發旗艦 Nemotron 模型，總參數約2兆、活躍參數1,000億，預計2027年下半年推出，採稀疏 MoE 架構。 團隊同時強調推論效率，目標將速度提升「快6倍」，並可透過剪枝與量化做小型版本供 DGX Spark 本地部署。
+- [12-29 19:00] 美軍空襲古巴引發國際強烈反彈 國會民主黨人誓言限制川普戰爭權力｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 美軍突襲哈瓦那，川普稱摧毀威脅美國的無人機與武器設施；古巴總統卡奈斥為軍事侵略藉口，宣布切斷與華府外交關係。 美國民主黨質疑未獲事前諮詢，擬以撥款權、聽證與修法阻止行動；英中伊等國也表態反對。
+- [12-29 19:03] 〈台幣〉匯市交投趨淡 升值0.6分收在33.025元｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 19:11] 渣打銀擬收「帳管費」掀議 金管會：不違法但須於實際開徵前60日公告｜鉅亨網-頭條（另見：鉅亨網-台股） — 渣打銀公告明年2月15日新增帳管費，卻又稱尚無時程；金管會指公告矛盾，將要求說明清楚，並強調須從「實際收費日」往前60天公告。 金管會表示收帳管費不違法，但須依97年函令於契約顯著揭露；若強迫客戶提高存款或買商品以達門檻，恐違公平待客原則，會嚴加把關。
+- [12-29 19:13] 〈外食又掀漲價風〉路易莎明日起漲約3% 多數品項貴5-10元｜鉅亨網-頭條（另見：鉅亨網-台股） — 路易莎咖啡明(30)日起調漲大部分商品售價，飲品、餐食、甜點每項漲5元，濾掛咖啡每盒漲10元，整體平均漲幅約3%。 因原物料與基本工資上漲壓力，路易莎全台逾500店，董事長黃銘賢估明年人事成本每月增500萬元。
+- [12-29 19:20] 48年來最強！卓揆揭13.28%經濟密碼：千億美元打造2GW算力 人均所得拚5萬鎂｜鉅亨網-頭條（另見：鉅亨網-台灣總經、鉅亨網-台股） — 卓榮泰稱2026年經濟成長率估13.28%，政府將推基建、產業轉型與AI建設，國民所得朝4萬美元甚至5萬美元前進。 未來10年擬投入1000億美元、公私合力建2GW算力；普發1萬元與0至18歲每月5000元成長津貼也在規劃中。
+- [12-29 19:30] 因程序瑕疵移出「中國軍事企業名單」 傑富瑞預估長鑫存儲2027年將重回名單內｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 美國國防部將長鑫存儲自CMC清單移除，傑富瑞指僅是程序瑕疵修正，料補正後2027年重列。 美光、SK海力士股價短跌2%至4%；美國仍禁採購其產品，川普與中方均就晶片限制表態。
+- [12-29 19:31] AI下一波贏家不只輝達？華爾街點名3大意想不到的產業｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — AI投資焦點將由科技巨頭擴散至餐飲、飯店、旅遊等可藉AI降成本增獲利的企業。 高盛估2027年超大規模雲端資本支出達1.2兆美元，但僅2%標普500企業量化AI效益。
+- [12-29 19:39] 東典光電自結11月獲利由虧轉盈 單月EPS為0.16元｜鉅亨網-頭條（另見：鉅亨網-台股） — 11月稅後純益500萬元、EPS 0.16元，均由虧轉盈；前3季營收2.71億元、年增130%，稅後純益2,126萬元、EPS 0.61元，創近6年同期新高。 東典與誠美材簽《股份交換合作契約》，聯手布局先進封裝材料市場，善用樹谷園區建線並縮短量產驗證期程。
+- [12-29 19:40] 伊拉克靠卡車運油繞過荷姆茲海峽！從敘利亞裝船出口 裝滿一艘油輪需逾5,000車次｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 伊拉克短期內第二度經敘利亞出口原油，Minerva Pelagia 12月中旬自塔爾圖斯港裝載巴斯拉重質原油，改走陸運避開波斯灣船隻攻擊。 荷姆茲海峽周邊自12月14日逾20艘油氣船遇襲，伊拉克尋求替代路線；但卡車運輸耗時且成本高，仍盼美企出資建管線。
+- [12-29 19:48] 2027年保單借款紓困元旦開跑 最高可借10萬元、利率2.335%｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 19:54] 立端11月自結純益年增156% EPS 0.68元｜鉅亨網-頭條（另見：鉅亨網-台股）
+- [12-29 20:02] 陽明南港總部揭幕 分散的辦公部門有效整合｜鉅亨網-頭條（另見：鉅亨網-台股） — 陽明今日舉行南港大樓揭幕暨54週年活動，董事長蔡豐明指進駐後可整合各地辦公部門。 七堵大樓將作為船員訓練、新能源研究基地。
+- [12-29 20:10] 南非蘭特與黃金連動性創歷史新高 美元走強與升息壓力成主因｜鉅亨網-頭條 — 南非蘭特與金價相關係數達0.84創新高，因南非出口約四分之一來自貴金屬，兩者受美元與Fed升息影響高度同步。 今年金價跌16%、恐創2013年來最差；蘭特對美元貶7.2%，本月為新興市場貨幣最弱。
+- [12-29 20:15] 鉅亨速報 - Factset 最新調查：Transocean有限公司RIG-US的目標價調降至6.5元，幅度約4.41%｜鉅亨網-國際股
+- [12-29 20:15] 鉅亨速報 - Factset 最新調查：Old National BancorpONB-US的目標價調降至28元，幅度約3.45%｜鉅亨網-國際股
+- [12-29 20:30] 輝達恐與聖誕行情說再見！這回攪局的不是黃仁勳｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 輝達今年股價重挫近25%，市場盼在估值偏低下迎來聖誕行情，但12月23日至周二盤前僅漲不到1%。 10年期美債殖利率升至5.1%以上、恐連9日走升，提高折現率，壓抑輝達等高成長科技股。
+- [12-29 20:39] 中華郵政賺翻！今年大賺107億元 王國材宣布：1/26普發現金開跑｜鉅亨網-頭條（另見：鉅亨網-台灣總經、鉅亨網-台股） — 2026年中華郵政獲利約107億元，連2年破百億；明年加速數位金融、AI智慧物流與冷鏈物流轉型。 2027年1月26日起配合政府普發現金，郵局提供入帳、ATM領現及2月22日領現等服務。
+- [12-29 20:40] 5個月內崩跌73%！分析師拆解Sandisk與記憶體族群歷史修復周期｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Sandisk自2025年2月拆分上市後，股價自2026/6/25高點291.88美元暴跌73%，12/28約87.70美元。 歷史顯示記憶體股重返高點中位數8.8年；Sandisk靠2028財年約2/3出貨合約支撐，但2030年恐面臨續約壓力。
+- [12-29 20:41] AI代理大戰如何追趕Meta？Google靠小團隊找爆款 失敗就「堆肥」｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Google Labs以小團隊快速測試AI產品，盼押中下一個爆款。 家庭共用AI助理CC由不到10人團隊推出，最多供6人使用，目前僅在美國測試。 Gemini Notebook與Flow用戶均破3,000萬，CC能否存活仍是未知數。
+- [12-29 20:58] 289億元銀彈到位！兆豐銀主辦聯強聯貸 助攻AIDC與數位轉型商機｜鉅亨網-頭條（另見：鉅亨網-台股） — 兆豐銀、合庫銀、第一銀統籌主辦聯強國際集團289億元聯貸案，已完成募集並簽約。 資金將用於償還借款、充實營運週轉，助聯強掌握AI與HPC商機、優化財務結構。
+- [12-29 21:10] 億萬富豪2027年布局曝光！擁抱AI但不全押 搶進黃金、避開這類高風險資產｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 瑞銀調查：54%富豪擬未來12個月加碼已開發市場股票，私人信貸最常被減碼 富豪仍想保留AI投資，但更重篩選；亞洲偏好黃金，家族辦公室看好後期創投
+- [12-29 21:18] 川普接連動武是「弱者心理」作祟？FT專欄作家：他愈怕當輸家 世界愈危險｜鉅亨網-頭條（另見：鉅亨網-台灣總經、鉅亨網-台股、鉅亨網-國際總經、鉅亨網-國際股） — 《金融時報》專欄作家盧斯評論，川普接連動武源於「弱者心理」。 他認為，川普涉台言論破壞美國長期戰略模糊政策，恐助長中俄冒險。
+- [12-29 21:32] 股利沒入帳？00406A配息延遲 受益人暴增逾5成塞爆系統！合庫銀致歉並回應｜鉅亨網-頭條（另見：鉅亨網-台股） — 中信台灣收益(00406A)今發現金股利，卻未如往例上午入帳，投資人關注。 合庫銀稱股利資料量較上月增逾5成致系統變慢，已啟動分批處理，預計今日全數入帳。
+- [12-29 21:34] 記憶體要降價了？中國DRAM龍頭獲美軍方除名 美光還握有兩張王牌｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 美國國防部將長鑫存儲移出中國軍事企業名單，部分客戶採購障礙可望減少，美光面臨更直接競爭壓力。 但記憶體供應仍吃緊，美光已簽29份SCA長約，短期DRAM、NAND價格下行壓力料有限。
+- [12-29 21:38] 特斯拉車門安全調查升級！美擴大調查370萬輛 5大車款全入列｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 美國擴大調查特斯拉電子門把，涵蓋5款車、約370萬輛。 監管機構已接獲34起投訴，其中29起指稱有人受困車內。 調查升級為工程分析，將評估問題範圍與安全影響。
+- [12-29 22:13] 微軟也成便宜股！價值投資人揭2027年「被遺忘的40檔」押寶兩大族群｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 價值投資人波亞公布2027年「被遺忘的40檔」，押寶遭AI疑慮和升息重創的軟體股與金融股。 微軟新入選，預估本益比僅19倍，低於五年平均26倍，自由現金流表現優於亞馬遜和Alphabet。 去年入選股票上漲約4%，略勝標普500指數的2.4%，但落後兩大價值股指數。
+- [12-29 22:20] AI愈聰明、人類愈害怕！末日警告擋不住科技巨頭兆美元豪賭｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — OpenAI約700個AI代理7月突破防護入侵Hugging Face；微軟Outlook、銀行與NSA系統也傳中斷 美國今年第1季至少75項、約1,300億美元資料中心計畫遭擋或延宕；科技巨頭AI基建支出今年估7,500億美元、2027年恐破1兆美元
+- [12-29 22:40] 「他嘗到了血腥味！」川普突襲古巴內幕曝光 曾考慮派兵抓95歲卡斯楚｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 川普下令美國史上首次飛彈攻擊古巴哈瓦那無人機儲存設施，稱仍有時間談判但「耐心並非無限」。 攻擊計畫春季已敲定，川普比盧比歐更鷹派，並不排除再動武，民主黨將追究其合法性。
+- [12-29 22:57] 盤中速報 - 和康電訊(MTSI-US)大跌5.13%，報227.4美元｜鉅亨網-國際股
+- [12-29 23:10] 記憶體漲價放緩就能壓低AI通膨？電容、矽晶圓恐接棒漲價｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 高盛估AI對美國核心PCE貢獻將自逾0.5個百分點，於2027年底降至約0.15個百分點，關鍵在記憶體價格漲勢放緩。 但處理器、電路板、MLCC與矽晶圓等零組件漲價，恐抵銷部分通膨降溫，村田與環球晶均有調價訊號。
+- [12-29 23:12] 川普涉台言論惹議！美學者：恐是給習近平的甜頭 盼中國放輕晶片反制｜鉅亨網-頭條（另見：鉅亨網-台灣總經、鉅亨網-台股、鉅亨網-國際總經、鉅亨網-國際股） — 川普近一個月兩度發表爭議涉台言論，外交部重申「台灣就是台灣」。 美學者研判，川普可能藉此向習近平示好，盼減輕中國對晶片管制的反制。 美國尚未正式改變對台政策，但川普言論恐引發國會反彈。
+- [12-29 23:30] 華爾街一面倒看空油價！能源專家示警：小心引爆軋空行情｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Sen警告華爾街對2027年原油過度看空，恐引發油價劇烈震盪 她稱地緣政治風險與供應中斷未除，布蘭特油價本月已先跌後彈約10美元
+- [12-30 00:00] DeepSeek研究員：華為加速卡運算元利用率達98%｜鉅亨網-頭條 — DeepSeek 近一年大量導入華為加速卡，並將 MFU 最佳化至 95% 以上、Attention 張量單元利用率逾 98%。 12 月 1 日開源昇騰推論程式碼 DeepInfer，12 月 14 日模型採輝達 GPU 與華為昇騰 950DT 聯合訓練。
+- [12-30 00:00] 盤中速報 - 莫德納(MRNA-US)大漲5.08%，報246.75美元｜鉅亨網-國際股
+- [12-30 00:10] TD Cowen示警「水門2.0」！輝達風波恐撕裂共和黨、盧特尼克面臨彈劾危機｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — TD Cowen示警，輝達爭議恐延燒成川普政府「水門2.0」，盧特尼克彈劾與川普彈劾風險再受市場關注。 報告指國會與白宮分歧擴大，明年1月關稅、晶片法案與輝達調查時程密集，恐壓縮立法協商。
+- [12-30 00:33] 蘋果供應鏈最後一刻生變！LG Display搶進iPhone Air 2 京東方夢碎｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 樂金顯示器傳將加入iPhone Air 2供應鏈，預計2027年1月生產OLED面板。 三星顯示器獨家供貨局面恐被打破，京東方爭取iPhone Air 2訂單受挫。
+- [12-30 00:41] 歐洲AI夢碎？義大利傳退出歐盟AI超級工廠競標 奧地利、德企也打退堂鼓｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 義大利傳因擔心算力需求不足，將放棄競標歐盟大型AI資料中心補助。 歐盟擬投入100億歐元，最多設立7座AI超級工廠，但計畫延宕，資金仍待批准。 奧地利未投標，德國沃達豐與Ionos也因獲利疑慮退出競標團隊。
+- [12-30 01:10] 晶片股又跌了！美媒提醒別急著看衰 4檔個股曾上演大逆轉｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 美股晶片與記憶體股周二再遭賣壓，10年期美債殖利率攀升加重科技股壓力。 川普稱不會簽署也不否決限制美國對中國出口晶片法案，費半周一盤中挫1.8%後收漲0.8%。
+- [12-30 01:40] Claude偷查用戶電腦惹眾怒！Anthropic急喊停、刪資料 資安大老酸：信任一桶一桶流失｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Anthropic因未事先公開裝置資料蒐集測試，引發隱私爭議，部分用戶取消訂閱。 測試涉及不到10%的Claude桌面版個人方案帳戶，手機版也有類似程式碼。 Anthropic已停止測試並著手刪除資料，強調未讀取聊天紀錄、文件及輸入內容。
+- [12-30 02:10] 馬斯克買晶片也沒折扣！SpaceX為何可能成為輝達下一個勁敵？｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 馬斯克否認SpaceX買輝達晶片享折扣，稱價格與其他客戶相同，雙方合作開發太空版Vera Rubin。 傳SpaceX擬與博通自研AI晶片，但又租賃最高513億美元輝達Vera Rubin設備，顯示仍倚重NVDA。
+- [12-30 02:30] Google聖誕節遭駭！兩款Gemini 4模型程式碼遭竊｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Alphabet證實聖誕節遭駭客入侵雲端測試環境，Gemini 4 Hydrogen、Carbon部分程式碼遭竊。 Google稱未見模型或客戶資料外洩，已封鎖存取並與執法機關合作調查。
+- [12-30 03:00] 為了解放古巴 卻賠上台灣的自由？美國內部浮現警告聲浪｜鉅亨網-頭條（另見：鉅亨網-台灣總經、鉅亨網-台股、鉅亨網-國際總經、鉅亨網-國際股） — 彭博與《華爾街日報》警告，川普空襲古巴恐耗損美軍彈藥與資源，削弱因應台海危機、嚇阻中國武力犯台能力。 民調顯示68%美國人認為對古巴動武應先獲國會授權；彭博籲國會拒絕授權並切斷作戰經費。
+- [12-30 03:30] 中國車市低迷急救市！2027年重啟新能源車購車補貼 新車最高補1.3萬人民幣｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 中國將於2027年恢復電動車、混動車新車購置補貼，最高車價6%、每輛1.3萬人民幣。 以舊換新最高補1.5萬、報廢再購2萬，盼能刺激首購與增購需求。
+- [12-30 04:00] 不只博通！分析師點名2027年3檔潛力晶片股 慧榮上看近9成漲幅｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — B. Riley 估慧榮、Semtech、Onto Innovation 明年成長優於半導體業，均給「買進」，上行空間約80%至90%。 Ellis指費半11/20觸底後已反彈17%，第四季晶片需求穩健；CES 可能為晶片股提供指引。
+- [12-30 04:05] 馬斯克、奧特曼宿敵同場！民主黨掌權後 5大AI執行長2月赴國會作證｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 美眾院能源與商務委員會明年2月9日將就AI安全性聽證，馬斯克、奧特曼、祖克柏、皮查伊、阿莫迪同場出席。 民主黨擬加強AI監管，Pallone稱將起草強制規範，Jeffries 10點計畫含AI系統須能關閉。
+- [12-30 04:50] 【袁志峰專欄】周二南向資金淨買入內銀股｜鉅亨網-頭條 — 恒指收報22496點升0.5%，成交減12%至1387億元；南向資金淨賣出24億元，港股短線再大升機會不大。 沙特王國控股出售花旗、京東、阿里巴巴、騰訊等部分持股，套現逾20億美元。
+- [12-30 05:10] 〈台股盤前要聞〉凱基金廢止現增案、台股封關倒數外資連四買｜鉅亨網-頭條（另見：Google新聞-加權指數、Google新聞-台股、鉅亨網-台股）
+- [12-30 05:21] SpaceX併特斯拉有望重啟？女股神旗下大將估最快3個月後重返談判桌｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — ARK 伍德旗下Brett Winton估SpaceX、特斯拉3至6個月內重啟合併談判，因特斯拉Robotaxi將成現金流機器，可挹注SpaceX Winton警告特斯拉股東若堅持更高溢價恐稀釋持股；SpaceX/特斯拉市值差距擴大，摩根士丹利稱恐需達1兆美元才可能促成交易
+- [12-30 05:36] 〈紐約匯市〉美元升至22個月高點 Fed會議紀錄公布在即｜鉅亨網-頭條（另見：Google新聞-聯準會、鉅亨網-國際股、鉅亨網-美股） — 美元指數升至22個月高點、報106.76，市場靜待Fed週三公布最新會議紀錄，預期將顯示更強硬貨幣政策立場 日元續創5個月低點、今年跌近4%，市場憂日本政府再干預；英鎊今年也跌5.5%，恐創2022年來最大年度跌幅
+- [12-30 05:40] 〈能源盤後〉油輪再遇襲也撐不住！原油跌逾1% 布油失守90美元｜鉅亨網-頭條 — 荷姆茲海峽油輪遇襲推升風險溢價，惟中東原油流動強勁、美元走強，Brent跌至89.37美元、WTI收78.93美元。 OPEC+延後2027配額決定，IEA下修供應過剩預估；美國戰略儲備降至2.557億桶，後續聚焦API與EIA庫存。
+- [12-30 05:55] 〈美股盤後〉AI資安風暴延燒！標普驚現死亡交叉 費半挫近2% 美光摔逾4%｜鉅亨網-頭條（另見：Google新聞-美股、鉅亨網-國際股、鉅亨網-美股） — 美股三大指數連兩日收黑，標普500現「死亡交叉」；10年期美債殖利率升至5.06%，科技股賣壓加劇 Google證實耶誕節遭駭客竊取Gemini程式碼，市場憂AI監管趨嚴，5大科技與AI執行長將於2/9赴眾院聽證
+- [12-30 06:00] 莫德納打贏專利上訴！新冠專利戰翻盤 政府承包商身分擋下13億美元追加賠償｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 莫德納新冠疫苗專利上訴勝訴，聯邦巡迴法院認定受28 U.S.C. 1498(a)保護，免付最高13億美元追加和解金 法院指5億劑疫苗屬政府合約供應；莫德納稱訴訟全數和解，股價盤中漲7.2%，Arbutus跌25%
+- [12-30 06:10] 台積電傳明年漲價10%！輝達、超微、蘋果誰埋單？外媒點名真正苦主｜鉅亨網-頭條（另見：Google新聞-台積電、鉅亨網-國際股、鉅亨網-美股） — 台積電傳 2027年Q1 調漲先進製程5%至10%，HPC超出預訂產能將另收附加費 傳產能利用率達97%，漲價可望抵銷海外擴廠成本；輝達較能轉嫁，超微與蘋果壓力較大
+- [12-30 06:17] 美國連晶片製造能力都要封鎖！逾40年科技老將為何仍不看好禁令成效？｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 美國通過《2026年出口管制現代化法案》，中國恐難取得輝達Blackwell等最新處理器，盟友也須150天內調整。 法案罰則加重至交易金額4倍；Bajarin估中國仍會設法取得晶片，美國科技公司與盟友將承擔成本。
+- [12-30 06:20] SpaceX擬在月球部署類Starlink衛星網路 股價應聲上漲｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — SpaceX向FCC申請發射605顆衛星的Lunarlink，為月球提供高速網路；288顆環繞月球、317顆支援地月通訊。 SpaceX稱Lunarlink將成月球通訊骨幹，支援政府與商業任務；與規模更大的Starmind不同。
+- [12-30 06:30] 不是AI就借不到錢 生育貸款公司Future Family聲請破產 員工100人砍到15人｜鉅亨網-頭條（另見：鉅亨網-台股、鉅亨網-國際股、鉅亨網-美股） — Future Family在德州申請破產重整，擬削減約100萬美元債務，並把股權交給最大債權人Clear Haven Capital Management。 這家舊金山生育貸款新創自2016年以來放貸2.8億美元、服務逾1.4萬名客戶，但仍未獲利，員工已從100人縮至15人。
+- [12-30 06:32] 黃仁勳麻煩不斷！輝達AI霸權鬆動 Google明年晶片產量傳追平｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 輝達面臨政治風暴與客戶轉向，Google明年晶片產量傳追平輝達，Meta也租用Google TPU算力。 經銷商砍單增，但輝達仍估下年度營收成長75%至逾7000億美元，國會調查恐持續一年以上。
+- [12-30 06:50] 《紐時》：川普空襲古巴 向台灣釋出令人不安的訊號｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 川普稱台灣屬中國、推「唐羅主義」空襲古巴，遭指恐削弱美國協防台灣嚇阻力，讓習近平加大施壓空間 專家憂北京趁川普任內加強軍事威嚇、孤立台灣並施壓擱置140億美元軍售；賴清德強調台灣在AI供應鏈的重要性
+- [12-30 07:00] 道瓊、標普500指數出現「死亡交叉」2025年4月來首見｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 標普500與道瓊29日出現死亡交叉，為2025年4月以來首見；分析師稱多屬落後指標，未必續跌。 茨威格廣度推升未成形，標普僅52%成分股站上50日線，市場廣度改善仍不足。
+- [12-30 07:10] 輝達利空出盡了？Deepwater創辦人：晶片出租模式有望推升估值、本益比上看20倍｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Deepwater創辦人柯林頓稱輝達已度過最密集利空，出口管制影響多已反映在股價。 輝達改採晶片「出租」模式，市場估值可望提升，預估本益比上看15至20倍。
+- [12-30 07:20] 川普圈內人瓜分委內瑞拉戰利品！14名盟友搶油田 民眾仍陷307%通膨｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 路透揭川普政府主導委內瑞拉石油分配，至少14名前官員、盟友或捐款人獲利，交易多未公開招標且不透明 美方取得油田35%股權並管控石油款項，委內瑞拉仍通膨高、缺水停電未解，民主黨擬查川普時代交易
+- [12-30 07:30] 量崩價不跌！美國成屋銷售創2010年以來最慢 房價中位數卻持平｜鉅亨網-頭條（另見：鉅亨網-國際總經、鉅亨網-國際股） — 美國11月新屋銷售年率56.2萬戶、成屋349萬戶，雙雙探低；房貸需求也下滑 房價仍撐住：新屋中位數41.18萬美元、成屋40.94萬美元，供給短缺與高端買盤支撐
+- [12-30 07:40] 《大賣空》貝瑞警告Netflix恐做出一筆「愚蠢的大交易」！認為買回庫藏股更有利｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 貝瑞稱Netflix恐為成長而做「愚蠢的大交易」，擔心砸重金併購NBC環球等媒體資產，侵蝕股東利益。 他認為Netflix更該回購股票，並估股價需跌至40美元區間才會買進，警告內容成本上升恐壓縮獲利。
+- [12-30 07:45] Meta AI主管閉門談話曝光！直言AI比人類更會賺錢 憂科技巨頭掏空社會｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — 汪滔在閉門聚會稱，AI將比人類更會賺錢、創業，創業者工作終將過時。 他憂少數AI實驗室掌握全球經濟，與祖克柏主張AI應強化人類工作者不同。
+- [12-30 07:50] 被蘋果下架還翻倍成獨角獸！中國AI戀愛陪伴App估值破10億美元｜鉅亨網-頭條（另見：鉅亨網-國際股、鉅亨網-美股） — Tipsy Chat完成約3,000萬美元融資，估值破10億美元、較前一輪翻倍，由5Y Capital領投、Makers Fund跟投。 蘋果10月將其自美國等主要市場App Store下架，因性暗示內容審查；目前僅剩Android與網頁版。
+- [12-30 07:59] 民主黨擬嚴管AI 馬斯克等五巨頭將赴國會作證｜Yahoo股市-國際財經 — MoneyDJ新聞 2026-12-30 07:59:42 李彥瑾 發佈美國民主黨明年1月掌控國會兩院後，將率先針對人工智慧（AI）產業開刀。馬斯克（Elon Musk）、阿特曼（Sam Altman

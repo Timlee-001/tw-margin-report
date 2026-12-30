@@ -1,0 +1,146 @@
+[
+ {
+  "symbol": ".DJI",
+  "name": "道瓊工業",
+  "price": 50455.94,
+  "chg_pct": -0.05,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".SPX",
+  "name": "S&P 500",
+  "price": 7393.4,
+  "chg_pct": -0.34,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".IXIC",
+  "name": "那斯達克",
+  "price": 24936.332,
+  "chg_pct": -0.61,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".SOX",
+  "name": "費城半導體",
+  "price": 9634.797,
+  "chg_pct": -1.94,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "TSM",
+  "name": "台積電 ADR",
+  "price": 342.59,
+  "chg_pct": -1.56,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".VIX",
+  "name": "VIX 恐慌指數",
+  "price": 15.55,
+  "chg_pct": 0.78,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".STOXX50E",
+  "name": "歐洲 STOXX 50",
+  "price": 6296.88,
+  "chg_pct": null,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".GDAXI",
+  "name": "德國 DAX",
+  "price": 26493.64,
+  "chg_pct": null,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".FTSE",
+  "name": "英國 FTSE 100",
+  "price": 10945.47,
+  "chg_pct": 0.07,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".FCHI",
+  "name": "法國 CAC 40",
+  "price": 8396.09,
+  "chg_pct": null,
+  "as_of": "12/29（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".TWII",
+  "name": "台股加權指數",
+  "price": 39075.91,
+  "chg_pct": 0.78,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".N225",
+  "name": "日經 225",
+  "price": 61000.18,
+  "chg_pct": 0.4,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "US10Y",
+  "name": "美 10 年期公債殖利率",
+  "price": 5.068,
+  "chg_pct": 0.079,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": ".DXY",
+  "name": "美元指數",
+  "price": 106.76,
+  "chg_pct": -0.04,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "TWD=",
+  "name": "美元/新台幣",
+  "price": 33.024,
+  "chg_pct": 0.14,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "@CL.1",
+  "name": "WTI 原油",
+  "price": 78.18,
+  "chg_pct": -0.95,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "@GC.1",
+  "name": "黃金",
+  "price": 3575.9,
+  "chg_pct": 0.33,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ },
+ {
+  "symbol": "BTC.CM=",
+  "name": "比特幣",
+  "price": 48624.37,
+  "chg_pct": 1.53,
+  "as_of": "12/30（當地）",
+  "source": "CNBC"
+ }
+]
