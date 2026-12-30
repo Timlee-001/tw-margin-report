@@ -2950,7 +2950,7 @@ const SIDE=[
   ['盤中',[['ivol','均量比','intracard',['ivol']],['iab',['盤中異動','盤中異動'],'intracard',['iabup','iabdn']]]],
   ['處置',[['disp',['處置名單','處置名單'],'dispcard',['dact','dnot','dpost']],['idisp','處置股漲跌','intracard',['idisp']]]],
   ['技術線型',[['bias',['乖離','乖離'],'maincard',['bpos','bneg']],['slu','強勢漲停','strongcard',['slu']],['lo',['漲跌停打開','漲跌停打開'],'strongcard',['loup','lodn']],['sboll','布林位置','strongcard',['sboll']],['bsel','布林選股','bselcard',[]],['sq',['收斂突破','收斂突破'],'sqcard',['sqnew','sqhold']]]],
-  ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買賣超','主力買賣超'],'strongcard',['smf1','smf5','srp','sacc','smf1s','smf5s']],['flip','隔日沖大戶','strongcard',['sflip']]]],
+  ['籌碼',[['surge',['爆量','爆量'],'maincard',['surge','fall']],['inc',['融資','融資'],'maincard',['inc','dec']],['wk',['集保大戶','集保大戶'],'maincard',['wtop','wbot']],['warr','權證籌碼','maincard',['warr']],['mf',['主力買賣超','主力買賣超'],'strongcard',['smf1','smf5','smf1s','smf5s']],['srp','主力紅包','strongcard',['srp']],['sacc','主力吸籌墊高','strongcard',['sacc']],['flip','隔日沖大戶','strongcard',['sflip']]]],
   ['可轉債 CB',[['cb1',['即將可轉換','剛開始可轉換'],'cbcard',['cbup','cbrec']],['cb2','突然大漲','cbcard',['cbjump']]]],
   ['工具',[['kelly','凱利公式','kellycard',[]]]]];
 const SIDX=Object.fromEntries(SIDE.flatMap(([,xs])=>xs.map(x=>[x[0],x])));
@@ -2975,7 +2975,7 @@ function drawSide(){
 }
 // 手機選單：由 SIDE 產生；三個以上檢視的項目拆開，成對的維持一顆按鈕
 const MLB={iabup:'突然上漲',iabdn:'突然下跌',dact:'處置中',dnot:'注意股',dpost:'處置後',bpos:'正乖離',bneg:'負乖離',loup:'漲停打開',lodn:'跌停打開',sqnew:'剛突破',sqhold:'突破後整理',surge:'爆量上漲',fall:'爆量下跌',inc:'融資增幅',dec:'融資減幅',wtop:'集保大戶增加',wbot:'集保大戶減少',smf1:'主力買超 1 日',smf5:'主力買超 5 日',smf1s:'主力賣超 1 日',smf5s:'主力賣超 5 日',srp:'主力紅包',cbup:'即將可轉換',cbrec:'剛開始可轉換'};
-const MOB=SIDE.map(([g,xs])=>[g,xs.flatMap(([k,lb,card,ps])=>k==='mf'?[[k,lb,card,['smf1','smf5']],['mf_s',lb,card,['smf1s','smf5s']],['mf_srp',MLB.srp,card,['srp']],['mf_sacc','主力吸籌墊高',card,['sacc']]]:ps.length>2?[[k,lb,card,ps.slice(0,2)],...ps.slice(2).map(p=>[k+'_'+p,MLB[p],card,[p]])]:[[k,lb,card,ps]])]);
+const MOB=SIDE.map(([g,xs])=>[g,xs.flatMap(([k,lb,card,ps])=>k==='mf'?[[k,lb,card,['smf1','smf5']],['mf_s',lb,card,['smf1s','smf5s']]]:ps.length>2?[[k,lb,card,ps.slice(0,2)],...ps.slice(2).map(p=>[k+'_'+p,MLB[p],card,[p]])]:[[k,lb,card,ps]])]);
 const MLAST={};
 function mobState(){
   const card=[...document.querySelectorAll('.bigcard')].find(c=>!c.classList.contains('folded')), p=card?.querySelector('.panel.on[data-p]')?.dataset.p;
