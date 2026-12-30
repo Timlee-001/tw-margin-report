@@ -1,6 +1,6 @@
 """主力買賣超（前 15 大券商分點）蒐集，給每日盤勢彙整頁「強勢股 → 主力買超」用
 
-資料來源：富邦證券網站「主力進出」頁（MoneyDJ 系統，公開頁面）
+資料來源：券商網站「主力進出」頁（MoneyDJ 系統，公開頁面；富邦優先，不能用時自動換元大、凱基等）
   近一日：/z/zc/zco/zco_{代號}.djhtm
   近五日：/z/zc/zco/zco_{代號}_2.djhtm
 每頁有「合計買超張數」（前 15 大買超分點合計）與「合計賣超張數」（前 15 大賣超分點合計），
@@ -26,7 +26,11 @@ import strong  # noqa: E402
 
 OUT = ROOT / "data" / "mainforce"
 REP = ROOT / "reports" / "mainforce"
-BASE = "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco_{}{}.djhtm"
+# MoneyDJ 系統的券商網站（內容相同）；目前這個不能用時自動換下一個
+HOSTS = ["https://fubon-ebrokerdj.fbs.com.tw", "https://jdata.yuanta.com.tw", "https://kgieworld.moneydj.com",
+         "https://concords.moneydj.com", "https://newjust.masterlink.com.tw", "https://stock.capital.com.tw"]
+_HI = [0]
+PATH = "/z/zc/zco/zco_{}{}.djhtm"
 H = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 TZ = dt.timezone(dt.timedelta(hours=8))
 RB = re.compile(r"合計買超張數</td>\s*<td[^>]*>([\d,]+)", re.I)
@@ -50,9 +54,13 @@ def universe():
 
 
 def page(sess, code, suf):
-    for k in range(3):
+    for k in range(3 + len(HOSTS)):
         try:
-            r = sess.get(BASE.format(code, suf), headers=H, timeout=15)
+            r = sess.get(HOSTS[_HI[0]] + PATH.format(code, suf), headers=H, timeout=15)
+            if r.status_code in (403, 404, 410) and _HI[0] < len(HOSTS) - 1:   # 這個網站不能用了：換下一個
+                print("換網站：", HOSTS[_HI[0]], r.status_code, flush=True)
+                _HI[0] += 1
+                continue
             if r.status_code == 200:
                 t = r.text
                 b, s, d = RB.search(t), RS.search(t), RD.search(t)
@@ -62,7 +70,7 @@ def page(sess, code, suf):
                 return None, None, day
         except Exception:  # noqa: BLE001
             pass
-        time.sleep(3 * (k + 1))
+        time.sleep(3 * (k % 3 + 1))
     return None, None, None
 
 
