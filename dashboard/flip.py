@@ -85,6 +85,6 @@ def pack():
         ev.append(dict(d=e["d"], code=e["code"], name=r["name"], br=e["br"], close=r["close"], pct=pct,
                        lu=int(lu), va=None if va is None else round(va, 1), net=net, sh=round(sh, 1), amt=round(e["amt"] / 1e5, 2),
                        f=[[d, f[d][0] - f[d][1]] for d in sorted(f) if d > e["d"]]))
-    nx = {d: x for d in J["days"] if (x := next_day(d, {e["code"] for e in ev if e["d"] == d}, ad))}
+    nx = {d: x for d in J["days"] if (x := next_day(d, {e["code"] for e in ev if e["d"] == d}, ad, series=True))}
     return dict(days=sorted(J["days"], reverse=True), upto=J.get("upto"), ev=ev, nx=nx,
                 bk={k: B[k] for k in ("made", "from", "to", "add", "drop")} | {"list": [{k: v for k, v in b.items() if k not in "ab"} for b in B["list"]]})
