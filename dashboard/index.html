@@ -308,7 +308,7 @@ html.solo .ttl{margin:-54px 0 22px;min-height:32px}html.solo .ttl .ibox{margin-t
 }
 @media(max-width:999px){html.solo #calccard .ttl{margin:-54px 0 22px;min-height:32px}html.solo #calccard .ttl .ibox{margin-top:18px}}
 @media(max-width:700px){html.solo #soloNav{gap:15px}html.solo #soloNav button{padding:2px 0 0;font-size:15px}html.solo :is(.rkpi>div,#btcard .kpi,.simstats .kbox){flex-basis:45%;padding:0 10px}html.solo :is(.rkpi>div,#btcard .kpi,.simstats .kbox):nth-child(odd){border-left:0;padding-left:0}}
-.fptm{white-space:nowrap}.fptm .mu{font-size:12px;margin-right:2px}
+.fptm{white-space:nowrap}.fptm .mu{font-size:12px;margin-right:2px}.fpearly{background:#FBF0D0}.fpe{display:inline-block;margin-right:5px;padding:0 5px;border-radius:4px;background:#E9B949;color:#3A2C00;font-size:11px;font-weight:700;line-height:17px;vertical-align:1px}
 </style></head><body>
 <script>if(/^#(calc|simo|realo|bt)(-\w+)?$/.test(location.hash))document.documentElement.classList.add('solo')</script>
 
@@ -1255,7 +1255,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="legend"><b>怎麼看</b>：下方名單裡的分點，常常今天大買、隔天就賣。這裡列出他們最近三個交易日買了哪些股票，以及到所選日期為止賣掉多少。</p>
   <p class="legend"><b>列入條件</b>：單一分點買超 ≥ 1,000 萬元、當天賣出不到買進的三成，而且買超占當天成交量 ≥ 1%、波動率 ≥ 4%。<b>波動率</b>＝每天（最高價 − 最低價）÷ 前一天收盤，取最近 20 個交易日平均；中華電約 2.3%，太穩就不列。當天漲停的股票不受波動率限制。漲停股排前面，再依占成交量排序，同一檔股票的分點排在一起。</p>
   <p class="legend"><b>已賣出</b>：買進之後每天淨賣出的張數，先抵掉這一批。例如買超 100 張、隔天淨賣 80 張，就是已賣出 80%、剩 20 張。分點裡有很多客戶，不能證明是同一個人賣的。</p>
-  <p class="legend"><b>隔天表現</b>：拿買進名單對照下一個交易日。同一檔有好幾個分點買就合併成一列。漲跌都是和買進日的收盤價比（除權息用參考價），例如 100 元買進、隔天最低 96 元就是 −4%。<b>10:30 前最高／最低</b>＝09:00～10:30 之間最高價、最低價出現的時間和漲跌%，例如「09:10 +3.2」是 09:10～09:15 那根 5 分 K 漲到 +3.2%（資料是 5 分 K，時間精確到 5 分鐘），滑鼠移上去可以看價格；<b>最高</b>＝整天的最高價。<b>賣出</b>七成以上算已賣、三到七成算賣一部分、不到三成算還沒賣。更新時間：最高與收盤約 14:47、10:30 的資料約 18:37、賣出比例約 19:30（最晚 21:35）。</p>
+  <p class="legend"><b>隔天表現</b>：拿買進名單對照下一個交易日。同一檔有好幾個分點買就合併成一列。漲跌都是和買進日的收盤價比（除權息用參考價），例如 100 元買進、隔天最低 96 元就是 −4%。<b>10:30 前最高／最低</b>＝09:00～10:30 之間最高價、最低價出現的時間和漲跌%，例如「09:10 +3.2」是 09:10～09:15 那根 5 分 K 漲到 +3.2%（資料是 5 分 K，時間精確到 5 分鐘），滑鼠移上去可以看價格；最高點比最低點早出現的（<b>先高後低</b>，開高走低）用黃底和「先高」標出；<b>最高</b>＝整天的最高價。<b>賣出</b>七成以上算已賣、三到七成算賣一部分、不到三成算還沒賣。更新時間：最高與收盤約 14:47、10:30 的資料約 18:37、賣出比例約 19:30（最晚 21:35）。</p>
   <p class="legend"><b>過去隔天倒貨率</b>：這個分點以前大買後，隔天就淨賣出七成以上的比例。漲停股看漲停日的紀錄，其他股票看非漲停日的紀錄，兩者差很多。</p>
   <p class="legend"><b>不是放空訊號</b>：9/24～12/23 的回測中，隔日沖分點買很多的漲停股，隔天開盤到收盤平均跌 1.4%，其他漲停股也跌 1.2%，差異不明顯。資料來源：富邦證券網站「券商進出排行」公開頁面，每個交易日約 19:05 抓取、21:35 顯示。只是觀察紀錄，非投資建議。</p>
   <p class="rps" id="fpS"></p>
@@ -1847,6 +1847,7 @@ function rpT(p,dn){
   p.list.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.p25,2)}</td><td>${num(r.close,2)}</td><td><b>${sg(r.pull)}</b></td><td>${sg(r.net,0)}</td><td><b>${num(Math.abs(r.sh),1)}</b></td><td>${sg(r.pre5,0)}</td></tr>`).join('')}</tbody></table>`;
 }
 const rpHm=t=>t?t.slice(0,2)+':'+t.slice(2):'';
+const hiFirst=x=>!!(x&&x.h10t&&x.lt&&x.h10t<x.lt);   // 10:30 前最高點比最低點早出現（先高後低）
 function rpS(J,dn){const s=J?.sum; if(!s?.n)return '還沒有紀錄。';
   return `累積 <b>${s.n}</b> 筆，來自 ${s.days} 個交易日（${fmt(J.since).md} 起）。隔天收盤平均 <b>${sg(s.close,1,'%')}</b>，其中 ${dn?s.up:s.down} 筆${dn?'上漲':'下跌'}`+(s.nam?`；早盤有 ${dn?s.nam-s.hf:s.hf} 筆${dn?'先低後高':'先高後低'}，漲跌平均 <b>${sg(s.mv,1,'%')}</b>`:'')+`。${s.n<30?'筆數還少，只供觀察。':''}`}
 function rpH(J,dn){
@@ -1865,11 +1866,11 @@ function fpNext(P,D){
   const rows=Object.values(by).map(o=>({...o,p:Math.round((1-o.left/o.net)*100),x:X.r[o.code]||{}}));
   rows.sort((a,b)=>(sold?b.p-a.p:0)||b.lu-a.lu||b.sh-a.sh);
   const c=rows.map(r=>r.x.c).filter(v=>v!=null), dn=c.filter(v=>v<0).length, n=rows.filter(r=>r.p>=70).length, noT=rows.filter(r=>r.x.t==null).length;
-  $('fpS').innerHTML=!rows.length?'':`${fmt(D).md} 買進、${fmt(X.n).md} 的表現：`+(sold?`<b>${rows.length}</b> 檔中 <b>${n}</b> 檔已賣掉七成以上；`:`共 <b>${rows.length}</b> 檔，賣出比例約 19:30 更新；`)+(c.length?`收盤 <b>${dn}</b> 檔下跌，平均 ${sg(c.reduce((a,b)=>a+b,0)/c.length,2,'%')}。`:'')+(!X.k5?'<span class="mu">10:30 的資料約 18:37 更新。</span>':noT?`<span class="mu">${noT} 檔沒有 10:30 的資料。</span>`:'');
+  $('fpS').innerHTML=!rows.length?'':`${fmt(D).md} 買進、${fmt(X.n).md} 的表現：`+(sold?`<b>${rows.length}</b> 檔中 <b>${n}</b> 檔已賣掉七成以上；`:`共 <b>${rows.length}</b> 檔，賣出比例約 19:30 更新；`)+(c.length?`收盤 <b>${dn}</b> 檔下跌，平均 ${sg(c.reduce((a,b)=>a+b,0)/c.length,2,'%')}。`:'')+(X.k5&&rows.length?`10:30 前<b>先高後低</b> <b>${rows.filter(r=>hiFirst(r.x)).length}</b> 檔。`:'')+(!X.k5?'<span class="mu">10:30 的資料約 18:37 更新。</span>':noT?`<span class="mu">${noT} 檔沒有 10:30 的資料。</span>`:'');
   const td=(v,pr,t)=>`<td${pr!=null?` title="${num(pr,2)} 元${t?`（${rpHm(t)}）`:''}"`:''}>${sg(v)}</td>`;
-  const tm=(v,pr,t)=>v==null?'<td class="mu">—</td>':`<td class="fptm" title="${num(pr,2)} 元・${rpHm(t)} 開始的那根 5 分 K"><span class="mu">${rpHm(t)}</span> ${sg(v)}</td>`;
+  const tm=(v,pr,t,early)=>v==null?'<td class="mu">—</td>':`<td class="fptm${early?' fpearly':''}" title="${num(pr,2)} 元・${rpHm(t)} 開始的那根 5 分 K${early?'・最高點比最低點早出現（先高後低）':''}">${early?'<span class="fpe">先高</span>':''}<span class="mu">${rpHm(t)}</span> ${sg(v)}</td>`;
   return !rows.length?'<p class="empty">這一天沒有符合條件的買進。</p>':`<table><thead><tr><th class="l">股票</th><th title="名單內分點合計">買超<br>(張)</th><th title="隔天淨賣出的張數 ÷ 買超張數">隔天賣出%</th><th title="09:00～10:30 之間的最高價出現在哪一根 5 分 K（時間是那根 K 的開始時間），和買進日收盤比的漲跌%">10:30 前最高<br>時間・%</th><th title="09:00～10:30 之間的最低價出現在哪一根 5 分 K（時間是那根 K 的開始時間），和買進日收盤比的漲跌%">10:30 前最低<br>時間・%</th><th>10:30<br>漲跌%</th><th title="整天的最高價">最高<br>漲幅%</th><th>收盤<br>漲跌%</th></tr></thead><tbody>${
-   rows.map(({x,...r})=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}${r.lu?'<span class="tg r" title="買進日漲停">漲停買</span>':''}</td><td title="${esc(r.br.join('、'))}">${num(r.net,0)}</td>`+(sold?`<td class="fpc"><b>${r.p}</b><i style="--p:${r.p}%"></i><small>${r.p>=70?'已賣':r.p>=30?'賣一部分':'還沒賣'}</small></td>`:'<td class="mu">—</td>')+tm(x.h10,x.h10p,x.h10t)+tm(x.lo,x.lp,x.lt)+td(x.t,x.tp)+td(x.hi,x.hp)+`<td title="${x.cp!=null?num(x.cp,2)+' 元':''}"><b>${sg(x.c)}</b></td></tr>`).join('')}</tbody></table>`;
+   rows.map(({x,...r})=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}${r.lu?'<span class="tg r" title="買進日漲停">漲停買</span>':''}</td><td title="${esc(r.br.join('、'))}">${num(r.net,0)}</td>`+(sold?`<td class="fpc"><b>${r.p}</b><i style="--p:${r.p}%"></i><small>${r.p>=70?'已賣':r.p>=30?'賣一部分':'還沒賣'}</small></td>`:'<td class="mu">—</td>')+tm(x.h10,x.h10p,x.h10t,hiFirst(x))+tm(x.lo,x.lp,x.lt)+td(x.t,x.tp)+td(x.hi,x.hp)+`<td title="${x.cp!=null?num(x.cp,2)+' 元':''}"><b>${sg(x.c)}</b></td></tr>`).join('')}</tbody></table>`;
 }
 function fpLeft(e,to){let n=e.net;for(const [d,x] of e.f)if(d<=to&&x<0)n=Math.max(0,n+x);return n}
 function fpRender(){
