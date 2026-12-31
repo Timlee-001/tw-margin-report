@@ -308,7 +308,7 @@ html.solo .ttl{margin:-54px 0 22px;min-height:32px}html.solo .ttl .ibox{margin-t
 }
 @media(max-width:999px){html.solo #calccard .ttl{margin:-54px 0 22px;min-height:32px}html.solo #calccard .ttl .ibox{margin-top:18px}}
 @media(max-width:700px){html.solo #soloNav{gap:15px}html.solo #soloNav button{padding:2px 0 0;font-size:15px}html.solo :is(.rkpi>div,#btcard .kpi,.simstats .kbox){flex-basis:45%;padding:0 10px}html.solo :is(.rkpi>div,#btcard .kpi,.simstats .kbox):nth-child(odd){border-left:0;padding-left:0}}
-.fptm{white-space:nowrap}.fptm .mu{font-size:12px;margin-right:2px}.fpearly{background:#FBF0D0}.fpe{display:inline-block;margin-right:5px;padding:0 5px;border-radius:4px;background:#E9B949;color:#3A2C00;font-size:11px;font-weight:700;line-height:17px;vertical-align:1px}
+.fptm{white-space:nowrap}.fptm .mu{font-size:12px;margin-right:2px}.fpearly{background:#FBF0D0}.foearly{background:#E3F1E8}.fpe.g{background:#2F7D57;color:#fff}.fpe{display:inline-block;margin-right:5px;padding:0 5px;border-radius:4px;background:#E9B949;color:#3A2C00;font-size:11px;font-weight:700;line-height:17px;vertical-align:1px}
 </style></head><body>
 <script>if(/^#(calc|simo|realo|bt)(-\w+)?$/.test(location.hash))document.documentElement.classList.add('solo')</script>
 
@@ -1271,11 +1271,17 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
   <p class="hint">當天鎖住漲停後被打開過、最後收盤又鎖回漲停的股票。一路鎖死沒打開的、收盤沒鎖回去的都不列。依打開次數排序，點欄位名稱可排序</p>
   <p class="legend"><b>怎麼算</b>：用 5 分 K 統計，只列當天成交量 1,000 張以上。某根 K 收在漲停價（或開盤第一筆就是漲停）算<b>鎖住</b>；之後某根 K 的最低價低於漲停價算<b>打開</b>。連續幾根都打開只算 <b>1 次</b>，中間至少有一整根都鎖著，之後再打開才算下一次。例如 12/22 瑞昱 09:20 鎖住漲停，之後打開 3 次、共 13 根。</p>
   <p class="legend"><b>打開 K 數</b>＝有打開的 5 分 K 共幾根，13 根大約就是在 65 分鐘裡都有打開過。<b>最低到</b>＝鎖住之後打開時出現的最低價，旁邊是和昨收相比的漲跌%。時間都是那根 5 分 K 的開始時間，13:30 是收盤最後一盤。同一根 5 分 K 裡快速打開又鎖回好幾次只能算 1 次，所以實際次數可能更多。每個交易日 14:47 更新。只是觀察紀錄，非投資建議。</p>
+  <p class="legend"><b>隔天表現</b>：拿當天的名單對照下一個交易日，和隔日沖大戶的「隔天表現」同樣算法。漲跌都是和當天收盤價（漲停價）比，例如收在 100 元的漲停、隔天最低 96 元就是 −4%。<b>10:30 前最高／最低</b>＝09:00～10:30 之間最高價、最低價出現的時間和漲跌%（5 分 K，時間精確到 5 分鐘）。最高點比最低點早出現的（<b>先高後低</b>）用黃底和「先高」標出，最低點比較早的（<b>先低後高</b>）用綠底和「先低」標出。隔天的收盤約 14:47、10:30 的資料約 18:37 更新。</p>
+  <div class="fpnav"><nav class="wsub lovw" id="loupvw" role="tablist" aria-label="當天名單或隔天表現"><button type="button" class="wtab" data-lv="0" aria-selected="true">當天名單</button><button type="button" class="wtab" data-lv="1" aria-selected="false">隔天表現</button></nav>
+  <nav class="wsub" id="loupsub" role="tablist" aria-label="漲停打開的日期"></nav></div>
   <p class="rps" id="loupS"></p><div class="scroll" id="loupT"></div></section>
 <section class="panel" data-p="lodn" data-g="strong"><h2 class="dn"><span class="t0">跌停打開</span><span class="seg" role="group"><button type="button" class="segb u" data-to="loup" aria-pressed="false">漲停打開</button><button type="button" class="segb d" data-to="lodn" aria-pressed="true">跌停打開</button></span></h2>
   <p class="hint">當天鎖住跌停後被打開過、最後收盤又鎖回跌停的股票。一路鎖死沒打開的、收盤沒鎖回去的都不列。依打開次數排序，點欄位名稱可排序</p>
   <p class="legend"><b>怎麼算</b>：用 5 分 K 統計，只列當天成交量 1,000 張以上。某根 K 收在跌停價（或開盤第一筆就是跌停）算<b>鎖住</b>；之後某根 K 的最高價高於跌停價算<b>打開</b>。連續幾根都打開只算 <b>1 次</b>，中間至少有一整根都鎖著，之後再打開才算下一次。例如 12/22 瑞昱 09:20 鎖住漲停，之後打開 3 次、共 13 根。</p>
   <p class="legend"><b>打開 K 數</b>＝有打開的 5 分 K 共幾根，13 根大約就是在 65 分鐘裡都有打開過。<b>最高到</b>＝鎖住之後打開時出現的最高價，旁邊是和昨收相比的漲跌%。時間都是那根 5 分 K 的開始時間，13:30 是收盤最後一盤。同一根 5 分 K 裡快速打開又鎖回好幾次只能算 1 次，所以實際次數可能更多。每個交易日 14:47 更新。只是觀察紀錄，非投資建議。</p>
+  <p class="legend"><b>隔天表現</b>：拿當天的名單對照下一個交易日，和隔日沖大戶的「隔天表現」同樣算法。漲跌都是和當天收盤價（跌停價）比，例如收在 100 元的跌停、隔天最低 96 元就是 −4%。<b>10:30 前最高／最低</b>＝09:00～10:30 之間最高價、最低價出現的時間和漲跌%（5 分 K，時間精確到 5 分鐘）。最高點比最低點早出現的（<b>先高後低</b>）用黃底和「先高」標出，最低點比較早的（<b>先低後高</b>）用綠底和「先低」標出。隔天的收盤約 14:47、10:30 的資料約 18:37 更新。</p>
+  <div class="fpnav"><nav class="wsub lovw" id="lodnvw" role="tablist" aria-label="當天名單或隔天表現"><button type="button" class="wtab" data-lv="0" aria-selected="true">當天名單</button><button type="button" class="wtab" data-lv="1" aria-selected="false">隔天表現</button></nav>
+  <nav class="wsub" id="lodnsub" role="tablist" aria-label="跌停打開的日期"></nav></div>
   <p class="rps" id="lodnS"></p><div class="scroll" id="lodnT"></div></section>
 <section class="panel" data-p="sboll" data-g="strong"><h2 class="up">布林位置：強勢股現在走到哪裡</h2>
   <p class="hint">最近 60 個交易日內出現過布林開口、而且這一波還沒結束的股票，依當天收盤分四類・點欄位名稱可排序</p>
@@ -1812,6 +1818,42 @@ function loT(P,dn){
   return `<table><thead><tr><th class="l">股票</th><th>收盤</th><th>漲跌%</th><th title="連續幾根 5 分 K 都打開只算 1 次">打開<br>次數</th><th title="有打開的 5 分 K 共幾根">打開<br>K 數</th><th title="第一根收在${L}價的 5 分 K">第一次<br>鎖住</th><th title="最後一次打開之後，第一根收回${L}價的 5 分 K">最後<br>鎖回</th><th title="鎖住之後打開時出現的${dn?'最高':'最低'}價">打開時<br>${dn?'最高':'最低'}到</th><th title="打開時${dn?'最高':'最低'}價和昨收相比">當時<br>漲跌%</th><th>成交量<br>(張)</th></tr></thead><tbody>${
   P.list.map(r=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td>${sg(r.pct)}</td><td><b>${r.n}</b></td><td>${r.k}</td><td>${hm(r.first)}</td><td>${hm(r.back)}</td><td>${num(r.ext,2)}</td><td>${sg(r.ep)}</td><td>${num(r.vol,0)}</td></tr>`).join('')}</tbody></table>`;
 }
+// 漲跌停打開的隔天表現（DATA.lonx：每個日期的名單＋下一個交易日 10:30 前高低點、收盤）
+let loW=0, loV=0;
+try{loW=localStorage.getItem('dash_low')==='1'?1:0}catch(e){}
+const loFirst=x=>!!(x&&x.h10t&&x.lt&&x.lt<x.h10t);   // 10:30 前最低點比最高點早出現（先低後高）
+function loNext(k,D){
+  const Z=DATA.lonx[D], X=Z.nx, dn=k==='dn', L=dn?'跌停':'漲停';
+  const rows=(Z[k]||[]).map(r=>({...r,x:X.r[r.code]||{}}));
+  const c=rows.map(r=>r.x.c).filter(v=>v!=null), ndn=c.filter(v=>v<0).length, noT=rows.filter(r=>r.x.t==null).length;
+  const sum=!rows.length?'':`${fmt(D).md} ${L}打開又鎖回 <b>${rows.length}</b> 檔、${fmt(X.n).md} 的表現：`+(c.length?`收盤 <b>${c.length-ndn}</b> 檔上漲或平盤、<b>${ndn}</b> 檔下跌，平均 ${sg(c.reduce((a,b)=>a+b,0)/c.length,2,'%')}。`:'')+
+    (X.k5&&rows.length?`10:30 前<b>先高後低</b> <b>${rows.filter(r=>hiFirst(r.x)).length}</b> 檔、<b>先低後高</b> <b>${rows.filter(r=>loFirst(r.x)).length}</b> 檔。`:'')+(!X.k5?'<span class="mu">10:30 的資料約 18:37 更新。</span>':noT?`<span class="mu">${noT} 檔沒有 10:30 的資料。</span>`:'');
+  const td=(v,pr)=>`<td${pr!=null?` title="${num(pr,2)} 元"`:''}>${sg(v)}</td>`;
+  const tm=(v,pr,t,cls,tag,tip)=>v==null?'<td class="mu">—</td>':`<td class="fptm${cls?' '+cls:''}" title="${num(pr,2)} 元・${rpHm(t)} 開始的那根 5 分 K${tip?'・'+tip:''}">${tag?`<span class="fpe${cls==='foearly'?' g':''}">${tag}</span>`:''}<span class="mu">${rpHm(t)}</span> ${sg(v)}</td>`;
+  const tb=!rows.length?`<p class="empty">這一天沒有${L}打開又鎖回的股票。</p>`:`<table><thead><tr><th class="l">股票</th><th title="當天收盤（${L}價）">當天<br>收盤</th><th title="當天${L}被打開的次數（連續幾根 5 分 K 都打開只算 1 次）">當天<br>打開次數</th><th title="隔天 09:00～10:30 之間的最高價出現在哪一根 5 分 K（時間是那根 K 的開始時間），和當天收盤比的漲跌%">10:30 前最高<br>時間・%</th><th title="隔天 09:00～10:30 之間的最低價出現在哪一根 5 分 K，和當天收盤比的漲跌%">10:30 前最低<br>時間・%</th><th>10:30<br>漲跌%</th><th title="隔天整天的最高價">最高<br>漲幅%</th><th>收盤<br>漲跌%</th></tr></thead><tbody>${
+    rows.map(({x,...r})=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td><b>${r.n}</b><span class="mu" style="font-size:12px"> 次・${r.k} 根</span></td>`+
+      tm(x.h10,x.h10p,x.h10t,hiFirst(x)?'fpearly':'',hiFirst(x)?'先高':'','最高點比最低點早出現（先高後低）')+
+      tm(x.lo,x.lp,x.lt,loFirst(x)?'foearly':'',loFirst(x)?'先低':'','最低點比最高點早出現（先低後高）')+
+      td(x.t,x.tp)+td(x.hi,x.hp)+`<td title="${x.cp!=null?num(x.cp,2)+' 元':''}"><b>${sg(x.c)}</b></td></tr>`).join('')}</tbody></table>`;
+  return [sum,tb];
+}
+function loRender(day){
+  day=day||DATA.days.find(d=>d.date===cur);
+  const ds=Object.keys(DATA.lonx||{}).filter(d=>DATA.lonx[d].nx.n<=cur).sort().reverse().slice(0,3);
+  if(loV>=ds.length)loV=0;
+  for(const [k,x] of [['loup','up'],['lodn','dn']]){
+    const P=day&&day.lko?.[x];
+    $('c_'+k).textContent=P?P.list.length:'';
+    document.querySelectorAll(`#${k}vw .wtab`).forEach(b=>b.setAttribute('aria-selected',+b.dataset.lv===loW));
+    const nav=$(k+'sub'); nav.hidden=!loW||!ds.length;
+    nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-lo="${i}" aria-selected="${i===loV}">${fmt(d).md} ${x==='dn'?'跌停':'漲停'}</button>`).join('');
+    if(!loW){$(k+'T').innerHTML=loT(P,x==='dn'); $(k+'S').innerHTML=loS(P,x==='dn'); continue}
+    if(!ds.length){$(k+'S').innerHTML='';$(k+'T').innerHTML='<p class="empty">還沒有隔天的資料（要等下一個交易日收盤後）。</p>';continue}
+    const [sm,tb]=loNext(x,ds[loV]); $(k+'S').innerHTML=sm; $(k+'T').innerHTML=tb;
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.lovw [data-lv]');if(b){loW=+b.dataset.lv;loV=0;try{localStorage.setItem('dash_low',loW)}catch(x){}loRender()}});
+document.addEventListener('click',e=>{const b=e.target.closest('#loupsub [data-lo],#lodnsub [data-lo]');if(b){loV=+b.dataset.lo;loRender()}});
 function loS(P,dn){if(!P)return '';const L=dn?'跌停':'漲停';
   return `收在${L}的有 ${P.lim} 檔，其中成交量 1,000 張以上 ${P.liq} 檔；被打開又鎖回的有 <b>${P.list.length}</b> 檔。`+(P.miss.length?`沒抓到 5 分 K、無法判斷：${P.miss.map(esc).join('、')}。`:'')}
 function strongT(rows){
@@ -2170,7 +2212,7 @@ function render(D){
    const M=S?.mf; for(const [k,L,N] of [['1','d1','n1'],['5','d5','n5'],['1s','s1','m1'],['5s','s5','m5']]){$('smf'+k+'T').innerHTML=mfT(M?M[L]:null,k.length>1); const n=M?.[N]; $('c_smf'+k).textContent=n==null?'':n>20?`20／${n}`:n}}
    const rpMd=`${+cur.slice(4,6)}/${+cur.slice(6)}`; $('saccT').innerHTML=accT(day.strong?.acc); $('c_sacc').textContent=day.strong?.acc?.list?.length||''; $('saccD').textContent=day.strong?.acc?`${fmt(day.strong.acc.frm).md}～${+cur.slice(4,6)}/${+cur.slice(6)}（8 個交易日）・${day.strong.acc.list.length} 檔`:''; $('srpD').textContent=`漲停版：${rpMd} 名單`; $('srdD').textContent=`跌停版：${rpMd} 名單`; $('srdT').innerHTML=rpT(day.rpd,1); $('srdS').innerHTML=rpS(DATA.redpack?.dn,1); $('srdH').innerHTML=rpH(DATA.redpack?.dn,1); $('srpT').innerHTML=rpT(day.rp); $('c_srp').textContent=(day.rp?.list.length||0)+(day.rpd?.list.length||0)||''; $('srpS').innerHTML=rpS(DATA.redpack); $('srpH').innerHTML=rpH(DATA.redpack);
   fpRender();
-  for(const [k,x] of [['loup','up'],['lodn','dn']]){const P=day.lko?.[x]; $(k+'T').innerHTML=loT(P,x==='dn'); $(k+'S').innerHTML=loS(P,x==='dn'); $('c_'+k).textContent=P?P.list.length:''}
+  loRender(day);
   {const L=day.lu; $('luT').innerHTML=luT(L); $('c_slu').textContent=L?L.n:'';
    $('luAsof').textContent=!L?'':L.src==='live'?`盤中暫定（${L.asof||''} 即時報價）・收盤後改用正式資料`:'正式收盤資料'}
   renderIntra(day); renderDisp(day); renderBsel(day); renderSq(day); renderTh(day); renderThh(); renderCb(); renderYield(); renderEtf();
