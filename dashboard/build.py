@@ -906,6 +906,19 @@ def main():
             codes |= {x["code"] for k in ("up", "dn") for x in (d["lko"] or {}).get(k, {}).get("list", [])}
     except Exception as e:  # noqa: BLE001
         print("漲跌停打開讀取失敗：", e)
+    lonx = {}
+    try:   # 漲跌停打開的隔天表現（和隔日沖大戶的「隔天表現」同樣算法）
+        _ad = strong.all_dates()
+        for D in sorted(_lo)[-8:]:
+            L = {k: [dict(code=x["code"], name=x["name"], mkt=x.get("mkt"), n=x["n"], k=x["k"], close=x["close"])
+                     for x in (_lo[D].get(k) or {}).get("list", [])] for k in ("up", "dn")}
+            cs = {x["code"] for k in L for x in L[k]}
+            nx = flip.next_day(D, cs, _ad) if cs else None
+            if nx:
+                lonx[D] = dict(nx=nx, **L)
+                codes |= cs
+    except Exception as e:  # noqa: BLE001
+        print("漲跌停打開隔天表現計算失敗：", e)
     fp = None
     try:   # 隔日沖大戶（籌碼 → 隔日沖大戶）
         fp = flip.pack()
@@ -942,7 +955,7 @@ def main():
             d["fut"] = night_fut(fj, d["date"])
     except Exception as e:  # noqa: BLE001
         print("台指夜盤計算失敗：", e)
-    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "redpack": rp, "flip": fp, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"]}
+    data = {"tw": tw, "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "days": days, "weeks": wk, "calib": calib, "yield": hy, "etf981": e981, "thhist": th_hist, "cbkey": cbk, "redpack": rp, "flip": fp, "lonx": lonx, "kfields": ["日期", "開", "高", "低", "收", "量", "MA10", "MA20", "MA60", "MA120", "布林上", "布林下"]}
     # K 線另存 kline.json（網頁點到股票才載入）；data.json 只留名稱、市場，和自選股、持有中股票的完整 K 線
     full = watch | {"2330"}
     data["kline"] = {c: (v if c in full else {"n": v["n"], "m": v.get("m", "")}) for c, v in kd.items()}

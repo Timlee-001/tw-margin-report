@@ -1,7 +1,7 @@
 """每天收盤後存熱門股的 5 分 K（Yahoo Finance），給之後回測用：data/k5/YYYYMMDD.json.gz
 內容 {"代號":"HHMM,開,高,低,收,量|…"}。股票＝最近 20 個交易日平均成交值前 300 名（4 碼個股）
 ＋最近 60 個交易日平均成交量大於 2000 張的個股＋交易檢討抓過的股票
-＋「隔日沖大戶」名單的股票（頁面「隔天表現」要用；flip_fill 每次會把名單隔天缺的補進已存的檔案）。
+＋「隔日沖大戶」「漲跌停打開」名單的股票（頁面「隔天表現」要用；flip_fill 每次會把名單隔天缺的補進已存的檔案）。
 每次抓最近 7 天，前幾天漏掉的會自動補上。只有代號和股價。"""
 import csv, datetime as dt, glob, gzip, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -84,6 +84,15 @@ def flip_need():
             continue
         n = next((d for d in ad if d > e["d"]), today)
         out.setdefault(n, set()).add(e["code"])
+    try:   # 漲跌停打開名單的股票也要（頁面「隔天表現」用）
+        lo = json.load(open("data/lockopen.json", encoding="utf-8"))["days"]
+        for D in sorted(lo)[-8:]:
+            if D >= today:
+                continue
+            n = next((d for d in ad if d > D), today)
+            out.setdefault(n, set()).update(x["code"] for k in ("up", "dn") for x in (lo[D].get(k) or {}).get("list", []))
+    except Exception as e:
+        print("漲跌停打開名單讀取失敗：", e)
     return out
 
 
