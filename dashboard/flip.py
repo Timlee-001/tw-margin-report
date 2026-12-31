@@ -48,7 +48,9 @@ def next_day(D, codes, ad):
         am = [b for b in bars(k5 or {}, c) if b[0] < "1030"]    # 10:25 那根的收盤＝10:30 的價格
         if am:
             lo = min(am, key=lambda b: b[3])
-            o |= dict(lo=pc(lo[3]), lp=lo[3], lt=lo[0], t=pc(am[-1][4]), tp=am[-1][4])
+            hb = max(am, key=lambda b: b[2])
+            o |= dict(lo=pc(lo[3]), lp=lo[3], lt=lo[0], t=pc(am[-1][4]), tp=am[-1][4],
+                      h10=pc(hb[2]), h10p=hb[2], h10t=hb[0])
         out[c] = o
     return dict(n=N, k5=int(k5 is not None), r=out)
 
