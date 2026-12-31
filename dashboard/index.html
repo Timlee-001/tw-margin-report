@@ -1979,14 +1979,13 @@ function fpLeft(e,to){let n=e.net;for(const [d,x] of e.f)if(d<=to&&x<0)n=Math.ma
 function fpRender(){
   const P=DATA.flip, all=P?P.days.filter(d=>d<=cur):[], ds=(fpW?all.filter(d=>P.nx?.[d]&&P.nx[d].n<=cur):all).slice(0,3), nav=$('fpsub');
   document.querySelectorAll('#fpvw .wtab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.fv===fpW));
-  nav.hidden=!ds.length||!!fpW; if(fpV>=ds.length)fpV=0;
+  nav.hidden=true; nav.innerHTML='';   // 日期一律用最上方的日期列
   if(fpW){   // 隔天表現直接看上方選的日期：選 12/30 就看 12/30 買進在下一個交易日的表現
     if(P)fpBk(P);
     if(!P||!P.nx?.[cur]){$('fpS').textContent='';$('fpT').innerHTML=`<p class="empty">${fmt(cur).md} 買進的隔天表現，要等下一個交易日收盤後才有資料。</p>`;return}
     $('c_sflip').textContent=P.ev.filter(e=>e.d===all[0]).length||''; $('fpT').innerHTML=fpNext(P,cur); return}
-  nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-fp="${i}" aria-selected="${i===fpV}">${fmt(d).md} 買進${fpW&&P.nx?.[d]?` → ${fmt(P.nx[d].n).md}`:''}</button>`).join('');
-  if(!ds.length){$('c_sflip').textContent='';$('fpS').textContent='';$('fpB').innerHTML='';$('fpT').innerHTML='<p class="empty">這一天還沒有資料（每個交易日 21:35 更新，2026/12/15 起累積）。</p>';return}
-  const D=ds[fpV], to=cur<P.upto?cur:P.upto, bk=Object.fromEntries(P.bk.list.map(b=>[b.name,b]));
+  if(!P||!P.days.includes(cur)){$('c_sflip').textContent='';$('fpS').textContent='';if(P)fpBk(P);else $('fpB').innerHTML='';$('fpT').innerHTML=`<p class="empty">${fmt(cur).md} 的買進名單還沒有資料（每個交易日 21:35 更新，2026/12/15 起累積）。</p>`;return}
+  const D=cur, to=P.upto, bk=Object.fromEntries(P.bk.list.map(b=>[b.name,b]));
   const tot={}, nb={}, rows=P.ev.filter(e=>e.d===D);
   for(const e of rows){tot[e.code]=(tot[e.code]||0)+e.sh;nb[e.code]=(nb[e.code]||0)+1}
   rows.sort((a,b)=>b.lu-a.lu||tot[b.code]-tot[a.code]||(a.code<b.code?-1:a.code>b.code?1:b.net-a.net));
