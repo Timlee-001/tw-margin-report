@@ -1823,14 +1823,14 @@ let loW=0, loV=0;
 try{loW=localStorage.getItem('dash_low')==='1'?1:0}catch(e){}
 const loFirst=x=>!!(x&&x.h10t&&x.lt&&x.lt<x.h10t);   // 10:30 前最低點比最高點早出現（先低後高）
 function loNext(k,D){
-  const Z=DATA.lonx[D], X=Z.nx, dn=k==='dn', L=dn?'跌停':'漲停';
+  const Z=DATA.lonx[D], X=Z.nx, dn=k==='dn', L=dn?'跌停':'漲停', N=fmt(X.n).md;
   const rows=(Z[k]||[]).map(r=>({...r,x:X.r[r.code]||{}}));
   const c=rows.map(r=>r.x.c).filter(v=>v!=null), ndn=c.filter(v=>v<0).length, noT=rows.filter(r=>r.x.t==null).length;
   const sum=!rows.length?'':`${fmt(D).md} ${L}打開又鎖回 <b>${rows.length}</b> 檔、${fmt(X.n).md} 的表現：`+(c.length?`收盤 <b>${c.length-ndn}</b> 檔上漲或平盤、<b>${ndn}</b> 檔下跌，平均 ${sg(c.reduce((a,b)=>a+b,0)/c.length,2,'%')}。`:'')+
     (X.k5&&rows.length?`10:30 前<b>先高後低</b> <b>${rows.filter(r=>hiFirst(r.x)).length}</b> 檔、<b>先低後高</b> <b>${rows.filter(r=>loFirst(r.x)).length}</b> 檔。`:'')+(!X.k5?'<span class="mu">10:30 的資料約 18:37 更新。</span>':noT?`<span class="mu">${noT} 檔沒有 10:30 的資料。</span>`:'');
   const td=(v,pr)=>`<td${pr!=null?` title="${num(pr,2)} 元"`:''}>${sg(v)}</td>`;
   const tm=(v,pr,t,cls,tag,tip)=>v==null?'<td class="mu">—</td>':`<td class="fptm${cls?' '+cls:''}" title="${num(pr,2)} 元・${rpHm(t)} 開始的那根 5 分 K${tip?'・'+tip:''}">${tag?`<span class="fpe${cls==='foearly'?' g':''}">${tag}</span>`:''}<span class="mu">${rpHm(t)}</span> ${sg(v)}</td>`;
-  const tb=!rows.length?`<p class="empty">這一天沒有${L}打開又鎖回的股票。</p>`:`<table><thead><tr><th class="l">股票</th><th title="當天收盤（${L}價）">當天<br>收盤</th><th title="當天${L}被打開的次數（連續幾根 5 分 K 都打開只算 1 次）">當天<br>打開次數</th><th title="隔天 09:00～10:30 之間的最高價出現在哪一根 5 分 K（時間是那根 K 的開始時間），和當天收盤比的漲跌%">10:30 前最高<br>時間・%</th><th title="隔天 09:00～10:30 之間的最低價出現在哪一根 5 分 K，和當天收盤比的漲跌%">10:30 前最低<br>時間・%</th><th>10:30<br>漲跌%</th><th title="隔天整天的最高價">最高<br>漲幅%</th><th>收盤<br>漲跌%</th></tr></thead><tbody>${
+  const tb=!rows.length?`<p class="empty">這一天沒有${L}打開又鎖回的股票。</p>`:`<table><thead><tr><th class="l">股票</th><th title="當天收盤（${L}價）">${fmt(D).md}<br>收盤</th><th title="當天${L}被打開的次數（連續幾根 5 分 K 都打開只算 1 次）">${fmt(D).md}<br>打開次數</th><th title="隔天 09:00～10:30 之間的最高價出現在哪一根 5 分 K（時間是那根 K 的開始時間），和當天收盤比的漲跌%">${N} 10:30 前<br>最高 時間・%</th><th title="隔天 09:00～10:30 之間的最低價出現在哪一根 5 分 K，和當天收盤比的漲跌%">${N} 10:30 前<br>最低 時間・%</th><th>${N} 10:30<br>漲跌%</th><th title="隔天整天的最高價">${N}<br>最高漲幅%</th><th>${N}<br>收盤漲跌%</th></tr></thead><tbody>${
     rows.map(({x,...r})=>`<tr class="${hlc(r.code)}"><td class="l">${nameBtn(r)}</td><td>${num(r.close,2)}</td><td><b>${r.n}</b><span class="mu" style="font-size:12px"> 次・${r.k} 根</span></td>`+
       tm(x.h10,x.h10p,x.h10t,hiFirst(x)?'fpearly':'',hiFirst(x)?'先高':'','最高點比最低點早出現（先高後低）')+
       tm(x.lo,x.lp,x.lt,loFirst(x)?'foearly':'',loFirst(x)?'先低':'','最低點比最高點早出現（先低後高）')+
@@ -1846,7 +1846,7 @@ function loRender(day){
     $('c_'+k).textContent=P?P.list.length:'';
     document.querySelectorAll(`#${k}vw .wtab`).forEach(b=>b.setAttribute('aria-selected',+b.dataset.lv===loW));
     const nav=$(k+'sub'); nav.hidden=!loW||!ds.length;
-    nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-lo="${i}" aria-selected="${i===loV}">${fmt(d).md} ${x==='dn'?'跌停':'漲停'}</button>`).join('');
+    nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-lo="${i}" aria-selected="${i===loV}">${fmt(d).md} ${x==='dn'?'跌停':'漲停'} → ${fmt(DATA.lonx[d].nx.n).md}</button>`).join('');
     if(!loW){$(k+'T').innerHTML=loT(P,x==='dn'); $(k+'S').innerHTML=loS(P,x==='dn'); continue}
     if(!ds.length){$(k+'S').innerHTML='';$(k+'T').innerHTML='<p class="empty">還沒有隔天的資料（要等下一個交易日收盤後）。</p>';continue}
     const [sm,tb]=loNext(x,ds[loV]); $(k+'S').innerHTML=sm; $(k+'T').innerHTML=tb;
@@ -1919,7 +1919,7 @@ function fpRender(){
   const P=DATA.flip, all=P?P.days.filter(d=>d<=cur):[], ds=(fpW?all.filter(d=>P.nx?.[d]&&P.nx[d].n<=cur):all).slice(0,3), nav=$('fpsub');
   document.querySelectorAll('#fpvw .wtab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.fv===fpW));
   nav.hidden=!ds.length; if(fpV>=ds.length)fpV=0;
-  nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-fp="${i}" aria-selected="${i===fpV}">${fmt(d).md} 買進</button>`).join('');
+  nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-fp="${i}" aria-selected="${i===fpV}">${fmt(d).md} 買進${fpW&&P.nx?.[d]?` → ${fmt(P.nx[d].n).md}`:''}</button>`).join('');
   if(!ds.length){$('c_sflip').textContent='';$('fpS').textContent='';$('fpB').innerHTML='';$('fpT').innerHTML='<p class="empty">這一天還沒有資料（每個交易日 21:35 更新，2026/12/15 起累積）。</p>';return}
   const D=ds[fpV], to=cur<P.upto?cur:P.upto, bk=Object.fromEntries(P.bk.list.map(b=>[b.name,b]));
   const tot={}, nb={}, rows=P.ev.filter(e=>e.d===D);
