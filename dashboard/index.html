@@ -1906,11 +1906,11 @@ function loRender(day){
     const P=day&&day.lko?.[x];
     $('c_'+k).textContent=P?P.list.length:'';
     document.querySelectorAll(`#${k}vw .wtab`).forEach(b=>b.setAttribute('aria-selected',+b.dataset.lv===loW));
-    const nav=$(k+'sub'); nav.hidden=!loW||!ds.length;
+    const nav=$(k+'sub'); nav.hidden=true;   // 隔天表現直接看上方選的日期：選 12/30 就看 12/30 名單在下一個交易日的表現
     nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-lo="${i}" aria-selected="${i===loV}">${fmt(d).md} ${x==='dn'?'跌停':'漲停'} → ${fmt(DATA.lonx[d].nx.n).md}</button>`).join('');
     if(!loW){$(k+'T').innerHTML=loT(P,x==='dn'); $(k+'S').innerHTML=loS(P,x==='dn'); continue}
-    if(!ds.length){$(k+'S').innerHTML='';$(k+'T').innerHTML='<p class="empty">還沒有隔天的資料（要等下一個交易日收盤後）。</p>';continue}
-    const [sm,tb]=loNext(x,ds[loV]); $(k+'S').innerHTML=sm; $(k+'T').innerHTML=tb;
+    if(!DATA.lonx?.[cur]){$(k+'S').innerHTML='';$(k+'T').innerHTML=`<p class="empty">${fmt(cur).md} 名單的隔天表現，要等下一個交易日收盤後才有資料。</p>`;continue}
+    const [sm,tb]=loNext(x,cur); $(k+'S').innerHTML=sm; $(k+'T').innerHTML=tb;
   }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.lovw [data-lv]');if(b){loW=+b.dataset.lv;loV=0;try{localStorage.setItem('dash_low',loW)}catch(x){}loRender()}});
@@ -1979,7 +1979,11 @@ function fpLeft(e,to){let n=e.net;for(const [d,x] of e.f)if(d<=to&&x<0)n=Math.ma
 function fpRender(){
   const P=DATA.flip, all=P?P.days.filter(d=>d<=cur):[], ds=(fpW?all.filter(d=>P.nx?.[d]&&P.nx[d].n<=cur):all).slice(0,3), nav=$('fpsub');
   document.querySelectorAll('#fpvw .wtab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.fv===fpW));
-  nav.hidden=!ds.length; if(fpV>=ds.length)fpV=0;
+  nav.hidden=!ds.length||!!fpW; if(fpV>=ds.length)fpV=0;
+  if(fpW){   // 隔天表現直接看上方選的日期：選 12/30 就看 12/30 買進在下一個交易日的表現
+    if(P)fpBk(P);
+    if(!P||!P.nx?.[cur]){$('fpS').textContent='';$('fpT').innerHTML=`<p class="empty">${fmt(cur).md} 買進的隔天表現，要等下一個交易日收盤後才有資料。</p>`;return}
+    $('c_sflip').textContent=P.ev.filter(e=>e.d===all[0]).length||''; $('fpT').innerHTML=fpNext(P,cur); return}
   nav.innerHTML=ds.map((d,i)=>`<button type="button" class="wtab" data-fp="${i}" aria-selected="${i===fpV}">${fmt(d).md} 買進${fpW&&P.nx?.[d]?` → ${fmt(P.nx[d].n).md}`:''}</button>`).join('');
   if(!ds.length){$('c_sflip').textContent='';$('fpS').textContent='';$('fpB').innerHTML='';$('fpT').innerHTML='<p class="empty">這一天還沒有資料（每個交易日 21:35 更新，2026/12/15 起累積）。</p>';return}
   const D=ds[fpV], to=cur<P.upto?cur:P.upto, bk=Object.fromEntries(P.bk.list.map(b=>[b.name,b]));
@@ -1995,6 +1999,9 @@ function fpRender(){
     return `<tr class="${hlc(e.code)}"><td class="l">${nameBtn(e)}</td><td>${num(e.close,2)}</td><td${e.va!=null?` title="最近 20 日平均波動率 ${num(e.va,1)}%"`:''}>${sg(e.pct)}${e.lu?'<span class="tg r">漲停</span>':''}</td><td class="l">${esc(e.br)}</td><td><b>${num(e.net,0)}</b></td><td${nb[e.code]>1?` title="${nb[e.code]} 個分點合計 ${num(tot[e.code],1)}%"`:''}>${num(e.sh,1)}</td>`+
      (wait?'<td class="mu">—</td>':`<td class="fpc"><b>${p}</b><i style="--p:${p}%"></i></td>`)+`<td>${num(L,0)}</td><td${n?` title="${e.lu?'漲停日':'非漲停日'}大買 ${n} 次"`:''}>${q==null?'—':q}</td></tr>`}).join('')}</tbody></table>`;
   }
+  fpBk(P);
+}
+function fpBk(P){
   const B=P.bk, ch=[B.add.length?`新增 ${B.add.join('、')}`:'',B.drop.length?`移除 ${B.drop.join('、')}`:''].filter(Boolean).join('；');
   $('fpBh').textContent=`${B.list.length} 個分點名單與過去倒貨率`;
   $('fpB').innerHTML=`<p class="rps">用 ${fmt(B.from).md}～${fmt(B.to).md} 的資料計算，每月 2 日重算。${ch?`上次重算：${esc(ch)}。`:''}</p><table><thead><tr><th class="l">分點</th><th>漲停日<br>大買次數</th><th>隔天<br>倒貨%</th><th>3 天內<br>倒貨%</th><th>非漲停日<br>大買次數</th><th>隔天<br>倒貨%</th><th title="非漲停日大買後，從隔天起累計賣超達到買超 9 成，平均要幾個交易日（最多看 10 天）">平均幾天<br>賣超過 9 成</th></tr></thead><tbody>${
