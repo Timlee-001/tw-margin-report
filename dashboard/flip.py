@@ -31,7 +31,7 @@ def bars(k5, c):
     return [(x[0], *map(float, x[1:5])) for x in (b.split(",") for b in k5.get(c, "").split("|") if b)]
 
 
-def next_day(D, codes, ad):
+def next_day(D, codes, ad, series=False):
     """買進日 D 的下一個交易日，每檔的漲跌%（和 D 收盤比；除權息用參考價）。還沒有收盤行情回傳 None"""
     N = next((d for d in ad if d > D), None)
     if not N:
@@ -51,6 +51,11 @@ def next_day(D, codes, ad):
             hb = max(am, key=lambda b: b[2])
             o |= dict(lo=pc(lo[3]), lp=lo[3], lt=lo[0], t=pc(am[-1][4]), tp=am[-1][4],
                       h10=pc(hb[2]), h10p=hb[2], h10t=hb[0])
+        if series and k5:   # 走勢圖用：整天每根 5 分 K [時間, 高%, 低%, 收%]，加上開盤%
+            bs = bars(k5, c)
+            if bs:
+                o["op"] = pc(bs[0][1])
+                o["s"] = [[b[0], pc(b[2]), pc(b[3]), pc(b[4])] for b in bs]
         out[c] = o
     return dict(n=N, k5=int(k5 is not None), r=out)
 

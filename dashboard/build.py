@@ -913,7 +913,7 @@ def main():
             L = {k: [dict(code=x["code"], name=x["name"], mkt=x.get("mkt"), n=x["n"], k=x["k"], close=x["close"])
                      for x in (_lo[D].get(k) or {}).get("list", [])] for k in ("up", "dn")}
             cs = {x["code"] for k in L for x in L[k]}
-            nx = flip.next_day(D, cs, _ad) if cs else None
+            nx = flip.next_day(D, cs, _ad, series=True) if cs else None
             if nx:
                 lonx[D] = dict(nx=nx, **L)
                 codes |= cs
